@@ -1,0 +1,55 @@
+/**
+ * Központi konfiguráció. Minden érték környezeti változóból jön;
+ * éles környezetben a kötelező titkok hiánya indításkor hibát dob.
+ */
+const env = process.env;
+const req = (k: string, devDefault?: string): string => {
+  const v = env[k];
+  if (v && v.length) return v;
+  if (env.NODE_ENV !== 'production' && devDefault !== undefined) return devDefault;
+  throw new Error(`Hiányzó kötelező környezeti változó: ${k}`);
+};
+const int = (k: string, d: number) => (env[k] ? parseInt(env[k] as string, 10) : d);
+const big = (k: string, d: string) => BigInt(env[k] || d);
+
+export const config = {
+  env: (env.NODE_ENV || 'development') as 'development' | 'production' | 'test',
+  isProd: env.NODE_ENV === 'production',
+  port: int('PORT', 3000),
+  webOrigin: env.WEB_ORIGIN || 'http://localhost:8080',
+  publicUrl: env.PUBLIC_URL || 'http://localhost:8080',
+  databaseUrl: req('DATABASE_URL', 'postgresql://postgres@localhost:5432/nemesis_dev'),
+  dbPoolMax: int('DB_POOL_MAX', 40),
+  redisUrl: req('REDIS_URL', 'redis://localhost:6379'),
+  jwtSecret: req('JWT_SECRET', 'dev-only-secret-change-me-0123456789abcdef'),
+  accessTtlSec: int('ACCESS_TTL_SEC', 900),
+  refreshTtlDays: int('REFRESH_TTL_DAYS', 30),
+  cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : env.NODE_ENV === 'production',
+  mail: {
+    mode: (env.MAIL_MODE || (env.NODE_ENV === 'production' ? 'smtp' : 'log')) as 'smtp' | 'log',
+    host: env.SMTP_HOST || '',
+    port: int('SMTP_PORT', 587),
+    user: env.SMTP_USER || '',
+    pass: env.SMTP_PASS || '',
+    from: env.MAIL_FROM || 'NEMESIS RP <no-reply@nemesis.hu>',
+  },
+  totpIssuer: env.TOTP_ISSUER || 'NEMESIS RP',
+  maxCharactersPerUser: int('MAX_CHARACTERS', 2),
+  economy: {
+    startingCash: big('STARTING_CASH', '50000'),
+    startingBank: big('STARTING_BANK', '250000'),
+    transferTaxBps: int('TRANSFER_TAX_BPS', 0), // bázispont: 100 = 1%
+    savingsRateBps: int('SAVINGS_RATE_BPS', 450), // évi 4,5%
+    maxSingleTransfer: big('MAX_SINGLE_TRANSFER', '1000000000'),
+  },
+  whitelist: {
+    examQuestions: int('EXAM_QUESTIONS', 10),
+    examPassPercent: int('EXAM_PASS_PERCENT', 80),
+    examTimeLimitMin: int('EXAM_TIME_LIMIT_MIN', 20),
+    reapplyCooldownHours: int('REAPPLY_COOLDOWN_HOURS', 72),
+  },
+  owner: { email: env.OWNER_EMAIL || '', password: env.OWNER_PASSWORD || '' },
+  swagger: env.SWAGGER === 'true' || env.NODE_ENV !== 'production',
+  timezone: env.TZ_GAME || 'Europe/Budapest',
+  rateLimit: env.RATE_LIMIT !== 'off',
+};

@@ -1,0 +1,20 @@
+# Éles rátét: adatbázis és Redis kívülről nem érhető el, automatikus újraindítás, erőforráskorlátok, HTTPS (Caddy, Let's Encrypt).
+services:
+  postgres:
+    restart: always
+    deploy:
+      resources: { limits: { memory: 2g } }
+  redis:
+    restart: always
+  api:
+    restart: always
+    environment:
+      NODE_ENV: production
+      API_WORKERS: ${API_WORKERS:-4}
+    deploy:
+      resources: { limits: { memory: 2g } }
+  web:
+    restart: always
+    ports: ["80:80", "443:443"]
+  backup:
+    restart: always

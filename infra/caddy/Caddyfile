@@ -1,0 +1,25 @@
+# SITE_ADDRESS: fejlesztésben ":8080", élesben a domain (pl. "nemesisrp.hu") → automatikus HTTPS
+{$SITE_ADDRESS}
+
+encode zstd gzip
+
+header {
+	X-Content-Type-Options nosniff
+	X-Frame-Options SAMEORIGIN
+	Referrer-Policy strict-origin-when-cross-origin
+	Permissions-Policy "camera=(), microphone=(), geolocation=()"
+	-Server
+}
+
+handle /api/* {
+	reverse_proxy api:3000 {
+		header_up X-Forwarded-For {remote_host}
+		lb_try_duration 5s
+	}
+}
+
+handle {
+	root * /srv
+	try_files {path} /index.html
+	file_server
+}

@@ -1,0 +1,19 @@
+import { Module } from '@nestjs/common';
+import { APP_GUARD } from '@nestjs/core';
+import { ScheduleModule } from '@nestjs/schedule';
+import { DbModule } from './db/db.module';
+import { CommonModule } from './common/common.module';
+import { AuthModule } from './auth/auth.module';
+import { AuthGuard } from './common/auth.guard';
+import { EconomyModule } from './economy/economy.module';
+import { CharactersModule } from './characters/characters.module';
+import { WhitelistModule } from './whitelist/whitelist.module';
+import { AdminModule } from './admin/admin.module';
+import { HealthController } from './health/health.controller';
+
+@Module({
+  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule],
+  controllers: [HealthController],
+  providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
+})
+export class AppModule {}
