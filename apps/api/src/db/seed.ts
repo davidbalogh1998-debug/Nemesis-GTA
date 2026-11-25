@@ -11,11 +11,45 @@ import { config } from '../config/config';
 import { runMigrations } from './migrate';
 import { LedgerService } from '../economy/ledger.service';
 
+/**
+ * Fejlesztői térképi helyszínek (állami ingatlanok, bankok, rendőrség, kórház, benzinkút, autókereskedés stb.).
+ * Csak akkor fut, ha még egyetlen helyszín sincs. Éles környezetben a tulajdonos a térképszerkesztőben hozza létre a helyszíneket.
+ */
+async function seedDevLocations(pool: Pool) {
+  const n = await pool.query(`SELECT COUNT(*)::int n FROM map_locations`);
+  if (n.rows[0].n > 0) return;
+  const fs = await import('fs'); const path = await import('path');
+  const file = [path.join(__dirname, '../../seed/dev-locations.json'), path.join(process.cwd(), 'seed/dev-locations.json')].find((f) => fs.existsSync(f));
+  if (!file) { console.log('dev-locations.json nem található – helyszínek kihagyva.'); return; }
+  const list = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const owner = (await pool.query(`SELECT id FROM users WHERE role='OWNER' LIMIT 1`)).rows[0]?.id || null;
+  const c = await pool.connect();
+  try {
+    await c.query('BEGIN');
+    for (const l of list) {
+      const pid = (await c.query(`SELECT 'HLY-' || lpad(nextval('map_location_seq')::text, 6, '0') AS id`)).rows[0].id;
+      const r = await c.query(`INSERT INTO map_locations(public_id,type,name,address,settlement,district,x,y,price,created_by,metadata) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,'{"seed":"dev"}') RETURNING id`,
+        [pid, l.type, l.name, l.address, l.settlement, l.district, l.x, l.y, l.price || null, owner]);
+      if (l.property) {
+        const p = l.property;
+        const ppid = (await c.query(`SELECT 'ING-' || lpad(nextval('property_seq')::text, 6, '0') AS id`)).rows[0].id;
+        await c.query(`INSERT INTO properties(public_id,location_id,kind,list_price,for_sale,rooms,size_m2,garage_capacity,storage_capacity_g,utilities_monthly) VALUES ($1,$2,$3,$4,true,$5,$6,$7,$8,$9)`,
+          [ppid, r.rows[0].id, p.kind, p.listPrice, p.rooms, p.sizeM2, p.garageCapacity, Math.round(p.storageKg * 1000), p.utilitiesMonthly]);
+      }
+      await c.query(`INSERT INTO map_location_history(location_id,action,changes,reason,actor_user_id) VALUES ($1,'CREATE',$2,'Fejlesztői kezdő helyszín',$3)`, [r.rows[0].id, JSON.stringify(l), owner]);
+    }
+    await c.query('COMMIT');
+    console.log(`Fejlesztői térképi helyszínek létrehozva: ${list.length} db.`);
+  } catch (e) { await c.query('ROLLBACK'); throw e; } finally { c.release(); }
+}
+
 async function main() {
   await runMigrations(config.databaseUrl);
   const pool = new Pool({ connectionString: config.databaseUrl });
   const owner = await pool.query(`SELECT id FROM users WHERE role='OWNER' LIMIT 1`);
   if (!owner.rowCount) {
+    if (config.isProd && (config.owner.password === config.devOwnerPassword || /CSERELD_LE/i.test(config.owner.password) || config.owner.password.length < 12))
+      throw new Error('Élesben az OWNER_PASSWORD nem lehet a fejlesztői/példa jelszó, és legalább 12 karakter legyen.');
     if (!config.owner.email || !config.owner.password) { console.log('OWNER_EMAIL/OWNER_PASSWORD nincs megadva – tulajdonosi fiók nem jött létre.'); }
     else {
       await pool.query(`INSERT INTO users(email, username, password_hash, role, email_verified_at) VALUES ($1,'owner',$2,'OWNER',now())`, [config.owner.email, await argon2.hash(config.owner.password, { type: argon2.argon2id })]);
@@ -36,6 +70,7 @@ async function main() {
       await dbs.db.destroy();
       console.log('Fejlesztői kezdő pénzkínálat: 10 000 000 000 NFt az Államkincstárban.');
     }
+    await seedDevLocations(pool);
   }
   await pool.end();
   void randomUUID;

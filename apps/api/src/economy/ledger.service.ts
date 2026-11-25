@@ -6,7 +6,7 @@ import { DB } from '../db/types';
 import { bad, conflict, notFound } from '../common/errors';
 import { sha256 } from '../common/util';
 
-export type EntryType = 'MINT' | 'TRANSFER' | 'CASH_DEPOSIT' | 'CASH_WITHDRAW' | 'SAVINGS_DEPOSIT' | 'SAVINGS_WITHDRAW' | 'STARTER_GRANT' | 'INTEREST' | 'TAX' | 'GRANT' | 'CHARGE' | 'ADJUSTMENT';
+export type EntryType = 'MINT' | 'TRANSFER' | 'CASH_DEPOSIT' | 'CASH_WITHDRAW' | 'SAVINGS_DEPOSIT' | 'SAVINGS_WITHDRAW' | 'STARTER_GRANT' | 'INTEREST' | 'TAX' | 'GRANT' | 'CHARGE' | 'ADJUSTMENT' | 'PURCHASE' | 'SALE' | 'RENT' | 'UTILITY' | 'FEE' | 'INSURANCE' | 'DEPOSIT_REFUND';
 export interface Line { accountId: string; amount: bigint; }
 export interface EntryInput {
   idempotencyKey: string; type: EntryType; reason: string; lines: Line[];

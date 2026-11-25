@@ -10,6 +10,7 @@ import { digits, fmtNft } from '../common/util';
 import { config } from '../config/config';
 import { AuthUser } from '../common/auth.decorators';
 import { can } from '../common/roles';
+import { SettingsService } from '../common/settings.service';
 
 type Kind = 'CASH' | 'CHECKING' | 'SAVINGS';
 const KIND_HU: Record<string, string> = { CASH: 'Készpénz', CHECKING: 'Bankszámla', SAVINGS: 'Megtakarítás', BUSINESS: 'Vállalkozási számla', TREASURY: 'Államkincstár', ISSUANCE: 'Központi Bank', TAX_REVENUE: 'Adóbevétel' };
@@ -17,7 +18,7 @@ const KIND_HU: Record<string, string> = { CASH: 'Készpénz', CHECKING: 'Banksz�
 @Injectable()
 export class EconomyService {
   private log = new Logger('Economy');
-  constructor(private dbs: DbService, private ledger: LedgerService, private audit: AuditService) {}
+  constructor(private dbs: DbService, private ledger: LedgerService, private audit: AuditService, private settings: SettingsService) {}
   private get db() { return this.dbs.db; }
 
   async systemAccount(kind: 'ISSUANCE' | 'TREASURY' | 'TAX_REVENUE', t?: Transaction<DB>) {
@@ -36,12 +37,13 @@ export class EconomyService {
     const tre = await this.systemAccount('TREASURY', t);
     const accs = await t.selectFrom('ledger_accounts').select(['id', 'kind']).where('owner_type', '=', 'CHARACTER').where('owner_id', '=', characterId).execute();
     const cash = accs.find((a) => a.kind === 'CASH')!.id, chk = accs.find((a) => a.kind === 'CHECKING')!.id;
-    const total = config.economy.startingCash + config.economy.startingBank;
+    const sCash = await this.settings.big('starting_cash'), sBank = await this.settings.big('starting_bank');
+    const total = sCash + sBank;
     if (total === 0n) return null;
     const fresh = await sql<{ balance: string }>`SELECT balance FROM ledger_accounts WHERE id = ${tre.id}`.execute(t);
     if (BigInt(fresh.rows[0].balance) < total) { this.log.warn('Az Államkincstárban nincs fedezet az induló pénzre.'); return null; }
     return this.ledger.post({ idempotencyKey: `starter:${characterId}`, type: 'STARTER_GRANT', reason: 'Induló támogatás új állampolgárnak', actorUserId,
-      actorCharacterId: characterId, lines: [{ accountId: tre.id, amount: -total }, { accountId: cash, amount: config.economy.startingCash }, { accountId: chk, amount: config.economy.startingBank }].filter((l) => l.amount !== 0n) }, t);
+      actorCharacterId: characterId, lines: [{ accountId: tre.id, amount: -total }, { accountId: cash, amount: sCash }, { accountId: chk, amount: sBank }].filter((l) => l.amount !== 0n) }, t);
   }
 
   /** A karakter a felhasználóé és aktív? */
@@ -64,7 +66,7 @@ export class EconomyService {
     const { rows } = await this.charAccounts(c.id);
     const total = rows.reduce((s, r) => s + BigInt(r.balance), 0n);
     return { characterId: c.public_id, accounts: rows.map((r) => ({ id: r.id, number: r.number, kind: r.kind, name: KIND_HU[r.kind], balance: r.balance, frozen: r.frozen })), total: total.toString(),
-      savingsRateBps: config.economy.savingsRateBps, transferTaxBps: config.economy.transferTaxBps };
+      savingsRateBps: await this.settings.int('savings_rate_bps'), transferTaxBps: await this.settings.int('transfer_tax_bps') };
   }
 
   async history(u: AuthUser, cid: string, q: { kind?: string; limit?: number; before?: string; type?: 'in' | 'out' }) {
@@ -94,11 +96,12 @@ export class EconomyService {
     };
   }
 
-  private taxOf(amount: bigint) { return (amount * BigInt(config.economy.transferTaxBps)) / 10000n; }
+  private async taxOf(amount: bigint) { return (amount * (await this.settings.big('transfer_tax_bps'))) / 10000n; }
 
   async transfer(u: AuthUser, cid: string, d: { to: string; amount: bigint; reference?: string; idempotencyKey: string; from?: 'CHECKING' }) {
     const c = await this.ownedCharacter(u, cid);
-    if (d.amount > config.economy.maxSingleTransfer) throw bad('LIMIT', `Egy utalás legfeljebb ${fmtNft(config.economy.maxSingleTransfer)} lehet.`);
+    const maxT = await this.settings.big('max_single_transfer');
+    if (d.amount > maxT) throw bad('LIMIT', `Egy utalás legfeljebb ${fmtNft(maxT)} lehet.`);
     const { by } = await this.charAccounts(c.id);
     const from = by[d.from || 'CHECKING'];
     const to = d.to.trim().toUpperCase();
@@ -114,7 +117,7 @@ export class EconomyService {
       target = { id: a.id, label: a.name };
     } else throw bad('RECIPIENT_FORMAT', 'Add meg a címzett azonosítóját (pl. NB-48219) vagy számlaszámát (NFT-…).');
     if (target.id === from.id) throw bad('SELF_TRANSFER', 'Ugyanarra a számlára nem utalhatsz.');
-    const tax = this.taxOf(d.amount);
+    const tax = await this.taxOf(d.amount);
     const taxAcc = tax > 0n ? await this.systemAccount('TAX_REVENUE') : null;
     const ref = (d.reference || '').trim().slice(0, 80);
     const r = await this.ledger.post({
@@ -139,6 +142,11 @@ export class EconomyService {
 
   // ---------------- Adminisztratív műveletek ----------------
   async mint(u: AuthUser, amount: bigint, reason: string, key: string) {
+    const perOp = await this.settings.big('mint_limit_per_op'), daily = await this.settings.big('mint_limit_daily');
+    if (amount > perOp) throw bad('MINT_LIMIT', `Egy kibocsátás legfeljebb ${fmtNft(perOp)} lehet (beállítás: mint_limit_per_op).`);
+    const today = await sql<{ s: string }>`SELECT COALESCE(SUM(p.amount),0)::text AS s FROM postings p JOIN journal_entries e ON e.id=p.entry_id
+      WHERE e.type='MINT' AND p.amount > 0 AND e.created_at > now() - interval '24 hours' AND e.idempotency_key <> ${'mint:' + key}`.execute(this.db);
+    if (BigInt(today.rows[0].s) + amount > daily) throw bad('MINT_DAILY_LIMIT', `A napi kibocsátási keret (${fmtNft(daily)}) túllépve.`);
     const iss = await this.systemAccount('ISSUANCE'), tre = await this.systemAccount('TREASURY');
     const r = await this.ledger.post({ idempotencyKey: `mint:${key}`, type: 'MINT', reason: `Pénzkibocsátás – ${reason}`, actorUserId: u.id, lines: [{ accountId: iss.id, amount: -amount }, { accountId: tre.id, amount }] });
     await this.audit.log('economy.mint', { actor: u.id, targetType: 'entry', targetId: r.id, data: { amount: amount.toString(), reason } });
@@ -182,12 +190,13 @@ export class EconomyService {
   /** Napi kamatjóváírás a megtakarításokra (idempotens: naponta és számlánként egyszer). */
   @Cron('5 0 * * *', { timeZone: 'Europe/Budapest' })
   async accrueInterest(day = new Date().toISOString().slice(0, 10)) {
-    if (config.economy.savingsRateBps <= 0) return { paid: 0 };
+    const rate = await this.settings.big('savings_rate_bps');
+    if (rate <= 0n) return { paid: 0 };
     const tre = await this.systemAccount('TREASURY');
     const accs = await this.db.selectFrom('ledger_accounts').select(['id', 'balance', 'owner_id']).where('kind', '=', 'SAVINGS').where('balance', '>', '0').where('frozen', '=', false).execute();
     let paid = 0;
     for (const a of accs) {
-      const interest = (BigInt(a.balance) * BigInt(config.economy.savingsRateBps)) / 10000n / 365n;
+      const interest = (BigInt(a.balance) * rate) / 10000n / 365n;
       if (interest <= 0n) continue;
       try {
         await this.ledger.post({ idempotencyKey: `interest:${day}:${a.id}`, type: 'INTEREST', reason: `Kamatjóváírás ${day}`, actorCharacterId: a.owner_id, lines: [{ accountId: tre.id, amount: -interest }, { accountId: a.id, amount: interest }] });

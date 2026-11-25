@@ -52,4 +52,9 @@ export const config = {
   swagger: env.SWAGGER === 'true' || env.NODE_ENV !== 'production',
   timezone: env.TZ_GAME || 'Europe/Budapest',
   rateLimit: env.RATE_LIMIT !== 'off',
+  /** Adminisztrátori végpontokhoz kötelező 2FA (élesben alapból be). */
+  adminRequire2fa: env.ADMIN_REQUIRE_2FA ? env.ADMIN_REQUIRE_2FA === 'true' : env.NODE_ENV === 'production',
+  /** A fejlesztői tulajdonosi alapjelszó – élesben ezzel belépni tilos. */
+  devOwnerPassword: 'Tulajdonos2026',
+  blockDevPassword: env.NODE_ENV === 'production' || env.BLOCK_DEV_PASSWORD === 'true',
 };

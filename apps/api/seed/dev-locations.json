@@ -1,0 +1,1613 @@
+[
+ {
+  "type": "APARTMENT",
+  "name": "Kossuth lakás 4 szobás",
+  "address": "I. kerület, Szilágyi Erzsébet fasor 76.",
+  "settlement": "Budapest",
+  "district": "I.",
+  "x": 466.82,
+  "y": 513.523,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "73700000",
+   "rooms": 4,
+   "sizeM2": 96,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Liget lakás 3 szobás",
+  "address": "I. kerület, Hűvösvölgyi út 70.",
+  "settlement": "Budapest",
+  "district": "I.",
+  "x": 473.249,
+  "y": 513.075,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "57000000",
+   "rooms": 3,
+   "sizeM2": 74,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "I. kerület, Iskola utca 20.",
+  "settlement": "Budapest",
+  "district": "I.",
+  "x": 474.899,
+  "y": 512.42,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "12600000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 3,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Liget lakás 2 szobás",
+  "address": "II. kerület, Kapás utca 59.",
+  "settlement": "Budapest",
+  "district": "II.",
+  "x": 438.182,
+  "y": 494.872,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "64900000",
+   "rooms": 2,
+   "sizeM2": 66,
+   "garageCapacity": 0,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Liget lakás 3 szobás",
+  "address": "II. kerület, Szent István körút 6.",
+  "settlement": "Budapest",
+  "district": "II.",
+  "x": 448.339,
+  "y": 487.502,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "88000000",
+   "rooms": 3,
+   "sizeM2": 77,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 6 szobás",
+  "address": "II. kerület, Rómer Flóris utca 59.",
+  "settlement": "Budapest",
+  "district": "II.",
+  "x": 450.483,
+  "y": 487.24,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "320200000",
+   "rooms": 6,
+   "sizeM2": 260,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "93000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Szent István lakás 2 szobás",
+  "address": "III. kerület, Kossuth Lajos utca 22.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 481.774,
+  "y": 461.255,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "40300000",
+   "rooms": 2,
+   "sizeM2": 60,
+   "garageCapacity": 0,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Lehel lakás 3 szobás",
+  "address": "III. kerület, Királyok útja 99.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 470.66,
+  "y": 472.712,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "49900000",
+   "rooms": 3,
+   "sizeM2": 83,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 4 szobás",
+  "address": "III. kerület, Kossuth Lajos utca 73.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 484.184,
+  "y": 468.055,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "152900000",
+   "rooms": 4,
+   "sizeM2": 210,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "77000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Hunyadi lakás 2 szobás",
+  "address": "IV. kerület, Fóti út 72.",
+  "settlement": "Budapest",
+  "district": "IV.",
+  "x": 508.282,
+  "y": 450.273,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "29400000",
+   "rooms": 2,
+   "sizeM2": 62,
+   "garageCapacity": 0,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Erzsébet lakás 3 szobás",
+  "address": "IV. kerület, Görgey Artúr utca 7.",
+  "settlement": "Budapest",
+  "district": "IV.",
+  "x": 499.405,
+  "y": 442.395,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "42400000",
+   "rooms": 3,
+   "sizeM2": 86,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Erzsébet lakás 2 szobás",
+  "address": "V. kerület, Pál utca 111.",
+  "settlement": "Budapest",
+  "district": "V.",
+  "x": 491.415,
+  "y": 514.336,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "89800000",
+   "rooms": 2,
+   "sizeM2": 60,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Petőfi lakás 1 szobás",
+  "address": "V. kerület, Múzeum utca 93.",
+  "settlement": "Budapest",
+  "district": "V.",
+  "x": 495.467,
+  "y": 509.977,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "58400000",
+   "rooms": 1,
+   "sizeM2": 39,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Mátyás lakás 2 szobás",
+  "address": "VI. kerület, Erzsébet körút 26.",
+  "settlement": "Budapest",
+  "district": "VI.",
+  "x": 507.771,
+  "y": 496.904,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "75900000",
+   "rooms": 2,
+   "sizeM2": 72,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Mátyás lakás 2 szobás",
+  "address": "VI. kerület, Erzsébet körút 15.",
+  "settlement": "Budapest",
+  "district": "VI.",
+  "x": 500.649,
+  "y": 495.194,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "69600000",
+   "rooms": 2,
+   "sizeM2": 66,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Margit lakás 2 szobás",
+  "address": "VII. kerület, Wesselényi utca 69.",
+  "settlement": "Budapest",
+  "district": "VII.",
+  "x": 523.058,
+  "y": 499.339,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "35100000",
+   "rooms": 2,
+   "sizeM2": 62,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Hunyadi lakás 2 szobás",
+  "address": "VII. kerület, Fő utca 70.",
+  "settlement": "Budapest",
+  "district": "VII.",
+  "x": 516.562,
+  "y": 497.356,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "46300000",
+   "rooms": 2,
+   "sizeM2": 60,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Rákóczi lakás 4 szobás",
+  "address": "VIII. kerület, Népszínház utca 32.",
+  "settlement": "Budapest",
+  "district": "VIII.",
+  "x": 507.6,
+  "y": 527.276,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "56800000",
+   "rooms": 4,
+   "sizeM2": 104,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Panorama lakás 2 szobás",
+  "address": "VIII. kerület, Népszínház utca 30.",
+  "settlement": "Budapest",
+  "district": "VIII.",
+  "x": 498.185,
+  "y": 525.666,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "26600000",
+   "rooms": 2,
+   "sizeM2": 58,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "VIII. kerület, Temető utca 93.",
+  "settlement": "Budapest",
+  "district": "VIII.",
+  "x": 493.893,
+  "y": 525.32,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "3600000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 2,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Hunyadi lakás 3 szobás",
+  "address": "IX. kerület, Bakáts utca 111.",
+  "settlement": "Budapest",
+  "district": "IX.",
+  "x": 486.527,
+  "y": 544.156,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "55100000",
+   "rooms": 3,
+   "sizeM2": 95,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Pannónia lakás 4 szobás",
+  "address": "IX. kerület, Tűzoltó utca 58.",
+  "settlement": "Budapest",
+  "district": "IX.",
+  "x": 488.274,
+  "y": 548.745,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "65900000",
+   "rooms": 4,
+   "sizeM2": 92,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "IX. kerület, Haller utca 71.",
+  "settlement": "Budapest",
+  "district": "IX.",
+  "x": 491.272,
+  "y": 550.381,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "6000000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 2,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Petőfi lakás 1 szobás",
+  "address": "X. kerület, Halom utca 28.",
+  "settlement": "Budapest",
+  "district": "X.",
+  "x": 567.533,
+  "y": 512.193,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "18000000",
+   "rooms": 1,
+   "sizeM2": 38,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Attila lakás 3 szobás",
+  "address": "X. kerület, Dózsa György út 90.",
+  "settlement": "Budapest",
+  "district": "X.",
+  "x": 572.743,
+  "y": 503.393,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "27400000",
+   "rooms": 3,
+   "sizeM2": 74,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Gellért lakás 3 szobás",
+  "address": "XI. kerület, Törökbálinti út 8.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 453.721,
+  "y": 521.224,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "61300000",
+   "rooms": 3,
+   "sizeM2": 95,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Corvin lakás 1 szobás",
+  "address": "XI. kerület, Hattyú utca 111.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 454.284,
+  "y": 525.184,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "34800000",
+   "rooms": 1,
+   "sizeM2": 45,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 4 szobás",
+  "address": "XI. kerület, Varsányi Irén utca 11.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 458.639,
+  "y": 530.87,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "178100000",
+   "rooms": 4,
+   "sizeM2": 210,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "77000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XI. kerület, Minerva utca 34.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 463.085,
+  "y": 529.107,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "11200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 3,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Rákóczi lakás 3 szobás",
+  "address": "XII. kerület, Istenhegyi út 73.",
+  "settlement": "Budapest",
+  "district": "XII.",
+  "x": 428.155,
+  "y": 496.161,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "109700000",
+   "rooms": 3,
+   "sizeM2": 80,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Gellért lakás 1 szobás",
+  "address": "XII. kerület, Istenhegyi út 39.",
+  "settlement": "Budapest",
+  "district": "XII.",
+  "x": 428.569,
+  "y": 495.722,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "50300000",
+   "rooms": 1,
+   "sizeM2": 39,
+   "garageCapacity": 1,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 6 szobás",
+  "address": "XII. kerület, Istenhegyi út 113.",
+  "settlement": "Budapest",
+  "district": "XII.",
+  "x": 430.0,
+  "y": 498.082,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "401500000",
+   "rooms": 6,
+   "sizeM2": 260,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "93000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XII. kerület, Ugocsa utca 27.",
+  "settlement": "Budapest",
+  "district": "XII.",
+  "x": 432.152,
+  "y": 490.909,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "9200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 1,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Hunyadi lakás 4 szobás",
+  "address": "XIII. kerület, Gyöngyösi utca 6.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 498.167,
+  "y": 474.265,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "95500000",
+   "rooms": 4,
+   "sizeM2": 108,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Kossuth lakás 1 szobás",
+  "address": "XIII. kerület, Babér utca 114.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 498.13,
+  "y": 474.106,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "31300000",
+   "rooms": 1,
+   "sizeM2": 43,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Szent István lakás 2 szobás",
+  "address": "XIV. kerület, Stefánia út 102.",
+  "settlement": "Budapest",
+  "district": "XIV.",
+  "x": 538.504,
+  "y": 439.499,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "37100000",
+   "rooms": 2,
+   "sizeM2": 72,
+   "garageCapacity": 1,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Margit lakás 1 szobás",
+  "address": "XIV. kerület, Dózsa György út 119.",
+  "settlement": "Budapest",
+  "district": "XIV.",
+  "x": 528.037,
+  "y": 440.325,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "24500000",
+   "rooms": 1,
+   "sizeM2": 43,
+   "garageCapacity": 1,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Panorama lakás 2 szobás",
+  "address": "XV. kerület, Fő út 104.",
+  "settlement": "Budapest",
+  "district": "XV.",
+  "x": 502.351,
+  "y": 428.682,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "25300000",
+   "rooms": 2,
+   "sizeM2": 60,
+   "garageCapacity": 0,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Pannónia lakás 2 szobás",
+  "address": "XV. kerület, Ferenczy István utca 45.",
+  "settlement": "Budapest",
+  "district": "XV.",
+  "x": 507.35,
+  "y": 435.009,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "23600000",
+   "rooms": 2,
+   "sizeM2": 64,
+   "garageCapacity": 0,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 5 szobás",
+  "address": "XV. kerület, József Attila utca 99.",
+  "settlement": "Budapest",
+  "district": "XV.",
+  "x": 501.814,
+  "y": 428.682,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "105200000",
+   "rooms": 5,
+   "sizeM2": 235,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "85000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XV. kerület, Kossuth utca 113.",
+  "settlement": "Budapest",
+  "district": "XV.",
+  "x": 503.316,
+  "y": 430.664,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "7200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 3,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Kossuth lakás 2 szobás",
+  "address": "XVI. kerület, Ady Endre utca 66.",
+  "settlement": "Budapest",
+  "district": "XVI.",
+  "x": 560.743,
+  "y": 446.068,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "27500000",
+   "rooms": 2,
+   "sizeM2": 60,
+   "garageCapacity": 0,
+   "storageKg": 250,
+   "utilitiesMonthly": "33000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Gellért lakás 1 szobás",
+  "address": "XVI. kerület, Zichy Jenő utca 93.",
+  "settlement": "Budapest",
+  "district": "XVI.",
+  "x": 558.113,
+  "y": 447.619,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "20100000",
+   "rooms": 1,
+   "sizeM2": 44,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 6 szobás",
+  "address": "XVI. kerület, Veres Péter út 80.",
+  "settlement": "Budapest",
+  "district": "XVI.",
+  "x": 563.724,
+  "y": 443.21,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "144200000",
+   "rooms": 6,
+   "sizeM2": 260,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "93000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XVI. kerület, Csömöri út 38.",
+  "settlement": "Budapest",
+  "district": "XVI.",
+  "x": 568.054,
+  "y": 449.351,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "3200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 3,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Erzsébet lakás 3 szobás",
+  "address": "XVII. kerület, Nagy Templom utca 71.",
+  "settlement": "Budapest",
+  "district": "XVII.",
+  "x": 574.458,
+  "y": 482.7,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "30100000",
+   "rooms": 3,
+   "sizeM2": 80,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Gellért lakás 1 szobás",
+  "address": "XVII. kerület, Bakancsos utca 28.",
+  "settlement": "Budapest",
+  "district": "XVII.",
+  "x": 571.882,
+  "y": 481.471,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "16600000",
+   "rooms": 1,
+   "sizeM2": 42,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 6 szobás",
+  "address": "XVII. kerület, Nagy Templom utca 66.",
+  "settlement": "Budapest",
+  "district": "XVII.",
+  "x": 571.635,
+  "y": 482.492,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "129800000",
+   "rooms": 6,
+   "sizeM2": 260,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "93000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Margit lakás 3 szobás",
+  "address": "XVIII. kerület, Szent Lőrinc sétány 61.",
+  "settlement": "Budapest",
+  "district": "XVIII.",
+  "x": 500.362,
+  "y": 576.272,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "31600000",
+   "rooms": 3,
+   "sizeM2": 89,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Erzsébet lakás 3 szobás",
+  "address": "XVIII. kerület, Lakatos út 84.",
+  "settlement": "Budapest",
+  "district": "XVIII.",
+  "x": 500.397,
+  "y": 576.272,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "33200000",
+   "rooms": 3,
+   "sizeM2": 77,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Mátyás lakás 1 szobás",
+  "address": "XIX. kerület, Határ út 18.",
+  "settlement": "Budapest",
+  "district": "XIX.",
+  "x": 504.109,
+  "y": 545.811,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "16800000",
+   "rooms": 1,
+   "sizeM2": 44,
+   "garageCapacity": 1,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Bartók lakás 3 szobás",
+  "address": "XIX. kerület, Határ út 58.",
+  "settlement": "Budapest",
+  "district": "XIX.",
+  "x": 504.263,
+  "y": 547.803,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "44400000",
+   "rooms": 3,
+   "sizeM2": 98,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Kossuth lakás 4 szobás",
+  "address": "XX. kerület, Arany János utca 10.",
+  "settlement": "Budapest",
+  "district": "XX.",
+  "x": 477.263,
+  "y": 573.787,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "51600000",
+   "rooms": 4,
+   "sizeM2": 120,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Kossuth lakás 4 szobás",
+  "address": "XX. kerület, Topánka utca 20.",
+  "settlement": "Budapest",
+  "district": "XX.",
+  "x": 474.025,
+  "y": 579.642,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "41600000",
+   "rooms": 4,
+   "sizeM2": 108,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Bartók lakás 1 szobás",
+  "address": "XXI. kerület, Orczy út 75.",
+  "settlement": "Budapest",
+  "district": "XXI.",
+  "x": 542.46,
+  "y": 521.302,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "18500000",
+   "rooms": 1,
+   "sizeM2": 44,
+   "garageCapacity": 1,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Attila lakás 4 szobás",
+  "address": "XXI. kerület, Királyerdő utca 54.",
+  "settlement": "Budapest",
+  "district": "XXI.",
+  "x": 545.177,
+  "y": 527.127,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "42000000",
+   "rooms": 4,
+   "sizeM2": 92,
+   "garageCapacity": 0,
+   "storageKg": 350,
+   "utilitiesMonthly": "51000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XXI. kerület, Dembinszky utca 4.",
+  "settlement": "Budapest",
+  "district": "XXI.",
+  "x": 552.16,
+  "y": 530.968,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "7200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 3,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Attila lakás 3 szobás",
+  "address": "XXII. kerület, Kacsa utca 117.",
+  "settlement": "Budapest",
+  "district": "XXII.",
+  "x": 453.84,
+  "y": 580.617,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "42400000",
+   "rooms": 3,
+   "sizeM2": 89,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Erzsébet lakás 3 szobás",
+  "address": "XXII. kerület, Vitéz utca 42.",
+  "settlement": "Budapest",
+  "district": "XXII.",
+  "x": 456.84,
+  "y": 579.756,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "26200000",
+   "rooms": 3,
+   "sizeM2": 74,
+   "garageCapacity": 0,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 5 szobás",
+  "address": "XXII. kerület, Pusztaszeri út 11.",
+  "settlement": "Budapest",
+  "district": "XXII.",
+  "x": 455.566,
+  "y": 581.976,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "131500000",
+   "rooms": 5,
+   "sizeM2": 235,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "85000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XXII. kerület, Naphegy tér 84.",
+  "settlement": "Budapest",
+  "district": "XXII.",
+  "x": 448.575,
+  "y": 583.741,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "7200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 3,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Gellért lakás 1 szobás",
+  "address": "XXIII. kerület, Fő utca 28.",
+  "settlement": "Budapest",
+  "district": "XXIII.",
+  "x": 457.285,
+  "y": 596.832,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "14700000",
+   "rooms": 1,
+   "sizeM2": 38,
+   "garageCapacity": 0,
+   "storageKg": 200,
+   "utilitiesMonthly": "24000"
+  }
+ },
+ {
+  "type": "APARTMENT",
+  "name": "Mátyás lakás 3 szobás",
+  "address": "XXIII. kerület, Fő utca 40.",
+  "settlement": "Budapest",
+  "district": "XXIII.",
+  "x": 457.239,
+  "y": 601.132,
+  "property": {
+   "kind": "APARTMENT",
+   "listPrice": "35500000",
+   "rooms": 3,
+   "sizeM2": 86,
+   "garageCapacity": 1,
+   "storageKg": 300,
+   "utilitiesMonthly": "42000"
+  }
+ },
+ {
+  "type": "PROPERTY",
+  "name": "Családi ház 4 szobás",
+  "address": "XXIII. kerület, Arany János utca 10.",
+  "settlement": "Budapest",
+  "district": "XXIII.",
+  "x": 451.648,
+  "y": 599.508,
+  "property": {
+   "kind": "HOUSE",
+   "listPrice": "109500000",
+   "rooms": 4,
+   "sizeM2": 210,
+   "garageCapacity": 2,
+   "storageKg": 800,
+   "utilitiesMonthly": "77000"
+  }
+ },
+ {
+  "type": "GARAGE",
+  "name": "Teremgarázs-beálló",
+  "address": "XXIII. kerület, Fő utca 6.",
+  "settlement": "Budapest",
+  "district": "XXIII.",
+  "x": 457.348,
+  "y": 602.833,
+  "property": {
+   "kind": "GARAGE",
+   "listPrice": "7200000",
+   "rooms": 0,
+   "sizeM2": 18,
+   "garageCapacity": 1,
+   "storageKg": 400,
+   "utilitiesMonthly": "5000"
+  }
+ },
+ {
+  "type": "BANK",
+  "name": "Nemesis Nemzeti Bank – V. kerületi fiók",
+  "address": "V. kerület, Nap utca 2.",
+  "settlement": "Budapest",
+  "district": "V.",
+  "x": 497.084,
+  "y": 511.774
+ },
+ {
+  "type": "BANK",
+  "name": "Nemesis Nemzeti Bank – XIII. kerületi fiók",
+  "address": "XIII. kerület, Széchenyi István utca 56.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 492.964,
+  "y": 474.904
+ },
+ {
+  "type": "BANK",
+  "name": "Nemesis Nemzeti Bank – XI. kerületi fiók",
+  "address": "XI. kerület, Áldás utca 106.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 452.637,
+  "y": 529.782
+ },
+ {
+  "type": "BANK",
+  "name": "Nemesis Nemzeti Bank – VIII. kerületi fiók",
+  "address": "VIII. kerület, Krúdy Gyula utca 113.",
+  "settlement": "Budapest",
+  "district": "VIII.",
+  "x": 496.765,
+  "y": 528.093
+ },
+ {
+  "type": "BANK",
+  "name": "Nemesis Nemzeti Bank – XIV. kerületi fiók",
+  "address": "XIV. kerület, Stefánia út 4.",
+  "settlement": "Budapest",
+  "district": "XIV.",
+  "x": 537.455,
+  "y": 435.339
+ },
+ {
+  "type": "BANK",
+  "name": "Nemesis Nemzeti Bank – III. kerületi fiók",
+  "address": "III. kerület, Kórház utca 44.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 476.756,
+  "y": 462.749
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "IX. kerület, Pápay István utca 63.",
+  "settlement": "Budapest",
+  "district": "IX.",
+  "x": 484.295,
+  "y": 550.973
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "XX. kerület, Márton utca 40.",
+  "settlement": "Budapest",
+  "district": "XX.",
+  "x": 477.461,
+  "y": 567.796
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "XXIII. kerület, Grassalkovich út 96.",
+  "settlement": "Budapest",
+  "district": "XXIII.",
+  "x": 462.715,
+  "y": 596.063
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "XVIII. kerület, Havanna utca 16.",
+  "settlement": "Budapest",
+  "district": "XVIII.",
+  "x": 506.085,
+  "y": 564.776
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "I. kerület, Döbrentei utca 36.",
+  "settlement": "Budapest",
+  "district": "I.",
+  "x": 478.946,
+  "y": 512.419
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "XVII. kerület, Bródy Sándor utca 107.",
+  "settlement": "Budapest",
+  "district": "XVII.",
+  "x": 574.748,
+  "y": 488.54
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "VII. kerület, Dohány utca 17.",
+  "settlement": "Budapest",
+  "district": "VII.",
+  "x": 517.101,
+  "y": 500.404
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "III. kerület, Királyok útja 82.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 471.296,
+  "y": 472.722
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "IV. kerület, Munkácsy Mihály utca 62.",
+  "settlement": "Budapest",
+  "district": "IV.",
+  "x": 501.656,
+  "y": 453.892
+ },
+ {
+  "type": "ATM",
+  "name": "NFt ATM",
+  "address": "XII. kerület, Ugocsa utca 15.",
+  "settlement": "Budapest",
+  "district": "XII.",
+  "x": 428.576,
+  "y": 487.781
+ },
+ {
+  "type": "POLICE",
+  "name": "V. kerületi Rendőrkapitányság",
+  "address": "V. kerület, Hold utca 20.",
+  "settlement": "Budapest",
+  "district": "V.",
+  "x": 499.939,
+  "y": 512.893
+ },
+ {
+  "type": "POLICE",
+  "name": "VIII. kerületi Rendőrkapitányság",
+  "address": "VIII. kerület, Práter utca 72.",
+  "settlement": "Budapest",
+  "district": "VIII.",
+  "x": 489.593,
+  "y": 528.974
+ },
+ {
+  "type": "POLICE",
+  "name": "XI. kerületi Rendőrkapitányság",
+  "address": "XI. kerület, Minerva utca 117.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 464.738,
+  "y": 529.84
+ },
+ {
+  "type": "POLICE",
+  "name": "XIII. kerületi Rendőrkapitányság",
+  "address": "XIII. kerület, Széchenyi István utca 98.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 492.73,
+  "y": 474.0
+ },
+ {
+  "type": "POLICE",
+  "name": "X. kerületi Rendőrkapitányság",
+  "address": "X. kerület, Vas utca 71.",
+  "settlement": "Budapest",
+  "district": "X.",
+  "x": 559.291,
+  "y": 496.97
+ },
+ {
+  "type": "HOSPITAL",
+  "name": "Szent Rókus Kórház",
+  "address": "VIII. kerület, Futó utca 5.",
+  "settlement": "Budapest",
+  "district": "VIII.",
+  "x": 498.995,
+  "y": 522.685
+ },
+ {
+  "type": "HOSPITAL",
+  "name": "Budai Városmajor Kórház",
+  "address": "XII. kerület, Istenhegyi út 34.",
+  "settlement": "Budapest",
+  "district": "XII.",
+  "x": 428.886,
+  "y": 496.967
+ },
+ {
+  "type": "HOSPITAL",
+  "name": "Dagály Egészségközpont",
+  "address": "XIII. kerület, Fiastyúk utca 83.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 498.063,
+  "y": 474.222
+ },
+ {
+  "type": "HOSPITAL",
+  "name": "Dél-pesti Kórház",
+  "address": "XVIII. kerület, Haller utca 40.",
+  "settlement": "Budapest",
+  "district": "XVIII.",
+  "x": 490.586,
+  "y": 558.933
+ },
+ {
+  "type": "FUEL",
+  "name": "Pannon Petrol töltőállomás",
+  "address": "XIII. kerület, Bajcsy-Zsilinszky utca 89.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 490.394,
+  "y": 477.712
+ },
+ {
+  "type": "FUEL",
+  "name": "Pannon Petrol töltőállomás",
+  "address": "XI. kerület, Hattyú utca 11.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 455.6,
+  "y": 523.297
+ },
+ {
+  "type": "FUEL",
+  "name": "Pannon Petrol töltőállomás",
+  "address": "X. kerület, Erkel utca 30.",
+  "settlement": "Budapest",
+  "district": "X.",
+  "x": 567.552,
+  "y": 516.063
+ },
+ {
+  "type": "FUEL",
+  "name": "Pannon Petrol töltőállomás",
+  "address": "XXI. kerület, Dembinszky utca 98.",
+  "settlement": "Budapest",
+  "district": "XXI.",
+  "x": 554.944,
+  "y": 528.56
+ },
+ {
+  "type": "FUEL",
+  "name": "Pannon Petrol töltőállomás",
+  "address": "III. kerület, Szépvölgyi út 67.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 482.232,
+  "y": 460.338
+ },
+ {
+  "type": "FUEL",
+  "name": "Pannon Petrol töltőállomás",
+  "address": "XVII. kerület, Bakancsos utca 105.",
+  "settlement": "Budapest",
+  "district": "XVII.",
+  "x": 572.248,
+  "y": 480.368
+ },
+ {
+  "type": "DEALERSHIP",
+  "name": "Váci úti Autószalon",
+  "address": "XIII. kerület, Angyal utca 14.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 496.854,
+  "y": 471.111
+ },
+ {
+  "type": "DEALERSHIP",
+  "name": "Budaörsi Autóház",
+  "address": "XI. kerület, Dózsa György út 52.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 462.398,
+  "y": 526.281
+ },
+ {
+  "type": "DEALERSHIP",
+  "name": "Kőbányai Használtautó Telep",
+  "address": "X. kerület, Róbert Károly körút 66.",
+  "settlement": "Budapest",
+  "district": "X.",
+  "x": 560.435,
+  "y": 506.152
+ },
+ {
+  "type": "SHOP",
+  "name": "Belvárosi ABC",
+  "address": "VII. kerület, Rottenbiller utca 71.",
+  "settlement": "Budapest",
+  "district": "VII.",
+  "x": 522.83,
+  "y": 504.152
+ },
+ {
+  "type": "SHOP",
+  "name": "Andrássy Divatház",
+  "address": "VI. kerület, Szent István utca 78.",
+  "settlement": "Budapest",
+  "district": "VI.",
+  "x": 498.611,
+  "y": 488.837
+ },
+ {
+  "type": "SHOP",
+  "name": "Ferencvárosi Vásárcsarnok",
+  "address": "IX. kerület, Könyves Kálmán körút 12.",
+  "settlement": "Budapest",
+  "district": "IX.",
+  "x": 489.025,
+  "y": 552.626
+ },
+ {
+  "type": "SHOP",
+  "name": "Dagály Elektronika",
+  "address": "XIII. kerület, Hegedűs Gyula utca 107.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 488.181,
+  "y": 480.109
+ },
+ {
+  "type": "SHOP",
+  "name": "Allee Barkácsáruház",
+  "address": "XI. kerület, Bocskai út 107.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 458.604,
+  "y": 528.687
+ },
+ {
+  "type": "SHOP",
+  "name": "Óbudai Lángosozó",
+  "address": "III. kerület, Nánási út 118.",
+  "settlement": "Budapest",
+  "district": "III.",
+  "x": 476.526,
+  "y": 467.942
+ },
+ {
+  "type": "SHOP",
+  "name": "Váci utcai Ékszerész",
+  "address": "V. kerület, Kinizsi utca 39.",
+  "settlement": "Budapest",
+  "district": "V.",
+  "x": 494.66,
+  "y": 518.091
+ },
+ {
+  "type": "SHOP",
+  "name": "Zuglói Horgászbolt",
+  "address": "XIV. kerület, Arany János utca 69.",
+  "settlement": "Budapest",
+  "district": "XIV.",
+  "x": 540.395,
+  "y": 432.724
+ },
+ {
+  "type": "WAREHOUSE",
+  "name": "Kőbányai Logisztikai Raktár",
+  "address": "X. kerület, Harmat utca 25.",
+  "settlement": "Budapest",
+  "district": "X.",
+  "x": 565.578,
+  "y": 501.311
+ },
+ {
+  "type": "WAREHOUSE",
+  "name": "Csepeli Kikötői Raktár",
+  "address": "XXI. kerület, Dembinszky utca 6.",
+  "settlement": "Budapest",
+  "district": "XXI.",
+  "x": 553.667,
+  "y": 527.938
+ },
+ {
+  "type": "FACTORY",
+  "name": "Csepeli Acélmű",
+  "address": "XXI. kerület, Királyerdő utca 106.",
+  "settlement": "Budapest",
+  "district": "XXI.",
+  "x": 545.543,
+  "y": 529.482
+ },
+ {
+  "type": "WORKPLACE",
+  "name": "Fővárosi Városháza",
+  "address": "V. kerület, Móricz Zsigmond utca 76.",
+  "settlement": "Budapest",
+  "district": "V.",
+  "x": 495.569,
+  "y": 513.801
+ },
+ {
+  "type": "WORKPLACE",
+  "name": "Szállítmányozási Központ",
+  "address": "XIII. kerület, Szövetség utca 2.",
+  "settlement": "Budapest",
+  "district": "XIII.",
+  "x": 495.0,
+  "y": 467.905
+ },
+ {
+  "type": "WORKPLACE",
+  "name": "Budai Taxitársaság",
+  "address": "XI. kerület, Hattyú utca 34.",
+  "settlement": "Budapest",
+  "district": "XI.",
+  "x": 455.087,
+  "y": 525.241
+ },
+ {
+  "type": "ADMIN_AREA",
+  "name": "Budavári Kormányhivatal",
+  "address": "I. kerület, Iskola utca 110.",
+  "settlement": "Budapest",
+  "district": "I.",
+  "x": 475.076,
+  "y": 514.376
+ }
+]

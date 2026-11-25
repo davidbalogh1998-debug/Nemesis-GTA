@@ -47,11 +47,62 @@ export interface PostingsT { id: Generated<string>; entry_id: string; account_id
 export interface SnapshotsT { day: string; money_supply: Big; circulation: Big; treasury: Big; tx_count: Big; tx_volume: Big; created_at: Generated<Date>; }
 export interface AuditT { id: Generated<string>; actor_user_id: string | null; action: string; target_type: string | null; target_id: string | null; data: ColumnType<any, string, never>; ip: string | null; created_at: Generated<Date>; }
 
+
+// ===== CORE 2.0 – tulajdonrendszer =====
+type J = ColumnType<any, string | undefined, string>;
+export interface SettingsT { key: string; value: J; updated_by: string | null; updated_at: Generated<Date>; }
+export interface SettingsHistT { id: Generated<string>; key: string; old_value: ColumnType<any, string | null, never>; new_value: ColumnType<any, string, never>; reason: string; actor_user_id: string; created_at: Generated<Date>; }
+export interface MapLocT {
+  id: Generated<string>; public_id: string; type: string; name: string; address: Generated<string>; settlement: Generated<string>; district: string | null;
+  x: ColumnType<string, number | string, number | string>; y: ColumnType<string, number | string, number | string>; area: ColumnType<any, string | null | undefined, string | null>;
+  price: ColumnType<string | null, bigint | string | number | null | undefined, bigint | string | number | null>; status: Generated<string>; visibility: Generated<string>;
+  required_permission: string | null; metadata: J; created_by: string | null; created_at: Generated<Date>; updated_at: Generated<Date>; deleted_at: TsN;
+}
+export interface MapHistT { id: Generated<string>; location_id: string; action: string; changes: ColumnType<any, string, never>; reason: string | null; actor_user_id: string | null; created_at: Generated<Date>; }
+export interface PropertiesT {
+  id: Generated<string>; public_id: string; location_id: string; kind: string; owner_character_id: string | null; list_price: Big; for_sale: Generated<boolean>;
+  rooms: Generated<number>; size_m2: Generated<number>; garage_capacity: Generated<number>; storage_capacity_g: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
+  utilities_monthly: ColumnType<string, bigint | string | number | undefined, bigint | string | number>; utilities_paid_until: ColumnType<Date | null, string | null | undefined, string | null>;
+  version: Generated<number>; created_at: Generated<Date>; updated_at: Generated<Date>;
+}
+export interface LeasesT {
+  id: Generated<string>; public_id: string; property_id: string; landlord_character_id: string; tenant_character_id: string; rent_amount: Big; period_days: number;
+  deposit: ColumnType<string, bigint | string | number | undefined, bigint | string | number>; starts_at: Generated<Date>; paid_until: Ts; ends_at: TsN; status: Generated<string>; terms: Generated<string>;
+  created_at: Generated<Date>; updated_at: Generated<Date>;
+}
+export interface VehicleModelsT { code: string; make: string; model: string; class: string; price: Big; seats: Generated<number>; trunk_capacity_g: ColumnType<string, any, any>; active: Generated<boolean>; created_at: Generated<Date>; }
+export interface VehiclesT {
+  id: Generated<string>; plate: string; vin: string; registration_no: string; model_code: string; owner_character_id: string; garage_property_id: string | null;
+  color: Generated<string>; condition_pct: Generated<number>; mileage_km: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
+  insured_until: ColumnType<Date | null, string | null | undefined, string | null>; status: Generated<string>; purchase_price: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
+  version: Generated<number>; created_at: Generated<Date>; updated_at: Generated<Date>;
+}
+export interface ItemCatalogT { code: string; name: string; category: string; weight_g: number; stackable: boolean; max_stack: number; base_price: Big; sold_in_shops: Generated<boolean>; active: Generated<boolean>; }
+export interface ContainersT { id: Generated<string>; kind: 'CHARACTER' | 'PROPERTY' | 'VEHICLE'; ref_id: string; capacity_g: ColumnType<string, bigint | string | number, bigint | string | number>; created_at: Generated<Date>; }
+export interface ItemInstancesT { id: Generated<string>; serial: string; item_code: string; container_id: string; quantity: number; condition_pct: Generated<number>; metadata: J; created_at: Generated<Date>; updated_at: Generated<Date>; }
+export interface ItemEventsT {
+  id: Generated<string>; idempotency_key: string | null; kind: string; item_code: string; instance_id: string | null; to_instance_id: string | null; from_container: string | null; to_container: string | null;
+  quantity: number; actor_user_id: string | null; actor_character_id: string | null; entry_id: string | null; created_at: Generated<Date>;
+}
+export interface OwnershipT {
+  id: Generated<string>; asset_type: 'VEHICLE' | 'PROPERTY'; asset_id: string; from_character_id: string | null; to_character_id: string | null; kind: string;
+  price: ColumnType<string, bigint | string | number | undefined, never>; entry_id: string | null; actor_user_id: string | null; note: string | null; created_at: Generated<Date>;
+}
+export interface ListingsT {
+  id: Generated<string>; public_id: string; seller_character_id: string; asset_type: 'VEHICLE' | 'PROPERTY' | 'ITEM' | 'RENTAL'; asset_id: string; quantity: Generated<number>; price: Big;
+  deposit: ColumnType<string, bigint | string | number | undefined, bigint | string | number>; period_days: number | null; title: string; description: Generated<string>;
+  status: Generated<string>; buyer_character_id: string | null; entry_id: string | null; created_at: Generated<Date>; updated_at: Generated<Date>; closed_at: TsN;
+}
+export interface OffersT { id: Generated<string>; listing_id: string; buyer_character_id: string; amount: Big; message: Generated<string>; status: Generated<string>; created_at: Generated<Date>; decided_at: TsN; }
+
 export interface RefreshHistT { hash: string; session_id: string; user_id: string; retired_at: Generated<Date>; }
 export interface DB {
   session_refresh_history: RefreshHistT;
   users: UsersT; sessions: SessionsT; user_tokens: UserTokensT; recovery_codes: RecoveryCodesT; mail_outbox: MailOutboxT;
   warnings: WarningsT; bans: BansT; whitelist_applications: WlAppT; exam_questions: ExamQT; exam_attempts: ExamAttemptT; interviews: InterviewT;
   characters: CharactersT; character_licenses: LicensesT; criminal_records: CriminalT;
+  economy_settings: SettingsT; economy_settings_history: SettingsHistT; map_locations: MapLocT; map_location_history: MapHistT; properties: PropertiesT; leases: LeasesT;
+  vehicle_models: VehicleModelsT; vehicles: VehiclesT; item_catalog: ItemCatalogT; containers: ContainersT; item_instances: ItemInstancesT; item_events: ItemEventsT;
+  ownership_history: OwnershipT; market_listings: ListingsT; market_offers: OffersT;
   ledger_accounts: LedgerAccountsT; journal_entries: JournalT; postings: PostingsT; economy_snapshots: SnapshotsT; audit_log: AuditT;
 }

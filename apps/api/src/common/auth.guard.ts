@@ -3,7 +3,8 @@ import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { IS_PUBLIC, PERMS } from './auth.decorators';
 import { unauthorized, forbidden } from './errors';
-import { can, Permission } from './roles';
+import { can, Permission, PLAYER_PERMS } from './roles';
+import { config } from '../config/config';
 import { DbService } from '../db/db.service';
 import { RedisService } from '../db/redis.service';
 
@@ -27,18 +28,20 @@ export class AuthGuard implements CanActivate {
     let state = await this.redis.client.get(key);
     if (!state) {
       const s = await this.dbs.db.selectFrom('sessions').innerJoin('users', 'users.id', 'sessions.user_id')
-        .select(['sessions.revoked_at', 'sessions.expires_at', 'users.role']).where('sessions.id', '=', payload.sid).executeTakeFirst();
+        .select(['sessions.revoked_at', 'sessions.expires_at', 'users.role', 'users.totp_enabled']).where('sessions.id', '=', payload.sid).executeTakeFirst();
       const ban = await this.dbs.db.selectFrom('bans').select('id').where('user_id', '=', payload.sub).where('lifted_at', 'is', null)
         .where((eb) => eb.or([eb('expires_at', 'is', null), eb('expires_at', '>', new Date())])).executeTakeFirst();
-      state = !s || s.revoked_at || new Date(s.expires_at) < new Date() ? 'dead' : ban ? 'banned' : `ok:${s.role}`;
+      state = !s || s.revoked_at || new Date(s.expires_at) < new Date() ? 'dead' : ban ? 'banned' : `ok:${s.role}:${s.totp_enabled ? 1 : 0}`;
       await this.redis.client.set(key, state, 'EX', 30);
     }
     if (state === 'dead') throw unauthorized('SESSION_REVOKED', 'A munkamenet megszűnt, jelentkezz be újra.');
     if (state === 'banned') throw forbidden('BANNED', 'A fiókod ki van tiltva.');
-    const role = state.slice(3);
+    const [, role, mfa] = state.split(':');
     req.user = { id: payload.sub, role, sid: payload.sid };
     const perms = this.reflector.getAllAndOverride<Permission[]>(PERMS, [ctx.getHandler(), ctx.getClass()]) || [];
     for (const p of perms) if (!can(role as any, p)) throw forbidden('NO_PERMISSION', 'Ehhez nincs jogosultságod.');
+    // adminisztrátori (nem játékos) jogosultsághoz élesben kötelező a kétlépcsős azonosítás
+    if (config.adminRequire2fa && mfa !== '1' && perms.some((p) => !PLAYER_PERMS.includes(p))) throw forbidden('ADMIN_2FA_REQUIRED', 'Adminisztrátori művelethez kapcsold be a kétlépcsős azonosítást (Beállítások → Biztonság).');
     return true;
   }
 }

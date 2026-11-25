@@ -87,6 +87,10 @@ export class AuthService {
       await this.audit.log('auth.login_failed', { targetType: 'login', targetId: d.login.slice(0, 64), ip: c.ip });
       throw unauthorized('BAD_CREDENTIALS', 'Hibás felhasználónév vagy jelszó.');
     }
+    if (config.blockDevPassword && d.password === config.devOwnerPassword) {
+      await this.audit.log('security.default_password_blocked', { actor: u.id, ip: c.ip });
+      throw forbidden('DEFAULT_PASSWORD_BLOCKED', 'Ez a fejlesztői alapjelszó éles környezetben nem használható. Állíts be új jelszót az elfelejtett jelszó funkcióval.');
+    }
     if (!u.email_verified_at) throw forbidden('EMAIL_NOT_VERIFIED', 'Előbb erősítsd meg az e-mail-címedet.');
     const ban = await this.activeBan(u.id);
     if (ban) throw forbidden('BANNED', ban.expires_at ? `Ki vagy tiltva eddig: ${new Date(ban.expires_at).toLocaleString('hu-HU')}. Indok: ${ban.reason}` : `Véglegesen ki vagy tiltva. Indok: ${ban.reason}`);
@@ -204,6 +208,10 @@ export class AuthService {
     const url = authenticator.keyuri(u.email, config.totpIssuer, secret);
     return { secret, otpauthUrl: url, qrDataUrl: await QRCode.toDataURL(url) };
   }
+  private async dropSessionCache(uid: string) {
+    const rows = await this.db.selectFrom('sessions').select('id').where('user_id', '=', uid).where('revoked_at', 'is', null).execute();
+    if (rows.length) await this.redis.client.del(...rows.map((r) => `sess:${r.id}`));
+  }
   async enable2fa(uid: string, code: string) {
     const u = await this.db.selectFrom('users').select(['totp_secret', 'totp_enabled']).where('id', '=', uid).executeTakeFirstOrThrow();
     if (!u.totp_secret || u.totp_enabled) throw bad('NO_SETUP', 'Előbb indítsd el a beállítást.');
@@ -215,6 +223,7 @@ export class AuthService {
       await t.insertInto('recovery_codes').values(codes.map((c) => ({ user_id: uid, code_hash: sha256(c) }))).execute();
     });
     await this.audit.log('auth.2fa_enabled', { actor: uid });
+    await this.dropSessionCache(uid);
     return { ok: true, recoveryCodes: codes };
   }
   async disable2fa(uid: string, password: string, code: string) {
@@ -226,6 +235,7 @@ export class AuthService {
     await this.db.updateTable('users').set({ totp_enabled: false, totp_secret: null }).where('id', '=', uid).execute();
     await this.db.deleteFrom('recovery_codes').where('user_id', '=', uid).execute();
     await this.audit.log('auth.2fa_disabled', { actor: uid });
+    await this.dropSessionCache(uid);
     return { ok: true };
   }
 

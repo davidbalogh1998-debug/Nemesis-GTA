@@ -39,3 +39,23 @@ GET `/summary` · GET `/transactions?limit=&before=` · POST `/transfer` · POST
 
 ## Egyéb
 GET `/api/health` (adatbázis + Redis állapot) · GET `/api/dev/mail?to=` (csak fejlesztői környezetben)
+
+## CORE 2.0 – tulajdonrendszer
+Minden játékos-végpont `characterId` paramétert kér (a saját karakter NB-azonosítója); más karakter nevében semmilyen jogosultsággal nem lehet vásárolni vagy eladni. A pénzmozgató kérések `idempotencyKey`-t kérnek.
+
+| | Végpont | |
+|---|---|---|
+| GET | `/vehicles/catalog` | típusok, színek, biztosítási napidíj |
+| GET | `/vehicles?characterId=` · `/vehicles/:id?characterId=` | saját járművek, előzmények |
+| POST | `/vehicles/buy` · `/vehicles/:id/gift` · `/vehicles/:id/park` · `/vehicles/:id/insure` | vásárlás, átírás, garázs, biztosítás |
+| GET | `/properties/for-sale` · `/properties?characterId=` · `/properties/leases?characterId=` | állami kínálat, saját/bérelt, szerződések |
+| POST | `/properties/:id/buy` · `/properties/:id/utilities` · `/properties/leases/:id/pay` · `/properties/leases/:id/end` | vásárlás, rezsi, bérleti díj, felmondás |
+| GET | `/inventory/catalog` · `/inventory?characterId=` · `/inventory/history?characterId=` | katalógus, tárolók és tárgyak, mozgások |
+| POST | `/inventory/shop` · `/inventory/transfer` | bolti vásárlás, áthelyezés / átadás |
+| GET | `/market/listings?type=&q=&minPrice=&maxPrice=&district=&sort=` · `/market/listings/:id` · `/market/my?characterId=` | keresés, részletek, saját |
+| POST/DELETE | `/market/listings` · `/market/listings/:id` | hirdetés feladása / visszavonása |
+| POST | `/market/listings/:id/buy` · `/market/listings/:id/offers` · `/market/offers/:id` | vásárlás (atomi), ajánlat, döntés |
+| GET | `/map/types` · `/map/locations?characterId=` | térképi helyszínek jogosultság szerint |
+
+## Owner Control Center (`/api/admin`)
+GET `/owner/dashboard` · GET `/settings` · GET `/settings/history` · PATCH `/settings/:key` (indoklás kötelező) · GET `/players/:userId/dossier` (naplózott) · POST `/users/:userId/whitelist-revoke` · GET `/economy/suspicious` · POST `/taxes/run` · POST/PATCH/DELETE `/map/locations[/:id]` · GET `/map/locations/:id/history`

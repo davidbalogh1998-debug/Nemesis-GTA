@@ -1,7 +1,7 @@
-# NEMESIS RP – Core Engine 1.0 (1. fázis: Core + Gazdaság)
+# NEMESIS RP – Core Engine 2.0 (Core + Gazdaság + Tulajdonrendszer)
 
 A NEMESIS Budapest RP webes platformjának valódi háttérrendszere. A meglévő prémium dashboard (és a beépített budapesti térkép) változatlan dizájnnal, **élő módban** most már valódi API-ból dolgozik:
-regisztráció → e-mail-megerősítés → whitelist-jelentkezés → szabályzatvizsga → adminisztrátori elbírálás és interjú → karakterkészítés → NFt Bank (valódi főkönyv).
+regisztráció → e-mail-megerősítés → whitelist-jelentkezés → szabályzatvizsga → adminisztrátori elbírálás és interjú → karakterkészítés → NFt Bank (valódi főkönyv) → **járművek, ingatlanok, bérletek, inventory, piactér, adatbázisból töltött térkép** és **Owner Control Center** (irányítóközpont, gazdasági szabályozás, térképszerkesztő, játékos adatlap, gyanús tranzakciók).
 
 | Réteg | Technológia |
 |---|---|
@@ -37,10 +37,14 @@ Hasznos parancsok:
 ./nemesis.sh dev down
 ```
 
+Dockeres füstteszt (első indításkor ajánlott): `./scripts/docker-smoke.sh`
+
 Éles környezet: lásd [docs/UZEMELTETES.md](docs/UZEMELTETES.md).
 
 ## Dokumentáció
 
+- [docs/CORE2.md](docs/CORE2.md) – **2.0: tulajdonrendszer, piactér, térképszerkesztő, Owner Control Center, elfogadási kritériumok**
+- [docs/INFRA_ELLENORZES.md](docs/INFRA_ELLENORZES.md) – infrastruktúra-ellenőrzés és a Dockeres indítás állapota
 - [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md) – felépítés, modulok, szerepkörök, biztonság, döntések
 - [docs/GAZDASAG.md](docs/GAZDASAG.md) – NFt főkönyv: kettős könyvelés, garanciák, számlák
 - [docs/API.md](docs/API.md) – végpontok áttekintése
@@ -54,4 +58,10 @@ Hasznos parancsok:
 cd apps/api && npm ci && npm run build
 DATABASE_URL=postgres://…/nemesis_test REDIS_URL=redis://localhost:6379/1 RATE_LIMIT=off npm test
 ```
-14 integrációs teszt valódi PostgreSQL-lel és Redisszel: hitelesítés, refresh-token újrahasználat-észlelés, 2FA, jelszó-visszaállítás, kitiltás, rangvédelem, teljes whitelist-folyamat, karakterkorlát és megváltoztathatatlan mezők, átutalás, idempotencia, párhuzamosság, főkönyv-védelem, pénzkibocsátási jogosultság, főkönyv-ellenőrzés.
+**44 automatikus teszt** valódi PostgreSQL-lel és Redisszel (4 tesztcsomag):
+- `core.e2e` (14): fiókrendszer, 2FA, whitelist, karakterek, NFt főkönyv – az 1.0 tesztjei változatlanul.
+- `property.e2e` (23): járművek, ingatlanok, bérletek, inventory, piactér, térképszerkesztő, Owner Control Center, valamint a kötelező biztonsági esetek: pénz- és tárgyduplikáció, jogosulatlan tulajdonátruházás, negatív egyenleg, párhuzamos vásárlás, többször elküldött tranzakció, jogosulatlan admin-hozzáférés, más játékos adatai, manipulált kliensoldali ár, szerverújraindítás.
+- `security.e2e` (2): kötelező adminisztrátori 2FA, fejlesztői alapjelszó tiltása.
+- `unit` (5): értékszámítás, jogosultsági invariánsok, főkönyvi hash, beállítás-definíciók.
+
+Böngészős E2E (Playwright, futó rendszer ellen): `tests/e2e/prepare_players.py`, majd `tests/e2e/acceptance_browser.py` és `tests/e2e/owner_center_browser.py` (`NEMESIS_URL` környezeti változóval).
