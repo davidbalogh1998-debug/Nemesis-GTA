@@ -5,14 +5,15 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
-import { config } from './config/config';
+import { config, assertProductionConfig } from './config/config';
 import { runMigrations } from './db/migrate';
 
 // BigInt biztonságos JSON-kimenete (szövegként, pontosságvesztés nélkül)
 (BigInt.prototype as any).toJSON = function () { return this.toString(); };
 
 export async function createApp() {
-  const app = await NestFactory.create(AppModule, { logger: config.env === 'test' ? ['error'] : ['log', 'warn', 'error'] });
+  assertProductionConfig();
+  const app = await NestFactory.create(AppModule, { rawBody: true, logger: config.env === 'test' ? ['error'] : ['log', 'warn', 'error'] });
   app.setGlobalPrefix('api');
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(cookieParser());
@@ -22,7 +23,7 @@ export async function createApp() {
       return new BadRequestException({ code: 'VALIDATION', message: errs.flatMap((e) => Object.values(e.constraints || {}))[0] || 'Érvénytelen adatok.', fields: errs.map((e) => e.property) }); } }));
   (app.getHttpAdapter().getInstance() as any).set('trust proxy', 1);
   if (config.swagger) {
-    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('2.0.0').addBearerAuth().build());
+    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('3.0.0').addBearerAuth().build());
     SwaggerModule.setup('api/docs', app, doc);
   }
   app.enableShutdownHooks();

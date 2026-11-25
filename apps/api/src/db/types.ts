@@ -8,7 +8,7 @@ export type Role = 'OWNER' | 'DEVELOPER' | 'SUPER_ADMIN' | 'ADMIN' | 'MODERATOR'
 export interface UsersT {
   id: Generated<string>; email: string; email_lower: Generated<string>; username: string; username_lower: Generated<string>;
   password_hash: string; role: Generated<Role>; email_verified_at: TsN; totp_secret: string | null; totp_enabled: Generated<boolean>;
-  birth_year: number | null; created_at: Generated<Date>; updated_at: Generated<Date>; last_login_at: TsN;
+  birth_year: number | null; created_at: Generated<Date>; updated_at: Generated<Date>; last_login_at: TsN; is_test: Generated<boolean>;
 }
 export interface SessionsT {
   id: Generated<string>; user_id: string; refresh_hash: string; prev_refresh_hash: string | null; user_agent: string | null; ip: string | null;
@@ -35,8 +35,8 @@ export interface CharactersT {
 export interface LicensesT { id: Generated<string>; character_id: string; type: string; issued_at: Generated<Date>; expires_at: Date | null; status: Generated<string>; }
 export interface CriminalT { id: Generated<string>; character_id: string; offense: string; sentence: string | null; fine_nft: Big; issued_by_character: string | null; created_at: Generated<Date>; }
 export interface LedgerAccountsT {
-  id: Generated<string>; number: string; owner_type: 'CHARACTER' | 'BUSINESS' | 'STATE' | 'SYSTEM'; owner_id: string | null;
-  kind: 'CASH' | 'CHECKING' | 'SAVINGS' | 'BUSINESS' | 'TREASURY' | 'ISSUANCE' | 'TAX_REVENUE' | 'INTEREST_EXPENSE';
+  id: Generated<string>; number: string; owner_type: 'CHARACTER' | 'BUSINESS' | 'STATE' | 'SYSTEM' | 'BANK'; owner_id: string | null;
+  kind: 'CASH' | 'CHECKING' | 'SAVINGS' | 'BUSINESS' | 'TREASURY' | 'ISSUANCE' | 'TAX_REVENUE' | 'INTEREST_EXPENSE' | 'ESCROW' | 'BANK_RESERVE' | 'BANK_INCOME';
   name: string; balance: Generated<string>; allow_negative: Generated<boolean>; frozen: Generated<boolean>; created_at: Generated<Date>;
 }
 export interface JournalT {
@@ -77,7 +77,8 @@ export interface VehiclesT {
   insured_until: ColumnType<Date | null, string | null | undefined, string | null>; status: Generated<string>; purchase_price: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
   version: Generated<number>; created_at: Generated<Date>; updated_at: Generated<Date>;
 }
-export interface ItemCatalogT { code: string; name: string; category: string; weight_g: number; stackable: boolean; max_stack: number; base_price: Big; sold_in_shops: Generated<boolean>; active: Generated<boolean>; }
+export interface ItemCatalogT { code: string; name: string; category: string; weight_g: number; stackable: boolean; max_stack: number; base_price: Big; sold_in_shops: Generated<boolean>; active: Generated<boolean>;
+  production_category: string | null; is_raw: Generated<boolean>; storage_class: Generated<string>; unit: Generated<string>; }
 export interface ContainersT { id: Generated<string>; kind: 'CHARACTER' | 'PROPERTY' | 'VEHICLE'; ref_id: string; capacity_g: ColumnType<string, bigint | string | number, bigint | string | number>; created_at: Generated<Date>; }
 export interface ItemInstancesT { id: Generated<string>; serial: string; item_code: string; container_id: string; quantity: number; condition_pct: Generated<number>; metadata: J; created_at: Generated<Date>; updated_at: Generated<Date>; }
 export interface ItemEventsT {
@@ -95,6 +96,8 @@ export interface ListingsT {
 }
 export interface OffersT { id: Generated<string>; listing_id: string; buyer_character_id: string; amount: Big; message: Generated<string>; status: Generated<string>; created_at: Generated<Date>; decided_at: TsN; }
 
+// ===== CORE 3.0 – Living Economy (rugalmas sorok; a szigorú ellenőrzést az SQL CHECK-ek és a szolgáltatások végzik) =====
+export type AnyT = { [column: string]: any };
 export interface RefreshHistT { hash: string; session_id: string; user_id: string; retired_at: Generated<Date>; }
 export interface DB {
   session_refresh_history: RefreshHistT;
@@ -104,5 +107,10 @@ export interface DB {
   economy_settings: SettingsT; economy_settings_history: SettingsHistT; map_locations: MapLocT; map_location_history: MapHistT; properties: PropertiesT; leases: LeasesT;
   vehicle_models: VehicleModelsT; vehicles: VehiclesT; item_catalog: ItemCatalogT; containers: ContainersT; item_instances: ItemInstancesT; item_events: ItemEventsT;
   ownership_history: OwnershipT; market_listings: ListingsT; market_offers: OffersT;
+  businesses: AnyT; business_share_offers: AnyT; business_members: AnyT; business_sites: AnyT; business_licenses: AnyT; stock: AnyT; stock_movements: AnyT; recipes: AnyT;
+  production_orders: AnyT; npc_sources: AnyT; shipments: AnyT; shipment_events: AnyT; shops: AnyT; shop_prices: AnyT; sales_receipts: AnyT; trade_events: AnyT;
+  job_types: AnyT; job_postings: AnyT; job_applications: AnyT; employment_contracts: AnyT; work_shifts: AnyT; payroll_runs: AnyT; payslips: AnyT;
+  banks: AnyT; loan_products: AnyT; loans: AnyT; loan_installments: AnyT; loan_applications: AnyT; bank_cards: AnyT; bank_card_usage: AnyT;
+  state_budget: AnyT; state_procurements: AnyT; economy_stats: AnyT; scheduled_events: AnyT; bridge_clients: AnyT; bridge_events: AnyT;
   ledger_accounts: LedgerAccountsT; journal_entries: JournalT; postings: PostingsT; economy_snapshots: SnapshotsT; audit_log: AuditT;
 }

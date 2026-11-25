@@ -93,6 +93,7 @@ export class InventoryService {
         metadata: { item: it.code, qty: d.quantity }, lines: [{ accountId: acc.id, amount: -price }, { accountId: tre.id, amount: price }] }, t);
       const r = await this.put(t, cont.id, it.code, d.quantity);
       await t.insertInto('item_events').values({ idempotency_key: key, kind: 'SHOP_PURCHASE', item_code: it.code, to_instance_id: r.ids[0], to_container: cont.id, quantity: d.quantity, actor_user_id: u.id, actor_character_id: c.id, entry_id: e.id }).execute();
+      await this.core.trade(t, { kind: 'RETAIL', item: it.code, category: it.category, qty: d.quantity, unitPrice: BigInt(it.base_price), ref: e.id, buyer: c.public_id, seller: 'ALLAMI_BOLT' });
       return { ok: true, replayed: false, paid: price.toString() };
     });
   }

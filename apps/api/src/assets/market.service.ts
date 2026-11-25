@@ -221,6 +221,12 @@ export class MarketService {
         to_container: cont.id, quantity: l.quantity, actor_user_id: u.id, actor_character_id: buyer.id, entry_id: e.id }).execute();
     }
 
+    // 3/b) árindex-adat
+    if (!isRental) {
+      if (l.asset_type === 'VEHICLE') { const vm = await t.selectFrom('vehicles').select('model_code').where('id', '=', l.asset_id).executeTakeFirstOrThrow(); await this.core.trade(t, { kind: 'MARKET_VEHICLE', item: vm.model_code, unitPrice: price, ref: l.public_id, buyer: buyer.public_id, seller: seller.public_id }); }
+      else if (l.asset_type === 'PROPERTY') { const pm = await t.selectFrom('properties').select(['public_id', 'size_m2', 'kind']).where('id', '=', l.asset_id).executeTakeFirstOrThrow(); await this.core.trade(t, { kind: 'MARKET_PROPERTY', item: pm.public_id, category: pm.kind, qty: Math.max(1, pm.size_m2), unitPrice: price / BigInt(Math.max(1, pm.size_m2)), ref: l.public_id, buyer: buyer.public_id, seller: seller.public_id }); }
+      else if (l.asset_type === 'ITEM') { const ii = await t.selectFrom('item_events').select('item_code').where('idempotency_key', '=', `market:${l.id}`).executeTakeFirst(); if (ii) await this.core.trade(t, { kind: 'MARKET_ITEM', item: ii.item_code, qty: l.quantity, unitPrice: price / BigInt(l.quantity), ref: l.public_id, buyer: buyer.public_id, seller: seller.public_id }); }
+    }
     // 4) Hirdetés lezárása, többi ajánlat lejár
     await t.updateTable('market_listings').set({ status: 'SOLD', buyer_character_id: buyer.id, entry_id: e.id, closed_at: new Date() }).where('id', '=', l.id).execute();
     await t.updateTable('market_offers').set({ status: 'EXPIRED', decided_at: new Date() }).where('listing_id', '=', l.id).where('status', '=', 'PENDING').where('id', '!=', offer?.id || '00000000-0000-0000-0000-000000000000').execute();

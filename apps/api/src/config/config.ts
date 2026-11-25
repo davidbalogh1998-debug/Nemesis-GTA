@@ -52,9 +52,33 @@ export const config = {
   swagger: env.SWAGGER === 'true' || env.NODE_ENV !== 'production',
   timezone: env.TZ_GAME || 'Europe/Budapest',
   rateLimit: env.RATE_LIMIT !== 'off',
+  /** Mock Game Adapter: fejlesztői/teszt környezetben alapból engedélyezett, élesben tilos. */
+  bridgeMockEnabled: env.BRIDGE_MOCK ? env.BRIDGE_MOCK === 'on' : env.NODE_ENV !== 'production',
+  /** Játékidő: 1 valós perc = timeScale játékperc (alap: 4 → egy játéknap 6 valós óra). */
+  timeScale: int('GAME_TIME_SCALE', 4),
+  /** Éles Game Bridge kliensek (GTA VI szerveroldali integráció) – amíg nincs hivatalos RP-platform, kikapcsolva. */
+  bridgeLiveEnabled: env.BRIDGE_LIVE === 'on',
+  schedulerIntervalMs: int('SCHEDULER_INTERVAL_MS', 15000),
+  schedulerEnabled: env.SCHEDULER !== 'off',
   /** Adminisztrátori végpontokhoz kötelező 2FA (élesben alapból be). */
   adminRequire2fa: env.ADMIN_REQUIRE_2FA ? env.ADMIN_REQUIRE_2FA === 'true' : env.NODE_ENV === 'production',
   /** A fejlesztői tulajdonosi alapjelszó – élesben ezzel belépni tilos. */
   devOwnerPassword: 'Tulajdonos2026',
   blockDevPassword: env.NODE_ENV === 'production' || env.BLOCK_DEV_PASSWORD === 'true',
 };
+
+/** Éles konfiguráció biztonsági ellenőrzése – indításkor hibát dob, ha példa- vagy gyenge titok maradt. */
+export function assertProductionConfig(c = config) {
+  if (!c.isProd) return [];
+  const errs: string[] = [];
+  if (c.jwtSecret.length < 32 || /CSERELD_LE|dev-only|change-me/i.test(c.jwtSecret)) errs.push('JWT_SECRET: legalább 32 karakteres, egyedi titok kell (openssl rand -base64 48).');
+  if (/CSERELD_LE/i.test(c.databaseUrl) || /:nemesis_dev_jelszo@/.test(c.databaseUrl)) errs.push('DATABASE_URL / POSTGRES_PASSWORD: a példa jelszó nem használható.');
+  if (!c.cookieSecure) errs.push('COOKIE_SECURE=true kell éles környezetben (HTTPS).');
+  if (!c.rateLimit) errs.push('RATE_LIMIT nem kapcsolható ki éles környezetben.');
+  if (!c.adminRequire2fa) errs.push('ADMIN_REQUIRE_2FA nem kapcsolható ki éles környezetben.');
+  if (c.mail.mode === 'smtp' && (/CSERELD_LE/i.test(c.mail.pass) || !c.mail.host || /example\.com/.test(c.mail.host))) errs.push('SMTP_*: valós levelezőszerver-beállítás kell.');
+  if (/localhost/.test(c.webOrigin) || /localhost/.test(c.publicUrl)) errs.push('WEB_ORIGIN / PUBLIC_URL: a valós domain kell (nem localhost).');
+  if (c.bridgeMockEnabled) errs.push('BRIDGE_MOCK=on éles környezetben tilos (a szimulált adapter nem férhet hozzá éles adatokhoz).');
+  if (errs.length) throw new Error('Éles konfigurációs hiba:\n - ' + errs.join('\n - '));
+  return errs;
+}

@@ -104,6 +104,12 @@ export class AssetsCore {
       price: (o.price || 0n).toString(), entry_id: o.entryId || null, actor_user_id: o.actor || null, note: o.note || null }).execute();
   }
 
+  /** Teljesült ügylet rögzítése az árindexekhez (trade_events). */
+  async trade(t: T, e: { kind: string; item?: string | null; category?: string | null; qty?: number; unitPrice: bigint; ref?: string; buyer?: string; seller?: string }) {
+    const q = BigInt(e.qty || 1);
+    await t.insertInto('trade_events').values({ kind: e.kind, item_code: e.item || null, category: e.category || null, quantity: q.toString(), unit_price: e.unitPrice.toString(), total: (e.unitPrice * q).toString(),
+      ref_key: e.ref || null, buyer_ref: e.buyer || null, seller_ref: e.seller || null }).execute();
+  }
   /** Piaci érték: katalógusár × állapot × futásteljesítmény szerinti értékvesztés (min. 30%). */
   vehicleValue(price: bigint, conditionPct: number, mileage: bigint) {
     const dep = Math.max(30, 100 - Math.floor(Number(mileage) / 3000));

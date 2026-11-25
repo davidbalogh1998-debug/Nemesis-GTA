@@ -12,5 +12,6 @@ import { InventoryController, MapController, MarketController, OwnerController, 
 @Module({
   controllers: [VehiclesController, PropertiesController, InventoryController, MarketController, MapController, OwnerController],
   providers: [AssetsCore, VehiclesService, PropertiesService, InventoryService, MarketService, MapService, OwnerService],
+  exports: [AssetsCore, PropertiesService, InventoryService, MapService],
 })
 export class AssetsModule {}

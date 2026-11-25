@@ -69,6 +69,7 @@ export class VehiclesService {
         metadata: { vehicleId: v.id, plate, model: m.code }, lines: [{ accountId: buyer.id, amount: -price }, { accountId: tre.id, amount: price }] }, t);
       await this.core.ownership(t, { assetType: 'VEHICLE', assetId: v.id, from: null, to: c.id, kind: 'STATE_PURCHASE', price, entryId: e.id, actor: u.id });
       await this.core.container(t, 'VEHICLE', v.id);
+      await this.core.trade(t, { kind: 'STATE_VEHICLE', item: m.code, category: m.class, unitPrice: price, ref: plate, buyer: c.public_id, seller: 'AUTOKERESKEDES' });
       await this.audit.log('vehicle.purchase', { actor: u.id, targetType: 'vehicle', targetId: plate, data: { model: m.code, price } }, t);
       return { ok: true, replayed: false, vehicleId: v.id, plate, entryId: e.id };
     });

@@ -85,6 +85,7 @@ export class PropertiesService {
       await t.updateTable('properties').set({ owner_character_id: c.id, for_sale: false, utilities_paid_until: new Date(Date.now() + 30 * 86400000).toISOString().slice(0, 10), version: sql`version + 1` }).where('id', '=', p.id).execute();
       await this.core.ownership(t, { assetType: 'PROPERTY', assetId: p.id, from: null, to: c.id, kind: 'STATE_PURCHASE', price, entryId: e.id, actor: u.id });
       await this.core.container(t, 'PROPERTY', p.id);
+      await this.core.trade(t, { kind: 'STATE_PROPERTY', item: p.public_id, category: p.kind, qty: Math.max(1, p.size_m2), unitPrice: price / BigInt(Math.max(1, p.size_m2)), ref: p.public_id, buyer: c.public_id, seller: 'ALLAM' });
       await this.audit.log('property.purchase', { actor: u.id, targetType: 'property', targetId: p.public_id, data: { price } }, t);
       return { ok: true, replayed: false, propertyId: p.id, publicId: p.public_id, entryId: e.id };
     });
