@@ -26,9 +26,9 @@ export class BizCore {
   get db() { return this.dbs.db; }
 
   // ---------- játékidő ----------
-  /** Szerveroldali játékidő: a valós idő GAME_TIME_SCALE-szerese 2026-01-01 00:00 (Budapest) óta. */
+  /** Szerveroldali játékidő: a GAME_TIME_EPOCH valós időpont óta eltelt idő GAME_TIME_SCALE-szerese (az epoch-kor a játékidő = valós idő). */
   gameTime(now = Date.now()) {
-    const epoch = Date.UTC(2025, 11, 31, 23, 0, 0);
+    const epoch = config.gameEpoch;
     const g = new Date(epoch + (now - epoch) * config.timeScale);
     return { scale: config.timeScale, real: new Date(now).toISOString(), game: g.toISOString(), gameLocal: g.toLocaleString('hu-HU', { timeZone: 'Europe/Budapest' }) };
   }

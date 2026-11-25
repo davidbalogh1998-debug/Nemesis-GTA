@@ -56,6 +56,8 @@ export const config = {
   bridgeMockEnabled: env.BRIDGE_MOCK ? env.BRIDGE_MOCK === 'on' : env.NODE_ENV !== 'production',
   /** Játékidő: 1 valós perc = timeScale játékperc (alap: 4 → egy játéknap 6 valós óra). */
   timeScale: int('GAME_TIME_SCALE', 4),
+  /** A játékóra indulópontja (valós idő; ekkor játékidő = valós idő). */
+  gameEpoch: Date.parse(env.GAME_TIME_EPOCH || '2026-11-01T00:00:00Z'),
   /** Éles Game Bridge kliensek (GTA VI szerveroldali integráció) – amíg nincs hivatalos RP-platform, kikapcsolva. */
   bridgeLiveEnabled: env.BRIDGE_LIVE === 'on',
   schedulerIntervalMs: int('SCHEDULER_INTERVAL_MS', 15000),

@@ -739,6 +739,7 @@ const sug = (vals) => `<div class="amt-sug">${vals.map(v=>`<button type="button"
 const NAV = [
  ['fooldal','Főpult','home'],['karakter','Karakterem','user'],['bank','NFt Bank','bank'],['jarmuvek','Járműveim','car'],
  ['ingatlanok','Ingatlanaim','home'],['targyak','Tárgyaim (Inventory)','box'],['vallalkozasok','Vállalkozásaim','brief'],
+ ['munka','Munkahelyem','clock'],['allasok','Állásportál','search'],['fuvar','Fuvarozás','route'],['boltok','Üzletek','cart'],['hitelek','Hitelek','coins'],['adozas','Adózás','file'],['statisztika','Gazdasági statisztikák','chart'],
  ['terkep','Budapest térkép','pin'],['ugyintezes','Ügyintézés','file'],['piacter','Piactér','cart'],
  ['kozosseg','Közösség','users'],['tamogatas','Támogatás (Ticket)','headset'],['beallitasok','Beállítások','gear']
 ];
@@ -757,7 +758,7 @@ function render(){
   const nav = isLive && admTabs().length ? NAV.concat([['admin','Adminisztráció','shieldstar']]) : NAV;
   $('#nav').innerHTML = nav.map(([k,n,ic])=>`<a href="#${k}" class="${k===p?'on':''}">${I(ic)}<span>${n}</span></a>`).join('');
   $('#view').innerHTML = fn();
-  if(isLive && ['vallalkozasok','ugyintezes','kozosseg','tamogatas'].includes(p)){ const h=$('#view .hero h1'); if(h) h.insertAdjacentHTML('beforeend',' <span class="tag o" style="vertical-align:middle;font-size:11px">DEMÓ – következő fázis</span>'); }
+  if(isLive && ['kozosseg','tamogatas'].includes(p)){ const h=$('#view .hero h1'); if(h) h.insertAdjacentHTML('beforeend',' <span class="tag o" style="vertical-align:middle;font-size:11px">DEMÓ – következő fázis</span>'); }
   if(isLive && p==='admin' && !ADM.loadedFor){ ADM.loadedFor=1; admLoad(); }
   AFTER[p] && AFTER[p]();
   if(isLive && AFTER[p+'_live']) AFTER[p+'_live']();
@@ -1842,8 +1843,8 @@ async function afterLogin(){
 async function selectChar(id){
   LIVE.char = await api('/characters/'+id);
   try{ localStorage.setItem('nem_char_'+LIVE.me.id, id); }catch(e){}
-  l2reset(); await loadEco();
-  $('#login').classList.remove('open');
+  l2reset(); Object.assign(L3,{biz:null,sel:null,cur:null,sub:{},jobs:null,apps:null,bank:null,tax:null,shopP:null}); S.convs=[]; S.notifs=[]; S.biz=[]; await loadEco();
+  $('#login').classList.remove('open'); need3('biz');
   need('v','p','inv');
   if(!S.notifs.length) notify('Üdv a NEMESIS-en!', `${LIVE.char.fullName} · ${LIVE.char.id}`, 'ok','check','',true);
   render();
@@ -2020,10 +2021,11 @@ async function admLoad(){
     if(t==='settings'){ const [a,b]=await Promise.all([api('/admin/settings'),api('/admin/settings/history')]); d.settings=a; d.setHist=b; }
     if(t==='suspicious') d.susp=await api('/admin/economy/suspicious');
     if(t==='mapedit'){ const [a,b]=await Promise.all([api('/map/locations'),api('/map/types')]); d.locs=a.items; d.types=b; }
+    if(t==='eco3') await eco3Load(d);
   }catch(e){ toast(e.message,'bad'); }
   if(cur()==='admin') render();
 }
-const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all']].filter(t=>can(t[2]));
+const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all']].filter(t=>can(t[2]));
 PAGES_LIVE.admin = () => {
   const d=ADM.data, tabs=admTabs(); if(!tabs.find(t=>t[0]===ADM.tab)) ADM.tab=(tabs[0]||['overview'])[0];
   let body='<div class="panel empty">Betöltés…</div>';
@@ -2061,6 +2063,7 @@ PAGES_LIVE.admin = () => {
   if(ADM.tab==='settings') body=settingsBody(d);
   if(ADM.tab==='suspicious') body=suspBody(d);
   if(ADM.tab==='mapedit') body=mapEditBody(d);
+  if(ADM.tab==='eco3') body=eco3Body(d);
   return hero('Adminisztráció',`${ROLE_HU[LIVE.me.role]} – jogosultságaid szerinti kezelőfelület.`,`<button class="btn" data-a="admReload">${I('refresh')}Frissítés</button>`)+
     `<div class="tabs">${tabs.map(([k,n])=>`<button class="${ADM.tab===k?'on':''}" data-a="admTab" data-k="${k}">${n}</button>`).join('')}</div>`+body;
 };
@@ -2155,7 +2158,7 @@ function syncAssets(){
   if(L2.v) S.vehicles=L2.v.map(v=>({id:v.id,name:v.model.name,value:N(v.marketValue)}));
   if(L2.p) S.props=L2.p.filter(p=>p.ownership==='MINE').map(p=>({id:p.id,name:p.name,value:N(p.value)}));
   if(L2.inv) S.items=L2.inv.items.map(i=>({id:i.id,name:i.name,qty:i.quantity,price:N(i.unitPrice),w:0}));
-  S.biz=[];
+  S.biz=[]; if(typeof syncBiz==='function') syncBiz();
 }
 const loading = t => `<div class="panel empty">${t||'Betöltés…'}</div>`;
 const errOf = e => e && e.message || 'Hiba történt.';
@@ -2598,6 +2601,506 @@ A.admDossier = async el => { let d; try{ d=await api(`/admin/players/${el.datase
 
 AFTER.admin = () => { if(ADM.tab==='mapedit'&&ADM.data.locs){ ensureMap(); requestAnimationFrame(placeMap); setTimeout(placeMap,120); setTimeout(sendPins,150);
   const slot=$('#mapslot'); if(slot){ const ro=new ResizeObserver(()=>{ if(!slot.isConnected) return ro.disconnect(); placeMap(); }); ro.observe(slot); } } };
+/* =========================================================
+   CORE ENGINE 3.0 – ÉLŐ GAZDASÁG (valódi API, demóadat nélkül)
+   Vállalkozásaim · Céges pénzügyek · Raktár & gyártás · Fuvarozás · Munkahelyem · Állásportál
+   Üzletek · Hitelek · Adózás · Gazdasági statisztikák · Ügyintézés (gazdasági modulok) · Owner: Élő gazdaság
+   ========================================================= */
+Object.assign(TYPE_HU,{CAPITAL:'Tőkebefizetés',BUSINESS_TRANSFER:'Céges átvezetés',PAYROLL:'Bérfizetés',STATE_SALARY:'Állami bér',IMPORT:'Nyersanyag-beszerzés',PRODUCTION:'Gyártási költség',
+  WHOLESALE:'Nagykereskedelem',RETAIL:'Bolti vásárlás',SHIPPING_ESCROW:'Fuvardíj letétbe',SHIPPING_PAYOUT:'Áruátvétel / fuvardíj',SHIPPING_REFUND:'Fuvardíj vissza',LOAN_DISBURSE:'Hitelfolyósítás',
+  LOAN_REPAY:'Hiteltörlesztés',LATE_FEE:'Késedelmi díj',BANK_CAPITAL:'Banki tőkeemelés',CREDIT_CREATION:'Hitelből teremtett pénz',WRITE_OFF:'Leírás',SUBSIDY:'Állami támogatás',
+  PROCUREMENT:'Állami beszerzés',FINE:'Bírság',BUSINESS_SALE:'Cégeladás',DISSOLUTION:'Cégmegszüntetés',FEE:'Díj',RENT:'Bérleti díj',PURCHASE:'Vásárlás',SALE:'Eladás',UTILITY:'Rezsi',INSURANCE:'Biztosítás'});
+const SHIP_ST={OPEN:['Nyitott','o'],ACCEPTED:['Elvállalva','b'],IN_TRANSIT:['Úton','y'],DELIVERED:['Leszállítva','b'],RECEIVED:['Átvéve','g'],FAILED:['Meghiúsult','r'],CANCELLED:['Lemondva','']};
+const LOAN_ST={ACTIVE:['Aktív','b'],PAID:['Visszafizetve','g'],DEFAULTED:['Nemteljesítő','r'],WRITTEN_OFF:['Leírva','r']};
+const INST_ST={DUE:['Esedékes',''],LATE:['Késésben','r'],PAID:['Fizetve','g'],WRITTEN_OFF:['Leírva','r']};
+const MOV_HU={IMPORT:'Import',PRODUCTION_OUT:'Gyártás (felhasználás)',PRODUCTION_IN:'Gyártás (késztermék)',SHIPMENT_OUT:'Kiszállítás',SHIPMENT_IN:'Beérkezés',SHIPMENT_RETURN:'Visszáru',SHIPMENT_LOSS:'Szállítási veszteség',RETAIL_SALE:'Bolti eladás',ADJUST:'Korrekció'};
+const tg=(a)=>`<span class="tag ${a[1]}">${a[0]}</span>`;
+const cid3=()=>LIVE.char.id;
+const bp=v=>(N(v)/100).toLocaleString('hu-HU')+'%';
+const dt=d=>d?new Date(d).toLocaleString('hu-HU',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'—';
+const tbl3=(h,rows,empty='Nincs adat.')=>`<div style="overflow:auto"><table class="tbl"><thead><tr>${h.map(x=>`<th${x.startsWith('>')?' class="r"':''}>${x.replace(/^>/,'')}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${h.length}" class="empty" style="text-align:center;padding:18px">${empty}</td></tr>`}</tbody></table></div>`;
+const amt=v=>`<span class="${N(v)>=0?'pos':'neg'}">${N(v)>0?'+':''}${money(N(v))}</span>`;
+const fI=(n,l,v='',x='')=>`<label class="fl">${l}</label><input class="inp" name="${n}" value="${esc(v)}" ${x}>`;
+const fS=(n,l,opts,v)=>`<label class="fl">${l}</label><select class="sel" name="${n}">${opts.map(([k,t])=>`<option value="${esc(k)}" ${String(k)===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select>`;
+const NA3=m=>`<div class="tag o" style="height:auto;padding:6px 10px;white-space:normal;line-height:1.35">ELÉGTELEN ADAT</div><div class="hint">${esc(m.reason||'')}</div>`;
+
+const L3={ biz:null, sel:null, cur:null, tab:'att', sub:{}, meta:null, free:null, recipes:null, sources:null, types:null, post:null, jobs:null, apps:null, bank:null, prods:null, stats:null, tax:null,
+  shops:null, shopSel:null, shopP:null, board:null, forsale:null, jobQ:'', calc:null, ld:{} };
+const L3LOAD={
+  biz:async()=>{ L3.biz=(await api(`/businesses?characterId=${cid3()}`)).items; if(!L3.biz.find(b=>b.publicId===L3.sel)) L3.sel=(L3.biz[0]||{}).publicId||null; L3.cur=null; L3.sub={}; syncBiz(); },
+  cur:async()=>{ L3.cur=L3.sel?await api(`/businesses/${L3.sel}?characterId=${cid3()}`):false; },
+  meta:async()=>{ L3.meta=await api('/businesses/meta'); },
+  free:async()=>{ L3.free=(await api('/businesses/free-locations')).items; },
+  recipes:async()=>{ L3.recipes=(await api('/production/recipes')).items; },
+  sources:async()=>{ L3.sources=(await api('/production/sources')).items; },
+  types:async()=>{ L3.types=await api('/jobs/types'); },
+  post:async()=>{ L3.post=(await api('/jobs/postings'+(L3.jobQ?'?q='+encodeURIComponent(L3.jobQ):''))).items; },
+  jobs:async()=>{ L3.jobs=await api(`/jobs/mine?characterId=${cid3()}`); },
+  apps:async()=>{ L3.apps=(await api(`/jobs/applications?characterId=${cid3()}`)).items; },
+  bank:async()=>{ L3.bank=await api(`/bank/mine?characterId=${cid3()}`); },
+  prods:async()=>{ L3.prods=await api('/bank/products'); },
+  stats:async()=>{ L3.stats=await api('/stats/overview'); },
+  tax:async()=>{ L3.tax=await api(`/stats/taxes?characterId=${cid3()}`); },
+  shops:async()=>{ L3.shops=(await api('/shops')).items; },
+  shopP:async()=>{ L3.shopP=L3.shopSel?await api(`/shops/${L3.shopSel}/products`):false; },
+  board:async()=>{ L3.board=(await api('/shipments/board')).items; },
+  forsale:async()=>{ L3.forsale=(await api('/businesses/for-sale')).items; },
+};
+function need3(...ks){
+  const miss=ks.filter(k=>L3[k]==null); const tag=miss.join();
+  if(miss.length && !L3.ld[tag]){ L3.ld[tag]=1; (async()=>{ for(const k of miss) await L3LOAD[k](); })().catch(e=>toast(errOf(e),'bad')).finally(()=>{ delete L3.ld[tag]; render(); }); }
+  return !miss.length;
+}
+/** cégfüggő al-adatok (lusta betöltés) */
+const SUBP={ tx:()=>`/businesses/${L3.sel}/transactions?characterId=${cid3()}`, mv:()=>`/businesses/${L3.sel}/stock-movements?characterId=${cid3()}`, orders:()=>`/businesses/${L3.sel}/production?characterId=${cid3()}`,
+  ships:()=>`/businesses/${L3.sel}/shipments?characterId=${cid3()}`, apps:()=>`/businesses/${L3.sel}/applications?characterId=${cid3()}`, pay:()=>`/businesses/${L3.sel}/payroll?characterId=${cid3()}` };
+function sub3(k){ if(L3.sub[k]!==undefined) return L3.sub[k]; L3.sub[k]=null; api(SUBP[k]()).then(r=>{ L3.sub[k]=r; }).catch(e=>{ L3.sub[k]={items:[],error:errOf(e)}; }).finally(()=>render()); return null; }
+async function re3(...ks){ for(const k of ks){ if(k==='sub') L3.sub={}; else L3[k]=null; } try{ for(const k of ks) if(k!=='sub'&&L3LOAD[k]) await L3LOAD[k](); await loadEco(); }catch(e){ toast(errOf(e),'bad'); } render(); }
+function syncBiz(){ if(L3.biz) S.biz=L3.biz.map(b=>({id:b.publicId,name:b.name,value:Math.round(N(b.balance)*b.shareBps/10000)})); }
+/** űrlap-modál: a gomb a futás idejére tiltott; hiba a modálban marad */
+function form3(title, body, label, run, icon='edit', wide){
+  modal(title, body+'<div class="err" style="margin-top:8px"></div>', [{t:'Mégse',fn:()=>true},{t:label,cls:'gold',fn:()=>{ const f=mForm(); const b=$('#ov [data-mb="1"]'); if(b) b.disabled=true;
+    Promise.resolve().then(()=>run(f)).then(msg=>{ closeModal(); if(msg) toast(msg); }).catch(e=>{ if(b) b.disabled=false; mErr(errOf(e)); }); return false; }}],{icon,wide});
+}
+const P3=(path,body)=>api(path,{method:'POST',body});
+
+/* ---------------- VÁLLALKOZÁSAIM ---------------- */
+const BTABS=[['att','Áttekintés','building'],['fin','Céges pénzügyek','coins'],['raktar','Raktár & gyártás','box'],['fuvar','Fuvarozás','route'],['munka','Munkaerő','users'],['bolt','Üzlet','cart']];
+PAGES_LIVE.vallalkozasok = () => {
+  if(!need3('biz','meta')) return hero('Vállalkozásaim','Betöltés…')+loading();
+  const act=`<button class="btn gold" data-a="e3Found">${I('plus')}Vállalkozás alapítása</button><button class="btn" data-a="e3ForSale">${I('tag')}Eladó vállalkozások</button>`;
+  if(!L3.biz.length) return hero('Vállalkozásaim','Még nincs vállalkozásod. Egyéni vállalkozás, Bt., Kft. vagy Zrt. – a cég önálló jogi és pénzügyi egység, saját céges számlával.',act)+
+    `<div class="panel empty">Alapíts vállalkozást, vagy vásárolj meg egy eladó céget. Az alaptőke a bankszámládról a céges számlára kerül, az alapítási díj az Államkincstárba.</div>`;
+  if(!need3('cur')) return hero('Vállalkozásaim',`${L3.biz.length} vállalkozás`,act)+bizTabs()+loading();
+  const b=L3.cur;
+  return hero('Vállalkozásaim',`${L3.biz.length} vállalkozás · ${esc(b.name)} (${b.publicId}) · ${esc(b.legalFormHu)}`,act)+bizTabs()+
+    `<div class="tabs">${BTABS.map(([k,n,ic])=>`<button class="${L3.tab===k?'on':''}" data-a="e3Tab" data-k="${k}">${I(ic)}${n}</button>`).join('')}</div>`+
+    (b.status!=='ACTIVE'?`<div class="panel" style="border-color:#ff4d5588;margin-bottom:12px"><div class="pb" style="padding-top:12px">${I('alert')} A vállalkozás állapota: <b>${b.status==='SUSPENDED'?'felfüggesztve':'megszüntetve'}</b> – ügyvezetői műveletek nem végezhetők.</div></div>`:'')+
+    ({att:bizAtt,fin:bizFin,raktar:bizStock,fuvar:bizShip,munka:bizWork,bolt:bizShop}[L3.tab]||bizAtt)(b);
+};
+const bizTabs=()=>L3.biz.length>1?`<div class="tabs">${L3.biz.map(x=>`<button class="${x.publicId===L3.sel?'on':''}" data-a="e3Sel" data-id="${x.publicId}">${esc(x.name)}</button>`).join('')}</div>`:'';
+const mgr=b=>b.isManager&&b.status==='ACTIVE';
+function bizAtt(b){
+  const st=(s)=>b.stock.filter(x=>x.siteId===s.id);
+  return `<div class="grid g4">${stat('wallet','Céges számla',money(N(b.account.balance)),esc(b.account.number))+stat('coins','Jegyzett tőke',money(N(b.capital)),esc(b.legalFormHu))+
+    stat('trend','Működési eredmény (30 nap)',`<span class="${N(b.finance.operatingProfit)>=0?'pos':'neg'}">${money(N(b.finance.operatingProfit))}</span>`,`bevétel ${money(N(b.finance.income))}`)+stat('box','Készletérték',money(N(b.assets.stockValue)),`tartozás: ${money(N(b.debts.total))}`)}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('file','gi')} Cégadatlap</div><div class="pb"><dl class="kvs">
+      <dt>Cégazonosító</dt><dd>${b.publicId}</dd><dt>Adószám</dt><dd>${esc(b.taxNumber)}</dd><dt>Cégforma</dt><dd>${esc(b.legalFormHu)}</dd>
+      <dt>Székhely</dt><dd>${b.hq?esc(b.hq.name+' – '+(b.hq.address||'')):'—'}</dd><dt>Alapítva</dt><dd>${fd(b.createdAt)}</dd><dt>Tevékenység</dt><dd>${(b.activities||[]).map(esc).join(', ')||'—'}</dd>
+      <dt>Szerepem</dt><dd>${b.isManager?'<span class="tag y">Ügyvezető</span>':'<span class="tag">Tag</span>'}</dd>${b.salePrice?`<dt>Eladásra kínálva</dt><dd class="pos">${money(N(b.salePrice))}</dd>`:''}</dl></div></div>
+    <div class="panel"><div class="ph">${I('users','gi')} Tulajdonosok és részesedés ${mgr(b)?`<button class="more" data-a="e3Shares">${I('swap')}Üzletrész átadása</button>`:''}</div>
+      ${tbl3(['Tag','Azonosító','>Részesedés','Szerep',''],b.members.map(m=>`<tr><td><b>${esc(m.name)}</b></td><td>${m.id}</td><td class="r">${bp(m.shareBps)}</td><td>${m.isManager?'<span class="tag y">Ügyvezető</span>':'Tag'}</td>
+        <td class="r">${mgr(b)&&m.id!==LIVE.char.id?`<button class="btn sm" data-a="e3Mgr" data-id="${m.id}" data-v="${m.isManager?0:1}">${m.isManager?'Ügyvezetés visszavonása':'Ügyvezetővé tesz'}</button>`:''}</td></tr>`))}</div>
+  </div>
+  <div class="panel mt"><div class="ph">${I('pin','gi')} Telephelyek ${mgr(b)?`<button class="more" data-a="e3Site">${I('plus')}Telephely hozzáadása</button>`:''}</div>
+    ${tbl3(['Telephely','Típus','Helyszín','>Kapacitás','>Havi bérleti díj','Készlet',''],b.sites.map(s=>`<tr><td><b>${esc(s.name)}</b>${s.shopId?`<div class="hint" style="margin:2px 0 0">Üzlet: ${s.shopId} · ${esc(s.shopTypeHu||'')}</div>`:''}</td><td>${esc(s.kindHu)}</td><td>${esc(s.locationName)}<div class="hint" style="margin:2px 0 0">${s.locationId} · ${esc(s.address||'')}</div></td>
+      <td class="r">${fmt(s.capacityKg)} kg</td><td class="r">${N(s.monthlyRent)?money(N(s.monthlyRent)):'<span class="hint">saját / bérelt</span>'}</td><td>${st(s).length} tétel</td>
+      <td class="r"><button class="btn sm" data-a="lMapGo" data-x="${s.x}" data-y="${s.y}" data-n="${esc(b.name+' – '+s.name)}" data-d="${esc(s.address||'')}">${I('pin')}Térkép</button></td></tr>`))}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('shieldc','gi')} Engedélyek ${mgr(b)?`<button class="more" data-a="e3Lic">${I('plus')}Engedély kiváltása</button>`:''}</div>
+      ${tbl3(['Engedély','Állapot','Lejár'],b.licenses.map(l=>`<tr><td>${esc(l.name)}</td><td>${l.status==='VALID'?'<span class="tag g">Érvényes</span>':`<span class="tag r">${esc(l.status)}</span>`}</td><td>${fd(l.expiresAt)}</td></tr>`),'Nincs kiváltott engedély.')}</div>
+    <div class="panel"><div class="ph">${I('bank','gi')} Hitelek és tartozások</div>
+      ${tbl3(['Hitel','Termék','>Törlesztő','>Fennálló','Állapot'],b.debts.loans.map(l=>`<tr><td>${l.public_id}</td><td>${esc(l.product_code)}</td><td class="r">${money(N(l.installment))}</td><td class="r">${money(N(l.outstanding))}</td><td>${tg(LOAN_ST[l.status]||[l.status,''])}</td></tr>`),'Nincs hiteltartozás.')}</div>
+  </div>`;
+}
+function bizFin(b){
+  const tx=sub3('tx'); const f=b.finance;
+  return `<div class="grid g3">${stat('right','Bevétel (30 nap)',`<span class="pos">${money(N(f.income))}</span>`)+stat('left','Kiadás (30 nap)',`<span class="neg">${money(N(f.expense))}</span>`)+stat('trend','Működési eredmény',`<span class="${N(f.operatingProfit)>=0?'pos':'neg'}">${money(N(f.operatingProfit))}</span>`,'tőkebefizetés és hitel nélkül')}</div>
+  <div class="grid gside mt">
+    <div class="panel"><div class="ph">${I('list','gi')} Céges számla tételei <span class="sub">${esc(b.account.number)}</span></div>
+      ${tx?tbl3(['Időpont','Jogcím','Megnevezés','>Összeg','>Egyenleg'],tx.items.map(t=>`<tr><td class="nw">${dt(t.created_at)}</td><td><span class="tag">${esc(TYPE_HU[t.type]||t.type)}</span></td><td>${esc(t.reason)}</td><td class="r">${amt(t.amount)}</td><td class="r">${money(N(t.balance_after))}</td></tr>`),'Még nincs tétel.'):loading()}</div>
+    <div class="grid" style="align-content:start">
+      <div class="panel"><div class="ph">${I('chart','gi')} Bontás jogcím szerint (30 nap)</div>${tbl3(['Jogcím','>Bevétel','>Kiadás'],f.byType.map(x=>`<tr><td>${esc(TYPE_HU[x.type]||x.type)}</td><td class="r pos">${money(N(x.inc))}</td><td class="r neg">${money(N(x.exp))}</td></tr>`))}</div>
+      <div class="panel"><div class="ph">${I('swap','gi')} Pénzmozgás a tagok és a cég között</div><div class="pb" style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" data-a="e3Cap" ${b.status!=='ACTIVE'?'disabled':''}>${I('plus')}Tőkebefizetés</button>
+        ${mgr(b)?`<button class="btn" data-a="e3Div">${I('minusc')}Osztalék / kivét</button><button class="btn" data-a="e3Sale">${I('tag')}${b.salePrice?'Eladási ár módosítása':'Eladásra kínálás'}</button><button class="btn red" data-a="e3Dissolve">${I('x')}Megszüntetés</button>`:''}</div>
+        <div class="pb hint" style="margin-top:0">Az osztalék a részesedés arányában a tagok bankszámlájára kerül. Megszüntetéskor a készletnek el kell fogynia; a maradék pénz a tagokat illeti.</div></div>
+    </div>
+  </div>`;
+}
+const siteOpts=(b,kinds)=>b.sites.filter(s=>!kinds||kinds.includes(s.kind)).map(s=>[s.id,`${s.name} (${s.kindHu}) – ${s.locationId}`]);
+function bizStock(b){
+  const mv=sub3('mv'), od=sub3('orders');
+  return `<div class="panel"><div class="ph">${I('box','gi')} Készlet telephelyenként ${mgr(b)?`<span style="margin-left:auto;display:flex;gap:8px"><button class="btn sm" data-a="e3Import">${I('download')}Nyersanyag-beszerzés</button><button class="btn sm gold" data-a="e3Produce">${I('hammer')}Gyártás indítása</button></span>`:''}</div>
+    ${tbl3(['Telephely','Termék','>Mennyiség','>Minőség','>Átl. beszerzési ár','>Érték'],b.stock.map(s=>{ const site=b.sites.find(x=>x.id===s.siteId)||{}; return `<tr><td>${esc(site.name||'—')}</td><td><b>${esc(s.name)}</b> <span class="hint">${s.item}</span></td><td class="r">${fmt(N(s.quantity))} ${esc(s.unit)}</td><td class="r">${s.quality}%</td><td class="r">${money(N(s.avgCost))}</td><td class="r">${money(N(s.avgCost)*N(s.quantity))}</td></tr>`; }),'A raktár üres. Szerezz be nyersanyagot, vagy fogadj be szállítmányt.')}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('hammer','gi')} Gyártási megbízások</div>${od?tbl3(['Megbízás','Recept','>Kimenet','Állapot','Kész'],od.items.map(o=>`<tr><td>${o.public_id}</td><td>${esc(o.recipe)} × ${o.batches}</td><td class="r">${fmt(N(o.output_qty))} ${esc(o.unit)} ${esc(o.output_name)}</td><td>${o.status==='COMPLETED'?'<span class="tag g">Kész</span>':o.status==='RUNNING'?'<span class="tag y">Folyamatban</span>':esc(o.status)}</td><td class="nw">${dt(o.completed_at||o.completes_at)}</td></tr>`),'Még nem indult gyártás.'):loading()}
+      <div class="pb hint">A gyártást a szerveroldali világidő (ütemezett esemény) fejezi be – újraindítás után sem gyárt duplán.</div></div>
+    <div class="panel"><div class="ph">${I('list','gi')} Készletmozgások (napló)</div>${mv?tbl3(['Időpont','Termék','Ok','>Változás','>Utána'],mv.items.map(m=>`<tr><td class="nw">${dt(m.created_at)}</td><td>${esc(m.name)}<div class="hint" style="margin:0">${esc(m.site)}</div></td><td>${esc(MOV_HU[m.reason]||m.reason)}<div class="hint" style="margin:0">${esc(m.ref_id||'')}</div></td><td class="r">${amtQ(m.delta)}</td><td class="r">${fmt(N(m.balance_after))}</td></tr>`),'Nincs mozgás.'):loading()}</div>
+  </div>`;
+}
+const amtQ=v=>`<span class="${N(v)>=0?'pos':'neg'}">${N(v)>0?'+':''}${fmt(N(v))}</span>`;
+function shipRow(s, ctx, board){
+  const me=L3.cur&&L3.cur.publicId; const role=ctx||(s.shipper===me?'Feladó':s.receiver===me?'Címzett':s.carrier===me?'Fuvarozó':'');
+  const btn=[];
+  if(s.status==='ACCEPTED'&&s.carrier&&myMgrBiz().includes(s.carrier)) btn.push(`<button class="btn sm gold" data-a="e3Pick" data-id="${s.public_id}">${I('box')}Felrakodás</button>`);
+  if(s.status==='IN_TRANSIT'&&(s.carrier&&myBizIds().includes(s.carrier))) btn.push(`<button class="btn sm" data-a="e3Deliver" data-id="${s.public_id}">${I('check')}Lerakodás</button>`);
+  if(s.status==='DELIVERED'&&myMgrBiz().includes(s.receiver)) btn.push(`<button class="btn sm gold" data-a="e3Recv" data-id="${s.public_id}" data-b="${s.receiver}">${I('check')}Átvétel</button>`);
+  if(['OPEN','ACCEPTED'].includes(s.status)&&myMgrBiz().includes(s.shipper)) btn.push(`<button class="btn sm red" data-a="e3Cancel" data-id="${s.public_id}">${I('x')}Lemondás</button>`);
+  if(s.status==='OPEN'&&!ctx) {}
+  return `<tr><td><b>${s.public_id}</b><div class="hint" style="margin:0">${esc(s.waybill_no)}</div></td><td>${role?`<span class="tag">${role}</span>`:''}</td>
+    <td>${esc(s.from_name)} → ${esc(s.to_name)}<div class="hint" style="margin:0">${esc(s.shipper_name)} → ${esc(s.receiver_name)} · ${s.distanceKm.toLocaleString('hu-HU')} km</div></td>
+    <td>${(s.items||[]).map(i=>`${fmt(i.qty)} × ${esc(i.name)}`).join('<br>')}<div class="hint" style="margin:0">${s.weightKg.toLocaleString('hu-HU')} kg</div></td><td class="r">${money(N(s.fee))}${N(s.goods_value)?`<div class="hint" style="margin:0">áru: ${money(N(s.goods_value))}</div>`:''}</td>
+    <td>${tg(SHIP_ST[s.status]||[s.status,''])}${s.damage_pct?`<div class="hint" style="margin:0">sérülés: ${s.damage_pct}%</div>`:''}<div class="hint" style="margin:0">határidő: ${dt(s.deadline_at)}</div></td>
+    <td class="r nw">${btn.join(' ')} ${board?'':`<button class="btn sm" data-a="e3Hist" data-id="${s.public_id}">${I('clock')}</button>`}</td></tr>`;
+}
+const myBizIds=()=>(L3.biz||[]).map(b=>b.publicId), myMgrBiz=()=>(L3.biz||[]).filter(b=>b.isManager&&b.status==='ACTIVE').map(b=>b.publicId);
+function bizShip(b){
+  const sh=sub3('ships');
+  return `<div class="panel"><div class="ph">${I('route','gi')} A cég szállítmányai ${mgr(b)?`<button class="more" data-a="e3Ship">${I('plus')}Új fuvarmegbízás</button>`:''}</div>
+    ${sh?tbl3(['Szállítmány','Szerep','Útvonal','Rakomány','>Díj','Állapot',''],sh.items.map(s=>shipRow(s)),'Még nincs szállítmány.'):loading()}
+    <div class="pb hint">A fuvardíj megbízáskor letétbe kerül; átvételkor a fuvarozó a sérülésmentes arányt kapja meg, a különbözet visszajár. Áruértékes fuvarnál a címzett átvételkor fizeti az árut (+ áfa) a feladónak. Más cég telephelyére a helyszín azonosítójával (HLY-…) küldhetsz.</div></div>
+  <div class="hint" style="margin-top:10px">Fuvarozó cégként a nyitott megbízásokat a <a href="#fuvar" style="color:var(--gold2)">Fuvarozás</a> oldalon (fuvarbörze) vállalhatod el.</div>`;
+}
+function bizWork(b){
+  const ap=mgr(b)?sub3('apps'):{items:[]}, pay=sub3('pay');
+  return `<div class="panel"><div class="ph">${I('users','gi')} Alkalmazottak ${mgr(b)?`<span style="margin-left:auto;display:flex;gap:8px"><button class="btn sm" data-a="e3Post">${I('plus')}Álláshirdetés</button><button class="btn sm gold" data-a="e3Payroll">${I('cash')}Bérfizetés most</button></span>`:''}</div>
+    ${tbl3(['Dolgozó','Munkakör','Szint','>Bér','Szerződés','Kezdés',''],b.employees.map(e=>`<tr><td><b>${esc(e.name)}</b><div class="hint" style="margin:0">${e.character}</div></td><td>${esc(e.jobName)}</td><td>${e.level}</td><td class="r">${money(N(e.rate))}${e.payType==='HOURLY'?' / óra':' / egység'}</td><td>${e.contract}</td><td>${fd(e.since)}</td>
+      <td class="r nw">${mgr(b)?`<button class="btn sm" data-a="e3Promote" data-id="${e.contract}">${I('trend')}Előléptetés</button> <button class="btn sm red" data-a="e3Fire" data-id="${e.contract}">${I('x')}Elbocsátás</button>`:''}</td></tr>`),'Még nincs alkalmazott.')}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('file','gi')} Beérkezett jelentkezések</div>${ap?tbl3(['Jelentkező','Állás','Üzenet',''],(ap.items||[]).map(a=>`<tr><td><b>${esc(a.last_name+' '+a.first_name)}</b><div class="hint" style="margin:0">${a.char_id} · ${esc(a.education||'')}</div></td><td>${esc(a.title)}<div class="hint" style="margin:0">${a.posting}</div></td><td>${esc(a.message||'')}</td>
+      <td class="r nw"><button class="btn sm green" data-a="e3Decide" data-id="${a.id}" data-v="1">${I('check')}Felvétel</button> <button class="btn sm red" data-a="e3Decide" data-id="${a.id}" data-v="0">${I('x')}</button></td></tr>`),'Nincs függő jelentkezés.'):loading()}</div>
+    <div class="panel"><div class="ph">${I('cash','gi')} Bérfizetések</div>${pay?tbl3(['Bérjegyzék','Időpont','>Bruttó','>Adó + járulék','>Nettó'],pay.items.map(p=>`<tr><td>${p.public_id}<div class="hint" style="margin:0">${p.payslip_count} dolgozó</div></td><td class="nw">${dt(p.created_at)}</td><td class="r">${money(N(p.gross))}</td><td class="r">${money(N(p.income_tax)+N(p.employee_contrib)+N(p.employer_contrib))}</td><td class="r pos">${money(N(p.net))}</td></tr>`),'Még nem volt bérfizetés.'):loading()}
+      <div class="pb hint">A bér a cég számlájáról megy: nettó a dolgozónak, SZJA és járulékok a NAV-nak. A szerver a bérfizetési időszak végén automatikusan is elszámol. Munkaidő a játékból (Game Bridge) vagy teszt-fiókon a Mock Adapterből érkezik.</div></div>
+  </div>`;
+}
+function bizShop(b){
+  const shops=b.shops||[];
+  return `<div class="panel"><div class="ph">${I('cart','gi')} Üzletek ${mgr(b)?`<button class="more" data-a="e3OpenShop">${I('plus')}Üzlet nyitása</button>`:''}</div>
+    ${tbl3(['Üzlet','Típus','Állapot',''],shops.map(s=>`<tr><td><b>${esc(s.name)}</b><div class="hint" style="margin:0">${s.public_id}</div></td><td>${esc(s.typeHu)}</td><td>${s.status==='OPEN'?'<span class="tag g">Nyitva</span>':'<span class="tag">Zárva</span>'}</td>
+      <td class="r nw"><button class="btn sm" data-a="e3ShopRep" data-id="${s.public_id}">${I('chart')}Forgalom, eredmény</button> ${mgr(b)?`<button class="btn sm gold" data-a="e3Price" data-id="${s.public_id}">${I('tag')}Árazás</button>`:''}</td></tr>`),'Még nincs üzlet – nyiss egyet egy „Üzlet” típusú telephelyen (kereskedelmi engedély szükséges).')}</div>
+  <div class="hint" style="margin-top:10px">A polci ár bruttó (áfát tartalmaz). Eladáskor a nettó a céges számlára, az áfa a NAV-hoz kerül; a készlet és a pénz egyetlen tranzakcióban mozog.</div>`;
+}
+A.e3Sel = el => { L3.sel=el.dataset.id; L3.cur=null; L3.sub={}; render(); };
+A.e3Tab = el => { L3.tab=el.dataset.k; render(); };
+A.e3Found = () => { if(!need3('free')) { toast('Helyszínek betöltése…'); return; }
+  const m=L3.meta; const hq=L3.free.map(l=>[l.public_id,`${l.public_id} – ${l.name} (${l.address||''})`]);
+  form3('Vállalkozás alapítása', fI('name','Cégnév','', 'maxlength="80"')+fS('legalForm','Cégforma',m.legalForms.map(k=>[k,{EV:'Egyéni vállalkozás',BT:'Betéti társaság (Bt.)',KFT:'Korlátolt felelősségű társaság (Kft.)',ZRT:'Zártkörű részvénytársaság (Zrt.)'}[k]]),'EV')+
+    fI('capital','Alaptőke (NFt) – a bankszámládról','100000','inputmode="numeric"')+fS('hq','Székhely (szabad helyszín vagy saját ingatlan azonosítója)',hq.length?hq:[['','– nincs szabad helyszín –']],'')+fI('hqOther','…vagy saját / bérelt ingatlanod helyszín-azonosítója (HLY-…)','')+
+    fI('activities','Tevékenységi kör (vesszővel)','')+`<div class="hint">Minimális alaptőke: EV 100 000 · Bt. 300 000 · Kft. 3 000 000 · Zrt. 20 000 000 NFt (a tulajdonos módosíthatja). Alapítási díj: a gazdasági szabályozás szerint.</div>`,
+    'Alapítás', async f=>{ const r=await P3('/businesses',{characterId:cid3(),name:f.name.trim(),legalForm:f.legalForm,capital:String(parseAmt(f.capital)),hqLocationId:(f.hqOther.trim()||f.hq),activities:f.activities?f.activities.split(',').map(x=>x.trim()).filter(Boolean):undefined,idempotencyKey:newKey()});
+      L3.sel=r.publicId; L3.free=null; await re3('biz'); return `Vállalkozás bejegyezve: ${r.publicId}`; },'building'); };
+A.e3ForSale = () => { L3.forsale=null; need3('forsale'); const show=()=>{ if(!L3.forsale) return setTimeout(show,150);
+  modal('Eladó vállalkozások', tbl3(['Cég','Forma','>Céges egyenleg','>Vételár',''],L3.forsale.map(x=>`<tr><td><b>${esc(x.name)}</b><div class="hint" style="margin:0">${x.public_id}</div></td><td>${esc(x.legal_form)}</td><td class="r">${money(N(x.balance))}</td><td class="r pos">${money(N(x.sale_price))}</td>
+    <td class="r"><button class="btn sm gold" data-a="e3BuyBiz" data-id="${x.public_id}" data-p="${x.sale_price}">${I('cart')}Megveszem</button></td></tr>`),'Jelenleg nincs eladó vállalkozás.'),[{t:'Bezárás',fn:()=>true}],{icon:'tag',wide:true}); }; show(); };
+A.e3BuyBiz = el => { const key=newKey(); confirmBox('Vállalkozás megvásárlása',`A vételár (<b>${money(N(el.dataset.p))}</b>) a bankszámládról a korábbi tulajdonosokhoz kerül, és a teljes üzletrész a tiéd lesz.`,()=>{
+  P3(`/businesses/${el.dataset.id}/buy`,{characterId:cid3(),idempotencyKey:key,expectedPrice:el.dataset.p}).then(()=>{ closeModal(); toast('A vállalkozás a tiéd!'); L3.sel=el.dataset.id; re3('biz'); }).catch(e=>{ closeModal(); toast(errOf(e),'bad'); }); return false; },'gold','Megvásárlom'); };
+A.e3Site = () => { if(!need3('free')){ toast('Helyszínek betöltése…'); return; }
+  form3('Telephely hozzáadása', fS('kind','Típus',[['WAREHOUSE','Raktár'],['FACTORY','Üzem / gyár'],['SHOP','Üzlet'],['FARM','Mezőgazdasági telep'],['OFFICE','Iroda']],'WAREHOUSE')+
+    fS('loc','Szabad helyszín',L3.free.map(l=>[l.public_id,`${l.public_id} – ${l.name} · ${l.type} · ${l.price?money(N(l.price))+'/hó':'alap bérleti díj'}`]),'')+fI('locOther','…vagy saját / bérelt ingatlan helyszín-azonosítója','')+fI('name','Telephely neve (opcionális)',''),
+    'Hozzáadás', async f=>{ await P3(`/businesses/${L3.sel}/sites`,{characterId:cid3(),locationId:f.locOther.trim()||f.loc,kind:f.kind,name:f.name||undefined}); L3.free=null; await re3('cur'); return 'Telephely hozzáadva.'; },'pin'); };
+A.e3Lic = () => { const L=L3.meta.licenses; form3('Engedély kiváltása', fS('type','Engedély',Object.entries(L),'KERESKEDELMI')+`<div class="hint">Az engedélydíj a céges számláról az Államkincstárba kerül; érvényesség 1 év.</div>`,'Kiváltás',
+  async f=>{ await P3(`/businesses/${L3.sel}/licenses`,{characterId:cid3(),type:f.type,idempotencyKey:newKey()}); await re3('cur'); return 'Engedély kiváltva.'; },'shieldc'); };
+A.e3Cap = () => form3('Tőkebefizetés a cégbe', fI('amount','Összeg (NFt) – a bankszámládról','','inputmode="numeric"'),'Befizetés',async f=>{ await P3(`/businesses/${L3.sel}/capital`,{characterId:cid3(),amount:String(parseAmt(f.amount)),idempotencyKey:newKey()}); L3.sub={}; await re3('cur','biz'); return 'Befizetve a céges számlára.'; },'plus');
+A.e3Div = () => form3('Osztalék / tagi kivét', fI('amount','Összeg (NFt) – a céges számláról, részesedés arányában','','inputmode="numeric"'),'Kifizetés',async f=>{ await P3(`/businesses/${L3.sel}/dividend`,{characterId:cid3(),amount:String(parseAmt(f.amount)),idempotencyKey:newKey()}); L3.sub={}; await re3('cur','biz'); return 'Osztalék kifizetve.'; },'minusc');
+A.e3Sale = () => form3('Eladásra kínálás', fI('price','Vételár (NFt) – üresen hagyva visszavonod',L3.cur.salePrice||'','inputmode="numeric"'),'Mentés',async f=>{ await P3(`/businesses/${L3.sel}/for-sale`,{characterId:cid3(),price:f.price?String(parseAmt(f.price)):null}); await re3('cur'); return f.price?'A cég megjelent az eladó vállalkozások között.':'Eladás visszavonva.'; },'tag');
+A.e3Dissolve = () => { const key=newKey(); confirmBox('Vállalkozás megszüntetése',`A cég megszűnik, a céges számla egyenlege a tagok között részesedés arányában oszlik fel. Ez nem vonható vissza.`,()=>{
+  P3(`/businesses/${L3.sel}/dissolve`,{characterId:cid3(),idempotencyKey:key}).then(()=>{ closeModal(); toast('A vállalkozás megszűnt.'); L3.sel=null; re3('biz'); }).catch(e=>{ closeModal(); toast(errOf(e),'bad'); }); return false; },'red','Megszüntetés'); };
+A.e3Shares = () => form3('Üzletrész átadása', fI('to','Címzett karakter azonosítója (NB-…)','')+fI('share','Átadott részesedés (%)','10','inputmode="decimal"')+fI('price','Vételár (NFt, 0 = ajándék)','0','inputmode="numeric"')+`<div class="hint">A címzettnek el kell fogadnia az ajánlatot; a vételár az ő bankszámlájáról jön.</div>`,'Ajánlat küldése',
+  async f=>{ await P3(`/businesses/${L3.sel}/share-offers`,{characterId:cid3(),to:f.to.trim(),shareBps:Math.round(parseFloat(String(f.share).replace(',','.'))*100),price:String(parseAmt(f.price))}); return 'Ajánlat elküldve.'; },'swap');
+A.e3Mgr = el => P3(`/businesses/${L3.sel}/managers`,{characterId:cid3(),target:el.dataset.id,manager:el.dataset.v==='1'}).then(()=>{ toast('Mentve.'); re3('cur'); }).catch(e=>toast(errOf(e),'bad'));
+A.e3Import = () => { if(!need3('sources')){ toast('Betöltés…'); return; } const b=L3.cur;
+  form3('Nyersanyag-beszerzés (állami forrás)', fS('src','Forrás',L3.sources.map(s=>[s.code,`${s.name} – ${s.item_name}: ${money(N(s.unit_price))}/${s.unit} · ma még ${fmt(N(s.available))} ${s.unit}`]),'')+fI('qty','Mennyiség','100','inputmode="numeric"')+fS('site','Céltelephely',siteOpts(b),'')+
+    `<div class="hint">A nettó ár az Államkincstárba, az áfa a NAV-hoz kerül. A napi keret és az ár a kereslettől függően (korlátozott lépésben) változik.</div>`,'Beszerzés',
+    async f=>{ const s=L3.sources.find(x=>x.code===f.src); await P3(`/businesses/${L3.sel}/import`,{characterId:cid3(),sourceCode:f.src,quantity:parseAmt(f.qty),siteId:f.site,expectedUnitPrice:String(s.unit_price),idempotencyKey:newKey()}); L3.sources=null; L3.sub={}; await re3('cur'); return 'A nyersanyag beérkezett a raktárba.'; },'download'); };
+A.e3Produce = () => { if(!need3('recipes')){ toast('Betöltés…'); return; } const b=L3.cur;
+  form3('Gyártás indítása', fS('rc','Recept',L3.recipes.map(r=>[r.code,`${r.name}: ${r.output.qty} ${r.output.unit} ${r.output.name} ← ${r.inputs.length?r.inputs.map(i=>i.qty+' '+(i.unit||'')+' '+i.name).join(' + '):'nincs input'} · ${r.durationMin} perc · ${r.siteKind==='FARM'?'gazdaság':'üzem'}`]),'')+
+    fI('batches','Adagok száma','1','inputmode="numeric"')+fS('site','Telephely (az inputok innen fogynak, a késztermék ide kerül)',siteOpts(b,['FACTORY','FARM']),'')+
+    `<div class="hint">Feltétel: ipari gyártási engedély és legalább a beállított számú termelési dolgozó. Az energiaköltség a céges számláról megy.</div>`,'Indítás',
+    async f=>{ const r=await P3(`/businesses/${L3.sel}/production`,{characterId:cid3(),recipeCode:f.rc,batches:parseAmt(f.batches),siteId:f.site,idempotencyKey:newKey()}); L3.sub={}; await re3('cur'); return `Gyártás elindítva (${r.orderId}) – kész: ${dt(r.completesAt)}`; },'hammer',true); };
+A.e3Ship = () => { const b=L3.cur;
+  form3('Új fuvarmegbízás', fS('from','Feladási telephely',siteOpts(b),'')+fI('to','Célállomás: saját telephely vagy más cég telephelyének helyszín-azonosítója (HLY-…)','')+
+    `<div class="grid g2" style="gap:8px"><div>${fS('item','Termék',b.stock.map(s=>[s.siteId+'|'+s.item,`${s.name} (${fmt(N(s.quantity))} ${s.unit}) – ${(b.sites.find(x=>x.id===s.siteId)||{}).name||''}`]),'')}</div><div>${fI('qty','Mennyiség','','inputmode="numeric"')}</div></div>`+
+    `<div class="grid g2" style="gap:8px"><div>${fI('fee','Fuvardíj (NFt)','10000','inputmode="numeric"')}</div><div>${fI('goods','Áruérték (NFt, más cégnek eladásnál)','0','inputmode="numeric"')}</div></div>`+
+    fI('hours','Határidő (óra)','24','inputmode="numeric"')+fI('carrier','Fuvarozó cég azonosítója (CEG-…, üresen: fuvarbörzére kerül)',''),'Megbízás',
+    async f=>{ const [site,item]=String(f.item).split('|'); const to=f.to.trim(); const own=b.sites.find(s=>s.locationId===to.toUpperCase());
+      const r=await P3(`/businesses/${L3.sel}/shipments`,{characterId:cid3(),fromSiteId:f.from,toSiteId:own?own.id:to,items:[{item,qty:parseAmt(f.qty)}],fee:String(parseAmt(f.fee)),goodsValue:String(parseAmt(f.goods)),deadlineHours:parseAmt(f.hours),carrierBusinessId:f.carrier.trim()||undefined,idempotencyKey:newKey()});
+      void site; L3.sub={}; L3.board=null; await re3('cur'); return `Fuvarmegbízás: ${r.publicId} · szállítólevél ${r.waybill}`; },'route',true); };
+A.e3Hist = el => api(`/shipments/${el.dataset.id}/history?characterId=${cid3()}`).then(h=>modal(`Szállítmány – ${el.dataset.id}`,
+  tbl3(['Időpont','Állapot','Megjegyzés','Forrás'],(h.events||[]).map(e=>`<tr><td class="nw">${dt(e.created_at)}</td><td>${tg(SHIP_ST[e.status]||[e.status,''])}</td><td>${esc(e.note||'')}</td><td>${esc(e.source||'')}</td></tr>`)),[{t:'Bezárás',fn:()=>true}],{icon:'route',wide:true})).catch(e=>toast(errOf(e),'bad'));
+const shipDone=async(msg)=>{ L3.sub={}; L3.board=null; L3.cur=null; await re3('biz'); toast(msg); };
+A.e3Pick = el => { const vs=(L2.v||[]).filter(v=>v.status==='ACTIVE'); form3('Felrakodás', fS('veh','Jármű (raktérkapacitás ellenőrzéssel)',[['','– jármű nélkül (kézi / NPC) –'],...vs.map(v=>[v.id,`${v.model.name} · ${v.plate}`])],'')+`<div class="hint">A rakomány lekerül a feladó raktárkészletéből.</div>`,'Felrakodás',
+  async f=>{ await P3(`/shipments/${el.dataset.id}/pickup`,{characterId:cid3(),vehicleId:f.veh||undefined}); await shipDone('Felrakodva – a szállítmány úton van.'); },'box'); if(!L2.v) need('v'); };
+A.e3Deliver = el => form3('Lerakodás a célállomáson', fI('dmg','Sérült / elveszett rész (%)','0','inputmode="numeric"')+`<div class="hint">Játékban ezt a Game Bridge jelenti; a webes lerakodás a fuvarozó saját nyilatkozata.</div>`,'Lerakodás',async f=>{ await P3(`/shipments/${el.dataset.id}/deliver`,{characterId:cid3(),damagePct:parseAmt(f.dmg)}); await shipDone('Leszállítva – a címzett átveheti.'); },'check');
+A.e3Recv = el => { const key=newKey(); confirmBox('Áru átvétele','Az átvett mennyiség a raktárba kerül; ha áruértékes a fuvar, a vételár + áfa a céges számlát terheli, a fuvardíj a letétből a fuvarozóhoz kerül.',()=>{
+  P3(`/shipments/${el.dataset.id}/receive`,{characterId:cid3(),idempotencyKey:key}).then(r=>{ closeModal(); shipDone(`Átvéve · áru ${money(N(r.goods))} + áfa ${money(N(r.vat))}`); }).catch(e=>{ closeModal(); toast(errOf(e),'bad'); }); return false; },'gold','Átvétel'); };
+A.e3Cancel = el => form3('Fuvar lemondása', fI('reason','Indok',''),'Lemondás',async f=>{ await P3(`/shipments/${el.dataset.id}/cancel`,{characterId:cid3(),reason:f.reason||undefined}); await shipDone('Lemondva – a fuvardíj visszakerült a céges számlára.'); },'x');
+A.e3Post = () => { if(!need3('types')){ toast('Betöltés…'); return; } const b=L3.cur;
+  form3('Álláshirdetés feladása', fS('job','Munkakör',L3.types.filter(j=>j.employer_kind!=='STATE').map(j=>[j.code,`${j.name} – alap: ${money(N(j.default_rate))}/${j.pay_type==='HOURLY'?'óra':(j.unit_name||'egység')}`]),'')+fI('title','Hirdetés címe (opcionális)','')+
+    fI('rate','Bér (NFt / óra vagy / egység; üresen: alapbér)','','inputmode="numeric"')+fI('slots','Betöltendő helyek','1','inputmode="numeric"')+fS('loc','Munkavégzés helye',b.sites.map(s=>[s.locationId,`${s.name} – ${s.locationId}`]),'')+fI('hours','Munkaidő','8:00–16:00')+
+    `<label class="fl">Leírás</label><textarea class="inp" name="desc" rows="3" maxlength="2000"></textarea>`,'Feladás',
+    async f=>{ const r=await P3('/jobs/postings',{characterId:cid3(),businessId:L3.sel,jobCode:f.job,title:f.title||undefined,rate:f.rate?String(parseAmt(f.rate)):undefined,slots:parseAmt(f.slots)||1,locationId:f.loc||undefined,workHours:f.hours||undefined,description:f.desc||undefined}); L3.post=null; return `Hirdetés feladva: ${r.publicId}`; },'brief',true); };
+A.e3Decide = el => P3(`/jobs/applications/${el.dataset.id}/decide`,{characterId:cid3(),accept:el.dataset.v==='1'}).then(r=>{ toast(r.contract?`Munkaszerződés: ${r.contract}`:'Elutasítva.'); L3.sub={}; re3('cur'); }).catch(e=>toast(errOf(e),'bad'));
+A.e3Payroll = () => { const key=newKey(); confirmBox('Bérfizetés most','Minden lezárt, még ki nem fizetett műszak elszámolása: nettó bér a dolgozóknak, SZJA és járulékok a NAV-nak – a céges számláról, egyetlen főkönyvi tételben.',()=>{
+  P3(`/businesses/${L3.sel}/payroll`,{characterId:cid3(),idempotencyKey:key}).then(r=>{ closeModal(); toast(r.payroll?`Bérfizetés ${r.payroll}: nettó ${money(N(r.net))}, ${r.employees} dolgozó`:'Nincs elszámolandó munkaidő.'); L3.sub={}; re3('cur','biz'); }).catch(e=>{ closeModal(); toast(errOf(e),'bad'); }); return false; },'gold','Kifizetés'); };
+A.e3Promote = el => P3(`/jobs/contracts/${el.dataset.id}/promote`,{characterId:cid3()}).then(r=>{ toast(`Előléptetve: ${r.title} – új bér ${money(N(r.rate))}`); re3('cur'); }).catch(e=>toast(errOf(e),'bad'));
+A.e3Fire = el => form3('Munkaviszony megszüntetése', fI('reason','Indok','Elbocsátás'),'Megszüntetés',async f=>{ await P3(`/jobs/contracts/${el.dataset.id}/end`,{characterId:cid3(),reason:f.reason}); await re3('cur'); return 'A munkaviszony megszűnt.'; },'x');
+A.e3OpenShop = () => { const b=L3.cur; form3('Üzlet nyitása', fS('site','Üzlet típusú telephely',siteOpts(b,['SHOP']),'')+fS('type','Üzlettípus',Object.entries(L3.meta.shopTypes||{ELELMISZER:'Élelmiszerbolt',BENZINKUT:'Benzinkút',AUTOKERESKEDES:'Autókereskedés',AUTOSZERVIZ:'Autószerviz',RUHAZAT:'Ruházati bolt',ELEKTRONIKA:'Elektronikai bolt',GYOGYSZERTAR:'Gyógyszertár',ETTEREM:'Étterem',SZORAKOZOHELY:'Szórakozóhely',EPITOANYAG:'Építőanyag-kereskedés'}),'ELELMISZER')+fI('name','Üzlet neve',b.name),
+  'Nyitás',async f=>{ const r=await P3(`/shops/open/${L3.sel}`,{characterId:cid3(),siteId:f.site,shopType:f.type,name:f.name}); L3.shops=null; await re3('cur'); return `Üzlet megnyitva: ${r.publicId}`; },'cart'); };
+A.e3Price = el => { const b=L3.cur, sh=b.shops.find(s=>s.public_id===el.dataset.id); const st=b.stock.filter(s=>s.siteId===sh.site_id);
+  api(`/shops/${el.dataset.id}/products`).then(p=>form3(`Árazás – ${sh.name}`, `<div class="hint" style="margin-top:0">Jelenlegi polc: ${p.items.map(i=>`${esc(i.name)} ${money(N(i.price))} (${fmt(N(i.quantity))} db)`).join(' · ')||'üres'}</div>`+
+    fS('item','Termék (a bolt raktárkészletéből vagy a katalógusból)',[...st.map(s=>[s.item,`${s.name} – készlet ${fmt(N(s.quantity))}, beszerzés ${money(N(s.avgCost))}`]),...p.items.filter(i=>!st.find(s=>s.item===i.item_code)).map(i=>[i.item_code,i.name])],'')+fI('price','Bruttó polci ár (NFt, üresen: levétel a polcról)','','inputmode="numeric"'),
+    'Mentés',async f=>{ await P3(`/shops/${el.dataset.id}/prices`,{characterId:cid3(),itemCode:f.item,price:f.price?String(parseAmt(f.price)):null}); L3.shopP=null; return 'Ár mentve.'; },'tag')).catch(e=>toast(errOf(e),'bad')); };
+A.e3ShopRep = el => api(`/shops/${el.dataset.id}/report?characterId=${cid3()}`).then(r=>modal('Üzlet forgalma (30 nap)',
+  `<div class="grid g4">${stat('list','Nyugták',fmt(r.receipts))+stat('coins','Bruttó forgalom',money(N(r.gross)))+stat('file','Áfa',money(N(r.vat)))+stat('trend','Bruttó fedezet',`<span class="${N(r.grossProfit)>=0?'pos':'neg'}">${money(N(r.grossProfit))}</span>`,'nettó – eladott áru beszerzési értéke')}</div>`+
+  `<div class="panel mt">${tbl3(['Nyugta','Időpont','Tételek','Fizetés','>Összeg'],r.lastReceipts.map(x=>`<tr><td>${x.public_id}</td><td class="nw">${dt(x.created_at)}</td><td>${(x.lines||[]).map(l=>`${l.qty} × ${esc(l.name)}`).join(', ')}</td><td>${x.pay_method==='CARD'?'Kártya':'Készpénz'}</td><td class="r">${money(N(x.total))}</td></tr>`),'Még nem volt eladás.')}</div>`,
+  [{t:'Bezárás',fn:()=>true}],{icon:'chart',wide:true})).catch(e=>toast(errOf(e),'bad'));
+
+/* ---------------- FUVAROZÁS (fuvarbörze) ---------------- */
+PAGES_LIVE.fuvar = () => {
+  if(!need3('board','biz')) return hero('Fuvarozás','Betöltés…')+loading();
+  const carriers=(L3.biz||[]).filter(b=>b.isManager&&b.status==='ACTIVE');
+  return hero('Fuvarozás','Fuvarbörze: nyitott fuvarmegbízások a vállalkozások között. Elvállaláshoz árufuvarozási engedéllyel rendelkező cég kell.') + `
+  <div class="panel"><div class="ph">${I('route','gi')} Nyitott megbízások <span class="cnt" style="background:#2a2f39">${L3.board.length}</span><button class="more" data-a="e3BoardRe">${I('refresh')}Frissítés</button></div>
+    ${tbl3(['Szállítmány','','Útvonal','Rakomány','>Díj','Állapot',''],L3.board.map(s=>shipRow(s,'',true).replace('<td class="r nw">',`<td class="r nw">${carriers.length?`<button class="btn sm gold" data-a="e3Accept" data-id="${s.public_id}">${I('check')}Elvállalom</button> `:''}`)),'Jelenleg nincs nyitott fuvarmegbízás.')}
+    ${carriers.length?'':'<div class="pb hint">Fuvar elvállalásához vezess egy vállalkozást árufuvarozási engedéllyel (Vállalkozásaim → Engedélyek).</div>'}</div>
+  <div class="hint" style="margin-top:10px">Saját cégeid szállítmányainak felrakodása, lerakodása és átvétele: Vállalkozásaim → Fuvarozás.</div>`;
+};
+A.e3BoardRe = () => re3('board');
+A.e3Accept = el => { const cs=(L3.biz||[]).filter(b=>b.isManager&&b.status==='ACTIVE');
+  form3('Fuvar elvállalása', fS('b','Fuvarozó cég',cs.map(b=>[b.publicId,`${b.name} (${b.publicId})`]),''),'Elvállalom',async f=>{ await P3(`/shipments/${el.dataset.id}/accept`,{characterId:cid3(),carrierBusinessId:f.b}); L3.board=null; L3.sub={}; await re3('board'); return 'Elvállalva – rakodj fel a Vállalkozásaim → Fuvarozás fülön.'; },'route'); };
+
+/* ---------------- MUNKAHELYEM ---------------- */
+PAGES_LIVE.munka = () => {
+  if(!need3('jobs')) return hero('Munkahelyem','Betöltés…')+loading();
+  const j=L3.jobs, act=j.contracts.filter(c=>c.status==='ACTIVE');
+  return hero('Munkahelyem',act.length?`${act.length} aktív munkaviszony`:'Jelenleg nincs munkaviszonyod.',`<a class="btn gold" href="#allasok">${I('search')}Állásportál</a>`) + `
+  ${act.map(c=>`<div class="panel" style="margin-bottom:12px"><div class="ph">${I('brief','gi')} ${esc(c.job_name)} <span class="sub">– ${esc(c.employer)}</span><span class="tag y" style="margin-left:auto">${esc(c.levelTitle||c.level+'. szint')}</span></div><div class="pb">
+    <div class="grid g4">${stat('cash','Bér',money(N(c.rate)),c.pay_type==='HOURLY'?'óránként (bruttó)':'teljesítményegységenként')+stat('clock','Ki nem fizetett munkaidő',`${Math.floor(c.unpaidMinutes/60)} ó ${c.unpaidMinutes%60} p`,c.unpaidUnits?`${c.unpaidUnits} ${esc(c.unit_name||'egység')}`:'')+
+      stat('file','Szerződés',c.public_id,'kezdés: '+fd(c.started_at))+stat('pin','Munkahely',esc(c.location_name||'—'),esc(c.work_hours||''))}</div>
+    <div class="row" style="margin-top:10px">${I('wrench')}Munkaeszközök<b>${(c.tools||[]).map(esc).join(', ')||'—'}</b></div>
+    <div class="row">${I('trend')}Karrierlépcső<b>${(c.levels||[]).map(l=>`${l.level===c.level?'<span class="tag y">':''}${esc(l.title)}${l.level===c.level?'</span>':''}`).join(' → ')}</b></div>
+    <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+      ${c.openShift?`<span class="tag g">${I('clock')}Műszakban ${dt(c.openShift.started_at)} óta</span>`:''}
+      ${j.mockAdapter?(c.openShift?`<button class="btn sm" data-a="e3Shift" data-id="${c.public_id}" data-k="END">${I('check')}Műszak zárása (Mock Adapter)</button>`:`<button class="btn sm" data-a="e3Shift" data-id="${c.public_id}" data-k="START">${I('clock')}Műszak kezdése (Mock Adapter)</button>`):''}
+      ${c.x!=null?`<button class="btn sm" data-a="lMapGo" data-x="${c.x}" data-y="${c.y}" data-n="${esc(c.location_name||'')}" data-d="${esc(c.address||'')}">${I('pin')}Térkép</button>`:''}
+      <button class="btn sm red" data-a="e3Quit" data-id="${c.public_id}">${I('x')}Felmondás</button></div>
+    <div class="hint">A munkaidőt a játékszerver (Game Bridge) jelenti. A „Mock Adapter” gombok csak fejlesztői / teszt-fiókkal működnek – éles fiók vagyonához nem fér hozzá.</div>
+  </div></div>`).join('')||`<div class="panel empty">Nézz körül az <a href="#allasok" style="color:var(--gold2)">Állásportálon</a> – 15 munkakör, céges és állami munkáltatók.</div>`}
+  <div class="panel mt"><div class="ph">${I('file','gi')} Bérjegyzékeim</div>
+    ${tbl3(['Időpont','Munkáltató','Bérjegyzék','>Munkaidő','>Bruttó','>SZJA','>Járulék','>Nettó'],j.payslips.map(s=>`<tr><td class="nw">${dt(s.created_at)}</td><td>${esc(s.employer)}</td><td>${s.payroll}</td><td class="r">${Math.floor(s.minutes/60)} ó ${s.minutes%60} p${s.units?` · ${s.units} egys.`:''}</td><td class="r">${money(N(s.gross))}</td><td class="r neg">${money(N(s.income_tax))}</td><td class="r neg">${money(N(s.employee_contrib))}</td><td class="r pos">${money(N(s.net))}</td></tr>`),'Még nem kaptál bért.')}</div>`;
+};
+A.e3Shift = el => { const k=el.dataset.k; const go2=b=>P3('/jobs/mock-shift',{characterId:cid3(),contractId:el.dataset.id,action:k,...b}).then(()=>{ toast(k==='START'?'Műszak elkezdve.':'Műszak lezárva.'); re3('jobs'); });
+  if(k==='START') return go2({}).catch(e=>toast(errOf(e),'bad'));
+  form3('Műszak zárása (Mock Adapter)', fI('min','Ledolgozott percek (üresen: a valós eltelt idő)','','inputmode="numeric"')+fI('units','Teljesítményegység (darabbéreseknek)','0','inputmode="numeric"'),'Zárás',async f=>{ await P3('/jobs/mock-shift',{characterId:cid3(),contractId:el.dataset.id,action:'END',minutes:f.min?parseAmt(f.min):undefined,units:parseAmt(f.units)}); await re3('jobs'); return 'Műszak lezárva – a bér a következő bérfizetéskor érkezik.'; },'clock'); };
+A.e3Quit = el => form3('Felmondás', fI('reason','Indok (opcionális)',''),'Felmondok',async f=>{ await P3(`/jobs/contracts/${el.dataset.id}/end`,{characterId:cid3(),reason:f.reason||undefined}); await re3('jobs'); return 'A munkaviszonyod megszűnt.'; },'x');
+
+/* ---------------- ÁLLÁSPORTÁL ---------------- */
+PAGES_LIVE.allasok = () => {
+  if(!need3('post','apps','types')) return hero('Állásportál','Betöltés…')+loading();
+  return hero('Állásportál','Valódi álláshirdetések vállalkozásoktól és az államtól. A képzettségi feltételeket (jogosítvány, végzettség) a szerver ellenőrzi.') + `
+  <div style="display:flex;gap:8px;margin-bottom:12px"><input class="inp" style="max-width:320px" id="jobQ" placeholder="Keresés: munkakör, cég…" value="${esc(L3.jobQ)}" data-enter="e3JobQ"><button class="btn" data-a="e3JobQ">${I('search')}Keresés</button>
+    ${can('jobs.manage')?`<button class="btn gold" style="margin-left:auto" data-a="e3StatePost">${I('flag')}Állami álláshirdetés</button>`:''}</div>
+  <div class="grid gside">
+    <div class="panel"><div class="ph">${I('brief','gi')} Nyitott állások <span class="cnt" style="background:#2a2f39">${L3.post.length}</span></div>
+      ${tbl3(['Állás','Munkáltató','>Bér','Feltételek','Hely',''],L3.post.map(p=>`<tr><td><b>${esc(p.title)}</b><div class="hint" style="margin:0">${esc(p.job_name)} · ${p.public_id}</div></td><td>${esc(p.employer)}</td><td class="r nw">${money(N(p.rate))}<div class="hint" style="margin:0">${p.pay_type==='HOURLY'?'/ óra':'/ '+esc(p.unit_name||'egység')}</div></td>
+        <td>${reqTxt(p.requirements)}<div class="hint" style="margin:0">${p.filled}/${p.slots} betöltve · ${esc(p.work_hours||'')}</div></td><td>${esc(p.location_name||'—')}</td>
+        <td class="r"><button class="btn sm gold" data-a="e3Apply" data-id="${p.public_id}" data-n="${esc(p.title)}">${I('send')}Jelentkezem</button></td></tr>`),'Jelenleg nincs nyitott állás.')}</div>
+    <div class="grid" style="align-content:start">
+      <div class="panel"><div class="ph">${I('file','gi')} Jelentkezéseim</div>${tbl3(['Állás','Állapot'],L3.apps.map(a=>`<tr><td>${esc(a.title)}<div class="hint" style="margin:0">${esc(a.employer||'Magyar Állam')} · ${fd(a.created_at)}</div></td><td>${{PENDING:'<span class="tag o">Elbírálás alatt</span>',ACCEPTED:'<span class="tag g">Felvéve</span>',REJECTED:'<span class="tag r">Elutasítva</span>'}[a.status]||esc(a.status)}</td></tr>`),'Még nem jelentkeztél.')}</div>
+      <div class="panel"><div class="ph">${I('list','gi')} Munkakörök (${L3.types.length})</div><div class="pb">${L3.types.map(t=>`<div class="row">${esc(t.name)}<b>${money(N(t.default_rate))} / ${t.pay_type==='HOURLY'?'óra':esc(t.unit_name||'egység')}</b></div>`).join('')}</div></div>
+    </div>
+  </div>`;
+};
+const reqTxt=r=>{ r=r||{}; const a=[]; if(r.licenses&&r.licenses.length) a.push(r.licenses.map(l=>LIC_HU[l]||l).join(', ')); if(r.education) a.push('Végzettség: '+r.education); return a.length?esc(a.join(' · ')):'<span class="hint" style="margin:0">nincs</span>'; };
+A.e3JobQ = () => { L3.jobQ=($('#jobQ')||{}).value||''; re3('post'); };
+A.e3Apply = el => form3(`Jelentkezés – ${el.dataset.n}`, `<label class="fl">Bemutatkozás (opcionális)</label><textarea class="inp" name="msg" rows="4" maxlength="1000"></textarea>`,'Jelentkezés',async f=>{ await P3(`/jobs/postings/${el.dataset.id}/apply`,{characterId:cid3(),message:f.msg||undefined}); await re3('apps'); return 'Jelentkezés elküldve.'; },'send');
+A.e3StatePost = () => form3('Állami álláshirdetés', fS('job','Munkakör',L3.types.filter(j=>j.employer_kind!=='BUSINESS').map(j=>[j.code,j.name]),'')+fI('title','Cím','')+fI('rate','Bér (üresen: alapbér)','','inputmode="numeric"')+fI('slots','Helyek','5','inputmode="numeric"'),'Feladás',
+  async f=>{ await P3('/jobs/postings',{jobCode:f.job,title:f.title||undefined,rate:f.rate?String(parseAmt(f.rate)):undefined,slots:parseAmt(f.slots)||1}); await re3('post'); return 'Állami hirdetés feladva.'; },'flag');
+
+/* ---------------- ÜZLETEK (kiskereskedelem) ---------------- */
+PAGES_LIVE.boltok = () => {
+  if(!need3('shops')) return hero('Üzletek','Betöltés…')+loading();
+  if(L3.shopSel && !need3('shopP')) return hero('Üzletek','Betöltés…')+loading();
+  const sp=L3.shopP;
+  return hero('Üzletek','Játékosok által üzemeltetett boltok valódi raktárkészlettel. A vásárlás, a készletcsökkenés és a nyugta egyetlen tranzakció.') + `
+  <div class="grid gside">
+    <div class="panel"><div class="ph">${I('cart','gi')} ${sp?esc(sp.shop.name)+` <span class="sub">– ${esc(sp.shop.typeHu)} · ${sp.shop.id}</span>`:'Válassz üzletet'}</div>
+      ${sp?tbl3(['Termék','Kategória','>Készlet','>Bruttó ár',''],sp.items.map(i=>`<tr><td><b>${esc(i.name)}</b></td><td>${esc(i.category)}</td><td class="r">${i.inStock?fmt(N(i.quantity))+' '+esc(i.unit):'<span class="tag r">Elfogyott</span>'}</td><td class="r">${money(N(i.price))}</td>
+        <td class="r">${i.inStock?`<button class="btn sm gold" data-a="e3Buy" data-id="${sp.shop.id}" data-i="${i.item_code}" data-n="${esc(i.name)}" data-p="${i.price}" data-q="${i.quantity}">${I('cart')}Vásárlás</button>`:''}</td></tr>`),'Az üzlet polcai üresek.'):'<div class="pb empty">Bal oldalt a térképen vagy a listában válassz üzletet.</div>'}</div>
+    <div class="grid" style="align-content:start">
+      <div class="panel"><div class="ph">${I('list','gi')} Nyitva tartó üzletek <span class="cnt" style="background:#2a2f39">${L3.shops.length}</span></div><div class="mplist">
+        ${L3.shops.map(s=>`<button class="mpi ${L3.shopSel===s.public_id?'on':''}" data-a="e3Shop" data-id="${s.public_id}"><span class="c" style="color:#36c2d6">${I('cart')}</span><div><b>${esc(s.name)}</b><small>${esc(s.typeHu)} · ${esc(s.address||'')}</small></div></button>`).join('')||'<div class="empty">Még egy üzlet sem nyitott.</div>'}</div></div>
+      <div class="panel"><div class="ph">${I('file','gi')} Nyugtáim</div><div class="pb"><button class="btn sm" data-a="e3Receipts">${I('list')}Vásárlásaim megtekintése</button></div></div>
+    </div>
+  </div>`;
+};
+A.e3Shop = el => { L3.shopSel=el.dataset.id; L3.shopP=null; render(); };
+A.e3Buy = el => form3(`Vásárlás – ${el.dataset.n}`, `<div class="row">${I('tag')}Egységár (bruttó)<b>${money(N(el.dataset.p))}</b></div>`+fI('qty','Mennyiség','1','inputmode="numeric"')+fS('pay','Fizetés',[['CASH','Készpénz'],['CARD','Bankkártya (napi limit)']],'CASH')+`<div class="hint">A tárgy az inventorydba kerül (hordozókapacitás-ellenőrzéssel).</div>`,'Fizetés',
+  async f=>{ const r=await P3(`/shops/${el.dataset.id}/buy`,{characterId:cid3(),itemCode:el.dataset.i,quantity:parseAmt(f.qty),payMethod:f.pay,expectedPrice:el.dataset.p,idempotencyKey:newKey()}); L3.shopP=null; if(typeof L2!=='undefined') L2.inv=null; await re3('shopP'); return `Nyugta: ${r.receipt} · ${money(N(r.total))} (ebből áfa ${money(N(r.vat))})`; },'cart');
+A.e3Receipts = () => api(`/shops/receipts?characterId=${cid3()}`).then(r=>modal('Nyugtáim',tbl3(['Nyugta','Időpont','Üzlet','Tételek','>Összeg'],r.items.map(x=>`<tr><td>${x.public_id}</td><td class="nw">${dt(x.created_at)}</td><td>${esc(x.shop)}</td><td>${(x.lines||[]).map(l=>`${l.qty} × ${esc(l.name)}`).join(', ')}</td><td class="r">${money(N(x.total))}<div class="hint" style="margin:0">áfa ${money(N(x.vat))}</div></td></tr>`),'Még nincs vásárlásod.'),[{t:'Bezárás',fn:()=>true}],{icon:'file',wide:true})).catch(e=>toast(errOf(e),'bad'));
+
+/* ---------------- HITELEK & BANKKÁRTYA ---------------- */
+PAGES_LIVE.hitelek = () => {
+  if(!need3('bank','prods')) return hero('Hitelek','Betöltés…')+loading();
+  const m=L3.bank, c=m.card, act=m.loans.filter(l=>['ACTIVE','DEFAULTED'].includes(l.status));
+  return hero('Hitelek és bankkártya','Nemesis Nemzeti Bank – hitelbírálat pontszám alapján, annuitásos törlesztés, fedezet, késedelmi díj. Minden mozgás a főkönyvben.',`<button class="btn gold" data-a="e3Loan">${I('plus')}Hitelkérelem</button>`) + `
+  <div class="grid g4">${stat('bank','Aktív hitelek',fmt(act.length))+stat('coins','Fennálló tartozás',money(act.reduce((s,l)=>s+N(l.outstanding),0)))+stat('cal','Havi törlesztő',money(act.reduce((s,l)=>s+N(l.installment),0)))+
+    stat('wallet','Bankkártya',c?`•••• ${esc(c.last4)}`:'nincs',c?`${c.status==='ACTIVE'?'aktív':'zárolt'} · napi limit ${money(N(c.daily_limit))}`:'igényelhető')}</div>
+  <div class="grid gside mt">
+    <div class="grid" style="align-content:start">
+      ${m.loans.map(l=>`<div class="panel"><div class="ph">${I('bank','gi')} ${esc(l.product)} <span class="sub">– ${l.public_id}${l.business?' · '+esc(l.business):''}</span><span style="margin-left:auto">${tg(LOAN_ST[l.status]||[l.status,''])}</span></div><div class="pb">
+        <div class="grid g4">${stat('coins','Hitelösszeg',money(N(l.principal)))+stat('alert','Fennálló',money(N(l.outstanding)))+stat('cal','Törlesztő',money(N(l.installment)),`${l.term_months} hónap`)+stat('chart','Kamat',bp(l.rate_bps),l.missed_count?`${l.missed_count} elmaradt részlet`:'')}</div>
+        <details style="margin-top:10px"><summary class="hint" style="cursor:pointer">Törlesztési ütemterv (${l.schedule.length} részlet)</summary>${tbl3(['#','Esedékes','>Tőke','>Kamat','>Késedelmi díj','Állapot'],l.schedule.map(i=>`<tr><td>${i.seq}</td><td>${fd(i.due_at)}</td><td class="r">${money(N(i.principal))}</td><td class="r">${money(N(i.interest))}</td><td class="r">${N(i.late_fee)?money(N(i.late_fee)):'—'}</td><td>${tg(INST_ST[i.status]||[i.status,''])}</td></tr>`))}</details>
+        ${l.status==='ACTIVE'||l.status==='DEFAULTED'?`<div style="margin-top:10px"><button class="btn sm gold" data-a="e3PayLoan" data-id="${l.public_id}">${I('cash')}Következő részlet befizetése most</button></div>`:''}
+      </div></div>`).join('')||'<div class="panel empty">Nincs hiteled.</div>'}
+      ${m.applications.length?`<div class="panel"><div class="ph">${I('file','gi')} Hitelbírálatok</div>${tbl3(['Időpont','Termék','>Összeg','>Pontszám','Döntés','Indoklás'],m.applications.map(a=>`<tr><td class="nw">${dt(a.created_at)}</td><td>${esc(a.product_code)}</td><td class="r">${money(N(a.amount))}</td><td class="r">${a.score}</td><td>${a.decision==='APPROVED'?'<span class="tag g">Jóváhagyva</span>':'<span class="tag r">Elutasítva</span>'}</td><td>${(a.reasons||[]).map(esc).join(' ')}</td></tr>`))}</div>`:''}
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="panel"><div class="ph">${I('list','gi')} Hiteltermékek</div><div class="pb">${(L3.prods.items||L3.prods).map(p=>`<div class="row" style="flex-wrap:wrap">${esc(p.name)}<b>${bp(p.rate_bps)} · ${money(N(p.min_amount))}–${money(N(p.max_amount))}</b><div class="hint" style="width:100%;margin:2px 0 6px">max. ${p.max_term_months} hónap · fedezet: ${{NONE:'nincs',VEHICLE:'jármű',PROPERTY:'ingatlan'}[p.collateral]}${p.collateral!=='NONE'?` (max. ${bp(p.max_ltv_bps)})`:''} · min. pontszám ${p.min_score}</div></div>`).join('')}</div></div>
+      <div class="panel"><div class="ph">${I('wallet','gi')} Bankkártya</div><div class="pb">
+        ${c?`<div class="row">Kártyaszám<b>${esc(c.masked)}</b></div><div class="row">Állapot<b>${c.status==='ACTIVE'?'<span class="tag g">Aktív</span>':'<span class="tag r">Zárolt</span>'}</b></div><div class="row">Napi limit<b>${money(N(c.daily_limit))}</b></div>
+          <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn sm" data-a="e3Card" data-k="${c.status==='ACTIVE'?'BLOCKED':'ACTIVE'}">${I(c.status==='ACTIVE'?'lock':'unlock')}${c.status==='ACTIVE'?'Zárolás':'Feloldás'}</button><button class="btn sm" data-a="e3CardLim">${I('edit')}Limit</button></div>`
+        :`<p class="hint" style="margin-top:0">Bankkártyával a boltokban a bankszámládról fizethetsz, napi limittel.</p><button class="btn gold" data-a="e3CardNew">${I('plus')}Kártya igénylése</button>`}</div></div>
+    </div>
+  </div>`;
+};
+A.e3Loan = () => { const ps=(L3.prods.items||L3.prods); const biz=(L3.biz||[]).filter(b=>b.isManager);
+  form3('Hitelkérelem', fS('p','Hiteltermék',ps.map(p=>[p.code,`${p.name} – ${bp(p.rate_bps)}`]),'SZEMELYI')+`<div class="grid g2" style="gap:8px"><div>${fI('amount','Összeg (NFt)','500000','inputmode="numeric"')}</div><div>${fI('term','Futamidő (hónap)','12','inputmode="numeric"')}</div></div>`+
+    fS('biz','Vállalkozási hitelnél: cég',[['','–'],...biz.map(b=>[b.publicId,b.name])],'')+fI('col','Fedezet (autóhitel: jármű azonosító; lakáshitel: ingatlan azonosító)','')+`<div class="hint" id="e3calc">Tipp: a „Kalkuláció” gombbal előre megnézheted a törlesztőt.</div>
+    <button type="button" class="btn sm" data-a="e3Calc">${I('chart')}Kalkuláció</button>`,'Beadás',
+    async f=>{ const r=await P3('/bank/loans',{characterId:cid3(),productCode:f.p,amount:String(parseAmt(f.amount)),termMonths:parseAmt(f.term),businessId:f.biz||undefined,collateralId:f.col.trim()||undefined,idempotencyKey:newKey()});
+      await re3('bank'); if(!r.approved) throw new Error(`Elutasítva (pontszám ${r.score} < ${r.minScore}): ${(r.reasons||[]).join(' ')}`); return `Jóváhagyva és folyósítva: ${r.loan} · havi ${money(N(r.installment))}`; },'bank'); };
+A.e3Calc = () => { const f=mForm(); P3('/bank/preview',{productCode:f.p,amount:String(parseAmt(f.amount)||1),termMonths:parseAmt(f.term)||1}).then(r=>{ const h=$('#e3calc'); if(h) h.innerHTML=`Havi törlesztő: <b>${money(N(r.installment))}</b> · teljes visszafizetés: <b>${money(N(r.total))}</b> · kamat ${bp(r.rateBps)}`; }).catch(e=>mErr(errOf(e))); };
+A.e3PayLoan = el => P3(`/bank/loans/${el.dataset.id}/pay`,{characterId:cid3()}).then(r=>{ toast(`Befizetve: ${money(N(r.amount))} · fennálló ${money(N(r.outstanding))}`); re3('bank'); }).catch(e=>toast(errOf(e),'bad'));
+A.e3CardNew = () => P3('/bank/card',{characterId:cid3()}).then(()=>{ toast('A bankkártyád elkészült.'); re3('bank'); }).catch(e=>toast(errOf(e),'bad'));
+A.e3Card = el => api('/bank/card',{method:'PATCH',body:{characterId:cid3(),status:el.dataset.k}}).then(()=>{ toast(el.dataset.k==='BLOCKED'?'Kártya zárolva.':'Kártya feloldva.'); re3('bank'); }).catch(e=>toast(errOf(e),'bad'));
+A.e3CardLim = () => form3('Napi kártyalimit', fI('l','Új napi limit (NFt)',L3.bank.card.daily_limit,'inputmode="numeric"'),'Mentés',async f=>{ await api('/bank/card',{method:'PATCH',body:{characterId:cid3(),dailyLimit:String(parseAmt(f.l))}}); await re3('bank'); return 'Limit módosítva.'; },'edit');
+
+/* ---------------- ADÓZÁS ---------------- */
+PAGES_LIVE.adozas = () => {
+  if(!need3('tax')) return hero('Adózás','Betöltés…')+loading();
+  const t=L3.tax, r=t.rates;
+  return hero('Adózás','Adókulcsok és a te adóterheid – minden adó a főkönyvön, a NAV számlájára.') + `
+  <div class="grid g3">${stat('file','SZJA',bp(r.incomeTaxBps),'a bruttó bérből')+stat('users','Munkavállalói járulék',bp(r.employeeContribBps),'a bruttó bérből')+stat('cart','Áfa',bp(r.vatBps),'a bolti árakban benne van')}</div>
+  <div class="grid g3 mt">${stat('home','Ingatlanadó',bp(r.propertyTaxBps),'éves, havonta beszedve')+stat('car','Gépjárműadó',bp(r.vehicleTaxBps),'éves, havonta beszedve')+stat('building','Vállalkozási adó',bp(r.businessTaxBps),'a havi működési nyereség után')}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('cash','gi')} Bérből levont adók (összesen)</div><div class="pb">
+      <div class="row">Bruttó bér<b>${money(N(t.payroll.gross))}</b></div><div class="row">SZJA<b class="neg">${money(N(t.payroll.it))}</b></div><div class="row">Munkavállalói járulék<b class="neg">${money(N(t.payroll.ee))}</b></div><div class="row">Nettó<b class="pos">${money(N(t.payroll.net))}</b></div>
+      <div class="row" style="margin-top:8px">Vásárlásaid áfatartalma<b>${money(N(t.vatPaid))}</b></div></div></div>
+    <div class="panel"><div class="ph">${I('list','gi')} Vagyonadók és bírságok</div>${tbl3(['Időpont','Megnevezés','>Összeg'],t.assetTaxes.map(x=>`<tr><td class="nw">${dt(x.created_at)}</td><td>${esc(x.reason)}</td><td class="r neg">${money(N(x.amount))}</td></tr>`),'Még nem volt ilyen terhelés.')}</div>
+  </div>
+  <div class="hint" style="margin-top:10px">Az adókulcsokat a tulajdonos a Gazdasági szabályozásban módosíthatja (indoklással, naplózva). Az ütemező havonta szedi be az ingatlan-, gépjármű- és vállalkozási adót; ugyanarra az időszakra kétszer nem terhel.</div>`;
+};
+
+/* ---------------- GAZDASÁGI STATISZTIKÁK ---------------- */
+PAGES_LIVE.statisztika = () => {
+  if(!need3('stats')) return hero('Gazdasági statisztikák','Betöltés…')+loading();
+  const s=L3.stats, c=s.cpi, w=s.wages, u=s.unemployment, pi=s.propertyIndex, vi=s.vehicleIndex, b=s.businesses, m=s.money, bu=s.budget;
+  const card=(ic,n,x,val,sub)=>`<div class="panel stat"><small>${I(ic)}${n}</small>${x.available?`<b>${val}</b>${sub?`<em>${sub}</em>`:''}`:NA3(x)}</div>`;
+  return hero('Gazdasági statisztikák',`Csak teljesült ügyletekből számolva · játékidő: ${esc(s.gameTime.gameLocal)} (×${s.gameTime.scale})`,`<button class="btn" data-a="e3StatRe">${I('refresh')}Frissítés</button>`) + `
+  <div class="grid g4">${card('chart','Fogyasztói árindex',c,c.index?String(c.index).replace('.',','):'',c.available?`infláció: ${String(c.inflationPercent).replace('.',',')}% (${c.periodDays} nap)`:'')+
+    card('cash','Átlagbér (bruttó / óra)',w,w.avgGrossHourly!=null?money(w.avgGrossHourly):'',w.available?`${w.workers} dolgozó, ${w.payslips} bérjegyzék`:'')+
+    card('users','Munkanélküliség',u,u.ratePercent!=null?String(u.ratePercent).replace('.',',')+'%':'',u.available?`${u.unemployed} / ${u.activeCharacters} aktív karakter`:'')+
+    stat('coins','Pénzmennyiség',money(N(m.moneySupply)),m.moneySupplyGrowthPercent30d==null?'növekedés: elégtelen adat':`30 napos növekedés: ${String(m.moneySupplyGrowthPercent30d).replace('.',',')}%`)}</div>
+  <div class="grid g4 mt">${card('home','Ingatlan-árindex (Ft/m²)',pi,pi.avgPricePerM2?money(pi.avgPricePerM2):'',pi.available?`${pi.sales} adásvétel`:'')+card('car','Használtautó-index',vi,vi.index?String(vi.index).replace('.',',')+'%':'',vi.available?'az új ár %-ában':'')+
+    stat('building','Aktív vállalkozások',fmt(N(b.active)),`EV ${b.ev} · Bt ${b.bt} · Kft ${b.kft} · Zrt ${b.zrt}`)+stat('brief','Foglalkoztatottak',fmt(b.privateEmployees+b.stateEmployees),`céges ${b.privateEmployees} · állami ${b.stateEmployees}`)}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('tag','gi')} Termékárak (utolsó ${c.periodDays||30} nap, teljesült vásárlások)</div>${tbl3(['Termék','>Átlagár','>Ügyletek'],(c.priceLevels||[]).map(p=>`<tr><td>${esc(p.name||p.item)}</td><td class="r">${money(p.avgPrice)}</td><td class="r">${p.transactions}</td></tr>`),'Még nem volt bolti vásárlás.')}
+      ${c.available?tbl3(['Kosár','>Bázis','>Most','>Változás','>Súly'],c.basket.map(x=>`<tr><td>${esc(x.name)}</td><td class="r">${money(x.base)}</td><td class="r">${money(x.current)}</td><td class="r">${amtQ(x.changePercent)}%</td><td class="r">${String(x.weight).replace('.',',')}%</td></tr>`)):''}</div>
+    <div class="panel"><div class="ph">${I('layers','gi')} Kereslet és kínálat – állami nyersanyagforrások</div>${tbl3(['Forrás','>Ár','>Alapár %','>Napi kihasználtság'],s.supplyDemand.npcSources.map(x=>`<tr><td>${esc(x.name)}<div class="hint" style="margin:0">${esc(x.item)}</div></td><td class="r">${money(N(x.unit_price))}</td><td class="r">${String(x.priceVsBasePercent).replace('.',',')}%</td><td class="r">${x.utilizationPercent==null?'—':String(x.utilizationPercent).replace('.',',')+'%'}</td></tr>`))}</div>
+  </div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('swap','gi')} Pénzforgalom jogcímenként (30 nap)</div>${tbl3(['Jogcím','>Tételek','>Forgalom'],m.byType30d.map(x=>`<tr><td>${esc(TYPE_HU[x.type]||x.type)}</td><td class="r">${fmt(x.n)}</td><td class="r">${money(N(x.volume))}</td></tr>`))}
+      <div class="pb hint">Forgalomban (játékosok és cégek): ${money(N(m.circulation))} · kibocsátás 30 nap alatt: ${money(N(m.issuedLast30d))}. A pénzmennyiség növekedése külön mutató, nem része az árindexnek.</div></div>
+    <div class="panel"><div class="ph">${I('flag','gi')} Állami költségvetés – ${bu.period}</div>${tbl3(['Tétel','Irány','>Terv','>Tény'],bu.lines.map(l=>`<tr><td>${esc(l.category)}</td><td>${l.direction==='IN'?'<span class="tag g">Bevétel</span>':'<span class="tag r">Kiadás</span>'}</td><td class="r">${l.planned?money(N(l.planned)):'—'}</td><td class="r">${money(N(l.actual))}</td></tr>`),'Ebben a hónapban még nincs állami pénzmozgás.')}
+      <div class="pb"><div class="row">Bevétel összesen<b class="pos">${money(N(bu.totalIncome))}</b></div><div class="row">Kiadás összesen<b class="neg">${money(N(bu.totalExpense))}</b></div><div class="row">Egyenleg<b>${amt(bu.balance)}</b></div></div></div>
+  </div>
+  <div class="hint" style="margin-top:10px">Generálva: ${dt(s.generatedAt)} · Ha egy mutatóhoz kevés a teljesült ügylet, a rendszer nem becsül: „elégtelen adat” jelzést mutat.</div>`;
+};
+A.e3StatRe = () => re3('stats');
+
+/* ---------------- ÜGYINTÉZÉS (gazdasági modulok) ---------------- */
+PAGES_LIVE.ugyintezes = () => {
+  const box=(href,ic,t,d)=>`<a class="panel qc" href="#${href}" style="padding:16px;display:block"><b style="display:flex;gap:8px;align-items:center;font-size:15px">${I(ic,'gi')}${t}</b><div class="hint" style="margin:6px 0 0">${d}</div></a>`;
+  return hero('Ügyintézés','Gazdasági ügyintézés valódi adatokkal. Az okmányirodai és hatósági modulok a következő fázisban érkeznek.') + `
+  <div class="sec-t">Gazdasági ügyek</div>
+  <div class="grid g3">${box('vallalkozasok','building','Cégügyek','Alapítás, telephely, engedélyek, üzletrész, eladás, megszüntetés')+box('adozas','file','Adózás','Adókulcsok, bérből levont adók, vagyonadók és bírságok')+box('hitelek','bank','Hitelek és bankkártya','Hitelkérelem, ütemterv, törlesztés, kártyalimit')+
+    box('allasok','brief','Állásportál','Állások, jelentkezések, munkaszerződés')+box('munka','clock','Munkahelyem','Munkaidő, bérjegyzékek, felmondás')+box('statisztika','chart','Gazdasági statisztikák','Árindex, bérek, munkanélküliség, költségvetés')}</div>
+  <div class="sec-t" style="margin-top:18px">Hatósági ügyek <span class="tag o" style="font-size:11px">DEMÓ – következő fázis</span></div>
+  <div class="panel empty">Okmányok (személyi, jogosítvány-vizsga), anyakönyv, rendőrségi ügyek és bírságok kezelése – ezek még nincsenek bekötve a valódi rendszerbe, ezért itt nem jelennek meg demóadatok.</div>`;
+};
+
+/* ---------------- FŐPULT: valódi mini-térkép ---------------- */
+PAGES_LIVE.fooldal = () => {
+  const h=PAGES.fooldal();
+  const ok=need('map'); const n=ok?liveLocs().length:0;
+  // a demó jelölők és a demó-pozíció helyett a valódi térkép (adatbázis-helyszínek) kerül a kártyába
+  return h.replace(/<div class="mapbox">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<div class="panel">\s*<div class="ph">/, `<div class="mapbox" style="display:block;height:auto"><div id="mapslot" style="height:300px;border-radius:0 0 12px 12px;overflow:hidden">${ok?'':'<div class="empty" style="padding:30px">Térkép betöltése…</div>'}</div>
+    <div class="hint" style="margin:6px 12px 10px">${ok?`${n} helyszín az adatbázisból · saját ingatlanok, eladó ingatlanok, intézmények, munkahelyek`:''}</div></div></div>
+    <div class="panel"><div class="ph">`);
+};
+AFTER.fooldal_live = () => { if(!$('#mapslot')) return; ensureMap(); requestAnimationFrame(placeMap); setTimeout(placeMap,120); if(L2.map&&mapReady) setTimeout(sendPins,150); };
+
+/* ---------------- OWNER: ÉLŐ GAZDASÁG ---------------- */
+const E3A={ kind:'recipes', period:new Date().toISOString().slice(0,7) };
+async function eco3Load(d){
+  const [an,bz,bk,bu,pr,sc,cat,br,ev]=await Promise.all([api('/owner/economy/anomalies'),api('/owner/economy/businesses'),api('/owner/economy/bank'),api('/owner/economy/budget?period='+E3A.period),api('/owner/economy/procurements'),api('/owner/economy/scheduler'),
+    api('/owner/economy/catalog/'+E3A.kind),can('bridge.manage')?api('/owner/economy/bridge'):null,can('bridge.manage')?api('/owner/economy/bridge/events'):null]);
+  Object.assign(d,{e3an:an,e3bz:bz.items,e3bk:bk.banks,e3bu:bu,e3pr:pr.items,e3sc:sc,e3cat:cat,e3br:br,e3ev:ev});
+}
+function eco3Body(d){ if(!d.e3an) return loading(); const an=d.e3an, sc=d.e3sc, cat=d.e3cat, bu=d.e3bu;
+  const ed=can('economy.manage'), sp=can('gov.spend');
+  const cols=cat.items.length?Object.keys(cat.items[0]).filter(k=>!['updated_at'].includes(k)):[];
+  return `<p class="hint" style="margin:0 0 12px">Minden módosítás indoklást kér és az audit-naplóba kerül. Az NFt kizárólag virtuális játékpénz – valódi pénzre nem váltható.</p>
+  <div class="grid g4">${stat('alert','Elakadt ütemezett események',fmt(an.failedScheduledEvents.length))+stat('bank','Késedelmes hitelek',fmt(an.lateLoans.length))+stat('route','Lejárt szállítmányok',fmt(an.overdueShipments.length))+stat('tag','Szélsőséges árszórás',fmt(an.extremePriceSpread.length))}</div>
+  <div class="panel mt"><div class="ph">${I('clock','gi')} Világidő – ütemező <span class="sub">játékidő: ${esc(sc.gameTime.gameLocal)} · ${sc.counts.map(c=>`${c.status}: ${c.n}`).join(' · ')}</span>${can('system.ops')?`<button class="more" data-a="e3Tick">${I('refresh')}Esedékes események futtatása</button>`:''}</div>
+    ${tbl3(['#','Esemény','Esedékes','Állapot','Próbák','Eredmény / hiba',''],sc.items.slice(0,40).map(e=>`<tr><td>${e.id}</td><td>${esc(e.kind)}<div class="hint" style="margin:0">${esc(e.idem_key)}</div></td><td class="nw">${dt(e.run_at)}</td><td><span class="tag ${e.status==='DONE'?'g':e.status==='FAILED'?'r':e.status==='RUNNING'?'y':''}">${e.status}</span></td><td>${e.attempts}</td>
+      <td style="max-width:360px;font-size:12px">${esc(e.last_error||JSON.stringify(e.result||'').slice(0,160))}</td><td>${can('system.ops')&&e.status==='FAILED'?`<button class="btn sm" data-a="e3Retry" data-id="${e.id}">Újra</button>`:''}</td></tr>`))}</div>
+  <div class="panel mt"><div class="ph">${I('edit','gi')} Gazdasági katalógusok
+    <div class="tabs" style="margin:0 0 0 auto">${[['jobs','Munkakörök, bérek'],['recipes','Receptek'],['products','Termékek'],['sources','Nyersanyagforrások'],['loan-products','Hiteltermékek']].map(([k,n])=>`<button class="${E3A.kind===k?'on':''}" data-a="e3Kind" data-k="${k}">${n}</button>`).join('')}</div></div>
+    ${tbl3([...cols,''],cat.items.map(r=>`<tr>${cols.map(k=>`<td style="font-size:12px;max-width:220px">${esc(typeof r[k]==='object'&&r[k]!==null?JSON.stringify(r[k]):String(r[k]))}</td>`).join('')}<td>${ed?`<button class="btn sm" data-a="e3CatEd" data-id="${esc(r.code)}">${I('edit')}</button>`:''}</td></tr>`))}
+    ${ed&&cat.creatable?`<div class="pb"><button class="btn sm gold" data-a="e3CatNew">${I('plus')}Új elem</button> <span class="hint">Szerkeszthető mezők: ${cat.editable.join(', ')}</span></div>`:`<div class="pb hint">Szerkeszthető mezők: ${cat.editable.join(', ')}</div>`}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('bank','gi')} Bankok mérlege ${ed?`<button class="more" data-a="e3Capz">${I('plus')}Tőkeemelés</button>`:''}</div>${tbl3(['Bank','>Tartalék','>Kihelyezett hitel','>Nemteljesítő','>Kamatbevétel','>Hitelből teremtett pénz',''],d.e3bk.map(b=>`<tr><td><b>${esc(b.name)}</b><div class="hint" style="margin:0">min. tartalék ${money(N(b.min_reserve))} · kintlévőség max ${bp(b.max_exposure_bps)}</div></td><td class="r">${money(N(b.reserve))}</td><td class="r">${money(N(b.loansActive))}</td><td class="r neg">${money(N(b.loansDefaulted))}</td><td class="r">${money(N(b.income))}</td><td class="r">${money(N(b.creditCreated))}</td>
+      <td>${ed?`<button class="btn sm" data-a="e3BankEd" data-id="${b.code}">${I('edit')}</button>`:''}</td></tr>`))}<div class="pb hint">Hitelből pénzteremtés csak a „bank_credit_creation_limit” keretig, külön főkönyvi tételtípussal (CREDIT_CREATION) és audit-bejegyzéssel történhet.</div></div>
+    <div class="panel"><div class="ph">${I('flag','gi')} Költségvetés – terv / tény <input class="inp" style="width:110px;height:30px;margin-left:auto" id="e3per" value="${E3A.period}" data-enter="e3Per">${sp?`<button class="more" data-a="e3Bud">${I('edit')}Terv</button>`:''}</div>
+      ${tbl3(['Tétel','Irány','>Terv','>Tény'],bu.lines.map(l=>`<tr><td>${esc(l.category)}</td><td>${l.direction==='IN'?'Bevétel':'Kiadás'}</td><td class="r">${l.planned?money(N(l.planned)):'—'}</td><td class="r">${money(N(l.actual))}</td></tr>`))}
+      <div class="pb" style="display:flex;gap:8px;flex-wrap:wrap">${sp?`<button class="btn sm" data-a="e3Pay" data-k="PROCUREMENT">${I('cart')}Állami beszerzés</button><button class="btn sm" data-a="e3Pay" data-k="SUBSIDY">${I('gift')}Támogatás</button>`:''}${can('economy.charge')?`<button class="btn sm red" data-a="e3Fine">${I('alert')}Bírság</button>`:''}${can('taxes.run')?`<button class="btn sm" data-a="e3BizTax">${I('file')}Vállalkozási adó beszedése</button>`:''}${can('jobs.manage')?`<button class="btn sm" data-a="e3StatePay">${I('cash')}Állami bérfizetés</button>`:''}</div></div>
+  </div>
+  <div class="panel mt"><div class="ph">${I('building','gi')} Vállalkozások</div>${tbl3(['Cég','Forma','Állapot','>Egyenleg','>Dolgozók','Alapítva',''],d.e3bz.map(b=>`<tr><td><b>${esc(b.name)}</b><div class="hint" style="margin:0">${b.public_id} · ${esc(b.tax_number)}</div></td><td>${b.legal_form}</td><td>${b.status==='ACTIVE'?'<span class="tag g">Aktív</span>':`<span class="tag r">${b.status}</span>`}</td><td class="r">${money(N(b.balance))}</td><td class="r">${b.employees}</td><td>${fd(b.created_at)}</td>
+    <td>${ed&&b.status!=='DISSOLVED'?`<button class="btn sm ${b.status==='ACTIVE'?'red':''}" data-a="e3BizSt" data-id="${b.public_id}" data-k="${b.status==='ACTIVE'?'SUSPENDED':'ACTIVE'}">${b.status==='ACTIVE'?'Felfüggesztés':'Visszaállítás'}</button>`:''}</td></tr>`),'Még nincs vállalkozás.')}</div>
+  <div class="grid g2 mt">
+    <div class="panel"><div class="ph">${I('alert','gi')} Rendellenességek</div><div class="pb">
+      ${[['Késedelmes hitelek',an.lateLoans.map(l=>`${l.public_id}: ${l.missed_count} elmaradt, ${money(N(l.outstanding))}`)],['Lejárt határidejű szállítmányok',an.overdueShipments.map(s=>`${s.public_id} (${s.status})`)],['Szélsőséges bolti árszórás (7 nap)',an.extremePriceSpread.map(p=>`${p.item_code}: ${money(N(p.min))} – ${money(N(p.max))}`)],['Üres céges számlák',an.emptyBusinessAccounts.map(b=>`${b.public_id} ${esc(b.name)}`)],['Sikertelen ütemezett események',an.failedScheduledEvents.map(e=>`#${e.id} ${e.kind}: ${esc(e.last_error||'')}`)]]
+        .map(([t,a])=>`<div class="row" style="flex-wrap:wrap">${t}<b>${a.length}</b>${a.length?`<div class="hint" style="width:100%;margin:2px 0 6px">${a.slice(0,8).join('<br>')}</div>`:''}</div>`).join('')}</div></div>
+    <div class="panel"><div class="ph">${I('swap','gi')} Game Bridge (v1) ${can('bridge.manage')?`<button class="more" data-a="e3BrNew">${I('plus')}Kliens</button>`:''}</div>${d.e3br?`<div class="pb hint" style="margin-top:0">Mock adapter: ${d.e3br.mockEnabled?'<span class="tag y">bekapcsolva (fejlesztői)</span>':'<span class="tag">kikapcsolva</span>'} · éles bridge: ${d.e3br.liveEnabled?'<span class="tag g">engedélyezve</span>':'<span class="tag">nincs engedélyezve</span>'}. Ez nem GTA VI API – platformfüggetlen eseményfelület; a mock kliens csak teszt-fiókokra hat.</div>
+      ${tbl3(['Kliens','Mód','Kulcs','Állapot',''],d.e3br.items.map(c=>`<tr><td>${esc(c.name)}</td><td>${c.mode}</td><td style="font-size:12px">${esc(c.key_id)}</td><td>${c.active?'<span class="tag g">Aktív</span>':'<span class="tag">Letiltva</span>'}</td><td>${c.active?`<button class="btn sm red" data-a="e3BrOff" data-id="${esc(c.key_id)}">Letiltás</button>`:''}</td></tr>`),'Nincs bridge-kliens.')}
+      ${tbl3(['Esemény','Típus','Kliens','Állapot','Hiba'],(d.e3ev.items||[]).slice(0,15).map(e=>`<tr><td class="nw" style="font-size:12px">${dt(e.received_at)}</td><td>${e.type}</td><td>${esc(e.client)}</td><td><span class="tag ${e.status==='ACCEPTED'?'g':'r'}">${e.status}</span></td><td style="font-size:12px">${esc(e.error||'')}</td></tr>`),'Még nem érkezett esemény.')}`:'<div class="pb hint">Nincs jogosultság.</div>'}</div>
+  </div>`;
+}
+const reason3=fI('reason','Indoklás (kötelező, naplózva)','');
+const ownerDo=async(p,b,m)=>{ await api(p,{method:b.__m||'POST',body:(delete b.__m,b)}); ADM.data.e3an=null; await admLoad(); return m; };
+A.e3Tick = () => P3('/owner/economy/scheduler/tick',{}).then(r=>{ toast(`${r.processed} esemény feldolgozva.`); admLoad(); }).catch(e=>toast(errOf(e),'bad'));
+A.e3Retry = el => P3(`/owner/economy/scheduler/${el.dataset.id}/retry`,{}).then(()=>{ toast('Újrafuttatva.'); admLoad(); }).catch(e=>toast(errOf(e),'bad'));
+A.e3Kind = el => { E3A.kind=el.dataset.k; ADM.data.e3an=null; render(); admLoad(); };
+A.e3Per = () => { E3A.period=($('#e3per')||{}).value||E3A.period; ADM.data.e3an=null; admLoad(); };
+A.e3CatEd = el => { const row=ADM.data.e3cat.items.find(r=>r.code===el.dataset.id); const ed=ADM.data.e3cat.editable; const cur=Object.fromEntries(ed.map(k=>[k,row[k]]));
+  form3(`Módosítás – ${el.dataset.id}`, `<label class="fl">Változtatások (JSON – csak a módosítandó mezők)</label><textarea class="inp" name="ch" rows="9" style="font-family:monospace;font-size:12px">${esc(JSON.stringify(cur,null,1))}</textarea>`+reason3,'Mentés',
+    async f=>{ let ch; try{ ch=JSON.parse(f.ch); }catch(e){ throw new Error('Érvénytelen JSON.'); } const diff=Object.fromEntries(Object.entries(ch).filter(([k,v])=>JSON.stringify(v)!==JSON.stringify(cur[k]))); if(!Object.keys(diff).length) throw new Error('Nincs változtatás.');
+      return ownerDo(`/owner/economy/catalog/${E3A.kind}/${el.dataset.id}`,{__m:'PATCH',changes:diff,reason:f.reason},'Mentve és naplózva.'); },'edit',true); };
+A.e3CatNew = () => form3('Új katalóguselem', `<label class="fl">Adatok (JSON, „code” kötelező)</label><textarea class="inp" name="d" rows="9" style="font-family:monospace;font-size:12px">{"code":""}</textarea>`+reason3,'Létrehozás',
+  async f=>{ let d; try{ d=JSON.parse(f.d); }catch(e){ throw new Error('Érvénytelen JSON.'); } return ownerDo(`/owner/economy/catalog/${E3A.kind}`,{data:d,reason:f.reason},'Létrehozva és naplózva.'); },'plus',true);
+A.e3Capz = () => form3('Banki tőkeemelés (Államkincstár → bank)', fI('a','Összeg (NFt)','','inputmode="numeric"')+reason3,'Tőkeemelés',async f=>ownerDo('/owner/economy/bank/capitalize',{amount:String(parseAmt(f.a)),reason:f.reason,idempotencyKey:newKey()},'A bank tartaléka megemelve.'),'bank');
+A.e3BankEd = el => { const b=ADM.data.e3bk.find(x=>x.code===el.dataset.id); form3(`Likviditási szabályok – ${b.name}`, fI('r','Minimális tartalék (NFt)',b.min_reserve,'inputmode="numeric"')+fI('e','Max. kintlévőség (bp; 8000 = 80%)',b.max_exposure_bps,'inputmode="numeric"')+reason3,'Mentés',
+  async f=>ownerDo(`/owner/economy/bank/${b.code}`,{__m:'PATCH',minReserve:String(parseAmt(f.r)),maxExposureBps:parseAmt(f.e),reason:f.reason},'Mentve.'),'edit'); };
+A.e3Bud = () => form3('Költségvetési terv', fI('period','Időszak (ÉÉÉÉ-HH)',E3A.period)+fI('cat','Tétel (kategória)','')+fS('dir','Irány',[['IN','Bevétel'],['OUT','Kiadás']],'IN')+fI('planned','Tervezett összeg (NFt)','','inputmode="numeric"')+reason3,'Mentés',
+  async f=>ownerDo('/owner/economy/budget',{period:f.period,category:f.cat,direction:f.dir,planned:String(parseAmt(f.planned)),reason:f.reason},'Terv mentve.'),'flag');
+A.e3Pay = el => form3(el.dataset.k==='SUBSIDY'?'Állami támogatás':'Állami beszerzés', fI('b','Vállalkozás (CEG-…)','')+fI('a','Összeg (NFt)','','inputmode="numeric"')+fI('desc','Megnevezés','')+reason3,'Kifizetés',
+  async f=>ownerDo('/owner/economy/pay-business',{kind:el.dataset.k,businessId:f.b.trim(),amount:String(parseAmt(f.a)),description:f.desc,reason:f.reason,idempotencyKey:newKey()},'Kifizetve az Államkincstárból.'),'cart');
+A.e3Fine = () => form3('Bírság', fI('b','Vállalkozás (CEG-…) – vagy','')+fI('c','Karakter (NB-…)','')+fI('a','Összeg (NFt)','','inputmode="numeric"')+reason3,'Kiszabás',
+  async f=>ownerDo('/owner/economy/fine',{businessId:f.b.trim()||undefined,characterId:f.c.trim()||undefined,amount:String(parseAmt(f.a)),reason:f.reason,idempotencyKey:newKey()},'Bírság kiszabva.'),'alert');
+A.e3BizTax = () => form3('Vállalkozási adó beszedése', fI('p','Időszak (ÉÉÉÉ-HH)',E3A.period),'Beszedés',async f=>{ const r=await P3('/owner/economy/business-tax',{period:f.p}); admLoad(); return `${r.charged} cég, összesen ${money(N(r.total))}; nem nyereséges: ${r.noProfit}; hátralék: ${r.arrears.length}`; },'file');
+A.e3StatePay = () => form3('Állami bérfizetés', fI('p','Időszak (ÉÉÉÉ-HH) – idempotencia-kulcs',E3A.period),'Kifizetés',async f=>{ const r=await P3('/owner/economy/state-payroll',{period:f.p}); admLoad(); return r.payroll?`Kifizetve: ${r.payroll}, nettó ${money(N(r.net))}`:'Nincs elszámolandó állami munkaidő.'; },'cash');
+A.e3BizSt = el => form3(el.dataset.k==='SUSPENDED'?'Vállalkozás felfüggesztése':'Vállalkozás visszaállítása', reason3,'Mentés',async f=>ownerDo(`/owner/economy/businesses/${el.dataset.id}/status`,{status:el.dataset.k,reason:f.reason},'Mentve.'),'building');
+A.e3BrNew = () => form3('Game Bridge kliens', fI('n','Név','')+fS('m','Mód',[['MOCK','MOCK – szimulált adapter (csak teszt-fiókokra)'],['LIVE','LIVE – éles játékszerver (BRIDGE_LIVE=on kell)']],'MOCK')+reason3,'Létrehozás',
+  async f=>{ const r=await P3('/owner/economy/bridge/clients',{name:f.n,mode:f.m,reason:f.reason}); setTimeout(()=>modal('Bridge-kliens titka',`<p class="hint">Csak most látható – másold ki és tárold biztonságosan.</p><div class="row">Kulcs<b style="font-family:monospace">${esc(r.keyId)}</b></div><div class="row">Titok<b style="font-family:monospace;word-break:break-all">${esc(r.secret)}</b></div>`,[{t:'Bezárás',fn:()=>true}],{icon:'key'}),50); admLoad(); return ''; },'key');
+A.e3BrOff = el => form3('Kliens letiltása', reason3,'Letiltás',async f=>ownerDo(`/owner/economy/bridge/clients/${el.dataset.id}/disable`,{status:'SUSPENDED',reason:f.reason},'Letiltva.'),'lock');
+
+/* üzenetek: éles módban nincs demó-levelezés */
+const _mail=A.mail; A.mail = () => { if(!(LIVE.on&&LIVE.me)) return _mail(); closeDD(); modal('Üzenetek','<p class="hint" style="margin:0">A játékosok közötti üzenetküldés a következő fázisban érkezik. Éles módban nem jelenítünk meg demó beszélgetéseket.</p>',[{t:'Bezárás',fn:()=>true}],{icon:'mail'}); };
+
 /* ---------------- CLOCK & BOOT ---------------- */
 function clock(){ const n=new Date(gnow()); $('#cdate').textContent=`${n.getFullYear()}.${p2(n.getMonth()+1)}.${p2(n.getDate())}. (${WD[n.getDay()]})`; $('#ctime').textContent=fTime(gnow()); }
 $('#avTop').style.backgroundImage=`url(${IMG.portrait})`;

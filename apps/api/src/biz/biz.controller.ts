@@ -3,7 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { AuthUser, CurrentUser, Public, RequirePerms } from '../common/auth.decorators';
 import { forbidden } from '../common/errors';
 import { config } from '../config/config';
-import { BizCore } from './core';
+import { BizCore, SHOP_TYPES } from './core';
 import { BusinessService, LICENSES } from './business.service';
 import { ProductionService } from './production.service';
 import { LogisticsService } from './logistics.service';
@@ -23,7 +23,7 @@ const P = 'assets.own' as const;
 @Controller('businesses')
 export class BusinessController {
   constructor(private s: BusinessService, private prod: ProductionService, private jobs: JobsService, private logi: LogisticsService, private k: BizCore) {}
-  @Get('meta') meta() { return { licenses: LICENSES, legalForms: ['EV', 'KFT', 'BT', 'ZRT'], siteKinds: ['HQ', 'WAREHOUSE', 'FACTORY', 'SHOP', 'OFFICE', 'FARM'], gameTime: this.k.gameTime() }; }
+  @Public() @Get('meta') meta() { return { licenses: LICENSES, legalForms: ['EV', 'KFT', 'BT', 'ZRT'], siteKinds: ['HQ', 'WAREHOUSE', 'FACTORY', 'SHOP', 'OFFICE', 'FARM'], shopTypes: SHOP_TYPES, gameTime: this.k.gameTime() }; }
   @Get('for-sale') forSale() { return this.s.forSale(); }
   @Get('free-locations') @RequirePerms(P) free() { return this.s.freeLocations(); }
   @Get() @RequirePerms(P) mine(@CurrentUser() u: AuthUser, @Query('characterId') cid: string) { return this.s.mine(u, cid); }

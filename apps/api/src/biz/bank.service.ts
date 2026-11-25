@@ -253,12 +253,12 @@ export class BankService {
   }
   async balanceSheet() {
     const banks = await this.db.selectFrom('banks as b').innerJoin('ledger_accounts as r', 'r.id', 'b.reserve_account_id').innerJoin('ledger_accounts as i', 'i.id', 'b.income_account_id')
-      .select(['b.id', 'b.code', 'b.name', 'b.min_reserve', 'b.max_exposure_bps', 'b.status', 'r.balance as reserve', 'i.balance as income']).execute();
+      .select(['b.id', 'b.code', 'b.name', 'b.min_reserve', 'b.max_exposure_bps', 'b.status', 'b.reserve_account_id', 'r.balance as reserve', 'i.balance as income']).execute();
     const out = [];
     for (const b of banks) {
       const s = (await sql<any>`SELECT COALESCE(SUM(outstanding) FILTER (WHERE status='ACTIVE'),0)::text AS active, COALESCE(SUM(outstanding) FILTER (WHERE status='DEFAULTED'),0)::text AS defaulted,
         COUNT(*) FILTER (WHERE status='ACTIVE')::int AS n FROM loans WHERE bank_id=${b.id}`.execute(this.db)).rows[0];
-      const created = (await sql<{ s: string }>`SELECT COALESCE(SUM(p.amount),0)::text AS s FROM postings p JOIN journal_entries e ON e.id=p.entry_id WHERE e.type='CREDIT_CREATION'`.execute(this.db)).rows[0].s;
+      const created = (await sql<{ s: string }>`SELECT COALESCE(SUM(p.amount),0)::text AS s FROM postings p JOIN journal_entries e ON e.id=p.entry_id WHERE e.type='CREDIT_CREATION' AND p.account_id=${b.reserve_account_id} AND p.amount>0`.execute(this.db)).rows[0].s;
       out.push({ ...b, loansActive: s.active, loansDefaulted: s.defaulted, loanCount: s.n, totalAssets: (BigInt(b.reserve) + BigInt(s.active)).toString(), creditCreated: created });
     }
     return { banks: out };
