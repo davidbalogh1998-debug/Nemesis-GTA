@@ -1,7 +1,11 @@
-# NEMESIS RP – Core Engine 2.0 (Core + Gazdaság + Tulajdonrendszer)
+# NEMESIS RP – Core Engine 3.0 (Core + Gazdaság + Tulajdonrendszer + Élő gazdaság)
 
 A NEMESIS Budapest RP webes platformjának valódi háttérrendszere. A meglévő prémium dashboard (és a beépített budapesti térkép) változatlan dizájnnal, **élő módban** most már valódi API-ból dolgozik:
 regisztráció → e-mail-megerősítés → whitelist-jelentkezés → szabályzatvizsga → adminisztrátori elbírálás és interjú → karakterkészítés → NFt Bank (valódi főkönyv) → **járművek, ingatlanok, bérletek, inventory, piactér, adatbázisból töltött térkép** és **Owner Control Center** (irányítóközpont, gazdasági szabályozás, térképszerkesztő, játékos adatlap, gyanús tranzakciók).
+
+**Újdonság a 3.0-ban – élő gazdaság:** vállalkozások (EV, Bt., Kft., Zrt.) saját céges számlával, telephelyekkel, engedélyekkel és üzletrésszel; 15 munkakör, állásportál, munkaszerződés, bérszámfejtés; nyersanyag-import, gyártás receptek alapján; fuvarozás szállítólevéllel és fuvarbörzével; játékosboltok valódi készlettel; Bank 2.0 (hitelek, ütemterv, bankkártya); adók és állami költségvetés; árindex, infláció, munkanélküliség csak teljesült ügyletekből; szerveroldali világidő idempotens ütemezett eseményekkel; Game Bridge v1 (jelenleg csak Mock Adapter). Részletek: [`docs/CORE3.md`](docs/CORE3.md) · frissítés: [`docs/MIGRACIO_3.0.md`](docs/MIGRACIO_3.0.md) · tesztjelentés: [`docs/TESZTJELENTES_3.0.md`](docs/TESZTJELENTES_3.0.md) · ismert hibák: [`docs/ISMERT_HIBAK_3.0.md`](docs/ISMERT_HIBAK_3.0.md).
+
+> Az NFt kizárólag virtuális játékpénz – nincs valódi pénzre váltás, kriptovaluta vagy blokklánc.
 
 | Réteg | Technológia |
 |---|---|

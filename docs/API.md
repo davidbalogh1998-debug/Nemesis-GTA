@@ -59,3 +59,23 @@ Minden játékos-végpont `characterId` paramétert kér (a saját karakter NB-a
 
 ## Owner Control Center (`/api/admin`)
 GET `/owner/dashboard` · GET `/settings` · GET `/settings/history` · PATCH `/settings/:key` (indoklás kötelező) · GET `/players/:userId/dossier` (naplózott) · POST `/users/:userId/whitelist-revoke` · GET `/economy/suspicious` · POST `/taxes/run` · POST/PATCH/DELETE `/map/locations[/:id]` · GET `/map/locations/:id/history`
+
+## CORE 3.0 – élő gazdaság
+
+Minden módosító kérés `characterId`-t és – ahol pénz mozog – `idempotencyKey`-t vár. Árat a kliens nem küldhet (csak „várt árat”).
+
+| Végpont | Leírás |
+|---|---|
+| `GET /api/businesses/meta` · `GET /api/businesses/for-sale` · `GET /api/businesses/free-locations` | cégformák, engedélyek, bolttípusok; eladó cégek; szabad telephelyek |
+| `GET/POST /api/businesses` · `GET /api/businesses/:id` | saját cégek, alapítás, cégadatlap |
+| `POST /api/businesses/:id/sites` · `/licenses` · `/capital` · `/dividend` · `/share-offers` · `/managers` · `/for-sale` · `/buy` · `/dissolve` | telephely, engedély, tőke, osztalék, üzletrész, ügyvezetők, eladás, vétel, megszüntetés |
+| `GET /api/businesses/:id/transactions` · `/stock-movements` | céges számla tételei, készletnapló |
+| `POST /api/businesses/:id/import` · `/production` · `GET /production` | nyersanyag-beszerzés, gyártás indítása, megbízások |
+| `GET /api/production/recipes` · `/sources` | receptek, állami nyersanyagforrások |
+| `POST/GET /api/businesses/:id/shipments` · `GET /api/shipments/board` · `POST /api/shipments/:id/accept|pickup|deliver|receive|cancel` · `GET /api/shipments/:id/history` | fuvarozás |
+| `GET /api/shops` · `GET /api/shops/:id/products` · `POST /api/shops/open/:businessId` · `POST /api/shops/:id/prices|buy` · `GET /api/shops/:id/report` · `GET /api/shops/receipts` | kiskereskedelem |
+| `GET /api/jobs/types|postings|mine|applications` · `POST /api/jobs/postings` · `/postings/:id/apply|close` · `/applications/:id/decide` · `/contracts/:id/end|promote` · `POST /api/businesses/:id/payroll` · `POST /api/jobs/mock-shift` | munka (a mock műszak csak teszt-fiókkal, `BRIDGE_MOCK=on` mellett) |
+| `GET /api/bank/products|mine` · `POST /api/bank/preview|loans|card` · `POST /api/bank/loans/:id/pay` · `PATCH /api/bank/card` | bank |
+| `GET /api/stats/overview|history|budget|time|taxes` | statisztikák, költségvetés, játékidő, saját adók |
+| `GET/POST/PATCH /api/owner/economy/*` | Owner: rendellenességek, cégek, katalógusok, bank, költségvetés, beszerzés, támogatás, bírság, vállalkozási adó, állami bér, ütemező, bridge-kliensek (minden módosítás indoklással, auditálva) |
+| `GET /api/bridge/v1/info` · `POST /api/bridge/v1/events` | Game Bridge v1 (HMAC-aláírt; lásd `docs/CORE3.md`) |

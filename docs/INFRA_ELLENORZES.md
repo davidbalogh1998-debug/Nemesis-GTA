@@ -30,3 +30,14 @@ A szkript: ellenőrzi a Compose-konfigurációt → felépíti és elindítja a 
 - A `Dockerfile` a fejlesztői kezdő helyszíneket (`seed/dev-locations.json`) is bemásolja a képbe.
 - Éles környezetben a seed megtagadja a fejlesztői/példa tulajdonosi jelszót, és legalább 12 karaktert kér; a `Tulajdonos2026` jelszóval élesben belépni sem lehet (`DEFAULT_PASSWORD_BLOCKED`).
 - Élesben az adminisztrátori végpontokhoz kötelező a kétlépcsős azonosítás (`ADMIN_REQUIRE_2FA`, élesben alapból bekapcsolva).
+
+## CORE 3.0 infrastruktúra-ellenőrzés (2026. 11. 25.)
+
+| Ellenőrzés | Eredmény |
+|---|---|
+| Mentés a 3.0 előtt | `backups/dev/pre_core3_20261125_182156.dump` (+ SHA-256), `pg_restore --list`: 328 bejegyzés |
+| Meglévő 44 teszt a 3.0 előtt / után | 44/44 / 44/44 (+ 18 új: összesen 62/62) |
+| Migrációk | 0005 és 0006 próba-adatbázison és a fejlesztői adatbázison is hibátlanul lefutott |
+| Docker smoke | **ismét nem futott le** – képletöltés tiltva (403) a fejlesztői gépen |
+| Éles konfiguráció | `assertProductionConfig()` – lásd `docs/CORE3.md` |
+| Valódi PostgreSQL-újraindítás | adatok változatlanok, ütemező nem futott duplán (lásd tesztjelentés) |

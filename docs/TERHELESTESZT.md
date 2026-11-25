@@ -30,3 +30,7 @@ Főkönyv-ellenőrzés a teszt végén: **HIBÁTLAN** – 9350 tétel, összeg 0
 - 300 játékos valósághű terhelését a gyenge, mindent egy gépen futtató környezet is hibátlanul, gyors válaszidővel szolgálta ki.
 - A stresszfázisban a CPU volt a korlát (a terhelésgenerátor is ugyanazon a 2 magon futott). Egy 4–8 magos VPS-en `API_WORKERS=4` mellett többszörös tartalék várható.
 - Éles indulás előtt ajánlott a tesztet a célszerveren is lefuttatni (külön `nemesis_loadtest` adatbázissal, **nem** az éles adatokon).
+
+## CORE 3.0 – gazdasági terheléses teszt
+
+`API_URL=… DATABASE_URL=… OWNER_LOGIN=… OWNER_PASSWORD=… node dist/loadtest/economy.js 300 30` – 300 egyidejű játékos, valós és stresszfázis, írási műveletekkel (bolti vásárlás, átutalás). Eredmények: `docs/TESZTJELENTES_3.0.md` 6. pont (valós terhelésnél 0% hiba, p95 ≈ 253 ms). Ez a webes API terhelése, nem GTA VI játékszerver-teszt.
