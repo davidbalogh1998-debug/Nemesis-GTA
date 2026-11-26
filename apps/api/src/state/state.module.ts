@@ -13,25 +13,31 @@ import { HealthService } from './health.service';
 import { JusticeService } from './justice.service';
 import { PrisonService } from './prison.service';
 import { TransportService } from './transport.service';
+import { FinesService } from './fines.service';
 import { CitizenController, DispatchController, HealthGovController, InstitutionsController, JusticeController, OwnerStateController, PoliceController, PrisonController, TransportController } from './state.controller';
 
 /** CORE 4.0 – Government & Public Services: intézmények, Ügyfélkapu, rendőrségi MDT, diszpécser, egészségügy, igazságszolgáltatás, büntetés-végrehajtás, közlekedés. */
 @Module({
   imports: [AssetsModule, BizModule],
   controllers: [InstitutionsController, CitizenController, PoliceController, DispatchController, HealthGovController, JusticeController, PrisonController, TransportController, OwnerStateController],
-  providers: [StateCore, InstitutionsService, CitizenService, PoliceService, DispatchService, HealthService, JusticeService, PrisonService, TransportService],
+  providers: [StateCore, InstitutionsService, CitizenService, PoliceService, DispatchService, HealthService, JusticeService, PrisonService, TransportService, FinesService],
+  exports: [StateCore, InstitutionsService],
 })
 export class StateModule implements OnModuleInit {
   constructor(private time: TimeService, private bridge: BridgeService, private k: StateCore, private inst: InstitutionsService, private police: PoliceService,
-    private dispatch: DispatchService, private health: HealthService, private justice: JusticeService, private prison: PrisonService, private transport: TransportService) {}
+    private dispatch: DispatchService, private health: HealthService, private justice: JusticeService, private prison: PrisonService, private transport: TransportService, private fines: FinesService) {}
 
   onModuleInit() {
     // ---------- világidő: ítélet jogerőre emelkedése, büntetés-végrehajtási óra ----------
     this.time.handlers.VERDICT_FINAL = (p) => this.justice.finalize(p.verdictId);
     this.time.handlers.PRISON_TICK = () => this.prison.tickAll();
+    // lejárt bírságok: naponta; a kapcsolók (alapból KI) döntik el, történik-e bármi
+    this.time.handlers.FINES_OVERDUE = () => this.fines.run('SCHEDULED', null, null);
     this.time.planners.push(async (now) => {
       const slot = Math.floor(now.getTime() / 300000);
-      return [{ kind: 'PRISON_TICK', run_at: now, payload: { slot }, idem_key: `prison:tick:${slot}` }];
+      const day = now.toISOString().slice(0, 10);
+      return [{ kind: 'PRISON_TICK', run_at: now, payload: { slot }, idem_key: `prison:tick:${slot}` },
+        { kind: 'FINES_OVERDUE', run_at: new Date(`${day}T02:00:00Z`), payload: { day }, idem_key: `daily:fines-overdue:${day}` }];
     });
 
     // ---------- Game Bridge v1 bővítés (csak Mock Game Adapter; a MOCK kliens kizárólag teszt-fiók karakterein hathat) ----------

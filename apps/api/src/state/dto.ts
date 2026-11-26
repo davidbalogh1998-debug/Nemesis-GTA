@@ -43,6 +43,7 @@ export class OwnerMemberDto extends Reason { @IsString() @Length(3, 64) target: 
 export class OwnerLeaderDto extends Reason { @IsBoolean() leader: boolean; }
 export class OwnerRemoveDto extends Reason {}
 export class AllocateDto extends Reason { @Matches(AMOUNT) amount: string; @IsString() @Length(8, 100, KEY) idempotencyKey: string; }
+export class OverdueRunDto extends Reason {}
 export class KeyDto { @IsString() @Length(8, 100, KEY) idempotencyKey: string; }
 export class InstVehicleDto extends Reason { @IsString() @Length(2, 40) modelCode: string; @IsString() @Length(8, 100, KEY) idempotencyKey: string; }
 export class LawDto extends Reason {

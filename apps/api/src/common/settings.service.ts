@@ -62,6 +62,9 @@ export const SETTINGS: Record<string, Def> = {
   // ===== CORE 4.0 – állam és közszolgáltatások =====
   fine_due_days:          { group: 'Állam – bírságok', label: 'Bírság befizetési határideje', kind: 'int', min: 1, max: 90, def: () => 14, help: 'nap' },
   fine_late_surcharge_bps:{ group: 'Állam – bírságok', label: 'Késedelmes bírság pótléka végrehajtáskor', kind: 'int', min: 0, max: 10000, unit: 'bp', def: () => 2000 },
+  fines_overdue_enabled:  { group: 'Állam – bírságok', label: 'Lejárt bírság késedelmi pótléka (OVERDUE)', kind: 'int', min: 0, max: 1, def: () => 0, help: '1 = a határidőn túli bírság OVERDUE lesz, egyszeri pótlékkal' },
+  fines_auto_collect_enabled:{ group: 'Állam – bírságok', label: 'Lejárt bírság automatikus behajtása', kind: 'int', min: 0, max: 1, def: () => 0, help: 'ALAPBÓL KI. 1 = türelmi idő után a bankszámláról (csak teljes fedezetnél)' },
+  fine_collect_grace_days:{ group: 'Állam – bírságok', label: 'Türelmi idő automatikus behajtás előtt', kind: 'int', min: 0, max: 90, def: () => 7, help: 'nap az OVERDUE állapot után' },
   license_points_limit:   { group: 'Közlekedés', label: 'Büntetőpont-határ (jogosítvány bevonása)', kind: 'int', min: 1, max: 50, def: () => 12 },
   license_points_days:    { group: 'Közlekedés', label: 'Büntetőpont elévülése', kind: 'int', min: 1, max: 3650, def: () => 365, help: 'nap' },
   kresz_exam_fee:         { group: 'Közlekedés', label: 'KRESZ-vizsga díja', kind: 'int', min: 0, max: 1_000_000, unit: 'NFt', def: () => 5000 },

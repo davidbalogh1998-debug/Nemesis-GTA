@@ -95,9 +95,10 @@ export class CitizenService {
     const publicId = await this.k.nextId(t, dt.prefix);
     const issuedAt = new Date(Math.floor(Date.now() / 1000) * 1000);
     const expiresAt = dt.validity_days ? new Date(issuedAt.getTime() + dt.validity_days * 86400000) : null;
-    const signature = this.k.sign({ public_id: publicId, type_code: dt.code, character_id: o.charId, issued_at: issuedAt, expires_at: expiresAt, data });
+    const sg = this.k.sign({ public_id: publicId, type_code: dt.code, character_id: o.charId, issued_at: issuedAt, expires_at: expiresAt, data });
+    const signature = sg.signature;
     const doc = await t.insertInto('documents').values({ public_id: publicId, type_code: dt.code, character_id: o.charId, issuer_institution_id: o.inst.id, issued_by_character_id: o.byChar,
-      vehicle_id: o.vehicleId || null, application_id: o.appId, data: JSON.stringify(data), issued_at: issuedAt, expires_at: expiresAt, signature }).returning('id').executeTakeFirstOrThrow();
+      vehicle_id: o.vehicleId || null, application_id: o.appId, data: JSON.stringify(data), issued_at: issuedAt, expires_at: expiresAt, signature, sig_kid: sg.kid, sig_version: sg.version }).returning('id').executeTakeFirstOrThrow();
     await t.insertInto('document_events').values({ document_id: doc.id, status: 'VALID', note: `Kiállítva – ${o.inst.short_name}`, actor_character_id: o.byChar }).execute();
     if (dt.license_type) {
       await sql`INSERT INTO character_licenses(character_id, type, expires_at, status) VALUES (${o.charId}, ${dt.license_type}, ${expiresAt ? expiresAt.toISOString().slice(0, 10) : null}, 'VALID')
@@ -176,15 +177,19 @@ export class CitizenService {
   /** Okmány ellenőrzése (nyilvános): az azonosító és a bemutatott adatok alapján – a hamisított / módosított okmány aláírása nem egyezik. */
   async verify(d: { publicId: string; data?: any; signature?: string; issuedAt?: string; expiresAt?: string | null }) {
     const doc = await this.db.selectFrom('documents as d').innerJoin('institutions as i', 'i.id', 'd.issuer_institution_id').innerJoin('document_types as t', 't.code', 'd.type_code')
-      .select(['d.public_id', 'd.type_code', 'd.character_id', 'd.issued_at', 'd.expires_at', 'd.data', 'd.signature', 'd.status', 'i.name as issuer', 't.name as type_name']).where('d.public_id', '=', String(d.publicId || '').toUpperCase()).executeTakeFirst();
+      .select(['d.public_id', 'd.type_code', 'd.character_id', 'd.issued_at', 'd.expires_at', 'd.data', 'd.signature', 'd.sig_kid', 'd.sig_version', 'd.status', 'i.name as issuer', 't.name as type_name']).where('d.public_id', '=', String(d.publicId || '').toUpperCase()).executeTakeFirst();
     if (!doc) return { valid: false, reason: 'Nincs ilyen azonosítójú okmány a nyilvántartásban.' };
     const storedOk = this.k.verifySig(doc);
-    let presentedOk = true;
-    if (d.data || d.signature) presentedOk = this.k.verifySig({ public_id: doc.public_id, type_code: doc.type_code, character_id: doc.character_id, issued_at: d.issuedAt || doc.issued_at, expires_at: d.expiresAt === undefined ? doc.expires_at : d.expiresAt, data: d.data || doc.data, signature: d.signature || doc.signature });
+    let presentedOk: boolean | 'KEY_UNAVAILABLE' = true;
+    if (d.data || d.signature) presentedOk = this.k.verifySig({ public_id: doc.public_id, type_code: doc.type_code, character_id: doc.character_id, issued_at: d.issuedAt || doc.issued_at, expires_at: d.expiresAt === undefined ? doc.expires_at : d.expiresAt, data: d.data || doc.data, signature: d.signature || doc.signature, sig_kid: doc.sig_kid });
     const expired = doc.expires_at && new Date(doc.expires_at) < new Date();
-    const valid = storedOk && presentedOk && doc.status === 'VALID' && !expired;
+    const keyMissing = storedOk === 'KEY_UNAVAILABLE' || presentedOk === 'KEY_UNAVAILABLE';
+    const sigOk = storedOk === true && presentedOk === true;
+    const valid = sigOk && doc.status === 'VALID' && !expired;
     return { valid, publicId: doc.public_id, type: doc.type_name, issuer: doc.issuer, status: expired && doc.status === 'VALID' ? 'EXPIRED' : doc.status, holder: doc.data?.holder, expiresAt: doc.expires_at,
-      reason: !storedOk || !presentedOk ? 'Az okmány adatai nem egyeznek a hatósági nyilvántartással – HAMIS vagy módosított okmány.' : doc.status !== 'VALID' ? 'Az okmány nem érvényes.' : expired ? 'Az okmány lejárt.' : 'Érvényes okmány.' };
+      signature: { kid: doc.sig_kid, version: doc.sig_version, check: keyMissing ? 'KEY_UNAVAILABLE' : sigOk ? 'OK' : 'MISMATCH' },
+      reason: keyMissing ? 'Az aláíró kulcs nem érhető el a kulcsgyűrűben – a hitelesség nem ellenőrizhető (nem jelenti, hogy hamis).'
+        : !sigOk ? 'Az okmány adatai nem egyeznek a hatósági nyilvántartással – HAMIS vagy módosított okmány.' : doc.status !== 'VALID' ? 'Az okmány nem érvényes.' : expired ? 'Az okmány lejárt.' : 'Érvényes okmány.' };
   }
 
   // ---------- időpontfoglalás ----------
@@ -265,9 +270,9 @@ export class CitizenService {
   // ---------- bírságok ----------
   async myFines(u: AuthUser, cid: string) {
     const c = await this.k.myChar(u, cid);
-    const r = await sql<any>`SELECT f.public_id, f.amount::text, f.status, f.reason, f.offense_at, f.due_at, f.paid_at, f.license_points, l.code AS law, l.title AS law_title, l.version AS law_version, i.short_name AS institution,
+    const r = await sql<any>`SELECT f.public_id, f.amount::text, f.late_fee::text, f.status, f.reason, f.offense_at, f.due_at, f.paid_at, f.license_points, l.code AS law, l.title AS law_title, l.version AS law_version, i.short_name AS institution,
         o.last_name || ' ' || o.first_name AS officer, v.plate FROM fines f JOIN laws l ON l.id = f.law_id JOIN institutions i ON i.id = f.institution_id LEFT JOIN characters o ON o.id = f.officer_character_id
-        LEFT JOIN vehicles v ON v.id = f.vehicle_id WHERE f.character_id = ${c.id} ORDER BY (f.status = 'UNPAID') DESC, f.created_at DESC`.execute(this.db);
+        LEFT JOIN vehicles v ON v.id = f.vehicle_id WHERE f.character_id = ${c.id} ORDER BY (f.status IN ('UNPAID','OVERDUE')) DESC, f.created_at DESC`.execute(this.db);
     return { items: r.rows };
   }
   /** Bírság befizetése az NFt-főkönyvön: karakter → Államkincstár. Egy bírság legfeljebb egyszer fizethető ki (sorzár + állapot + egyedi kulcs). */
@@ -277,14 +282,15 @@ export class CitizenService {
       const f = await t.selectFrom('fines').selectAll().where('public_id', '=', id.toUpperCase()).forUpdate().executeTakeFirst();
       if (!f || f.character_id !== c.id) throw notFound('FINE_NOT_FOUND', 'Nincs ilyen saját bírságod.');
       if (f.status === 'PAID') return { ok: true, replayed: true };
-      if (f.status !== 'UNPAID') throw conflict('BAD_STATE', f.status === 'APPEALED' ? 'A bírság ellen fellebbezés van folyamatban.' : 'A bírság nem fizethető be.');
+      if (f.status !== 'UNPAID' && f.status !== 'OVERDUE') throw conflict('BAD_STATE', f.status === 'APPEALED' ? 'A bírság ellen fellebbezés van folyamatban.' : 'A bírság nem fizethető be.');
       const tre = await this.k.sys('TREASURY', t);
       const from = await this.k.payAccount(t, c.id, d.payFrom || 'CHECKING');
-      const e = await this.k.post({ idempotencyKey: `fine-pay:${f.id}`, type: 'FINE', reason: `Bírság befizetése – ${f.public_id}`, actorUserId: u.id, actorCharacterId: c.id, metadata: { fine: f.public_id },
-        lines: [{ accountId: from, amount: -BigInt(f.amount) }, { accountId: tre.id, amount: BigInt(f.amount) }] }, t);
+      const total = BigInt(f.amount) + BigInt(f.late_fee || 0);
+      const e = await this.k.post({ idempotencyKey: `fine-pay:${f.id}`, type: 'FINE', reason: `Bírság befizetése – ${f.public_id}`, actorUserId: u.id, actorCharacterId: c.id, metadata: { fine: f.public_id, lateFee: String(f.late_fee || 0) },
+        lines: [{ accountId: from, amount: -total }, { accountId: tre.id, amount: total }] }, t);
       await t.updateTable('fines').set({ status: 'PAID', paid_at: new Date(), paid_entry_id: e.id }).where('id', '=', f.id).execute();
       await t.updateTable('enforcements').set({ status: 'COMPLETED', entry_id: e.id, updated_at: new Date() }).where('fine_id', '=', f.id).where('status', 'in', ['PENDING', 'IN_PROGRESS']).execute();
-      return { ok: true, replayed: false, entryId: e.id, amount: String(f.amount) };
+      return { ok: true, replayed: false, entryId: e.id, amount: total.toString(), lateFee: String(f.late_fee || 0) };
     });
   }
 

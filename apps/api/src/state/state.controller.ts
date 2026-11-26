@@ -12,6 +12,7 @@ import { HealthService } from './health.service';
 import { JusticeService } from './justice.service';
 import { PrisonService } from './prison.service';
 import { TransportService } from './transport.service';
+import { FinesService } from './fines.service';
 import * as D from './dto';
 
 /** IC (játékbeli) felületek: OOC szinten csak a karaktertulajdon (assets.own) kell; a tényleges jogot az intézményi rang adja – minden szolgáltatás ellenőrzi. */
@@ -184,7 +185,11 @@ export class TransportController {
 @ApiTags('owner-state')
 @Controller('owner/state')
 export class OwnerStateController {
-  constructor(private inst: InstitutionsService, private justice: JusticeService, private prison: PrisonService) {}
+  constructor(private inst: InstitutionsService, private justice: JusticeService, private prison: PrisonService, private fines: FinesService) {}
+  @Get('fines/overdue/preview') @RequirePerms('state.manage') overduePreview() { return this.fines.preview(); }
+  @Post('fines/overdue/run') @HttpCode(200) @RequirePerms('state.manage') overdueRun(@CurrentUser() u: AuthUser, @Body() d: D.OverdueRunDto) { return this.fines.run('RUN', u, d.reason); }
+  @Get('fines/overdue/runs') @RequirePerms('state.audit') overdueRuns() { return this.fines.runs(); }
+  @Get('signing-keys') @RequirePerms('state.manage') keys() { return { items: StateCore.keyInfo(), note: 'Titkos kulcsok nem jelennek meg; a kulcsgyűrű a DOCUMENT_SIGNING_KEYS / DOCUMENT_SIGNING_ACTIVE_KID környezeti változókból jön.' }; }
   @Get('institutions/:id/members') @RequirePerms('state.manage') members(@Param('id') id: string) { return this.inst.ownerMembers(id); }
   @Patch('institutions/:id') @RequirePerms('state.manage') upd(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: D.OwnerInstDto) { return this.inst.ownerUpdate(u, id, d); }
   @Post('institutions/:id/ranks') @HttpCode(200) @RequirePerms('state.manage') rank(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: D.OwnerRankDto) { return this.inst.ownerRank(u, id, d); }

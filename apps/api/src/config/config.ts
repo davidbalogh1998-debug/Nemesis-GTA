@@ -90,6 +90,11 @@ export function assertProductionConfig(c = config) {
   if (/localhost/.test(c.webOrigin) || /localhost/.test(c.publicUrl)) errs.push('WEB_ORIGIN / PUBLIC_URL: a valós domain kell (nem localhost).');
   if (!c.schedulerExplicit) errs.push('SCHEDULER: éles környezetben kötelező kifejezetten megadni (on vagy off).');
   if ((c as any).documentSigningSecret && (/CSERELD_LE/i.test((c as any).documentSigningSecret) || (c as any).documentSigningSecret.length < 32)) errs.push('DOCUMENT_SIGNING_SECRET: a példa-érték nem használható, legalább 32 karakteres egyedi titok kell.');
+  if (process.env.DOCUMENT_SIGNING_KEYS) {
+    const kids = String(process.env.DOCUMENT_SIGNING_KEYS).split(';').map((x) => x.trim()).filter(Boolean).map((x) => [x.slice(0, x.indexOf('=')), x.slice(x.indexOf('=') + 1)]);
+    if (kids.some(([k, v]) => !/^[A-Za-z0-9_.-]{2,40}$/.test(k) || v.length < 32 || /CSERELD_LE/i.test(v))) errs.push('DOCUMENT_SIGNING_KEYS: minden bejegyzés "kid=titok" formájú, a titok legalább 32 karakteres egyedi érték.');
+    if (!kids.some(([k]) => k === process.env.DOCUMENT_SIGNING_ACTIVE_KID)) errs.push('DOCUMENT_SIGNING_ACTIVE_KID: a kulcsgyűrűben szereplő kulcsazonosító kell.');
+  }
   if (c.bridgeMockRequested || c.bridgeMockEnabled) errs.push('BRIDGE_MOCK=on éles környezetben tilos (a szimulált adapter nem férhet hozzá éles adatokhoz).');
   if (errs.length) throw new Error('Éles konfigurációs hiba:\n - ' + errs.join('\n - '));
   return errs;

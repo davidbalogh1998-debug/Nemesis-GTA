@@ -101,16 +101,58 @@ export class StateCore {
       gender: r.gender, nationality: r.nationality, address: r.address, phone: r.phone, status: r.status };
   }
 
-  // ---------- okmány-aláírás (hamisítás ellen) ----------
-  private get docKey() { return createHmac('sha256', config.documentSigningSecret || config.jwtSecret).update('nemesis-documents-v1').digest(); }
+  // ---------- okmány-aláírás (hamisítás ellen) – kulcsgyűrű, kulcsazonosító + verzió ----------
+  /**
+   * Kulcsgyűrű a környezetből (a titkok soha nem kerülnek a forráskódba, az adatbázisba vagy a naplóba):
+   *  - DOCUMENT_SIGNING_KEYS="kid1=titok1;kid2=titok2"  (új, v2 aláírás)
+   *  - DOCUMENT_SIGNING_ACTIVE_KID=kid2                  (az új okmányokat ezzel írjuk alá)
+   *  - 'legacy-v1': a 4.0-ban kiállított okmányok kulcsa (DOCUMENT_SIGNING_SECRET vagy JWT_SECRET), csak ELLENŐRZÉSRE.
+   * Kulcscsere: új kid hozzáadása + aktív kid átállítása; a régi kid a gyűrűben marad, így a korábbi okmányok ellenőrizhetők.
+   */
+  static keyring() {
+    const env = `${process.env.DOCUMENT_SIGNING_KEYS || ''}|${process.env.DOCUMENT_SIGNING_ACTIVE_KID || ''}|${config.documentSigningSecret ? 1 : 0}`;
+    if (StateCore._kr && StateCore._kr.env === env) return StateCore._kr;
+    const keys = new Map<string, { version: number; key: Buffer }>();
+    keys.set('legacy-v1', { version: 1, key: createHmac('sha256', config.documentSigningSecret || config.jwtSecret).update('nemesis-documents-v1').digest() });
+    for (const part of String(process.env.DOCUMENT_SIGNING_KEYS || '').split(';').map((x) => x.trim()).filter(Boolean)) {
+      const i = part.indexOf('=');
+      if (i < 1) continue;
+      const kid = part.slice(0, i).trim(), secret = part.slice(i + 1);
+      if (!/^[A-Za-z0-9_.-]{2,40}$/.test(kid) || kid === 'legacy-v1' || secret.length < 32) continue; // érvénytelen bejegyzés kihagyva (a titkot nem naplózzuk)
+      keys.set(kid, { version: 2, key: createHmac('sha256', secret).update('nemesis-documents-v2').digest() });
+    }
+    const wanted = process.env.DOCUMENT_SIGNING_ACTIVE_KID || '';
+    const active = wanted && keys.has(wanted) ? wanted : 'legacy-v1';
+    StateCore._kr = { env, keys, active };
+    return StateCore._kr;
+  }
+  private static _kr: { env: string; keys: Map<string, { version: number; key: Buffer }>; active: string } | null = null;
+  /** Nyilvános kulcsinformáció (Owner): kid, verzió, aktív-e, ujjlenyomat – titok nélkül. */
+  static keyInfo() {
+    const kr = StateCore.keyring();
+    return [...kr.keys.entries()].map(([kid, k]) => ({ kid, version: k.version, active: kid === kr.active, fingerprint: createHmac('sha256', k.key).update('fingerprint').digest('hex').slice(0, 16) }));
+  }
   static canonical(d: { public_id: string; type_code: string; character_id: string; issued_at: Date | string; expires_at: Date | string | null; data: any }) {
     const iso = (x: any) => (x ? new Date(x).toISOString() : '');
     const keys = Object.keys(d.data || {}).sort();
     return [d.public_id, d.type_code, d.character_id, iso(d.issued_at), iso(d.expires_at), JSON.stringify(d.data, keys)].join('|');
   }
-  sign(d: Parameters<typeof StateCore.canonical>[0]) { return createHmac('sha256', this.docKey).update(StateCore.canonical(d)).digest('hex'); }
-  verifySig(d: Parameters<typeof StateCore.canonical>[0] & { signature: string }) {
-    const a = Buffer.from(this.sign(d)), b = Buffer.from(String(d.signature || ''));
+  private static mac(kid: string, d: Parameters<typeof StateCore.canonical>[0]) {
+    const k = StateCore.keyring().keys.get(kid);
+    if (!k) return null;
+    const payload = k.version === 1 ? StateCore.canonical(d) : `v2|${kid}|${StateCore.canonical(d)}`;
+    return createHmac('sha256', k.key).update(payload).digest('hex');
+  }
+  /** Aláírás az aktív kulccsal; visszaadja a kulcsazonosítót és a verziót is (az okmányon tárolva). */
+  sign(d: Parameters<typeof StateCore.canonical>[0]) {
+    const kr = StateCore.keyring();
+    return { signature: StateCore.mac(kr.active, d)!, kid: kr.active, version: kr.keys.get(kr.active)!.version };
+  }
+  /** Ellenőrzés a kiállításkori kulccsal. 'KEY_UNAVAILABLE': a kulcs nincs a gyűrűben – nem bizonyítható, de nem is „hamis”. */
+  verifySig(d: Parameters<typeof StateCore.canonical>[0] & { signature: string; sig_kid?: string }): boolean | 'KEY_UNAVAILABLE' {
+    const mac = StateCore.mac(d.sig_kid || 'legacy-v1', d);
+    if (mac === null) return 'KEY_UNAVAILABLE';
+    const a = Buffer.from(mac), b = Buffer.from(String(d.signature || ''));
     return a.length === b.length && require('crypto').timingSafeEqual(a, b);
   }
 
