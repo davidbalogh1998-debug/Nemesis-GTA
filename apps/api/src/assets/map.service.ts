@@ -10,6 +10,7 @@ import { PROPERTY_KIND_HU } from './properties.service';
 export const LOCATION_TYPES: Record<string, string> = {
   PROPERTY: 'Ingatlan (ház)', APARTMENT: 'Lakás', GARAGE: 'Garázs', SHOP: 'Üzlet', BANK: 'Bank', ATM: 'ATM', POLICE: 'Rendőrkapitányság', HOSPITAL: 'Kórház',
   FUEL: 'Benzinkút', DEALERSHIP: 'Autókereskedés', WAREHOUSE: 'Raktár', FACTORY: 'Gyár', WORKPLACE: 'Munkahely', ADMIN_AREA: 'Közigazgatási terület',
+  FIRE_STATION: 'Tűzoltóság', COURT: 'Bíróság', PRISON: 'Büntetés-végrehajtási intézet', GOV_OFFICE: 'Állami hivatal',
 };
 const PROPERTY_TYPES: Record<string, string> = { PROPERTY: 'HOUSE', APARTMENT: 'APARTMENT', GARAGE: 'GARAGE', SHOP: 'COMMERCIAL' };
 

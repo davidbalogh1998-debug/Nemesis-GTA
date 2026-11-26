@@ -102,7 +102,7 @@ export class StateCore {
   }
 
   // ---------- okmány-aláírás (hamisítás ellen) ----------
-  private get docKey() { return createHmac('sha256', process.env.DOCUMENT_SIGNING_SECRET || config.jwtSecret).update('nemesis-documents-v1').digest(); }
+  private get docKey() { return createHmac('sha256', config.documentSigningSecret || config.jwtSecret).update('nemesis-documents-v1').digest(); }
   static canonical(d: { public_id: string; type_code: string; character_id: string; issued_at: Date | string; expires_at: Date | string | null; data: any }) {
     const iso = (x: any) => (x ? new Date(x).toISOString() : '');
     const keys = Object.keys(d.data || {}).sort();

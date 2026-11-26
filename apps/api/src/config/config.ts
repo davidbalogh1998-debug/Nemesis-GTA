@@ -24,6 +24,8 @@ export const config = {
   dbAcquireTimeoutMs: int('DB_ACQUIRE_TIMEOUT_MS', 15000),
   redisUrl: req('REDIS_URL', 'redis://localhost:6379'),
   jwtSecret: req('JWT_SECRET', 'dev-only-secret-change-me-0123456789abcdef'),
+  /** CORE 4.0: a fiktív okmányok aláírókulcsa (külön titok; ha üres, a JWT_SECRET-ből származik). */
+  documentSigningSecret: process.env.DOCUMENT_SIGNING_SECRET || '',
   accessTtlSec: int('ACCESS_TTL_SEC', 900),
   refreshTtlDays: int('REFRESH_TTL_DAYS', 30),
   cookieSecure: env.COOKIE_SECURE ? env.COOKIE_SECURE === 'true' : env.NODE_ENV === 'production',
@@ -87,6 +89,7 @@ export function assertProductionConfig(c = config) {
   if (c.mail.mode === 'smtp' && (/CSERELD_LE/i.test(c.mail.pass) || !c.mail.host || /example\.com/.test(c.mail.host))) errs.push('SMTP_*: valós levelezőszerver-beállítás kell.');
   if (/localhost/.test(c.webOrigin) || /localhost/.test(c.publicUrl)) errs.push('WEB_ORIGIN / PUBLIC_URL: a valós domain kell (nem localhost).');
   if (!c.schedulerExplicit) errs.push('SCHEDULER: éles környezetben kötelező kifejezetten megadni (on vagy off).');
+  if ((c as any).documentSigningSecret && (/CSERELD_LE/i.test((c as any).documentSigningSecret) || (c as any).documentSigningSecret.length < 32)) errs.push('DOCUMENT_SIGNING_SECRET: a példa-érték nem használható, legalább 32 karakteres egyedi titok kell.');
   if (c.bridgeMockRequested || c.bridgeMockEnabled) errs.push('BRIDGE_MOCK=on éles környezetben tilos (a szimulált adapter nem férhet hozzá éles adatokhoz).');
   if (errs.length) throw new Error('Éles konfigurációs hiba:\n - ' + errs.join('\n - '));
   return errs;

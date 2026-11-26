@@ -14,6 +14,7 @@ import { DbErrorFilter } from './common/db-errors.filter';
 
 export async function createApp() {
   assertProductionConfig();
+  if (config.isProd && !config.documentSigningSecret) new Logger('NEMESIS').warn('DOCUMENT_SIGNING_SECRET nincs megadva – az okmány-aláírókulcs a JWT_SECRET-ből származik; JWT-titok cseréjekor minden okmány aláírása érvénytelenné válna. Állíts be külön titkot!');
   const app = await NestFactory.create(AppModule, { rawBody: true, logger: config.env === 'test' ? ['error'] : ['log', 'warn', 'error'] });
   app.setGlobalPrefix('api');
   app.use(helmet({ contentSecurityPolicy: false }));
@@ -25,7 +26,7 @@ export async function createApp() {
   app.useGlobalFilters(new DbErrorFilter(app.getHttpAdapter()));
   (app.getHttpAdapter().getInstance() as any).set('trust proxy', 1);
   if (config.swagger) {
-    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('3.1.0').addBearerAuth().build());
+    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('4.0.0-dev').addBearerAuth().build());
     SwaggerModule.setup('api/docs', app, doc);
   }
   app.enableShutdownHooks();

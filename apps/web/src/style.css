@@ -379,3 +379,11 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 }
 
 body.noanim *{animation:none!important;transition:none!important}
+
+/* ---------- CORE 4.0 – Állam (fiktív okmányok, értesítő sáv) ---------- */
+.fict{font-size:10px;letter-spacing:.12em;font-weight:800;color:#f2d184;background:repeating-linear-gradient(135deg,rgba(242,209,132,.10) 0 8px,rgba(242,209,132,.03) 8px 16px);border:1px dashed rgba(242,209,132,.45);border-radius:6px;padding:5px 8px;text-align:center}
+.idcard{position:relative;overflow:hidden;background:linear-gradient(160deg,rgba(122,95,43,.16),rgba(15,18,24,.9) 55%)}
+.idcard::after{content:'NEMESIS RP';position:absolute;right:-18px;bottom:16px;transform:rotate(-24deg);font-size:46px;font-weight:900;color:rgba(242,209,132,.05);pointer-events:none;white-space:nowrap}
+.idcard.off{opacity:.62}
+.notice-f{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#e9d29a;background:rgba(216,173,86,.08);border:1px solid rgba(216,173,86,.28);border-radius:10px;padding:9px 12px;margin-bottom:12px}
+.notice-f svg{width:16px;height:16px;flex:none}
