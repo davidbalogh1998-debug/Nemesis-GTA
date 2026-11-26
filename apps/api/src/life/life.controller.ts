@@ -41,7 +41,7 @@ export class LifeController {
     const items = await q.execute();
     const restaurants = await this.k.db.selectFrom('shops as s').innerJoin('businesses as b', 'b.id', 's.business_id').select(['s.public_id', 's.name', 's.shop_type', 'b.name as business']).where('s.status', '=', 'OPEN').where('s.shop_type', 'in', ['ETTEREM', 'ELELMISZER', 'RUHAZAT', 'ELEKTRONIKA', 'GYOGYSZERTAR']).orderBy('s.name').limit(100).execute();
     return { items: items.map((i: any) => ({ code: i.code, name: i.name, category: i.category, price: i.base_price, kind: i.kind, nutrition: i.kind ? { hunger: i.hunger, thirst: i.thirst, energy: i.energy, alcoholG: Number(i.alcohol_g || 0) } : null, edible: i.edible })),
-      playerShops: restaurants.map((s: any) => ({ id: s.public_id, name: s.name, type: s.shop_type, business: s.business })), note: 'Állami / NPC bolt: POST /api/assets/shop. Játékosboltok (éttermek, gyorsétterem, üzletek): POST /api/biz/shops/:id/buy.' };
+      playerShops: restaurants.map((s: any) => ({ id: s.public_id, name: s.name, type: s.shop_type, business: s.business })), note: 'Állami / NPC bolt: POST /api/inventory/shop. Bútor házhozszállítással: POST /api/life/housing/buy. Játékosboltok (éttermek, gyorsétterem, üzletek): POST /api/shops/:id/buy.' };
   }
 
   // oktatás
@@ -57,6 +57,7 @@ export class LifeController {
 
   // lakás
   @Get('housing') @RequirePerms(U) homes(@CurrentUser() u: AuthUser, @Query() q: any) { return this.housing.homes(u, cid(q)); }
+  @Post('housing/buy') @HttpCode(200) @RequirePerms(U) hbuy(@CurrentUser() u: AuthUser, @Body() d: any) { return this.housing.buyDelivered(u, d); }
   @Post('housing/place') @HttpCode(200) @RequirePerms(U) place(@CurrentUser() u: AuthUser, @Body() d: any) { return this.housing.place(u, d); }
   @Post('housing/furniture/:id/move') @HttpCode(200) @RequirePerms(U) fmove(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: any) { return this.housing.move(u, id, d); }
   @Post('housing/furniture/:id/unplace') @HttpCode(200) @RequirePerms(U) funp(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: any) { return this.housing.unplace(u, id, d); }

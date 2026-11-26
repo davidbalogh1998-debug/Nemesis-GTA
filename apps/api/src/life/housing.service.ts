@@ -118,6 +118,33 @@ export class HousingService {
       return { ok: true, replayed: false, furnitureId: pid, storage: !!containerId };
     });
   }
+  /**
+   * Bútor vásárlása házhozszállítással (állami / NPC bútorbolt): a nagy, nehéz bútor nem a karakter zsebébe, hanem közvetlenül az
+   * ingatlan tárolójába kerül, és el is helyezzük. Fizetés a főkönyvön, a meglévő bolti árakkal; az ingatlan kapacitása érvényes.
+   */
+  async buyDelivered(u: AuthUser, d: { characterId: string; propertyId: string; itemCode: string; room?: string; payFrom?: 'CASH' | 'CHECKING'; idempotencyKey: string }) {
+    const c = await this.k.myChar(u, d.characterId);
+    const key = `furn-buy:${c.id}:${d.idempotencyKey}`;
+    return this.k.tx(async (t) => {
+      await this.k.lock(t, key);
+      if (await this.k.seenKey(t, key)) { const prev = await t.selectFrom('item_events').select(['to_instance_id']).where('idempotency_key', '=', key).executeTakeFirst(); const f = await t.selectFrom('property_furniture').select('public_id').where('item_instance_id', '=', prev.to_instance_id).executeTakeFirst(); return { ok: true, replayed: true, furnitureId: f?.public_id }; }
+      const a = await this.access(t, c.id, d.propertyId);
+      if (!a.canFurnish) throw forbidden('NO_FURNISH_RIGHT', 'Ebben az ingatlanban nem rendezhetsz be.');
+      const it = await t.selectFrom('item_catalog as i').innerJoin('furniture_defs as f', 'f.item_code', 'i.code').selectAll('i').select(['f.capacity_g as fcap']).where('i.code', '=', d.itemCode).where('i.active', '=', true).where('i.sold_in_shops', '=', true).executeTakeFirst();
+      if (!it) throw notFound('ITEM_NOT_FOUND', 'Ilyen bútor nem kapható.');
+      const pc = await this.k.assets.container(t, 'PROPERTY', a.propertyId);
+      await this.k.inventory.checkCapacity(t, pc.id, BigInt(it.weight_g));
+      const e = await this.k.charge(t, { charId: c.id, amount: BigInt(it.base_price), type: 'PURCHASE', reason: `Bútorvásárlás házhozszállítással – ${it.name} (${a.publicId})`, key, actorUserId: u.id, from: d.payFrom, metadata: { item: it.code, property: a.publicId } });
+      const r = await this.k.inventory.put(t, pc.id, it.code, 1, 100, { produced_at: new Date().toISOString() });
+      const pid = await this.k.nextId('BTR', t);
+      const f = await t.insertInto('property_furniture').values({ public_id: pid, item_instance_id: r.ids[0], property_id: a.propertyId, owner_character_id: c.id, room: String(d.room || 'Nappali').slice(0, 40) }).returning(['id']).executeTakeFirstOrThrow();
+      if (Number(it.fcap) > 0) { const cont = await t.insertInto('containers').values({ kind: 'FURNITURE', ref_id: f.id, capacity_g: it.fcap }).returning(['id']).executeTakeFirstOrThrow(); await t.updateTable('property_furniture').set({ container_id: cont.id }).where('id', '=', f.id).execute(); }
+      await this.k.itemEvent(t, { key, kind: 'SHOP_PURCHASE', code: it.code, toInstanceId: r.ids[0], to: pc.id, qty: 1, userId: u.id, charId: c.id, entryId: e?.id || null });
+      await this.k.assets.trade(t, { kind: 'RETAIL', item: it.code, category: it.category, qty: 1, unitPrice: BigInt(it.base_price), ref: e?.id, buyer: c.public_id, seller: 'ALLAMI_BOLT' });
+      await t.insertInto('utility_meters').values({ property_id: a.propertyId }).onConflict((oc: any) => oc.column('property_id').doNothing()).execute();
+      return { ok: true, replayed: false, furnitureId: pid, paid: String(it.base_price) };
+    });
+  }
   async move(u: AuthUser, furnId: string, d: { characterId: string; room?: string; x?: number; y?: number; z?: number; rot?: number }) {
     const c = await this.k.myChar(u, d.characterId);
     return this.k.tx(async (t) => {
@@ -294,7 +321,7 @@ export class HousingService {
   /** Havi közüzemi számla (csak ha a tulajdonos bekapcsolta; alap: ki). A tulajdonost terheli. */
   async billUtilities(period: string) {
     if (!(await this.k.int('utility_billing_enabled'))) return { billed: 0, enabled: false };
-    const kwhP = BigInt(await this.k.int('utility_kwh_price')), waterP = BigInt(await this.k.int('utility_water_price_m3'));
+    const kwhP = BigInt(await this.k.int('utility_kwh_price')), waterP = BigInt(await this.k.int('utility_water_price_kobmeter'));
     const props = await this.db.selectFrom('utility_meters as m').innerJoin('properties as p', 'p.id', 'm.property_id').select(['p.id', 'p.public_id', 'p.owner_character_id']).where('p.owner_character_id', 'is not', null).execute();
     let n = 0;
     for (const p of props) {

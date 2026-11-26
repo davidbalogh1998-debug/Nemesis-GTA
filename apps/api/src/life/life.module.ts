@@ -78,8 +78,15 @@ export class LifeModule implements OnModuleInit {
     this.time.handlers.UTILITY_BILLING = (p: any) => this.housing.billUtilities(p.period);
     this.time.planners.push(async (now) => {
       const slot = Math.floor(now.getTime() / 300000); const month = now.toISOString().slice(0, 7);
-      return [{ kind: 'LIFE_TICK', run_at: now, payload: { slot }, idem_key: `life:tick:${slot}` },
-        { kind: 'UTILITY_BILLING', run_at: new Date(`${month}-01T03:00:00Z`), payload: { period: month }, idem_key: `monthly:utility:${month}` }];
+      const out: { kind: string; run_at: Date; payload: any; idem_key: string }[] = [{ kind: 'LIFE_TICK', run_at: now, payload: { slot }, idem_key: `life:tick:${slot}` }];
+      // közüzemi díj = terhelés: csak ha az automatikus terhelés ÉS a közüzemi számlázás is be van kapcsolva, és nem visszamenőleg
+      // (a bekapcsolás hónapját nem terheljük – csak a következő hónap elejétől, ugyanúgy, mint a többi havi díjat)
+      if ((await this.k.int('auto_charges_enabled')) && (await this.k.int('utility_billing_enabled'))) {
+        const since = await this.time.state('auto_charges_since');
+        const runAt = new Date(`${month}-01T03:00:00Z`);
+        if (since && new Date(String(since)) <= runAt) out.push({ kind: 'UTILITY_BILLING', run_at: runAt, payload: { period: month }, idem_key: `monthly:utility:${month}` });
+      }
+      return out;
     });
 
     // ---------- munkaügyi horgok ----------

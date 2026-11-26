@@ -205,7 +205,7 @@ export class Health2Service {
         }
         const main = heirs.slice().sort((a, b) => b.shareBps - a.shareBps)[0];
         for (const [table, type] of [['properties', 'PROPERTY'], ['vehicles', 'VEHICLE']] as const) {
-          const rows = await t.selectFrom(table).select(['id', 'public_id']).where('owner_character_id', '=', c.id).execute();
+          const rows = await t.selectFrom(table).select(['id', table === 'vehicles' ? 'plate as public_id' : 'public_id']).where('owner_character_id', '=', c.id).execute();
           for (const a of rows) {
             await t.updateTable(table).set({ owner_character_id: main.id }).where('id', '=', a.id).execute();
             await this.k.assets.ownership(t, { assetType: type, assetId: a.id, from: c.id, to: main.id, kind: 'INHERITANCE', actor: u.id, note: `Hagyaték (${r.public_id})` });
