@@ -1,0 +1,34 @@
+NEMESIS Connect terheléses teszt – 300 felhasználó, 1000 WS-kapcsolat, 60 mp, 50 gazdasági szereplő, futás: y7kkp
+Előkészítés kész (33.9 s): 300 felhasználó, 10 teszt csatorna
+
+[1] Gazdasági alapvonal chatterhelés nélkül (30 mp)
+  [alapvonal] gazdasági kérések: 3923 sikeres, 0 hibás, 130.8 kérés/s
+    egyenleg  n=1781 p50=4 p95=9 p99=16 max=32 ms
+    tortenet  n=1142 p50=7 p95=15 p99=21 max=57 ms
+    utalas    n=1000 p50=12 p95=22 p99=33 max=53 ms
+    összesen  n=3923 p50=7 p95=17 p99=26 max=57 ms
+
+[2] 1000 WebSocket-kapcsolat felépítése…
+  kész: 1000/1000 kapcsolat (1.8 s), auth-hiba: 0
+
+[3] Chatterhelés (300 felhasználó, ~38 üzenet/s) + gazdaság párhuzamosan (60 mp)
+  → 206 kapcsolat erőszakos bontása (hálózati hiba szimulációja), újracsatlakozás resume-mal 1–3 s múlva
+  → újracsatlakozott: 206/206
+  [chat alatt] gazdasági kérések: 7720 sikeres, 0 hibás, 128.7 kérés/s
+    egyenleg  n=3418 p50=5 p95=25 p99=62 max=182 ms
+    tortenet  n=2366 p50=10 p95=34 p99=74 max=204 ms
+    utalas    n=1936 p50=15 p95=51 p99=307 max=493 ms
+    összesen  n=7720 p50=9 p95=37 p99=79 max=493 ms
+  tulajdonosi statisztika a chat-fázis végén: 1000 WS-kapcsolat 2 workeren, 300 online felhasználó
+
+[4] Eredmények
+  elküldött (ack-olt) üzenet: 2262, adatbázisban: 2262, nack: 0 {}, ack-időtúllépés: 1 (újrapróbálva ugyanazzal az azonosítóval: 1, ebből visszajátszott: 1)
+  átvitel: 37.7 üzenet/s, kézbesítés: 8810 kézbesítés/s
+  ack-késleltetés:        n=2262 p50=11 p95=52 p99=165 max=273 ms
+  kézbesítési késleltetés: n=523382 p50=19 p95=64 p99=186 max=275 ms
+  várt kézbesítés: 528600, megérkezett: 528600, ELVESZETT: 0 (0 kapcsolaton), DUPLIKÁLT kézbesítés: 0, duplikált üzenet az adatbázisban: 0
+  resume-mal pótolt üzenet: 5276 (élő eseménnyel átfedő, kliensoldalon azonosító alapján kiszűrt: 103); nem várt bontás: 0, 4429 bontás: 0
+  CPU (chat-fázis átlag): API workerek 37%, PostgreSQL 9% (100% = 1 mag)
+  gazdasági késleltetés p50: 7 → 9 ms, p95: 17 → 37 ms (alapvonal → chat alatt)
+
+ÖSSZEGZÉS: nincs veszteség és duplikáció

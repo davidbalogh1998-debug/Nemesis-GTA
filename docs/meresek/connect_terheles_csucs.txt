@@ -1,0 +1,34 @@
+NEMESIS Connect terheléses teszt – 300 felhasználó, 1000 WS-kapcsolat, 30 mp, 50 gazdasági szereplő, futás: yarxo
+Előkészítés kész (32.4 s): 300 felhasználó, 10 teszt csatorna
+
+[1] Gazdasági alapvonal chatterhelés nélkül (15 mp)
+  [alapvonal] gazdasági kérések: 1973 sikeres, 0 hibás, 131.5 kérés/s
+    egyenleg  n=870 p50=4 p95=9 p99=14 max=47 ms
+    tortenet  n=577 p50=7 p95=14 p99=22 max=40 ms
+    utalas    n=526 p50=12 p95=21 p99=36 max=57 ms
+    összesen  n=1973 p50=7 p95=17 p99=24 max=57 ms
+
+[2] 1000 WebSocket-kapcsolat felépítése…
+  kész: 1000/1000 kapcsolat (1.6 s), auth-hiba: 0
+
+[3] Chatterhelés (300 felhasználó, ~150 üzenet/s) + gazdaság párhuzamosan (30 mp)
+  → 187 kapcsolat erőszakos bontása (hálózati hiba szimulációja), újracsatlakozás resume-mal 1–3 s múlva
+  → újracsatlakozott: 187/187
+  [chat alatt] gazdasági kérések: 2977 sikeres, 0 hibás, 99.2 kérés/s
+    egyenleg  n=1323 p50=65 p95=242 p99=339 max=696 ms
+    tortenet  n=897 p50=84 p95=323 p99=547 max=739 ms
+    utalas    n=757 p50=147 p95=585 p99=811 max=888 ms
+    összesen  n=2977 p50=85 p95=383 p99=632 max=888 ms
+  tulajdonosi statisztika a chat-fázis végén: 1000 WS-kapcsolat 2 workeren, 300 online felhasználó
+
+[4] Eredmények
+  elküldött (ack-olt) üzenet: 3974, adatbázisban: 3974, nack: 0 {}, ack-időtúllépés: 11 (újrapróbálva ugyanazzal az azonosítóval: 11, ebből visszajátszott: 11)
+  átvitel: 132.5 üzenet/s, kézbesítés: 31367 kézbesítés/s
+  ack-késleltetés:        n=3974 p50=160 p95=684 p99=927 max=1108 ms
+  kézbesítési késleltetés: n=926732 p50=183 p95=695 p99=921 max=1134 ms
+  várt kézbesítés: 941000, megérkezett: 941000, ELVESZETT: 0 (0 kapcsolaton), DUPLIKÁLT kézbesítés: 0, duplikált üzenet az adatbázisban: 0
+  resume-mal pótolt üzenet: 14703 (élő eseménnyel átfedő, kliensoldalon azonosító alapján kiszűrt: 852); nem várt bontás: 0, 4429 bontás: 0
+  CPU (chat-fázis átlag): API workerek 70%, PostgreSQL 59% (100% = 1 mag)
+  gazdasági késleltetés p50: 7 → 85 ms, p95: 17 → 383 ms (alapvonal → chat alatt)
+
+ÖSSZEGZÉS: nincs veszteség és duplikáció

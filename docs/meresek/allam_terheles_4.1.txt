@@ -1,0 +1,7 @@
+=== Fázis: valós (200 állampolgár, 10 rendőr, 5 ügyintéző, 5 mentős, 30 mp) ===
+kérések: 6775 (215.6/mp) · várt üzleti elutasítás: 419 · VÁRATLAN hiba: 0
+összesített: p50 5 ms · p95 18 ms · p99 32 ms
+=== Fázis: csúcs (200 állampolgár, 10 rendőr, 5 ügyintéző, 5 mentős, 30 mp) ===
+kérések: 17977 (591.1/mp) · várt üzleti elutasítás: 2346 · VÁRATLAN hiba: 0
+összesített: p50 119 ms · p95 351 ms · p99 1043 ms
+Főkönyv-ellenőrzés: OK · a teszt bírságai: 296, ebből befizetett 274, FINE tétel 274 (egyeznie kell) · duplikált bírság-terhelés: 0
