@@ -11,6 +11,10 @@ import { bad, conflict, forbidden, notFound } from '../common/errors';
 import { config, mockAdapterAllowed } from '../config/config';
 
 export const BRIDGE_API_VERSION = '1';
+/** CORE 4.0 bővítés: a további eseménytípusokat más modulok regisztrálják (pl. Állam / közszolgálat). */
+export type BridgeExtension = (client: any, ev: { type: string; occurredAt: string; payload: any }, at: Date) => Promise<any>;
+export const BRIDGE_TYPES_V1 = ['WORK_SHIFT_START', 'WORK_SHIFT_END', 'SHIPMENT_PICKUP', 'SHIPMENT_DELIVER', 'PRODUCTION_CHECK', 'RETAIL_PURCHASE', 'CHARACTER_STATE',
+  'DUTY_START', 'DUTY_END', 'INJURY', 'EMERGENCY_CALL', 'VEHICLE_CHECK', 'ARREST', 'CUSTODY', 'MEDICAL_TREATMENT', 'LICENSE_CHECK'];
 const unauthorized = (code: string, msg: string) => { const { UnauthorizedException } = require('@nestjs/common'); return new UnauthorizedException({ code, message: msg }); };
 
 /**
@@ -25,6 +29,7 @@ const unauthorized = (code: string, msg: string) => { const { UnauthorizedExcept
  */
 @Injectable()
 export class BridgeService {
+  readonly extensions: Record<string, BridgeExtension> = {};
   constructor(private k: BizCore, private jobs: JobsService, private logi: LogisticsService, private prod: ProductionService, private retail: RetailService) {}
   private get db() { return this.k.db; }
 
@@ -63,7 +68,7 @@ export class BridgeService {
   }
 
   /** A célkarakter feloldása + jogosultság: MOCK kliens csak teszt-fiók karakterén dolgozhat. */
-  private async target(client: any, characterId: string) {
+  async target(client: any, characterId: string) {
     if (!characterId) throw bad('BRIDGE_PAYLOAD', 'Hiányzó characterId.');
     const ch = await this.db.selectFrom('characters as c').innerJoin('users as u', 'u.id', 'c.user_id').select(['c.id', 'c.public_id', 'c.user_id', 'c.status', 'u.is_test'])
       .where((eb) => eb.or([eb(sql`c.id::text`, '=', characterId), eb('c.public_id', '=', characterId.toUpperCase())])).executeTakeFirst();
@@ -114,8 +119,12 @@ export class BridgeService {
       case 'RETAIL_PURCHASE': { const { ch, user } = await this.target(client, p.characterId);
         if (!Number.isInteger(p.quantity) || p.quantity < 1 || p.quantity > 100) throw bad('BRIDGE_PAYLOAD', 'quantity 1–100.');
         return this.retail.buy(user, String(p.shopId), { characterId: ch.public_id, itemCode: String(p.itemCode), quantity: p.quantity, payMethod: p.payMethod === 'CARD' ? 'CARD' : 'CASH', idempotencyKey: `bridge:${client.id}:${p.purchaseId || ev.occurredAt}:${ch.id}` }); }
-      case 'CHARACTER_STATE': { await this.target(client, p.characterId); return { recorded: true, note: 'Állapot-esemény rögzítve; játékmenet-hatása a v1-ben nincs.' }; }
-      default: throw conflict('BRIDGE_TYPE', 'Ismeretlen eseménytípus.');
+      case 'CHARACTER_STATE': { await this.target(client, p.characterId);
+        if (this.extensions.CHARACTER_STATE) return this.extensions.CHARACTER_STATE(client, ev, at);
+        return { recorded: true, note: 'Állapot-esemény rögzítve; játékmenet-hatása a v1-ben nincs.' }; }
+      default:
+        if (this.extensions[ev.type]) return this.extensions[ev.type](client, ev, at);
+        throw conflict('BRIDGE_TYPE', 'Ismeretlen eseménytípus.');
     }
   }
 }

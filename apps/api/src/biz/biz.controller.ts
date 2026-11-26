@@ -13,7 +13,7 @@ import { BankService } from './bank.service';
 import { GovService } from './gov.service';
 import { StatsService } from './stats.service';
 import { TimeService } from './time.service';
-import { BridgeService, BRIDGE_API_VERSION } from './bridge.service';
+import { BridgeService, BRIDGE_API_VERSION, BRIDGE_TYPES_V1 } from './bridge.service';
 import { CatalogService } from './catalog.service';
 import * as D from './dto';
 
@@ -178,7 +178,7 @@ export class OwnerEconomyController {
 export class BridgeController {
   constructor(private s: BridgeService) {}
   @Get('info') @Public() info() { return { apiVersion: BRIDGE_API_VERSION, mockEnabled: mockAdapterAllowed(), liveEnabled: config.bridgeLiveEnabled,
-    eventTypes: ['WORK_SHIFT_START', 'WORK_SHIFT_END', 'SHIPMENT_PICKUP', 'SHIPMENT_DELIVER', 'PRODUCTION_CHECK', 'RETAIL_PURCHASE', 'CHARACTER_STATE'],
+    eventTypes: BRIDGE_TYPES_V1,
     auth: 'X-Bridge-Key, X-Bridge-Timestamp, X-Bridge-Signature = hex(HMAC-SHA256(hex(SHA-256(secret)), `${timestamp}.${rawBody}`))' }; }
   @Post('events') @Public() @HttpCode(200) async event(@Req() req: any, @Headers() h: Record<string, any>, @Body() d: D.BridgeEventDto) {
     const client = await this.s.authenticate(h, req.rawBody);

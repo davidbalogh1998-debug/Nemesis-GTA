@@ -12,9 +12,10 @@ import { AdminModule } from './admin/admin.module';
 import { HealthController } from './health/health.controller';
 import { AssetsModule } from './assets/assets.module';
 import { BizModule } from './biz/biz.module';
+import { StateModule } from './state/state.module';
 
 @Module({
-  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule],
+  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })

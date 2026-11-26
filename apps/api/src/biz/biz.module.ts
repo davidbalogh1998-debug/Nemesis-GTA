@@ -19,6 +19,6 @@ import { BankController, BridgeController, BusinessController, JobsController, O
   imports: [AssetsModule],
   controllers: [BusinessController, ProductionController, ShipmentsController, ShopsController, JobsController, BankController, StatsController, OwnerEconomyController, BridgeController],
   providers: [BizCore, BusinessService, ProductionService, LogisticsService, RetailService, JobsService, BankService, GovService, StatsService, TimeService, BridgeService, CatalogService],
-  exports: [TimeService, StatsService],
+  exports: [TimeService, StatsService, JobsService, BridgeService],
 })
 export class BizModule {}

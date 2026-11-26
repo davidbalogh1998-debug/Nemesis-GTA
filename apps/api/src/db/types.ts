@@ -76,6 +76,7 @@ export interface VehiclesT {
   color: Generated<string>; condition_pct: Generated<number>; mileage_km: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
   insured_until: ColumnType<Date | null, string | null | undefined, string | null>; status: Generated<string>; purchase_price: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
   version: Generated<number>; created_at: Generated<Date>; updated_at: Generated<Date>;
+  owner_institution_id: Generated<string | null>; registration_status: Generated<string>; inspection_valid_until: Generated<Date | null>;
 }
 export interface ItemCatalogT { code: string; name: string; category: string; weight_g: number; stackable: boolean; max_stack: number; base_price: Big; sold_in_shops: Generated<boolean>; active: Generated<boolean>;
   production_category: string | null; is_raw: Generated<boolean>; storage_class: Generated<string>; unit: Generated<string>; }
@@ -111,6 +112,8 @@ export interface DB {
   production_orders: AnyT; npc_sources: AnyT; shipments: AnyT; shipment_events: AnyT; shops: AnyT; shop_prices: AnyT; sales_receipts: AnyT; trade_events: AnyT;
   job_types: AnyT; job_postings: AnyT; job_applications: AnyT; employment_contracts: AnyT; work_shifts: AnyT; payroll_runs: AnyT; payslips: AnyT;
   banks: AnyT; loan_products: AnyT; loans: AnyT; loan_installments: AnyT; loan_applications: AnyT; bank_cards: AnyT; bank_card_usage: AnyT;
-  state_budget: AnyT; state_procurements: AnyT; economy_stats: AnyT; scheduler_state: AnyT; scheduled_events: AnyT; bridge_clients: AnyT; bridge_events: AnyT;
+  state_budget: AnyT; state_procurements: AnyT; economy_stats: AnyT;
+  // CORE 4.0
+  institutions: AnyT; institution_ranks: AnyT; institution_members: AnyT; institution_assets: AnyT; institution_stock: AnyT; institution_stock_movements: AnyT; duty_sessions: AnyT; laws: AnyT; document_types: AnyT; gov_applications: AnyT; documents: AnyT; document_events: AnyT; appointments: AnyT; complaints: AnyT; fines: AnyT; tax_declarations: AnyT; tax_debts: AnyT; police_cases: AnyT; case_participants: AnyT; case_notes: AnyT; evidence: AnyT; evidence_custody: AnyT; statements: AnyT; police_reports: AnyT; warrants: AnyT; bolos: AnyT; arrests: AnyT; police_query_log: AnyT; dispatch_units: AnyT; dispatch_calls: AnyT; dispatch_assignments: AnyT; dispatch_events: AnyT; medical_records: AnyT; medical_events: AnyT; prescriptions: AnyT; health_insurance: AnyT; medical_bills: AnyT; court_cases: AnyT; hearings: AnyT; court_evidence: AnyT; verdicts: AnyT; appeals: AnyT; bails: AnyT; enforcements: AnyT; inmates: AnyT; prison_work: AnyT; prison_visits: AnyT; character_presence: AnyT; kresz_questions: AnyT; kresz_attempts: AnyT; driving_tests: AnyT; license_points: AnyT; parking_permits: AnyT; vehicle_transfers: AnyT; gov_counters: AnyT; scheduler_state: AnyT; scheduled_events: AnyT; bridge_clients: AnyT; bridge_events: AnyT;
   ledger_accounts: LedgerAccountsT; journal_entries: JournalT; postings: PostingsT; economy_snapshots: SnapshotsT; audit_log: AuditT;
 }

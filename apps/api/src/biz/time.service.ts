@@ -26,6 +26,8 @@ export class TimeService implements OnApplicationBootstrap, OnModuleDestroy {
   private timer: NodeJS.Timeout | null = null;
   private running = false;
   readonly handlers: Record<string, Handler>;
+  /** Más modulok (pl. CORE 4.0 Állam) által regisztrált ismétlődő-esemény tervezők. */
+  readonly planners: Array<(now: Date) => Promise<{ kind: string; run_at: Date; payload: any; idem_key: string }[]>> = [];
   constructor(private k: BizCore, prod: ProductionService, logi: LogisticsService, bank: BankService, jobs: JobsService, gov: GovService, stats: StatsService, props: PropertiesService) {
     const sys = { id: '00000000-0000-0000-0000-000000000000', role: 'OWNER', sid: '' } as any;
     this.handlers = {
@@ -96,6 +98,7 @@ export class TimeService implements OnApplicationBootstrap, OnModuleDestroy {
       }
       if (prevMonthStart.getTime() >= sinceT) evs.push({ kind: 'BUSINESS_TAX', run_at: runAt, payload: { period: prevMonth }, idem_key: `monthly:biztax:${prevMonth}` });
     }
+    for (const pl of this.planners) evs.push(...(await pl(now)));
     for (const e of evs) await this.k.db.insertInto('scheduled_events').values({ ...e, payload: JSON.stringify(e.payload) }).onConflict((oc) => oc.column('idem_key').doNothing()).execute();
     return { planned: evs.map((e) => e.idem_key), autoCharges: chargesOn, chargesSince: since };
   }

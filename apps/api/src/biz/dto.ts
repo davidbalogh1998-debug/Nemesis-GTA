@@ -1,3 +1,4 @@
+import { BRIDGE_TYPES_V1 } from './bridge.service';
 import { Type } from 'class-transformer';
 import { ArrayMaxSize, ArrayMinSize, IsArray, IsBoolean, IsIn, IsInt, IsObject, IsOptional, IsString, Length, Matches, Max, Min, ValidateNested } from 'class-validator';
 
@@ -83,7 +84,7 @@ export class BridgeClientDto extends Reason { @IsString() @Length(3, 60) name: s
 export class BridgeEventDto {
   @IsString() @Length(8, 100) eventId: string;
   @IsIn(['1']) apiVersion: string;
-  @IsIn(['WORK_SHIFT_START', 'WORK_SHIFT_END', 'SHIPMENT_PICKUP', 'SHIPMENT_DELIVER', 'PRODUCTION_CHECK', 'RETAIL_PURCHASE', 'CHARACTER_STATE']) type: string;
+  @IsIn(BRIDGE_TYPES_V1) type: string;
   @IsString() @Length(10, 40) occurredAt: string;
   @IsObject() payload: Record<string, any>;
 }

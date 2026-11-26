@@ -198,16 +198,17 @@ export class JobsService {
    * Bérszámfejtés és kifizetés egy munkáltatóra (cég vagy állam): minden lezárt, ki nem fizetett műszak elszámolása
    * EGY főkönyvi tételben (munkáltató → dolgozók nettó, NAV: SZJA + járulékok). Ha a munkáltatónak nincs fedezete, semmi nem fizetődik ki.
    */
-  async runPayroll(employer: { businessId: string | null }, actorUserId: string | null, idem: string) {
+  async runPayroll(employer: { businessId: string | null; institutionId?: string | null }, actorUserId: string | null, idem: string) {
     return this.k.dbs.tx(async (t) => {
-      const key = `payroll:${employer.businessId || 'STATE'}:${idem}`;
+      const key = `payroll:${employer.businessId || (employer.institutionId ? 'INST:' + employer.institutionId : 'STATE')}:${idem}`;
       await this.k.keyLock(t, key);
       const prev = await t.selectFrom('payroll_runs').select(['public_id', 'net', 'payslip_count']).where('idempotency_key', '=', key).executeTakeFirst();
       if (prev) return { ok: true, replayed: true, payroll: prev.public_id };
       let q = t.selectFrom('work_shifts as s').innerJoin('employment_contracts as e', 'e.id', 's.contract_id')
         .select(['s.id', 's.minutes', 's.units', 'e.id as contract_id', 'e.character_id', 'e.pay_type', 'e.rate'])
         .where('s.ended_at', 'is not', null).where('s.payslip_id', 'is', null).forUpdate();
-      q = employer.businessId ? q.where('e.business_id', '=', employer.businessId) : q.where('e.business_id', 'is', null);
+      q = employer.businessId ? q.where('e.business_id', '=', employer.businessId)
+        : employer.institutionId ? q.where('e.institution_id' as any, '=', employer.institutionId) : q.where('e.business_id', 'is', null).where('e.institution_id' as any, 'is', null);
       const rows = await q.execute();
       if (!rows.length) return { ok: true, replayed: false, payroll: null, paid: 0 };
       const itB = await this.k.bps('income_tax_bps'), eeB = await this.k.bps('employee_contrib_bps'), erB = await this.k.bps('employer_contrib_bps');
@@ -228,14 +229,16 @@ export class JobsService {
       const publicId = await this.k.seqId(t, 'payroll_seq', 'BSZ');
       let entryId: string | null = null;
       if (G > 0n) {
-        const from = employer.businessId ? (await this.k.business(employer.businessId, t)).account_id : (await this.k.sys('TREASURY', t)).id;
+        const from = employer.businessId ? (await this.k.business(employer.businessId, t)).account_id
+          : employer.institutionId ? (await (t as any).selectFrom('institutions').select('account_id').where('id', '=', employer.institutionId).executeTakeFirstOrThrow()).account_id
+          : (await this.k.sys('TREASURY', t)).id;
         const tax = await this.k.sys('TAX_REVENUE', t);
         const lines = [{ accountId: from, amount: -(G + ER) }, ...payLines, { accountId: tax.id, amount: IT + EE + ER }].filter((l) => l.amount !== 0n);
         const e = await this.k.post({ idempotencyKey: key, type: employer.businessId ? 'PAYROLL' : 'STATE_SALARY', reason: `Bérfizetés ${publicId} – ${slips.length} dolgozó`, actorUserId: actorUserId,
           metadata: { payroll: publicId, gross: G.toString(), incomeTax: IT.toString(), employeeContrib: EE.toString(), employerContrib: ER.toString() }, lines }, t);
         entryId = e.id;
       }
-      const pr = await t.insertInto('payroll_runs').values({ public_id: publicId, business_id: employer.businessId, idempotency_key: key, gross: G.toString(), income_tax: IT.toString(), employee_contrib: EE.toString(),
+      const pr = await t.insertInto('payroll_runs').values({ public_id: publicId, business_id: employer.businessId, institution_id: employer.institutionId || null, idempotency_key: key, gross: G.toString(), income_tax: IT.toString(), employee_contrib: EE.toString(),
         employer_contrib: ER.toString(), net: NET.toString(), payslip_count: slips.length, entry_id: entryId, created_by: actorUserId }).returning('id').executeTakeFirstOrThrow();
       for (const s of [...by.values()]) {
         const ps = await t.insertInto('payslips').values({ payroll_id: pr.id, contract_id: s.contract, character_id: s.character, minutes: s.minutes, units: s.units, gross: s.gross.toString(), income_tax: (s.it || 0n).toString(),
@@ -255,9 +258,9 @@ export class JobsService {
   }
   /** Automatikus bérfizetés minden munkáltatónál (ütemezett). */
   async autoPayrollAll(period: string) {
-    const emps = await sql<{ business_id: string | null }>`SELECT DISTINCT e.business_id FROM work_shifts s JOIN employment_contracts e ON e.id=s.contract_id WHERE s.ended_at IS NOT NULL AND s.payslip_id IS NULL`.execute(this.db);
+    const emps = await sql<{ business_id: string | null; institution_id: string | null }>`SELECT DISTINCT e.business_id, e.institution_id FROM work_shifts s JOIN employment_contracts e ON e.id=s.contract_id WHERE s.ended_at IS NOT NULL AND s.payslip_id IS NULL`.execute(this.db);
     const out: any[] = [];
-    for (const r of emps.rows) { try { out.push(await this.runPayroll({ businessId: r.business_id }, null, `auto:${period}`)); } catch (e: any) { out.push({ employer: r.business_id, error: e?.response?.code || e.message }); } }
+    for (const r of emps.rows) { try { out.push(await this.runPayroll({ businessId: r.business_id, institutionId: r.institution_id }, null, `auto:${period}`)); } catch (e: any) { out.push({ employer: r.business_id || r.institution_id, error: e?.response?.code || e.message }); } }
     return { runs: out.length, results: out };
   }
 }

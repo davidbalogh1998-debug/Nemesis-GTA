@@ -37,11 +37,16 @@ export class GovService {
       const profit = BigInt(r.inc) - BigInt(r.exp);
       const amount = profit > 0n ? (profit * rate) / 10000n : 0n;
       if (amount <= 0n) { skipped.push({ business: b.public_id, profit: profit.toString() }); continue; }
+      if ((await sql`SELECT 1 FROM tax_debts WHERE ref_key = ${`biztax:${period}:${b.id}`}`.execute(this.db)).rows.length) continue;
       try {
         const e = await this.k.post({ idempotencyKey: `biztax:${period}:${b.id}`, type: 'TAX', reason: `Vállalkozási adó ${period} – ${b.name}`.slice(0, 200), actorUserId, metadata: { period, profit: profit.toString() },
           lines: [{ accountId: b.account_id, amount: -amount }, { accountId: tax.id, amount }] });
         if (!e.replayed) { charged++; total += amount; }
-      } catch (e: any) { arrears.push({ business: b.public_id, amount: amount.toString(), error: e?.response?.code || e.message }); }
+      } catch (e: any) {
+        arrears.push({ business: b.public_id, amount: amount.toString(), error: e?.response?.code || e.message });
+        await sql`INSERT INTO tax_debts(public_id, business_id, kind, period, amount, ref_key) VALUES (gov_next_id('ADO'), ${b.id}, 'VALLALKOZASI_ADO', ${period}, ${amount.toString()}::bigint, ${`biztax:${period}:${b.id}`})
+          ON CONFLICT (ref_key) DO NOTHING`.execute(this.db).catch(() => null);
+      }
     }
     return { ok: true, period, charged, total: total.toString(), arrears, noProfit: skipped.length };
   }

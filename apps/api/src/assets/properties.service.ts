@@ -187,17 +187,24 @@ export class PropertiesService {
     const rows = kind === 'PROPERTY'
       ? await this.db.selectFrom('properties').select(['id', 'public_id as label', 'owner_character_id as owner', 'list_price as value']).where('owner_character_id', 'is not', null).execute()
       : await this.db.selectFrom('vehicles as v').innerJoin('vehicle_models as m', 'm.code', 'v.model_code').select(['v.id', 'v.plate as label', 'v.owner_character_id as owner', 'm.price as value'])
-          .where('v.status', '=', 'ACTIVE').execute();
+          .where('v.status', '=', 'ACTIVE').where('v.owner_character_id', 'is not', null).execute();
     let charged = 0, skipped = 0; let total = 0n; const arrears: any[] = [];
     for (const r of rows) {
       const amount = (BigInt(r.value) * bps) / 10000n / 12n;
       if (amount <= 0n) continue;
+      // ha erre az időszakra már adótartozás keletkezett, azt az Ügyfélkapun kell rendezni – nincs második levonás
+      if ((await sql`SELECT 1 FROM tax_debts WHERE ref_key = ${`tax:${kind}:${period}:${r.id}`}`.execute(this.db)).rows.length) { skipped++; continue; }
       try {
         const acc = await this.core.account(undefined, r.owner!, 'CHECKING');
         const res = await this.ledger.post({ idempotencyKey: `tax:${kind}:${period}:${r.id}`, type: 'TAX', reason: `${kind === 'PROPERTY' ? 'Ingatlanadó' : 'Gépjárműadó'} ${period} – ${r.label}`,
           actorUserId: u.id, actorCharacterId: r.owner, metadata: { kind, period, assetId: r.id }, lines: [{ accountId: acc.id, amount: -amount }, { accountId: taxAcc.id, amount }] });
         if (res.replayed) skipped++; else { charged++; total += amount; }
-      } catch (e: any) { arrears.push({ asset: r.label, amount: amount.toString(), error: e?.response?.code || 'ERROR' }); }
+      } catch (e: any) {
+        arrears.push({ asset: r.label, amount: amount.toString(), error: e?.response?.code || 'ERROR' });
+        // CORE 4.0: a be nem szedhető adó adótartozásként a NAV nyilvántartásába kerül (Ügyfélkapu → Adótartozások); időszakonként egyszer
+        await sql`INSERT INTO tax_debts(public_id, character_id, kind, period, amount, ref_key) VALUES (gov_next_id('ADO'), ${r.owner}, ${kind === 'PROPERTY' ? 'INGATLANADO' : 'GEPJARMUADO'}, ${period}, ${amount.toString()}::bigint, ${`tax:${kind}:${period}:${r.id}`})
+          ON CONFLICT (ref_key) DO NOTHING`.execute(this.db).catch(() => null);
+      }
     }
     await this.audit.log('tax.run', { actor: u.id, targetType: 'tax', targetId: `${kind}:${period}`, data: { charged, skipped, arrears: arrears.length, total } });
     return { ok: true, kind, period, charged, alreadyCharged: skipped, total: total.toString(), arrears };

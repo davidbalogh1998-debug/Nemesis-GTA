@@ -12,13 +12,13 @@ export type Permission =
   | 'whitelist.apply' | 'whitelist.review' | 'whitelist.interview' | 'whitelist.questions'
   | 'audit.read' | 'system.ops'
   | 'assets.own' | 'map.read_all' | 'map.edit' | 'settings.read' | 'settings.edit' | 'players.dossier' | 'whitelist.revoke' | 'taxes.run' | 'catalog.edit'
-  | 'jobs.manage' | 'economy.manage' | 'gov.spend' | 'bridge.manage';
+  | 'jobs.manage' | 'economy.manage' | 'gov.spend' | 'bridge.manage' | 'state.manage' | 'state.audit';
 
 const PLAYER: Permission[] = ['characters.own', 'economy.use', 'assets.own'];
 export const PLAYER_PERMS: Permission[] = [...PLAYER, 'whitelist.apply'];
 export const ROLE_PERMISSIONS: Record<Role, Permission[] | '*'> = {
   OWNER: '*',
-  DEVELOPER: [...PLAYER, 'users.read', 'characters.read_all', 'economy.read_all', 'economy.verify', 'audit.read', 'system.ops', 'map.read_all', 'settings.read'],
+  DEVELOPER: [...PLAYER, 'users.read', 'characters.read_all', 'economy.read_all', 'economy.verify', 'audit.read', 'system.ops', 'map.read_all', 'settings.read', 'state.audit'],
   SUPER_ADMIN: [...PLAYER, 'users.read', 'users.role', 'users.warn', 'users.ban', 'characters.read_all', 'characters.manage', 'economy.read_all', 'economy.grant', 'economy.charge', 'economy.freeze', 'economy.verify', 'whitelist.review', 'whitelist.interview', 'whitelist.questions', 'audit.read', 'map.read_all', 'map.edit', 'settings.read', 'players.dossier', 'whitelist.revoke', 'taxes.run', 'jobs.manage'],
   ADMIN: [...PLAYER, 'users.read', 'users.warn', 'users.ban', 'characters.read_all', 'characters.manage', 'economy.read_all', 'economy.charge', 'whitelist.review', 'whitelist.interview', 'map.read_all', 'players.dossier', 'whitelist.revoke', 'jobs.manage'],
   MODERATOR: [...PLAYER, 'users.read', 'users.warn', 'characters.read_all'],
