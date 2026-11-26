@@ -161,12 +161,14 @@ export class AuthService {
     let q = this.db.updateTable('sessions').set({ revoked_at: new Date(), revoke_reason: reason }).where('id', '=', sid).where('revoked_at', 'is', null);
     if (userId) q = q.where('user_id', '=', userId);
     await q.execute(); await this.redis.client.del(`sess:${sid}`);
+    await this.redis.client.publish('cx:sess', JSON.stringify({ sid })); // NEMESIS Connect: nyitott WebSocket-kapcsolatok azonnali bontása
   }
   async revokeAll(userId: string, reason: string, exceptSid?: string) {
     let q = this.db.updateTable('sessions').set({ revoked_at: new Date(), revoke_reason: reason }).where('user_id', '=', userId).where('revoked_at', 'is', null);
     if (exceptSid) q = q.where('id', '!=', exceptSid);
     const rows = await q.returning('id').execute();
     if (rows.length) await this.redis.client.del(...rows.map((r) => `sess:${r.id}`));
+    for (const r of rows) await this.redis.client.publish('cx:sess', JSON.stringify({ sid: r.id }));
   }
   sessions(userId: string, current: string) {
     return this.db.selectFrom('sessions').select(['id', 'user_agent', 'ip', 'created_at', 'last_used_at', 'expires_at'])

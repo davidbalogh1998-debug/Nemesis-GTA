@@ -14,6 +14,7 @@ import { JusticeService } from './justice.service';
 import { PrisonService } from './prison.service';
 import { TransportService } from './transport.service';
 import { FinesService } from './fines.service';
+import { RedisService } from '../db/redis.service';
 import { CitizenController, DispatchController, HealthGovController, InstitutionsController, JusticeController, OwnerStateController, PoliceController, PrisonController, TransportController } from './state.controller';
 
 /** CORE 4.0 – Government & Public Services: intézmények, Ügyfélkapu, rendőrségi MDT, diszpécser, egészségügy, igazságszolgáltatás, büntetés-végrehajtás, közlekedés. */
@@ -25,9 +26,15 @@ import { CitizenController, DispatchController, HealthGovController, Institution
 })
 export class StateModule implements OnModuleInit {
   constructor(private time: TimeService, private bridge: BridgeService, private k: StateCore, private inst: InstitutionsService, private police: PoliceService,
-    private dispatch: DispatchService, private health: HealthService, private justice: JusticeService, private prison: PrisonService, private transport: TransportService, private fines: FinesService) {}
+    private dispatch: DispatchService, private health: HealthService, private justice: JusticeService, private prison: PrisonService, private transport: TransportService, private fines: FinesService, private redis: RedisService) {}
 
   onModuleInit() {
+    // NEMESIS Connect: intézményi tagság-változáskor a frakció-kommunikációs hozzáférés azonnal újraszámolódik minden workerben
+    // (a WebSocket-feliratkozások is) – a tagság megszűnésével a hozzáférés automatikusan megszűnik.
+    for (const name of ['hire', 'setRank', 'removeMember', 'ownerAddMember', 'ownerSetLeader'] as const) {
+      const orig = (this.inst as any)[name].bind(this.inst);
+      (this.inst as any)[name] = async (...args: any[]) => { const r = await orig(...args); await this.redis.client.publish('cx:acl', JSON.stringify({})); return r; };
+    }
     // ---------- világidő: ítélet jogerőre emelkedése, büntetés-végrehajtási óra ----------
     this.time.handlers.VERDICT_FINAL = (p) => this.justice.finalize(p.verdictId);
     this.time.handlers.PRISON_TICK = () => this.prison.tickAll();
