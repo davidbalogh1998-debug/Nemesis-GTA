@@ -14,9 +14,10 @@ import { AssetsModule } from './assets/assets.module';
 import { BizModule } from './biz/biz.module';
 import { StateModule } from './state/state.module';
 import { ConnectModule } from './connect/connect.module';
+import { LifeModule } from './life/life.module';
 
 @Module({
-  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule],
+  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })

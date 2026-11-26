@@ -5,6 +5,7 @@ import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
 import { can } from '../common/roles';
 
+const EDU_LICENSES = ['GEPKEZELO', 'TARGONCA', 'MENTOS_KEPESITES', 'ORVOSI_ENGEDELY', 'RENDOR_VIZSGA', 'AUTOSZERELO_KEPESITES', 'SZAKACS', 'VENDEGLATO'];
 const EDU = ['Általános iskola', 'Szakmunkásképző', 'Érettségi', 'Főiskola', 'Egyetem'];
 
 /**
@@ -67,7 +68,9 @@ export class JobsService {
     const c = await this.k.myChar(u, d.characterId);
     const p = await this.db.selectFrom('job_postings as p').innerJoin('job_types as j', 'j.code', 'p.job_code').selectAll('p').select(['j.requirements']).where('p.public_id', '=', postingId.toUpperCase()).executeTakeFirst();
     if (!p || p.status !== 'OPEN') throw notFound('POSTING_NOT_FOUND', 'Nincs ilyen nyitott álláshirdetés.');
-    const req = p.requirements || {};
+    const req = { ...(p.requirements || {}) };
+    // CORE 6.0: képzéshez kötött szakmai engedélyek – a tulajdonos kikapcsolhatja (edu_requirements_enabled)
+    if (req.licenses?.length && !(await this.k.settings.int('edu_requirements_enabled'))) req.licenses = req.licenses.filter((l: string) => !EDU_LICENSES.includes(l));
     if (req.licenses?.length) {
       const have = (await this.db.selectFrom('character_licenses').select('type').where('character_id', '=', c.id).where('status', '=', 'VALID').execute()).map((l) => l.type);
       const miss = req.licenses.filter((l: string) => !have.includes(l));

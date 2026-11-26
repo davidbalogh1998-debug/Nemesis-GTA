@@ -57,9 +57,11 @@ export class InventoryService {
     const created: string[] = [];
     if (it.stackable) {
       let left = qty;
-      const stacks = await t.selectFrom('item_instances').select(['id', 'quantity']).where('container_id', '=', containerId).where('item_code', '=', code).where('condition_pct', '=', condition)
+      const stacks = await t.selectFrom('item_instances').select(['id', 'quantity', 'metadata', 'created_at']).where('container_id', '=', containerId).where('item_code', '=', code).where('condition_pct', '=', condition)
         .where('quantity', '<', it.max_stack).orderBy('created_at').forUpdate().execute();
-      for (const s of stacks) { if (!left) break; const add = Math.min(left, it.max_stack - s.quantity); await t.updateTable('item_instances').set({ quantity: s.quantity + add, updated_at: new Date() }).where('id', '=', s.id).execute(); left -= add; created.push(s.id); }
+      // CORE 6.0: romlandó tárgy összevonásakor a RÉGEBBI gyártási idő marad (áthelyezéssel nem lehet „felfrissíteni”)
+      const older = (s: any) => { const a = new Date(s.metadata?.produced_at || s.created_at).getTime(); const b = meta?.produced_at ? new Date(meta.produced_at).getTime() : Infinity; return b < a ? { ...(s.metadata || {}), produced_at: meta.produced_at } : null; };
+      for (const s of stacks) { if (!left) break; const add = Math.min(left, it.max_stack - s.quantity); const om = older(s); await t.updateTable('item_instances').set({ quantity: s.quantity + add, updated_at: new Date(), ...(om ? { metadata: JSON.stringify(om) } : {}) }).where('id', '=', s.id).execute(); left -= add; created.push(s.id); }
       while (left > 0) { const q = Math.min(left, it.max_stack); const r = await t.insertInto('item_instances').values({ serial: this.core.serial(), item_code: code, container_id: containerId, quantity: q, condition_pct: condition, metadata: JSON.stringify(meta) }).returning('id').executeTakeFirstOrThrow(); created.push(r.id); left -= q; }
     } else {
       for (let i = 0; i < qty; i++) { const r = await t.insertInto('item_instances').values({ serial: this.core.serial(), item_code: code, container_id: containerId, quantity: 1, condition_pct: condition, metadata: JSON.stringify(meta) }).returning('id').executeTakeFirstOrThrow(); created.push(r.id); }
@@ -141,7 +143,9 @@ export class InventoryService {
     }
     if (qty === inst.quantity) await t.deleteFrom('item_instances').where('id', '=', inst.id).execute();
     else await t.updateTable('item_instances').set({ quantity: inst.quantity - qty, updated_at: new Date() }).where('id', '=', inst.id).where('quantity', '>=', qty).execute();
-    const r = await this.put(t, toContainer, inst.item_code, qty, inst.condition_pct);
+    // CORE 6.0: a gyártási/vásárlási idő (szavatosság) és az egyéb metaadat öröklődik a szétválasztott példányra
+    const src: any = inst; const meta = { ...(src.metadata || {}), produced_at: src.metadata?.produced_at || src.created_at || new Date() };
+    const r = await this.put(t, toContainer, inst.item_code, qty, inst.condition_pct, meta);
     return r.ids[0];
   }
 
