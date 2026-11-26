@@ -1,0 +1,23 @@
+# NEMESIS Connect – LiveKit SFU, FEJLESZTŐI beállítás (helyi gép, docker-compose.dev.yml).
+# A kulcsokat NEM ez a fájl tartalmazza: a LIVEKIT_KEYS környezeti változóból jönnek ("kulcs: titok").
+# Rögzítés (egress) nincs telepítve és nincs bekapcsolva: a hanghívásokat a rendszer nem rögzíti.
+port: 7880
+bind_addresses: [""]
+log_level: info
+rtc:
+  tcp_port: 7881
+  port_range_start: 50000
+  port_range_end: 50200
+  use_external_ip: false
+  # fejlesztés: a böngésző ugyanazon a gépen fut
+  node_ip: 127.0.0.1
+turn:
+  # Beépített TURN: a szigorú tűzfal / mobilhálózat mögötti kliensek ezen keresztül csatlakoznak.
+  enabled: true
+  udp_port: 3478
+  # TLS-es TURN (443/5349) külön tanúsítványt igényel – lásd docs/INFRASTRUKTURA_5.0.md
+  tls_port: 0
+room:
+  empty_timeout: 300
+  max_participants: 200
+  enable_remote_unmute: false

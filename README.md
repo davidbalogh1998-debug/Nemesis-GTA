@@ -1,7 +1,9 @@
-# NEMESIS RP – Core Engine 4.0-dev (Állam & közszolgáltatások – fejlesztői ág, NEM élesíthető)
+# NEMESIS RP – Core Engine 5.0-dev (NEMESIS Connect – fejlesztői ág, NEM élesíthető)
 
 A NEMESIS Budapest RP webes platformjának valódi háttérrendszere. A meglévő prémium dashboard (és a beépített budapesti térkép) változatlan dizájnnal, **élő módban** most már valódi API-ból dolgozik:
 regisztráció → e-mail-megerősítés → whitelist-jelentkezés → szabályzatvizsga → adminisztrátori elbírálás és interjú → karakterkészítés → NFt Bank (valódi főkönyv) → **járművek, ingatlanok, bérletek, inventory, piactér, adatbázisból töltött térkép** és **Owner Control Center** (irányítóközpont, gazdasági szabályozás, térképszerkesztő, játékos adatlap, gyanús tranzakciók).
+
+> **5.0.0-dev – NEMESIS Connect (`core-5.0-dev` ág).** Saját, Discordtól független közösségi platform a meglévő fiók- és jogosultságrendszerre építve: valós idejű chat (WebSocket, csatornák, kategóriák, privát és csoportos beszélgetések, válasz, szerkesztés, reakció, rögzítés, olvasatlan, keresés, csatolmányok); hangszobák és hívások önállóan üzemeltetett **LiveKit** SFU-val (push-to-talk, eszközválasztás, kamera, képernyőmegosztás); közösség (barátok, tiltás, profil, jelvények, rangok, hírfolyam, csoportok, események); szigorú IC/OOC elkülönítés; frakciókommunikáció automatikus hozzáférés-megvonással; support-központ; whitelist-interjúközpont; moderáció négy szem elvű privátüzenet-vizsgálattal; tulajdonosi Connect-központ; telepíthető PWA. Mellette a **4.1 javítások**: okmány-kulcsgyűrű kulcscserével, lejárt bírságok szabályozott kezelése, állami terhelésteszt. **130/130 automatikus teszt zöld**, kétfelhasználós böngészős elfogadás 9/12 sikeres + 3 ellenőrizetlen (hang/videó/képernyőmegosztás – nincs LiveKit a fejlesztői környezetben), 1000 WS-kapcsolatos terhelésteszt vesztés és duplikáció nélkül. **Nem élesíthető:** a helyi Docker-teszt és a valódi hangteszt nyitott. Részletek: [`docs/CORE5.md`](docs/CORE5.md) · [`docs/HELYI_INDITAS.md`](docs/HELYI_INDITAS.md) · [`docs/MIGRACIO_5.0.md`](docs/MIGRACIO_5.0.md) · [`docs/TESZTJELENTES_5.0.md`](docs/TESZTJELENTES_5.0.md) · [`docs/BIZTONSAGI_JELENTES_5.0.md`](docs/BIZTONSAGI_JELENTES_5.0.md) · [`docs/ISMERT_HIBAK_5.0.md`](docs/ISMERT_HIBAK_5.0.md) · [`docs/INFRASTRUKTURA_5.0.md`](docs/INFRASTRUKTURA_5.0.md).
 
 > **4.0.0-dev – Government & Public Services (`core-4.0-dev` ág).** A fiktív NEMESIS RP államigazgatás: 12 intézmény saját főkönyvi számlával, rangokkal és IC jogosultságokkal; **Ügyfélkapu** (aláírt, megváltoztathatatlan fiktív okmányok, kérelmek, bírságok, adó, járműügyek); **rendőrségi MDT** (naplózott, szolgálathoz kötött lekérdezések, esetek, bizonyítékok, elfogatóparancs, letartóztatás); **diszpécserközpont** jogosultsághoz kötött térképpel; **mentőszolgálat** (csak virtuális IC adatok); **igazságszolgáltatás** verziózott törvénykönyvvel, ítélettel, fellebbezéssel és végrehajtással; **büntetés-végrehajtás** szerveroldali, megkerülhetetlen időszámítással; **közlekedési hatóság**; Owner „Állam” fül. 90/90 automatikus teszt zöld (69 korábbi + 21 új), böngészős teszt lefutott. **A helyi Docker-teszt továbbra is kötelező, nyitott élesítési feltétel – a 4.0 nem élesíthető.** A 3.1 a `master` ágon / `v3.1.0` címkén változatlan. Részletek: [`docs/CORE4.md`](docs/CORE4.md) · [`docs/MIGRACIO_4.0.md`](docs/MIGRACIO_4.0.md) · [`docs/TESZTJELENTES_4.0.md`](docs/TESZTJELENTES_4.0.md) · [`docs/ISMERT_HIBAK_4.0.md`](docs/ISMERT_HIBAK_4.0.md).
 
@@ -16,7 +18,8 @@ regisztráció → e-mail-megerősítés → whitelist-jelentkezés → szabály
 | API | Node 22, TypeScript, NestJS 10, REST, Swagger (`/api/docs`) |
 | Adatbázis | PostgreSQL 16, Kysely (típusos SQL), verziózott SQL-migrációk |
 | Gyorsítótár / rate limit | Redis 7 |
-| Web | a meglévő `apps/web/index.html` (élő + demó mód) |
+| Web | a meglévő `apps/web/index.html` (élő + demó mód), telepíthető PWA |
+| Valós idő / hang | WebSocket (`ws`) + Redis pub/sub; LiveKit WebRTC SFU (opcionális, önállóan üzemeltetett) |
 | Kiszolgálás | Caddy (statikus web + `/api` proxy, automatikus HTTPS) |
 | Üzemeltetés | Docker Compose (közös alap + dev/prod rátét), automatikus mentés |
 
@@ -51,6 +54,8 @@ Dockeres füstteszt (első indításkor ajánlott): `./scripts/docker-smoke.sh`
 
 ## Dokumentáció
 
+- [docs/CORE5.md](docs/CORE5.md) – **5.0: NEMESIS Connect – chat, hang, közösség, support, interjú, moderáció** · [docs/HELYI_INDITAS.md](docs/HELYI_INDITAS.md) – pontos helyi indítás Dockerrel és Docker nélkül
+- [docs/CORE4.md](docs/CORE4.md) – 4.0: állam és közszolgáltatások
 - [docs/CORE2.md](docs/CORE2.md) – **2.0: tulajdonrendszer, piactér, térképszerkesztő, Owner Control Center, elfogadási kritériumok**
 - [docs/INFRA_ELLENORZES.md](docs/INFRA_ELLENORZES.md) – infrastruktúra-ellenőrzés és a Dockeres indítás állapota
 - [docs/ARCHITEKTURA.md](docs/ARCHITEKTURA.md) – felépítés, modulok, szerepkörök, biztonság, döntések
@@ -66,10 +71,10 @@ Dockeres füstteszt (első indításkor ajánlott): `./scripts/docker-smoke.sh`
 cd apps/api && npm ci && npm run build
 DATABASE_URL=postgres://…/nemesis_test REDIS_URL=redis://localhost:6379/1 RATE_LIMIT=off npm test
 ```
-**44 automatikus teszt** valódi PostgreSQL-lel és Redisszel (4 tesztcsomag):
-- `core.e2e` (14): fiókrendszer, 2FA, whitelist, karakterek, NFt főkönyv – az 1.0 tesztjei változatlanul.
-- `property.e2e` (23): járművek, ingatlanok, bérletek, inventory, piactér, térképszerkesztő, Owner Control Center, valamint a kötelező biztonsági esetek: pénz- és tárgyduplikáció, jogosulatlan tulajdonátruházás, negatív egyenleg, párhuzamos vásárlás, többször elküldött tranzakció, jogosulatlan admin-hozzáférés, más játékos adatai, manipulált kliensoldali ár, szerverújraindítás.
-- `security.e2e` (2): kötelező adminisztrátori 2FA, fejlesztői alapjelszó tiltása.
-- `unit` (5): értékszámítás, jogosultsági invariánsok, főkönyvi hash, beállítás-definíciók.
+**130 automatikus teszt** valódi PostgreSQL-lel, Redisszel, HTTP- és WebSocket-kliensekkel (9 tesztcsomag) – részletek: [docs/TESZTJELENTES_5.0.md](docs/TESZTJELENTES_5.0.md).
+- `connect.e2e` (30): chat, WebSocket, duplikáció, sorrend, újracsatlakozás, XSS, spam, fájlbiztonság, DM-védelem, frakció-hozzáférés, IC/OOC, közösség, support, interjú, moderáció, owner.
+- `core41.e2e` (10): okmány-kulcsgyűrű és 4.0-kompatibilitás (migrációs teszt), lejárt bírságok.
+- `gov.e2e` (21): 4.0 állami modulok. `core31.e2e`, `economy.e2e`, `property.e2e`, `core.e2e`, `security.e2e`, `unit`: a korábbi kiadások tesztjei változatlanul.
 
+Böngészős elfogadás (5.0, két valódi felhasználó + mobil): [`scripts/acceptance-5.0/`](scripts/acceptance-5.0/).
 Böngészős E2E (Playwright, futó rendszer ellen): `tests/e2e/prepare_players.py`, majd `tests/e2e/acceptance_browser.py` és `tests/e2e/owner_center_browser.py` (`NEMESIS_URL` környezeti változóval).

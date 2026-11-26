@@ -79,3 +79,21 @@ Minden módosító kérés `characterId`-t és – ahol pénz mozog – `idempot
 | `GET /api/stats/overview|history|budget|time|taxes` | statisztikák, költségvetés, játékidő, saját adók |
 | `GET/POST/PATCH /api/owner/economy/*` | Owner: rendellenességek, cégek, katalógusok, bank, költségvetés, beszerzés, támogatás, bírság, vállalkozási adó, állami bér, ütemező, bridge-kliensek (minden módosítás indoklással, auditálva) |
 | `GET /api/bridge/v1/info` · `POST /api/bridge/v1/events` | Game Bridge v1 (HMAC-aláírt; lásd `docs/CORE3.md`) |
+
+## CORE 5.0 – NEMESIS Connect (`/api/connect/…`, `/api/owner/connect/…`, WebSocket: `/api/ws`)
+
+Részletes leírás és a WebSocket-protokoll: [CORE5.md](CORE5.md). Minden végpont a meglévő Bearer-tokennel és szerepkör-jogosultsággal működik.
+
+| Terület | Végpontok |
+|---|---|
+| alap | `GET bootstrap` |
+| chat | `GET channels`, `POST dm`, `POST channels/:id/leave`, `GET/POST channels/:id/messages`, `GET channels/:id/pins`, `POST channels/:id/read`, `PATCH messages/:id`, `POST messages/:id/delete`, `POST messages/:id/reactions`, `POST messages/:id/pin`, `GET search`, `GET directory` |
+| fájl | `POST files` (multipart), `GET files/:id` |
+| profil, barátok | `GET/PATCH me`, `GET users/search`, `GET users/:id`, `GET/POST friends`, `POST friends/:id/respond`, `POST friends/remove`, `GET/POST blocks` |
+| közösség | `GET feed`, `POST posts`, `POST posts/:id/delete`, `POST posts/:id/comments`, `POST posts/:id/reactions`, `GET/POST groups`, `POST groups/:id/join`, `POST groups/:id/members/:uid`, `GET/POST events`, `POST events/:id/rsvp`, `POST events/:id/cancel`, `GET notifications`, `POST notifications/read` |
+| hang | `GET voice/rooms`, `POST voice/rooms/:id/token`, `POST voice/rooms/:id/leave`, `POST calls`, `POST calls/:id/answer`, `POST calls/:id/hangup` |
+| support | `POST tickets`, `GET tickets/mine`, `GET tickets/queue`, `GET tickets/stats`, `GET tickets/:id`, `POST tickets/:id/reply`, `PATCH tickets/:id` |
+| interjú | `GET interview/status`, `POST interview/book`, `POST interview/cancel`, `POST interview/ready`, `GET interview/board`, `POST interview/slots`, `GET interview/applications/:id`, `POST interview/slots/:id/open`, `POST interview/:id/evaluate` |
+| moderáció | `POST reports`, `GET mod/reports`, `POST mod/reports/:id`, `POST mod/sanctions`, `POST mod/sanctions/:id/revoke`, `GET mod/actions`, `GET mod/log`, `POST/GET mod/investigations`, `POST mod/investigations/:id/decide`, `GET mod/investigations/:id/messages` |
+| owner (`/api/owner/connect`) | `GET stats`, `POST categories`, `POST channels`, `POST voice-rooms`, `POST ranks`, `POST ranks/assign`, `POST badges` |
+| 4.1 (`/api/owner/state`) | `GET fines/overdue/preview`, `POST fines/overdue/run`, `GET fines/overdue/runs`, `GET signing-keys` |

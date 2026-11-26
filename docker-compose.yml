@@ -41,9 +41,27 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
       REDIS_URL: redis://redis:6379
+      UPLOAD_DIR: /data/uploads
+    volumes:
+      # CORE 5.0: Connect feltöltések (képek, videók, fájlok) – véletlen kulcsú fájlnevek, a webszerver NEM szolgálja ki közvetlenül
+      - uploads:/data/uploads
     depends_on:
       postgres: { condition: service_healthy }
       redis: { condition: service_healthy }
+
+  # CORE 5.0: önállóan üzemeltetett WebRTC SFU a hangszobákhoz és hívásokhoz (opcionális: COMPOSE_PROFILES=voice)
+  livekit:
+    image: livekit/livekit-server:v1.8
+    profiles: ["voice"]
+    command: ["--config", "/etc/livekit.yaml"]
+    environment:
+      LIVEKIT_KEYS: "${LIVEKIT_API_KEY}: ${LIVEKIT_API_SECRET}"
+    volumes:
+      - ./infra/livekit/livekit.yaml:/etc/livekit.yaml:ro
+    ports:
+      - "7881:7881/tcp"
+      - "3478:3478/udp"
+      - "50000-50200:50000-50200/udp"
 
   web:
     image: caddy:2-alpine
@@ -79,3 +97,4 @@ volumes:
   redisdata:
   caddydata:
   caddyconfig:
+  uploads:

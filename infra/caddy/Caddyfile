@@ -11,6 +11,12 @@ header {
 	-Server
 }
 
+# CORE 5.0: LiveKit jelzőcsatorna (WebSocket) ugyanazon a domainen – a médiaforgalom közvetlenül UDP-n megy az SFU-hoz.
+# Ha a livekit szolgáltatás nem fut (COMPOSE_PROFILES nélkül), ez 502-t ad, a felület pedig "hang nincs beállítva" állapotot mutat.
+handle /rtc* {
+	reverse_proxy livekit:7880
+}
+
 handle /api/* {
 	reverse_proxy api:3000 {
 		header_up X-Forwarded-For {remote_host}

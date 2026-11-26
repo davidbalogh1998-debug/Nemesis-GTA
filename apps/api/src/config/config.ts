@@ -95,6 +95,12 @@ export function assertProductionConfig(c = config) {
     if (kids.some(([k, v]) => !/^[A-Za-z0-9_.-]{2,40}$/.test(k) || v.length < 32 || /CSERELD_LE/i.test(v))) errs.push('DOCUMENT_SIGNING_KEYS: minden bejegyzés "kid=titok" formájú, a titok legalább 32 karakteres egyedi érték.');
     if (!kids.some(([k]) => k === process.env.DOCUMENT_SIGNING_ACTIVE_KID)) errs.push('DOCUMENT_SIGNING_ACTIVE_KID: a kulcsgyűrűben szereplő kulcsazonosító kell.');
   }
+  // CORE 5.0 – NEMESIS Connect hang (LiveKit). Ha nincs megadva, a hang funkciók kikapcsolt állapotot jeleznek (nem hiba).
+  if (process.env.LIVEKIT_URL || process.env.LIVEKIT_API_KEY || process.env.LIVEKIT_API_SECRET) {
+    if (!process.env.LIVEKIT_URL || !process.env.LIVEKIT_API_KEY || !process.env.LIVEKIT_API_SECRET) errs.push('LIVEKIT_URL / LIVEKIT_API_KEY / LIVEKIT_API_SECRET: mindhármat meg kell adni (vagy egyiket sem).');
+    if (!/^wss:\/\//.test(process.env.LIVEKIT_URL || '')) errs.push('LIVEKIT_URL: éles környezetben wss:// cím kell.');
+    if (/CSERELD_LE/i.test(process.env.LIVEKIT_API_SECRET || '') || (process.env.LIVEKIT_API_SECRET || '').length < 32) errs.push('LIVEKIT_API_SECRET: legalább 32 karakteres egyedi titok kell.');
+  }
   if (c.bridgeMockRequested || c.bridgeMockEnabled) errs.push('BRIDGE_MOCK=on éles környezetben tilos (a szimulált adapter nem férhet hozzá éles adatokhoz).');
   if (errs.length) throw new Error('Éles konfigurációs hiba:\n - ' + errs.join('\n - '));
   return errs;

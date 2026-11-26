@@ -132,7 +132,7 @@ describe('Elfogadás: két valódi felhasználó', () => {
       await http.post(`/api/connect/mod/sanctions/${act.id}/revoke`).set(auth(MOD.token)).send({ reason: 'teszt vége' }).expect(200);
     } finally { delete process.env.LIVEKIT_URL; delete process.env.LIVEKIT_API_KEY; delete process.env.LIVEKIT_API_SECRET; }
   });
-  it('support ticket létrehozása és whitelist-interjúra jelentkezés (lásd külön tesztek)', async () => {
+  it('support ticket létrehozása az elfogadási folyamatban (a ticket- és interjúfolyamat részletei külön tesztekben)', async () => {
     const t = await http.post('/api/connect/tickets').set(auth(A.token)).send({ category: 'TECH', subject: 'Nem tölt be a térkép', content: 'Mobilon fehér a térkép.' }).expect(200);
     expect(t.body.id).toMatch(/^TK-/);
   });
