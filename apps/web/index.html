@@ -2,7 +2,12 @@
 <html lang="hu">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1015">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
 <title>NEMESIS – Budapest RP</title>
 <style>:root{
   --bg:#06080c;--bg2:#0a0d12;--panel:#0f1218;--panel2:#141821;--line:rgba(214,170,84,.26);--line2:rgba(255,255,255,.07);
@@ -393,6 +398,68 @@ body.noanim *{animation:none!important;transition:none!important}
 .idcard.off{opacity:.62}
 .notice-f{display:flex;gap:8px;align-items:center;font-size:12.5px;color:#e9d29a;background:rgba(216,173,86,.08);border:1px solid rgba(216,173,86,.28);border-radius:10px;padding:9px 12px;margin-bottom:12px}
 .notice-f svg{width:16px;height:16px;flex:none}
+
+/* ---------- CORE 5.0 – NEMESIS Connect: grafit + arany, városi éjszaka (saját identitás, nem Discord-másolat) ---------- */
+.cx{display:grid;grid-template-columns:300px 1fr;height:calc(100vh - var(--top) - 36px);min-height:520px;border:1px solid var(--line2);border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(20,24,33,.92),rgba(10,13,18,.96)),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='40'><path d='M0 40V22h8v-8h6v8h10V10h8v12h12V16h6v6h14V4h6v18h12v-8h8v8h10v18z' fill='%23d8ad56' opacity='.035'/></svg>") repeat-x bottom}
+.cx-side{border-right:1px solid var(--line2);overflow-y:auto;background:rgba(8,10,14,.6);padding-bottom:16px}
+.cx-head{display:flex;align-items:center;gap:6px;padding:14px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#0b0e13;z-index:2}
+.cx-head b{font-size:15px;letter-spacing:.02em;background:linear-gradient(90deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cx-head .ib:first-of-type{margin-left:auto}
+.cx-cat{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);margin:16px 12px 6px;display:flex;align-items:center;gap:6px}
+.cx-ch{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:1px 6px;padding:7px 10px;border-radius:8px;color:#c8ccd4;text-align:left}
+.cx-ch:hover{background:rgba(255,255,255,.04)}.cx-ch.on{background:linear-gradient(90deg,rgba(216,173,86,.22),rgba(216,173,86,.05));color:#fff;box-shadow:inset 2px 0 0 var(--gold)}
+.cx-hash{color:var(--gold);font-weight:700;width:16px;display:grid;place-items:center}.cx-hash svg{width:15px;height:15px}
+.cx-nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cx-un,.cx-men{min-width:20px;height:20px;border-radius:10px;padding:0 6px;font-size:11px;font-weight:700;display:grid;place-items:center;background:#2a2f39;color:#fff}.cx-men{background:var(--red)}
+.cx-ic,.cx-ooc{font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 5px;border-radius:4px;vertical-align:middle}.cx-ic{background:rgba(77,141,255,.18);color:#8cb4ff}.cx-ooc{background:rgba(216,173,86,.16);color:var(--gold2)}
+.cx-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.cx-dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}.cx-dot.wait{background:var(--orange)}.cx-dot.off{background:#666}
+.cx-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.cx-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line2);background:rgba(11,14,19,.85)}
+.cx-back{display:none}
+.cx-msgs{flex:1;overflow-y:auto;padding:10px 6px 4px}
+.cx-daysep{display:flex;align-items:center;gap:10px;margin:14px 10px 6px;color:var(--dim);font-size:11px}.cx-daysep:before,.cx-daysep:after{content:'';flex:1;height:1px;background:var(--line2)}
+.cx-msg{position:relative;display:flex;gap:10px;padding:6px 12px;border-radius:8px}.cx-msg:hover{background:rgba(255,255,255,.025)}.cx-msg.grp{padding-top:1px}.cx-msg.pend{opacity:.55}
+.cx-msg.grp .cx-tm{width:34px;font-size:10px;color:transparent;text-align:right;padding-top:3px;flex:none}.cx-msg.grp:hover .cx-tm{color:var(--dim)}
+.cx-av{border-radius:50%;flex:none;display:grid;place-items:center;font-size:12px;font-weight:700;color:#0b0e13;background:linear-gradient(135deg,var(--gold2),var(--gold3)) center/cover;cursor:pointer;overflow:hidden}
+.cx-body{min-width:0;flex:1}
+.cx-meta{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.cx-meta b{cursor:pointer}.cx-meta small{color:var(--dim);font-size:11px}
+.cx-text{white-space:pre-wrap;word-break:break-word;line-height:1.45;color:#e3e5ea}.cx-ed{color:var(--dim);font-size:10px}
+.cx-del{color:var(--dim);font-style:italic}
+.cx-quote{border-left:3px solid var(--gold3);padding:4px 10px;margin:2px 0 4px;background:rgba(216,173,86,.06);border-radius:0 6px 6px 0;font-size:12.5px;color:#c4c8d0;white-space:pre-wrap;word-break:break-word}
+.cx-img{display:block;max-width:min(420px,100%);max-height:320px;border-radius:10px;margin-top:6px;border:1px solid var(--line2);background:#000}
+.cx-file{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;color:var(--gold2)}
+.cx-reacts{display:flex;gap:4px;margin-top:4px;flex-wrap:wrap}
+.cx-react{height:24px;padding:0 8px;border-radius:12px;border:1px solid var(--line2);background:#141821;font-size:12px}.cx-react.on{border-color:var(--gold);background:rgba(216,173,86,.15)}
+.cx-tools{position:absolute;right:10px;top:-12px;display:none;gap:2px;background:#151922;border:1px solid var(--line2);border-radius:8px;padding:2px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.cx-msg:hover .cx-tools{display:flex}.cx-tools button{width:28px;height:26px;border-radius:6px;font-size:13px}.cx-tools button:hover{background:rgba(255,255,255,.07)}.cx-tools svg{width:15px;height:15px}
+.cx-typing{height:18px;padding:0 18px;font-size:11.5px;color:var(--gold2)}
+.cx-comp{border-top:1px solid var(--line2);padding:10px 12px;background:rgba(11,14,19,.9)}
+.cx-row{display:flex;gap:8px;align-items:flex-end}
+.cx-row textarea{flex:1;resize:none;min-height:40px;max-height:160px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:#0f1218;outline:none}.cx-row textarea:focus{border-color:var(--line)}
+.cx-row .ib{height:40px}.cx-row .btn{height:40px}
+.cx-replychip{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--gold2);margin-bottom:6px}.cx-replychip .ib{width:24px;height:24px;margin-left:auto}
+.cx-att{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.cx-prof .cx-cover{height:110px;border-radius:10px;background:linear-gradient(120deg,#2a2112,#0f1218 60%,#1a2233) center/cover}
+.cx-comment{padding:6px 10px;margin-top:6px;background:rgba(255,255,255,.03);border-radius:8px}
+.cx-st{display:inline-block;width:9px;height:9px;border-radius:50%;background:#666;margin-left:4px}.cx-st.ONLINE{background:var(--green)}.cx-st.BUSY{background:var(--orange)}
+.cx-date{width:54px;height:58px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;text-align:center;background:rgba(216,173,86,.07)}.cx-date b{font-size:20px;color:var(--gold2);line-height:1}.cx-date small{font-size:11px;color:var(--muted);text-transform:uppercase}
+.cx-room.on{border-color:var(--gold)}.cx-vic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;border:1.5px solid var(--gold2);color:var(--gold2)}
+.cx-tmsg{padding:10px 12px;border-radius:10px;margin-bottom:8px;background:rgba(255,255,255,.03);border:1px solid var(--line2)}.cx-tmsg.staff{border-color:rgba(216,173,86,.35)}.cx-tmsg.internal{border-style:dashed;border-color:rgba(255,77,85,.45);background:rgba(255,77,85,.05)}
+.cx-dock{position:fixed;right:16px;bottom:16px;width:340px;max-width:calc(100vw - 32px);z-index:200;background:linear-gradient(180deg,#151922,#0b0e13);border:1px solid var(--line);border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.7);padding:10px}
+.cx-dock-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.cx-dock-h small{color:var(--muted)}
+.cx-parts{display:flex;flex-direction:column;gap:4px;max-height:220px;overflow:auto}
+.cx-part{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid transparent;font-size:12.5px}.cx-part span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cx-part.speak{border-color:var(--gold);box-shadow:0 0 0 2px rgba(216,173,86,.25)}.cx-part input[type=range]{width:80px;accent-color:var(--gold)}
+.cx-ctrls{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.cx-videos{display:grid;grid-template-columns:1fr 1fr;gap:6px}.cx-videos:empty{display:none}.cx-vid{width:100%;border-radius:8px;background:#000;max-height:160px;object-fit:cover}
+@media (max-width:900px){
+  .cx{grid-template-columns:1fr;height:calc(100vh - var(--top) - 20px);border-radius:10px}
+  .cx.cx-m-list .cx-main{display:none}.cx.cx-m-chat .cx-side{display:none}
+  .cx-back{display:grid}.cx-tools{right:4px}.cx-msg{padding:6px 8px}
+  .cx-dock{left:8px;right:8px;bottom:8px;width:auto}
+}
+@media (hover:none){.cx-msg:hover .cx-tools{display:none}.cx-msg.sel{background:rgba(212,175,55,.06)}.cx-msg.sel .cx-tools{display:flex;position:static;margin-top:6px;background:none;border:0;box-shadow:none;padding:0}.cx-tools button{width:36px;height:32px}.cx-msg.grp .cx-tm{display:none}}
 </style>
 </head>
 <body>
@@ -400,7 +467,7 @@ body.noanim *{animation:none!important;transition:none!important}
   <aside class="side" id="side">
     <a class="logo" href="#fooldal"><img id="logoImg" alt="NEMESIS – Budapest RP"></a>
     <nav class="nav" id="nav"></nav>
-    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v4.0.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
+    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v5.0.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
   </aside>
   <div class="main">
     <header class="top">
@@ -761,13 +828,13 @@ function hero(t, s, act=''){
 }
 function render(){
   const isLive = typeof LIVE!=='undefined'&&LIVE.on&&LIVE.me; let p = cur();
-  if(isLive && !LIVE.char){ p='admin'; if(location.hash!=='#admin') history.replaceState(null,'','#admin'); }
+  if(isLive && !LIVE.char && !cxNoChar(p)){ p='admin'; if(location.hash!=='#admin') history.replaceState(null,'','#admin'); }
   const fn = (isLive && (p!=='admin'||admTabs().length) && PAGES_LIVE[p]) || PAGES[p] || PAGES.fooldal;
   let nav = isLive && admTabs().length ? NAV.concat([['admin','Adminisztráció','shieldstar']]) : NAV;
-  if(isLive && typeof govNav==='function') nav = govNav(nav);
+  if(isLive && typeof govNav==='function') nav = cxNav(govNav(nav));
   $('#nav').innerHTML = nav.map(([k,n,ic])=>`<a href="#${k}" class="${k===p?'on':''}">${I(ic)}<span>${n}</span></a>`).join('');
   $('#view').innerHTML = fn();
-  if(isLive && ['kozosseg','tamogatas'].includes(p)){ const h=$('#view .hero h1'); if(h) h.insertAdjacentHTML('beforeend',' <span class="tag o" style="vertical-align:middle;font-size:11px">DEMÓ – következő fázis</span>'); }
+  if(isLive && [].includes(p)){ const h=$('#view .hero h1'); if(h) h.insertAdjacentHTML('beforeend',' <span class="tag o" style="vertical-align:middle;font-size:11px">DEMÓ – következő fázis</span>'); }
   if(isLive && p==='admin' && !ADM.loadedFor){ ADM.loadedFor=1; admLoad(); }
   AFTER[p] && AFTER[p]();
   if(isLive && AFTER[p+'_live']) AFTER[p+'_live']();
@@ -1807,7 +1874,7 @@ async function wlView(msg,type){
   const st={SUBMITTED:['Elbírálás alatt','A vizsgád sikeres ('+(wl.exam_score||0)+'%). Egy adminisztrátor hamarosan elbírálja a jelentkezésedet – e-mailben értesítünk.'],
     INTERVIEW:['Interjú',wl.interview&&wl.interview.scheduled_at?`Interjúd időpontja: ${new Date(wl.interview.scheduled_at).toLocaleString('hu-HU')}.`:'Továbbjutottál! Hamarosan időpontot kapsz a whitelist interjúra.'],
     APPROVED:['Felvéve','Gratulálunk! Jelentkezz be újra a karaktered létrehozásához.']}[wl.status]||['Folyamatban',''];
-  authShell(T(st[0],st[1])+authMsg(msg,type)+`<button class="btn lg blk" data-a="wlRefresh">${I('refresh')}Állapot frissítése</button>${out}`);
+  authShell(T(st[0],st[1])+authMsg(msg,type)+(wl.status==='INTERVIEW'?await cxIvApplicant():'')+`<button class="btn lg blk" data-a="wlRefresh">${I('refresh')}Állapot frissítése</button>${out}`);
 }
 A.wlRefresh = async () => { LIVE.me=await api('/auth/me'); if(LIVE.me.role!=='APPLICANT') return afterLogin(); wlView(); };
 A.wlApply = async () => { try{ await api('/whitelist/apply',{method:'POST',body:{rpExperience:$('#wa1').value.trim(),characterConcept:$('#wa2').value.trim(),motivation:$('#wa3').value.trim(),...($('#wa4').value.trim()?{discordTag:$('#wa4').value.trim()}:{})}}); wlView('Jelentkezés rögzítve!','ok'); }catch(e){ lerr(e.message); } };
@@ -2032,10 +2099,12 @@ async function admLoad(){
     if(t==='mapedit'){ const [a,b]=await Promise.all([api('/map/locations'),api('/map/types')]); d.locs=a.items; d.types=b; }
     if(t==='eco3') await eco3Load(d);
     if(t==='allam') await allamLoad(d);
+    if(t==='connect5') await cx5Load(d);
+    if(t==='cxmod') await cxModLoad(d);
   }catch(e){ toast(e.message,'bad'); }
   if(cur()==='admin') render();
 }
-const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage']].filter(t=>can(t[2]));
+const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate']].filter(t=>can(t[2]));
 PAGES_LIVE.admin = () => {
   const d=ADM.data, tabs=admTabs(); if(!tabs.find(t=>t[0]===ADM.tab)) ADM.tab=(tabs[0]||['overview'])[0];
   let body='<div class="panel empty">Betöltés…</div>';
@@ -2075,6 +2144,8 @@ PAGES_LIVE.admin = () => {
   if(ADM.tab==='mapedit') body=mapEditBody(d);
   if(ADM.tab==='eco3') body=eco3Body(d);
   if(ADM.tab==='allam') body=allamBody(d);
+  if(ADM.tab==='connect5') body=cx5Body(d);
+  if(ADM.tab==='cxmod') body=cxModBody(d);
   return hero('Adminisztráció',`${ROLE_HU[LIVE.me.role]} – jogosultságaid szerinti kezelőfelület.`,`<button class="btn" data-a="admReload">${I('refresh')}Frissítés</button>`)+
     `<div class="tabs">${tabs.map(([k,n])=>`<button class="${ADM.tab===k?'on':''}" data-a="admTab" data-k="${k}">${n}</button>`).join('')}</div>`+body;
 };
@@ -3553,6 +3624,565 @@ A.stLaw = el => { const l=el.dataset.id?ADM.data.st_laws.find(x=>x.code===el.dat
     +fI('f1','Bírság min. (NFt)',l?l.fine_min:'0','inputmode="numeric"')+fI('f2','Bírság max. (NFt)',l?l.fine_max:'0','inputmode="numeric"')+fI('j1','Szabadságvesztés min. (perc)',l?l.jail_min_minutes:'0','inputmode="numeric"')+fI('j2','Szabadságvesztés max. (perc)',l?l.jail_max_minutes:'0','inputmode="numeric"')+fI('p','Büntetőpont',l?l.license_points:'0','inputmode="numeric"')
     +(l?`<label class="chk"><input type="checkbox" name="rep">Hatályon kívül helyezés (új verzió nélkül)</label>`:'')+reason3+'<div class="hint">A korábbi verzió megmarad; a már elkövetett cselekményekre a régi verzió vonatkozik.</div>', 'Kihirdetés',
     async f=>stDo('/owner/state/laws',{code:f.c.trim().toUpperCase(),category:f.k,title:f.t,description:f.d||undefined,fineMin:String(parseAmt(f.f1)),fineMax:String(parseAmt(f.f2)),jailMin:parseAmt(f.j1),jailMax:parseAmt(f.j2),licensePoints:parseAmt(f.p),repeal:!!f.rep||undefined,reason:f.reason},'Kihirdetve (verziózva, naplózva).'),'hammer',true); };
+
+/* ================================================================
+   CORE ENGINE 5.0 – NEMESIS CONNECT (élő API + WebSocket, Discord nélkül)
+   Minden szöveg esc()-pel, szövegként jelenik meg (XSS ellen); a fájlok hitelesített letöltéssel (blob) töltődnek.
+   ================================================================ */
+const CX = { ws:null, wsState:'off', retry:0, boot:null, ch:null, msgs:{}, last:{}, more:{}, reply:null, edit:null, typing:{}, pending:{}, blobs:{}, mobile:'list', notif:null,
+  tab:{ koz:'feed', tam:'mine', vr:null }, feed:null, friends:null, groups:null, events:null, tickets:null, ticket:null, queue:null, tstats:null, rooms:null, iv:null, ivBoard:null, search:null };
+const CX_PAGES = new Set(['connect','hangszobak','kozosseg','tamogatas','interju']);
+function cxNoChar(p){ return CX_PAGES.has(p); }
+function cxNav(nav){ const out=nav.slice(); const i=out.findIndex(n=>n[0]==='fooldal');
+  const add=[['connect','NEMESIS Connect','msg'],['hangszobak','Hangszobák','headset']]; if(cxCan('whitelist.interview')) add.push(['interju','Whitelist interjú','checkbox']);
+  out.splice(i<0?0:i+1,0,...add); if(!LIVE.char) return out.filter(n=>cxNoChar(n[0])||n[0]==='admin'); return out; }
+const cxCan = p => !!(CX.boot && CX.boot.perms && CX.boot.perms[p]);
+const cxScopeTag = s => s==='IC' ? '<span class="cx-ic">IC</span>' : '<span class="cx-ooc">OOC</span>';
+const cxDay = d => new Date(d).toLocaleDateString('hu-HU',{year:'numeric',month:'long',day:'numeric'});
+const cxTime = d => new Date(d).toLocaleTimeString('hu-HU',{hour:'2-digit',minute:'2-digit'});
+const cxInit = n => esc(String(n||'?').trim().split(/\s+/).map(x=>x[0]).slice(0,2).join('').toUpperCase());
+function cxAvatar(a, size=34){ const id=a&&a.avatar ? 'av'+uid() : null; if(id) cxBlob(a.avatar).then(u=>{ const e=document.getElementById(id); if(e&&u) e.style.backgroundImage=`url(${u})`; });
+  return `<span class="cx-av" ${id?`id="${id}"`:''} style="width:${size}px;height:${size}px">${a&&a.avatar?'':cxInit(a&&a.name)}</span>`; }
+/** hitelesített fájl → objektum-URL (a fájl-végpont Bearer tokent kér, ezért nem lehet közvetlen <img src>) */
+async function cxBlob(url){ if(CX.blobs[url]) return CX.blobs[url];
+  const r=await fetch(url,{credentials:'same-origin',headers:LIVE.token?{authorization:'Bearer '+LIVE.token}:{}}); if(!r.ok) return null;
+  const u=URL.createObjectURL(await r.blob()); CX.blobs[url]=u; return u; }
+function cxHydrate(root=document){ $$('[data-blob]',root).forEach(el=>{ const u=el.dataset.blob; el.removeAttribute('data-blob'); cxBlob(u).then(b=>{ if(!b) return; if(el.tagName==='A') el.href=b; else el.src=b; }); }); }
+
+/* ---------- betöltés ---------- */
+async function cxLoad(force){
+  if(CX.boot && !force) return CX.boot;
+  CX.boot = await api('/connect/bootstrap');
+  CX.notif = CX.boot.notifications; cxBadges();
+  return CX.boot;
+}
+function cxNeed(){ if(CX.boot) return true; if(!CX._ld){ CX._ld=1; cxLoad().catch(e=>toast(errOf(e),'bad')).finally(()=>{ CX._ld=0; render(); cxConnect(); }); } return false; }
+function cxBadges(){
+  if(!(LIVE.on&&LIVE.me)) return;
+  const n=CX.notif?CX.notif.unread:0; const b=$('#bellBadge'); if(b){ b.textContent=n; b.style.display=n?'grid':'none'; }
+  const dm=CX.boot?CX.boot.channels.filter(c=>c.ownerType==='DIRECT'&&c.unread).length:0; const mb=$('#mailBadge'); if(mb){ mb.textContent=dm; mb.style.display=dm?'grid':'none'; }
+}
+
+/* ---------- WebSocket: automatikus újracsatlakozás, visszajátszás (resume), duplikáció elleni védelem ---------- */
+function cxConnect(){
+  if(!(LIVE.on&&LIVE.me&&LIVE.token) || CX.ws) return;
+  const ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/api/ws'); CX.ws=ws; CX.wsState='connecting';
+  ws.onopen=()=>ws.send(JSON.stringify({t:'auth',token:LIVE.token}));
+  ws.onmessage=ev=>{ let m; try{ m=JSON.parse(ev.data); }catch(e){ return; } cxOnWs(m); };
+  ws.onclose=e=>{ CX.ws=null; CX.wsState='off'; cxDot();
+    if(e.code===4401){ refreshToken().then(ok=>{ if(ok) setTimeout(cxConnect,500); }); return; }
+    const d=Math.min(30000, 1000*Math.pow(2,CX.retry++)); setTimeout(cxConnect,d); };
+  ws.onerror=()=>null;
+}
+function cxSend(m){ if(CX.ws&&CX.ws.readyState===1) CX.ws.send(JSON.stringify(m)); }
+function cxDot(){ const d=$('#cxDot'); if(d){ d.className='cx-dot '+(CX.wsState==='ready'?'on':CX.wsState==='connecting'?'wait':'off'); d.title=CX.wsState==='ready'?'Valós idejű kapcsolat aktív':'Kapcsolódás…'; } }
+function cxOnWs(m){
+  if(m.t==='ready'){ CX.wsState='ready'; CX.retry=0; cxDot();
+    const ids=(CX.boot?CX.boot.channels:[]).map(c=>c.id); if(ids.length) cxSend({t:'sub',channels:ids});
+    const since={}; for(const [k,v] of Object.entries(CX.last)) since[k]=v; if(Object.keys(since).length) cxSend({t:'resume',since}); return; }
+  if(m.t==='resume'){ for(const msg of m.messages) cxAdd(m.channelId,msg); if(cur()==='connect') cxRenderMsgs(); return; }
+  if(m.t==='access.revoked'){ if(CX.boot){ CX.boot.channels=CX.boot.channels.filter(c=>c.id!==m.channelId); } if(CX.ch===m.channelId){ CX.ch=null; toast('Ehhez a csatornához már nincs hozzáférésed.','bad'); } if(cur()==='connect') render(); return; }
+  if(m.t==='session.revoked'){ toast('A munkameneted megszűnt – jelentkezz be újra.','bad'); return; }
+  if(m.t==='ack'){ delete CX.pending[m.clientMsgId]; return; }
+  if(m.t==='nack'){ toast(m.message,'bad'); return; }
+  if(m.t!=='event') return;
+  switch(m.type){
+    case 'message.new': { cxAdd(m.channelId,m.message);
+      const c=CX.boot&&CX.boot.channels.find(x=>x.id===m.channelId);
+      if(c && !(cur()==='connect'&&CX.ch===m.channelId&&!document.hidden) && !m.message.mine){ c.unread=(c.unread||0)+1; cxBadges(); }
+      if(cur()==='connect'&&CX.ch===m.channelId){ cxRenderMsgs(); if(!document.hidden) cxRead(); } else if(cur()==='connect') cxRenderSide();
+      break; }
+    case 'message.edit': cxAdd(m.channelId,m.message,true); if(CX.ch===m.channelId) cxRenderMsgs(); break;
+    case 'message.delete': { const a=CX.msgs[m.channelId]; const x=a&&a.find(y=>y.id===m.messageId); if(x){ x.deleted=true; x.content=''; x.attachments=[]; } if(CX.ch===m.channelId) cxRenderMsgs(); break; }
+    case 'message.pin': { const a=CX.msgs[m.channelId]; const x=a&&a.find(y=>y.id===m.messageId); if(x) x.pinned=m.pinned; if(CX.ch===m.channelId) cxRenderMsgs(); break; }
+    case 'reaction': { const a=CX.msgs[m.channelId]; const x=a&&a.find(y=>y.id===m.messageId); if(x){ let r=x.reactions.find(z=>z.emoji===m.emoji); if(!r){ r={emoji:m.emoji,count:0,mine:false}; x.reactions.push(r); } r.count=m.count; x.reactions=x.reactions.filter(z=>z.count>0); } if(CX.ch===m.channelId) cxRenderMsgs(); break; }
+    case 'typing': if(CX.ch===m.channelId){ CX.typing[m.who.name]=Date.now(); cxTypingLine(); } break;
+    case 'notification': if(CX.notif){ CX.notif.items.unshift({...m.notification,read:false}); CX.notif.unread++; } cxBadges();
+      toast(m.notification.title+(m.notification.body?' – '+m.notification.body:''),'info'); cxBrowserNotify(m.notification);
+      { const k=m.notification.kind||''; let hit=0;
+        if(/^FRIEND_/.test(k)){ CX.friends=null; hit=cur()==='kozosseg'; }
+        if(/^(TICKET|SUPPORT)/.test(k)){ CX.tickets=null; CX.queue=null; hit=cur()==='tamogatas'; }
+        if(/^(INTERVIEW|WHITELIST)/.test(k)){ CX.ivBoard=null; hit=cur()==='interju'; }
+        if(/^(GROUP|EVENT)/.test(k)){ CX.groups=null; CX.events=null; hit=cur()==='kozosseg'; }
+        if(hit && !$('#ov.open')) render(); }
+      break;
+    case 'dm': if(!(cur()==='connect'&&CX.ch===m.channelId)) cxBrowserNotify({title:`Üzenet: ${m.from}`,body:m.preview,link:'#connect'}); break;
+    case 'channel.new': cxLoad(true).then(()=>{ const ids=CX.boot.channels.map(c=>c.id); cxSend({t:'sub',channels:ids}); if(cur()==='connect') render(); }); break;
+    case 'presence': if(CX.friends){ const f=CX.friends.friends.find(x=>x.id===m.userId); if(f){ f.status=m.status; if(cur()==='kozosseg') render(); } } break;
+    case 'call.invite': cxIncoming(m); break;
+    case 'call.declined': toast('A hívást elutasították.','bad'); break;
+    case 'call.ended': if(CXV.callId===m.callId){ toast('A hívás véget ért.'); cxVoiceLeave(); } break;
+  }
+}
+function cxAdd(ch, msg, replace){
+  const a=CX.msgs[ch]||(CX.msgs[ch]=[]);
+  const i=a.findIndex(x=>x.id===msg.id || (msg.clientMsgId&&x.clientMsgId===msg.clientMsgId));
+  if(i>=0){ a[i]={...a[i],...msg,pendingLocal:false}; } else if(!replace){ a.push(msg); a.sort((x,y)=>Number(x.id)-Number(y.id)); }
+  if(!CX.last[ch] || Number(msg.id)>Number(CX.last[ch])) CX.last[ch]=msg.id;
+}
+function cxBrowserNotify(n){
+  try{ if(!document.hidden || !('Notification' in window) || Notification.permission!=='granted') return;
+    const s=CX.boot&&CX.boot.me&&CX.boot.me.notify; if(s&&s.dm===false&&n.kind!=='MENTION') return;
+    const no=new Notification(n.title,{body:n.body||'',icon:'/icons/icon-192.png',tag:n.link||'nemesis'}); no.onclick=()=>{ window.focus(); if(n.link) location.hash=n.link.replace(/^#/,''); };
+  }catch(e){}
+}
+
+/* ================= NEMESIS CONNECT – üzenetek ================= */
+PAGES_LIVE.connect = () => {
+  if(!cxNeed()) return hero('NEMESIS Connect','Betöltés…')+loading();
+  const qs=new URLSearchParams(location.hash.split('?')[1]||''); if(qs.get('c')&&qs.get('c')!==CX.ch){ CX.ch=qs.get('c'); CX.mobile='chat'; }
+  if(!CX.ch){ const g=CX.boot.channels.find(c=>c.id==='CH-000002')||CX.boot.channels[0]; CX.ch=g&&g.id; }
+  return `<div class="cx ${CX.mobile==='chat'?'cx-m-chat':'cx-m-list'}">
+    <aside class="cx-side" id="cxSide">${cxSideHtml()}</aside>
+    <section class="cx-main" id="cxMain">${cxMainHtml()}</section></div>`;
+};
+function cxSideHtml(){
+  const b=CX.boot, cats=b.categories, chans=b.channels;
+  const grp=c=>`<button class="cx-ch ${c.id===CX.ch?'on':''}" data-a="cxOpen" data-id="${c.id}"><span class="cx-hash">${c.kind==='ANNOUNCEMENT'?I('flag'):'#'}</span><span class="cx-nm">${esc(c.name)}</span>${c.mentions?`<span class="cx-men">@${c.mentions}</span>`:c.unread?`<span class="cx-un">${c.unread>99?'99+':c.unread}</span>`:''}</button>`;
+  const dms=chans.filter(c=>c.ownerType==='DIRECT');
+  return `<div class="cx-head"><b>NEMESIS Connect</b><span id="cxDot" class="cx-dot ${CX.wsState==='ready'?'on':'wait'}"></span>
+      <button class="ib" data-a="cxSearch" title="Keresés">${I('search')}</button><button class="ib" data-a="cxNewDm" title="Új beszélgetés">${I('plus')}</button></div>
+    ${cats.map(k=>{ const cs=chans.filter(c=>c.categoryId===k.id&&c.ownerType!=='DIRECT'); return cs.length?`<div class="cx-cat">${esc(k.name)} ${cxScopeTag(k.scope)}</div>${cs.map(grp).join('')}`:''; }).join('')}
+    ${chans.filter(c=>!c.categoryId&&c.ownerType!=='DIRECT').map(grp).join('')}
+    <div class="cx-cat">Privát beszélgetések</div>
+    ${dms.map(c=>`<button class="cx-ch cx-dm ${c.id===CX.ch?'on':''}" data-a="cxOpen" data-id="${c.id}">${cxAvatar((c.peers||[])[0]||{name:c.name},24)}<span class="cx-nm">${esc((c.peers||[]).map(p=>p.name).join(', ')||c.name)}</span>${c.scope==='IC'?'<span class="cx-ic">IC</span>':''}${c.unread?`<span class="cx-un">${c.unread}</span>`:''}</button>`).join('')||'<div class="hint" style="margin:4px 12px">Még nincs privát beszélgetésed.</div>'}`;
+}
+function cxRenderSide(){ const s=$('#cxSide'); if(s){ s.innerHTML=cxSideHtml(); cxHydrate(s); } }
+function cxMainHtml(){
+  const c=CX.boot.channels.find(x=>x.id===CX.ch);
+  if(!c) return '<div class="empty" style="padding:40px">Válassz csatornát.</div>';
+  if(!CX.msgs[c.id] && !CX['ld'+c.id]){ CX['ld'+c.id]=1; api(`/connect/channels/${c.id}/messages?limit=60`).then(r=>{ CX.msgs[c.id]=[]; r.items.forEach(m=>cxAdd(c.id,m)); CX.more[c.id]=r.hasMore; cxRenderMsgs(); cxRead(); }).catch(e=>toast(errOf(e),'bad')).finally(()=>delete CX['ld'+c.id]); }
+  const title=c.ownerType==='DIRECT'?(c.peers||[]).map(p=>p.name).join(', '):'#'+c.name;
+  return `<div class="cx-top"><button class="ib cx-back" data-a="cxBack">${I('left')}</button><div style="min-width:0"><b>${esc(title)}</b> ${cxScopeTag(c.scope)}<div class="hint" style="margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(c.topic||(c.scope==='IC'?'Játékbeli (IC) beszélgetés – a karaktered nevében írsz.':'Közösségi (OOC) beszélgetés.'))}</div></div>
+      <span style="margin-left:auto;display:flex;gap:6px">${c.ownerType==='DIRECT'&&c.scope==='OOC'&&(c.peers||[]).length?`<button class="ib" data-a="cxCall" data-k="0" title="Hanghívás">${I('phone')}</button><button class="ib" data-a="cxCall" data-k="1" title="Videóhívás">${I('eye')}</button>`:''}<button class="ib" data-a="cxPins" title="Rögzített üzenetek">${I('pin')}</button></span></div>
+    <div class="cx-msgs" id="cxMsgs">${CX.msgs[c.id]?'':'<div class="empty">Betöltés…</div>'}</div>
+    <div class="cx-typing" id="cxTyping"></div>
+    ${c.canWrite?`<div class="cx-comp">${CX.reply?`<div class="cx-replychip">${I('right')} Válasz: ${esc((CX.reply.content||'').slice(0,80))}<button class="ib" data-a="cxReplyX">${I('x')}</button></div>`:''}${CX.edit?`<div class="cx-replychip">${I('edit')} Szerkesztés<button class="ib" data-a="cxEditX">${I('x')}</button></div>`:''}
+      <div class="cx-row"><label class="ib" title="Fájl csatolása">${I('upload')}<input type="file" id="cxFile" style="display:none" multiple accept="image/*,video/mp4,video/webm,application/pdf,text/plain"></label>
+      <textarea id="cxIn" rows="1" maxlength="4000" placeholder="${c.scope==='IC'?'IC üzenet a karaktered nevében…':'Üzenet…'} (Enter: küldés, Shift+Enter: új sor)">${CX.edit?esc(CX.edit.content):''}</textarea>
+      <button class="btn gold" data-a="cxSendBtn">${I('send')}</button></div><div id="cxAtt" class="cx-att"></div></div>`
+      :`<div class="cx-comp hint" style="text-align:center">${c.kind==='ANNOUNCEMENT'?'Közleménycsatorna – csak a vezetőség írhat.':'Ebbe a csatornába most nem írhatsz.'}</div>`}`;
+}
+function cxMsgHtml(m, prev){
+  const safeText=esc(m.content); // XSS-védelem: az üzenet tartalma MINDIG szövegként (escape) jelenik meg, soha nem HTML-ként
+  const grouped=prev && !prev.deleted && prev.author && m.author && prev.author.id===m.author.id && (new Date(m.createdAt)-new Date(prev.createdAt))<5*60000 && !m.replyTo;
+  const day=!prev || cxDay(prev.createdAt)!==cxDay(m.createdAt);
+  const rep=m.replyTo?((CX.msgs[CX.ch]||[]).find(x=>x.id===m.replyTo)):null;
+  const atts=(m.attachments||[]).map(a=>a.kind==='IMAGE'?`<img class="cx-img" data-blob="${esc(a.url)}" alt="${esc(a.name)}">`:a.kind==='VIDEO'?`<video class="cx-img" controls preload="metadata" data-blob="${esc(a.url)}"></video>`:`<a class="cx-file" data-blob="${esc(a.url)}" download="${esc(a.name)}">${I('file')} ${esc(a.name)} <small>${Math.ceil(a.size/1024)} KB</small></a>`).join('');
+  return `${day?`<div class="cx-daysep"><span>${cxDay(m.createdAt)}</span></div>`:''}
+  <div class="cx-msg ${grouped&&!day?'grp':''} ${m.pendingLocal?'pend':''}" data-mid="${m.id}">
+    ${grouped&&!day?`<span class="cx-tm">${cxTime(m.createdAt)}</span>`:`<span data-a="cxUser" data-id="${esc(m.author&&m.author.id)}" data-k="${esc(m.author&&m.author.kind)}">${cxAvatar(m.author)}</span>`}
+    <div class="cx-body">${grouped&&!day?'':`<div class="cx-meta"><b data-a="cxUser" data-id="${esc(m.author&&m.author.id)}" data-k="${esc(m.author&&m.author.kind)}" ${m.author&&m.author.rank?`style="color:${esc(m.author.rank.color)}"`:''}>${esc(m.author&&m.author.name)}</b>${m.author&&m.author.kind==='CHARACTER'?`<small>${esc(m.author.id)}</small>`:''}<small>${cxTime(m.createdAt)}</small>${m.pinned?`<span class="tag y" style="height:18px">${I('pin')}rögzítve</span>`:''}</div>`}
+      ${rep?`<div class="cx-quote">${I('right')} <b>${esc(rep.author&&rep.author.name)}</b> ${esc((rep.content||'').slice(0,120))}</div>`:''}
+      ${m.deleted?'<div class="cx-del">Az üzenet törölve.</div>':`<div class="cx-text">${safeText}${m.editedAt?' <small class="cx-ed">(szerkesztve)</small>':''}</div>${atts}`}
+      ${(m.reactions||[]).length?`<div class="cx-reacts">${m.reactions.map(r=>`<button class="cx-react ${r.mine?'on':''}" data-a="cxReact" data-id="${m.id}" data-k="${esc(r.emoji)}">${esc(r.emoji)} ${r.count}</button>`).join('')}</div>`:''}
+    </div>
+    ${m.deleted||m.pendingLocal?'':`<div class="cx-tools"><button data-a="cxReact" data-id="${m.id}" data-k="👍">👍</button><button data-a="cxReact" data-id="${m.id}" data-k="❤️">❤️</button><button data-a="cxReact" data-id="${m.id}" data-k="😂">😂</button><button data-a="cxReplyTo" data-id="${m.id}" title="Válasz">${I('right')}</button><button data-a="cxMore" data-id="${m.id}" title="Továbbiak">⋯</button></div>`}
+  </div>`;
+}
+function cxRenderMsgs(){
+  const box=$('#cxMsgs'); if(!box) return; const a=CX.msgs[CX.ch]; if(!a) return;
+  const atBottom=box.scrollHeight-box.scrollTop-box.clientHeight<80;
+  box.innerHTML=(CX.more[CX.ch]?`<div style="text-align:center;margin:8px"><button class="btn sm" data-a="cxOlder">${I('refresh')}Korábbi üzenetek</button></div>`:'')+(a.length?a.map((m,i)=>cxMsgHtml(m,a[i-1])).join(''):'<div class="empty" style="padding:30px">Még nincs üzenet. Írd az elsőt!</div>');
+  cxHydrate(box); if(atBottom||!CX._scrolled){ box.scrollTop=box.scrollHeight; CX._scrolled=1; }
+}
+function cxTypingLine(){ const el=$('#cxTyping'); if(!el) return; const now=Date.now(); const who=Object.entries(CX.typing).filter(([,t])=>now-t<4000).map(([n])=>n);
+  el.textContent=who.length?`${who.slice(0,3).join(', ')} éppen ír…`:''; if(who.length) setTimeout(cxTypingLine,1500); }
+function cxRead(){ const a=CX.msgs[CX.ch]; if(!a||!a.length) return; const last=a[a.length-1].id; const c=CX.boot.channels.find(x=>x.id===CX.ch); if(c){ c.unread=0; c.mentions=0; } cxBadges(); cxRenderSide();
+  api(`/connect/channels/${CX.ch}/read`,{method:'POST',body:{lastId:String(last)}}).catch(()=>null); }
+AFTER.connect_live = () => {
+  if(!CX.boot) return; cxRenderMsgs(); cxHydrate($('#cxSide')||document);
+  const inp=$('#cxIn'); if(!inp) return;
+  const grow=()=>{ inp.style.height='auto'; inp.style.height=Math.min(160,inp.scrollHeight)+'px'; };
+  inp.addEventListener('input',()=>{ grow(); if(!CX._ty||Date.now()-CX._ty>2500){ CX._ty=Date.now(); cxSend({t:'typing',channel:CX.ch}); } });
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.shiftKey){ e.preventDefault(); e.stopPropagation(); A.cxSendBtn(); } });
+  const f=$('#cxFile'); if(f) f.addEventListener('change',()=>cxUpload([...f.files]));
+  if(innerWidth>900) inp.focus();
+};
+CX.att=[];
+async function cxUpload(files){
+  for(const file of files.slice(0,10)){
+    const fd=new FormData(); fd.append('purpose','CHAT'); fd.append('file',file);
+    const r=await fetch('/api/connect/files',{method:'POST',credentials:'same-origin',headers:LIVE.token?{authorization:'Bearer '+LIVE.token}:{},body:fd});
+    const j=await r.json().catch(()=>({})); if(!r.ok){ toast(j.message||'A feltöltés nem sikerült.','bad'); continue; }
+    CX.att.push(j);
+  }
+  const box=$('#cxAtt'); if(box) box.innerHTML=CX.att.map((a,i)=>`<span class="tag">${I(a.kind==='IMAGE'?'eye':'file')}${esc(a.name)}<button class="ib" data-a="cxAttX" data-id="${i}" style="width:20px;height:20px">${I('x')}</button></span>`).join('');
+}
+A.cxAttX = el => { CX.att.splice(+el.dataset.id,1); cxUpload([]); };
+A.cxOpen = el => { CX.ch=el.dataset.id; CX.reply=null; CX.edit=null; CX.att=[]; CX._scrolled=0; CX.mobile='chat'; if(cur()!=='connect') location.hash='#connect'; else render(); };
+A.cxBack = () => { CX.mobile='list'; render(); };
+// érintőképernyőn az üzenet-eszköztár csak a megérintett üzenetnél jelenik meg
+document.addEventListener('click', e => { if(!matchMedia('(hover:none)').matches) return; const m=e.target.closest('#cxMsgs .cx-msg'); if(!m || e.target.closest('button,a,img,video,input,textarea')) return;
+  const on=!m.classList.contains('sel'); $$('#cxMsgs .cx-msg.sel').forEach(x=>x.classList.remove('sel')); if(on) m.classList.add('sel'); });
+A.cxOlder = () => { const a=CX.msgs[CX.ch]; if(!a||!a.length) return; api(`/connect/channels/${CX.ch}/messages?before=${a[0].id}&limit=60`).then(r=>{ r.items.forEach(m=>cxAdd(CX.ch,m)); CX.more[CX.ch]=r.hasMore; const box=$('#cxMsgs'); const h=box.scrollHeight; cxRenderMsgs(); box.scrollTop=box.scrollHeight-h; }); };
+A.cxSendBtn = () => {
+  const inp=$('#cxIn'); if(!inp) return; const text=inp.value.trim(); if(!text&&!CX.att.length) return;
+  if(CX.edit){ const id=CX.edit.id; api(`/connect/messages/${id}`,{method:'PATCH',body:{content:text}}).then(r=>{ cxAdd(CX.ch,r.message,true); CX.edit=null; render(); }).catch(e=>toast(errOf(e),'bad')); return; }
+  const clientMsgId='w'+newKey().replace(/[^A-Za-z0-9_-]/g,'').slice(0,40);
+  const me=CX.boot.me; const c=CX.boot.channels.find(x=>x.id===CX.ch);
+  const local={id:String(Number(CX.last[CX.ch]||0)+0.5),clientMsgId,author:c.scope==='IC'?{kind:'CHARACTER',id:LIVE.char&&LIVE.char.id,name:LIVE.char&&LIVE.char.name}:{kind:'USER',id:me.id,name:me.displayName||me.username,avatar:me.avatar},content:text,attachments:CX.att,reactions:[],createdAt:new Date().toISOString(),replyTo:CX.reply&&CX.reply.id,pendingLocal:true,mine:true};
+  (CX.msgs[CX.ch]=CX.msgs[CX.ch]||[]).push(local); CX.pending[clientMsgId]=1;
+  const body={clientMsgId,content:text,replyTo:CX.reply?CX.reply.id:undefined,attachments:CX.att.map(a=>a.id)};
+  inp.value=''; CX.reply=null; const att=CX.att; CX.att=[]; cxRenderMsgs(); const ab=$('#cxAtt'); if(ab) ab.innerHTML='';
+  // REST + idempotens clientMsgId: hálózati hibánál ugyanazzal az azonosítóval újrapróbáljuk (nincs duplikáció)
+  const attempt=(n)=>api(`/connect/channels/${CX.ch}/messages`,{method:'POST',body}).then(r=>{ const a=CX.msgs[CX.ch]; const i=a.findIndex(x=>x.clientMsgId===clientMsgId); if(i>=0) a.splice(i,1); cxAdd(CX.ch,r.message); cxRenderMsgs(); })
+    .catch(e=>{ if(!e.status&&n<3) return setTimeout(()=>attempt(n+1),1000*(n+1)); const a=CX.msgs[CX.ch]; const i=a.findIndex(x=>x.clientMsgId===clientMsgId); if(i>=0) a.splice(i,1); cxRenderMsgs(); toast(errOf(e),'bad'); inp.value=text; CX.att=att; });
+  attempt(0);
+};
+A.cxReplyTo = el => { CX.reply=(CX.msgs[CX.ch]||[]).find(x=>x.id===el.dataset.id); CX.edit=null; render(); };
+A.cxReplyX = () => { CX.reply=null; render(); };
+A.cxEditX = () => { CX.edit=null; render(); };
+A.cxReact = el => { const m=(CX.msgs[CX.ch]||[]).find(x=>x.id===el.dataset.id); const r=m&&m.reactions.find(z=>z.emoji===el.dataset.k);
+  api(`/connect/messages/${el.dataset.id}/reactions`,{method:'POST',body:{emoji:el.dataset.k,on:!(r&&r.mine)}}).then(()=>{ if(m){ let x=m.reactions.find(z=>z.emoji===el.dataset.k); if(!x){ x={emoji:el.dataset.k,count:0}; m.reactions.push(x); } x.mine=!(r&&r.mine); } }).catch(e=>toast(errOf(e),'bad')); };
+A.cxMore = el => { const m=(CX.msgs[CX.ch]||[]).find(x=>x.id===el.dataset.id); if(!m) return; const c=CX.boot.channels.find(x=>x.id===CX.ch);
+  const btn=(a,ic,t,cls='')=>`<button class="btn blk ${cls}" style="margin-bottom:6px;justify-content:flex-start" data-a="${a}" data-id="${m.id}">${I(ic)}${t}</button>`;
+  modal('Üzenet', `<div class="cx-text" style="margin-bottom:10px;max-height:120px;overflow:auto">${esc(m.content)}</div>`+
+    (m.mine?btn('cxEdit','edit','Szerkesztés'):'')+(c.canManage||c.ownerType==='DIRECT'?btn('cxPin','pin',m.pinned?'Rögzítés feloldása':'Rögzítés'):'')+
+    btn('cxCopy','file','Szöveg másolása')+(m.mine?btn('cxDel','trash','Törlés','red'):'')+(!m.mine&&(c.canManage||cxCan('connect.moderate'))&&c.ownerType!=='DIRECT'?btn('cxModDel','trash','Törlés (moderátor, indoklással)','red'):'')+(!m.mine?btn('cxReport','flag','Jelentés a moderátoroknak'):''),
+    [{t:'Bezárás',fn:()=>true}],{icon:'msg'}); };
+A.cxEdit = el => { closeModal(); CX.edit=(CX.msgs[CX.ch]||[]).find(x=>x.id===el.dataset.id); render(); };
+A.cxCopy = el => { const m=(CX.msgs[CX.ch]||[]).find(x=>x.id===el.dataset.id); try{ navigator.clipboard.writeText(m.content); toast('Másolva.'); }catch(e){} closeModal(); };
+A.cxPin = el => { const m=(CX.msgs[CX.ch]||[]).find(x=>x.id===el.dataset.id); closeModal(); api(`/connect/messages/${el.dataset.id}/pin`,{method:'POST',body:{on:!m.pinned}}).catch(e=>toast(errOf(e),'bad')); };
+A.cxDel = el => { closeModal(); confirmBox('Üzenet törlése','Biztosan törlöd? A tartalom véglegesen törlődik.',()=>api(`/connect/messages/${el.dataset.id}/delete`,{method:'POST',body:{}}).catch(e=>toast(errOf(e),'bad')),'red','Törlés'); };
+A.cxModDel = el => form3('Moderátori törlés', fI('r','Indoklás (naplózva)',''), 'Törlés', async f=>{ await api(`/connect/messages/${el.dataset.id}/delete`,{method:'POST',body:{reason:f.r}}); return 'Törölve és naplózva.'; },'trash');
+A.cxReport = el => form3('Jelentés', fS('c','Kategória',[['SPAM','Spam / reklám'],['HARASSMENT','Zaklatás'],['HATE','Gyűlöletkeltés'],['CHEATING','Csalás'],['ILLEGAL','Jogellenes tartalom'],['OTHER','Egyéb']],'OTHER')+`<label class="fl">Mi a probléma?</label><textarea class="inp" name="r" rows="3"></textarea>`, 'Jelentés', async f=>{ const r=await api('/connect/reports',{method:'POST',body:{messageId:el.dataset.id,category:f.c,reason:f.r}}); return `Jelentés elküldve (${r.id}). Köszönjük!`; },'flag');
+A.cxPins = () => api(`/connect/channels/${CX.ch}/pins`).then(r=>{ modal('Rögzített üzenetek', r.items.map(m=>`<div class="cx-quote" style="margin-bottom:8px"><b>${esc(m.author.name)}</b> <small>${dt(m.createdAt)}</small><div>${esc(m.content)}</div></div>`).join('')||'<div class="empty">Nincs rögzített üzenet.</div>',[{t:'Bezárás',fn:()=>true}],{icon:'pin'}); }).catch(e=>toast(errOf(e),'bad'));
+A.cxSearch = () => form3('Keresés az üzenetekben', fI('q','Keresett szó (min. 2 karakter)',''), 'Keresés', async f=>{ const r=await api('/connect/search?q='+encodeURIComponent(f.q)); setTimeout(()=>modal(`Találatok: ${esc(f.q)}`, r.items.map(m=>`<button class="cx-quote blk" style="text-align:left;margin-bottom:6px;width:100%" data-a="cxOpen" data-id="${m.channelId}"><b>#${esc(m.channelName)}</b> · ${esc(m.author.name)} <small>${dt(m.createdAt)}</small><div>${esc(m.content)}</div></button>`).join('')||'<div class="empty">Nincs találat.</div>',[{t:'Bezárás',fn:()=>true}],{icon:'search',wide:true}),60); return ''; },'search');
+A.cxNewDm = () => form3('Új beszélgetés', fS('s','Típus',[['OOC','Közösségi (OOC) – felhasználónak'],...(LIVE.char?[['IC','Játékbeli (IC) – karakternek']]:[])],'OOC')+fI('t','Címzett(ek): felhasználónév (OOC) vagy NB-azonosító (IC), vesszővel','')+fI('n','Csoportnév (több címzettnél)','')+'<div class="hint">IC beszélgetésben a karaktered neve jelenik meg – a felhasználói fiókod nem.</div>', 'Megnyitás',
+  async f=>{ const list=f.t.split(',').map(x=>x.trim()).filter(Boolean); if(!list.length) throw new Error('Adj meg címzettet.');
+    let body; if(f.s==='IC') body={scope:'IC',characterIds:list,asCharacter:LIVE.char&&LIVE.char.id,name:f.n||undefined};
+    else { const ids=[]; for(const n of list){ const r=await api('/connect/users/search?q='+encodeURIComponent(n)); const u=r.items.find(x=>x.username.toLowerCase()===n.toLowerCase())||r.items[0]; if(!u) throw new Error(`Nincs ilyen felhasználó: ${n}`); ids.push(u.id); } body={scope:'OOC',userIds:ids,name:f.n||undefined}; }
+    const r=await api('/connect/dm',{method:'POST',body}); await cxLoad(true); cxSend({t:'sub',channels:[r.id]}); CX.ch=r.id; CX.mobile='chat'; location.hash='#connect'; render(); return ''; },'msg');
+A.cxUser = el => { const id=el.dataset.id; if(el.dataset.k==='CHARACTER') return modal('Karakter (IC)', `<div class="row">Azonosító<b>${esc(id)}</b></div><div class="hint">IC karakter – a játékos fiókja nem jelenik meg.</div>`+(LIVE.char?`<button class="btn gold blk" data-a="cxIcDm" data-id="${esc(id)}">${I('msg')}IC üzenet a karakternek</button>`:''),[{t:'Bezárás',fn:()=>true}],{icon:'user'});
+  cxProfile(id); };
+A.cxIcDm = el => { closeModal(); api('/connect/dm',{method:'POST',body:{scope:'IC',characterIds:[el.dataset.id],asCharacter:LIVE.char&&LIVE.char.id}}).then(async r=>{ await cxLoad(true); cxSend({t:'sub',channels:[r.id]}); CX.ch=r.id; location.hash='#connect'; render(); }).catch(e=>toast(errOf(e),'bad')); };
+function cxProfile(id){
+  api('/connect/users/'+encodeURIComponent(id)).then(p=>{ const me=CX.boot&&CX.boot.me&&CX.boot.me.id===p.id;
+    const st={ONLINE:['Elérhető','g'],BUSY:['Elfoglalt','o'],OFFLINE:['Nem elérhető','']}[p.status]||['—',''];
+    modal(esc(p.name), `<div class="cx-prof"><div class="cx-cover" ${p.cover?`data-cover="${esc(p.cover)}"`:''}></div><div style="display:flex;gap:12px;align-items:flex-end;margin-top:-30px;padding:0 6px">${cxAvatar(p,64)}<div><b style="font-size:16px">${esc(p.name)}</b> <small class="hint">@${esc(p.username)}</small><div>${tg(st)} ${p.rank?`<span class="tag" style="color:${esc(p.rank.color)}">${esc(p.rank.name)}</span>`:''}</div></div></div>
+      ${p.statusText?`<div class="hint" style="margin:8px 6px">„${esc(p.statusText)}”</div>`:''}<div style="margin:10px 6px;white-space:pre-wrap">${esc(p.bio||'')}</div>
+      ${p.badges.length?`<div style="margin:6px">${p.badges.map(b=>`<span class="tag y" title="${esc(b.name)}">${I(b.icon)}${esc(b.name)}</span>`).join(' ')}</div>`:''}
+      <div class="hint" style="margin:6px">Tag: ${fd(p.memberSince)} óta · ${p.posts} nyilvános bejegyzés</div></div>
+      ${me?'':`<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px">
+        ${p.friendship==='NONE'?`<button class="btn gold sm" data-a="cxFriend" data-id="${p.id}">${I('plus')}Barátnak jelölés</button>`:p.friendship==='INCOMING'?`<span class="tag o">Barátnak jelölt</span>`:p.friendship==='OUTGOING'?'<span class="tag">Kérelem elküldve</span>':`<span class="tag g">${I('check')}Barátok</span>`}
+        <button class="btn sm" data-a="cxDmUser" data-id="${p.id}">${I('msg')}Üzenet</button><button class="btn sm" data-a="cxCallUser" data-id="${p.id}">${I('phone')}Hívás</button>
+        <button class="btn sm" data-a="cxBlock" data-id="${p.id}">${I('lock')}Tiltás</button><button class="btn sm" data-a="cxReportUser" data-id="${p.id}">${I('flag')}Jelentés</button>
+        ${cxCan('connect.moderate')?`<button class="btn sm red" data-a="cxSanction" data-id="${p.id}">${I('shield')}Szankció</button>`:''}</div>`}`,[{t:'Bezárás',fn:()=>true}],{icon:'user',wide:true});
+    setTimeout(()=>{ cxHydrate($('#ov')); const cv=$('#ov [data-cover]'); if(cv) cxBlob(cv.dataset.cover).then(u=>{ if(u) cv.style.backgroundImage=`url(${u})`; }); },30);
+  }).catch(e=>toast(errOf(e),'bad'));
+}
+A.cxFriend = el => api('/connect/friends',{method:'POST',body:{target:el.dataset.id}}).then(r=>{ closeModal(); toast(r.status==='ACCEPTED'?'Mostantól barátok vagytok!':'Barátkérelem elküldve.'); CX.friends=null; }).catch(e=>toast(errOf(e),'bad'));
+A.cxDmUser = el => { closeModal(); api('/connect/dm',{method:'POST',body:{scope:'OOC',userIds:[el.dataset.id]}}).then(async r=>{ await cxLoad(true); cxSend({t:'sub',channels:[r.id]}); CX.ch=r.id; CX.mobile='chat'; location.hash='#connect'; render(); }).catch(e=>toast(errOf(e),'bad')); };
+A.cxBlock = el => confirmBox('Felhasználó tiltása','A tiltott felhasználó nem írhat neked, nem jelölhet barátnak, és nem látja a profilodat. Bármikor feloldható.',()=>api('/connect/blocks',{method:'POST',body:{userId:el.dataset.id,on:true}}).then(()=>{ closeModal(); toast('Letiltva.'); CX.friends=null; }).catch(e=>toast(errOf(e),'bad')),'red','Tiltás');
+A.cxReportUser = el => form3('Felhasználó jelentése', fS('c','Kategória',[['HARASSMENT','Zaklatás'],['SPAM','Spam'],['HATE','Gyűlöletkeltés'],['CHEATING','Csalás'],['OTHER','Egyéb']],'OTHER')+`<label class="fl">Leírás</label><textarea class="inp" name="r" rows="3"></textarea>`, 'Jelentés', async f=>{ await api('/connect/reports',{method:'POST',body:{userId:el.dataset.id,category:f.c,reason:f.r}}); return 'Jelentés elküldve.'; },'flag');
+A.cxSanction = el => form3('Moderátori szankció', fS('k','Típus',[['WARN','Figyelmeztetés'],['MUTE','Némítás'],['RESTRICT','Ideiglenes korlátozás (csak privát üzenet)'],['CHAT_BAN','Közösségi kitiltás']],'MUTE')+fI('m','Időtartam (perc; kitiltásnál üres = végleges)','60','inputmode="numeric"')+`<label class="fl">Indoklás (a felhasználó látja, naplózva)</label><textarea class="inp" name="r" rows="3"></textarea>`, 'Végrehajtás',
+  async f=>{ await api('/connect/mod/sanctions',{method:'POST',body:{userId:el.dataset.id,kind:f.k,minutes:f.m?parseAmt(f.m):undefined,reason:f.r}}); return 'Szankció rögzítve és naplózva.'; },'shield');
+
+/* ================= HANGSZOBÁK + HÍVÁSOK (LiveKit SFU, WebRTC) ================= */
+const CXV = { room:null, roomId:null, callId:null, mic:true, deaf:false, ptt:false, pttHeld:false, video:false, screen:false, vol:{}, speakers:new Set(), parts:[], state:'off', perm:{} };
+function cxLoadLk(){ if(window.LivekitClient) return Promise.resolve(window.LivekitClient);
+  return new Promise((res,rej)=>{ const s=document.createElement('script'); s.src='/vendor/livekit-client.umd.js'; s.onload=()=>res(window.LivekitClient); s.onerror=()=>rej(new Error('A hangkliens nem tölthető be.')); document.head.appendChild(s); }); }
+PAGES_LIVE.hangszobak = () => {
+  if(!cxNeed()) return hero('Hangszobák','Betöltés…')+loading();
+  if(!CX.rooms){ api('/connect/voice/rooms').then(r=>{ CX.rooms=r; render(); }).catch(e=>{ CX.rooms={items:[],available:false}; toast(errOf(e),'bad'); }); return hero('Hangszobák','Betöltés…')+loading(); }
+  const r=CX.rooms;
+  return hero('Hangszobák','Saját NEMESIS hangkommunikáció (WebRTC SFU) – nyilvános, privát és frakció-hangszobák, hívás, videó, képernyőmegosztás. A beszélgetéseket a rendszer nem rögzíti.')
+  + (!r.available?`<div class="notice-f">${I('info')} A hangszolgáltatás (LiveKit) ezen a szerveren nincs beállítva – a hang/videó itt nem használható. Telepítés: docs/INFRASTRUKTURA_5.0.md.</div>`:'')
+  + `<div class="grid g3">${r.items.map(x=>`<div class="panel cx-room ${CXV.roomId===x.id?'on':''}"><div class="pb" style="padding-top:14px"><div style="display:flex;align-items:center;gap:10px"><span class="cx-vic">${I('headset')}</span><div><b>${esc(x.name)}</b><div class="hint" style="margin:0">${{PUBLIC:'Nyilvános',PRIVATE:'Privát',FACTION:'Frakció'}[x.kind]||x.kind} · ${cxScopeTag(x.scope)} · max. ${x.maxParticipants} fő</div></div></div>
+      <div class="row" style="margin-top:8px">Bent (becslés)<b>${x.activeEstimate}</b></div>
+      <div style="display:flex;gap:6px;margin-top:8px">${CXV.roomId===x.id?`<button class="btn sm red" data-a="cxVLeave">${I('x')}Kilépés</button>`:`<button class="btn sm gold" data-a="cxVJoin" data-id="${x.id}" ${r.available?'':'disabled'}>${I('headset')}Csatlakozás</button>`}${x.canVideo?`<span class="tag">${I('eye')}videó</span>`:''}${x.canScreen?`<span class="tag">${I('layers')}képernyő</span>`:''}</div></div></div>`).join('')||'<div class="panel empty">Nincs elérhető hangszoba.</div>'}</div>
+  <div class="panel mt"><div class="ph">${I('gear','gi')} Hangbeállítások</div><div class="pb"><div class="grid g3">
+    <div><label class="fl">Mikrofon</label><select class="sel" id="cxMicSel" data-a="cxDev" data-k="audioinput"><option>alapértelmezett</option></select></div>
+    <div><label class="fl">Hangszóró</label><select class="sel" id="cxOutSel" data-a="cxDev" data-k="audiooutput"><option>alapértelmezett</option></select></div>
+    <div><label class="fl">Kamera</label><select class="sel" id="cxCamSel" data-a="cxDev" data-k="videoinput"><option>alapértelmezett</option></select></div></div>
+    <label class="chk" style="margin-top:10px"><input type="checkbox" id="cxPttChk" ${CXV.ptt?'checked':''}>Push-to-talk (beszédhez tartsd lenyomva a SZÓKÖZ-t vagy a gombot)</label>
+    <div class="hint">Beszédérzékelés: aki beszél, arany kerettel jelenik meg. Egyéni hangerő: a résztvevő melletti csúszkával.</div></div></div>`;
+};
+AFTER.hangszobak_live = () => { cxDevices(); const c=$('#cxPttChk'); if(c) c.onchange=()=>{ CXV.ptt=c.checked; cxApplyMic(); cxDock(); }; };
+async function cxDevices(){ try{ if(!navigator.mediaDevices) return; const ds=await navigator.mediaDevices.enumerateDevices();
+  for(const [sel,kind] of [['#cxMicSel','audioinput'],['#cxOutSel','audiooutput'],['#cxCamSel','videoinput']]){ const s=$(sel); if(!s) continue; const list=ds.filter(d=>d.kind===kind);
+    s.innerHTML=list.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||`${kind} ${i+1}`)}</option>`).join('')||'<option>nincs eszköz / engedély</option>';
+    s.onchange=()=>{ if(CXV.room) CXV.room.switchActiveDevice(kind,s.value).catch(e=>toast(errOf(e),'bad')); }; } }catch(e){} }
+async function cxVoiceJoin(roomId, tokenResp){
+  if(CXV.room) await cxVoiceLeave(true);
+  const LK=await cxLoadLk();
+  const t=tokenResp||await api(`/connect/voice/rooms/${roomId}/token`,{method:'POST',body:{}});
+  const room=new LK.Room({ adaptiveStream:true, dynacast:true, audioCaptureDefaults:{echoCancellation:true,noiseSuppression:true,autoGainControl:true} });
+  CXV.room=room; CXV.roomId=roomId; CXV.perm=t.permissions; CXV.state='connecting'; cxDock();
+  const E=LK.RoomEvent;
+  const upd=()=>{ CXV.parts=[room.localParticipant,...room.remoteParticipants.values()]; cxDock(); };
+  room.on(E.ParticipantConnected,upd).on(E.ParticipantDisconnected,upd).on(E.TrackMuted,upd).on(E.TrackUnmuted,upd)
+    .on(E.ActiveSpeakersChanged,sp=>{ CXV.speakers=new Set(sp.map(p=>p.identity)); cxDock(); })
+    .on(E.TrackSubscribed,(track,pub,p)=>{ if(track.kind==='audio'){ const el=track.attach(); el.dataset.pid=p.identity; el.volume=CXV.deaf?0:(CXV.vol[p.identity]??1); document.body.appendChild(el); } else { const box=$('#cxVideo'); if(box){ const el=track.attach(); el.className='cx-vid'; el.dataset.pid=p.identity; box.appendChild(el); } } upd(); })
+    .on(E.TrackUnsubscribed,track=>{ track.detach().forEach(e=>e.remove()); upd(); })
+    .on(E.Reconnecting,()=>{ CXV.state='reconnecting'; cxDock(); })
+    .on(E.Reconnected,()=>{ CXV.state='connected'; cxDock(); })
+    .on(E.Disconnected,reason=>{ const was=CXV.roomId; if(CXV.leaving||!was){ return; } CXV.state='reconnecting'; cxDock();
+      // automatikus újracsatlakozás új tokennel (a token 10 perces)
+      setTimeout(()=>{ if(CXV.roomId===was) cxVoiceJoin(was).catch(e=>{ toast('Nem sikerült újracsatlakozni: '+errOf(e),'bad'); cxVoiceLeave(); }); },1500); });
+  await room.connect(t.url,t.token,{autoSubscribe:true});
+  CXV.state='connected';
+  if(CXV.perm.speak) await room.localParticipant.setMicrophoneEnabled(!CXV.ptt && CXV.mic).catch(e=>toast('Mikrofon: '+errOf(e),'bad'));
+  upd(); if(cur()==='hangszobak') render();
+}
+async function cxVoiceLeave(silent){
+  CXV.leaving=true; const id=CXV.roomId, call=CXV.callId;
+  try{ if(CXV.room) await CXV.room.disconnect(); }catch(e){}
+  $$('audio[data-pid],video.cx-vid').forEach(e=>e.remove());
+  Object.assign(CXV,{room:null,roomId:null,callId:null,state:'off',parts:[],video:false,screen:false}); CXV.leaving=false; cxDock();
+  if(id) api(`/connect/voice/rooms/${id}/leave`,{method:'POST',body:{}}).catch(()=>null);
+  if(call) api(`/connect/calls/${call}/hangup`,{method:'POST',body:{}}).catch(()=>null);
+  if(!silent&&cur()==='hangszobak') render();
+}
+function cxApplyMic(){ if(!CXV.room||!CXV.perm.speak) return; const on=CXV.ptt?CXV.pttHeld:CXV.mic; CXV.room.localParticipant.setMicrophoneEnabled(on).catch(()=>null); }
+function cxDock(){
+  let d=$('#cxDock'); if(!CXV.roomId){ if(d) d.remove(); return; }
+  if(!d){ d=document.createElement('div'); d.id='cxDock'; d.className='cx-dock'; document.body.appendChild(d); }
+  const st={connecting:'Kapcsolódás…',connected:'Kapcsolódva',reconnecting:'Újracsatlakozás…'}[CXV.state]||'';
+  d.innerHTML=`<div class="cx-dock-h"><span class="cx-dot ${CXV.state==='connected'?'on':'wait'}"></span><b>${CXV.callId?'Hívás':'Hangszoba'}</b><small>${st}</small><button class="ib" data-a="cxVLeave" title="Kilépés" style="margin-left:auto;color:#ff7a80">${I('x')}</button></div>
+    <div id="cxVideo" class="cx-videos"></div>
+    <div class="cx-parts">${CXV.parts.map(p=>{ const local=CXV.room&&p===CXV.room.localParticipant; return `<div class="cx-part ${CXV.speakers.has(p.identity)?'speak':''}">${cxInit(p.name||p.identity)}<span>${esc(p.name||p.identity)}${local?' (te)':''}</span>${p.isMicrophoneEnabled===false||(p.getTrackPublication&&p.getTrackPublication('microphone')&&p.getTrackPublication('microphone').isMuted)?I('minusc'):''}
+      ${local?'':`<input type="range" min="0" max="1" step="0.05" value="${CXV.vol[p.identity]??1}" data-vol="${esc(p.identity)}" title="Egyéni hangerő">`}</div>`; }).join('')}</div>
+    <div class="cx-ctrls">
+      ${CXV.perm.speak?(CXV.ptt?`<button class="btn sm ${CXV.pttHeld?'gold':''}" id="cxPttBtn">${I('headset')}Nyomd és beszélj</button>`:`<button class="btn sm ${CXV.mic?'':'red'}" data-a="cxMic">${I(CXV.mic?'headset':'minusc')}${CXV.mic?'Mikrofon be':'Némítva'}</button>`):'<span class="tag">csak hallgató</span>'}
+      <button class="btn sm ${CXV.deaf?'red':''}" data-a="cxDeaf">${I(CXV.deaf?'eyeoff':'bell')}${CXV.deaf?'Hangszóró némítva':'Hangszóró'}</button>
+      ${CXV.perm.video?`<button class="btn sm ${CXV.video?'gold':''}" data-a="cxCam">${I('eye')}Kamera</button>`:''}${CXV.perm.screen?`<button class="btn sm ${CXV.screen?'gold':''}" data-a="cxScreen">${I('layers')}Képernyő</button>`:''}
+    </div>`;
+  $$('[data-vol]',d).forEach(r=>r.oninput=()=>{ CXV.vol[r.dataset.vol]=+r.value; const p=CXV.room&&CXV.room.remoteParticipants.get(r.dataset.vol); if(p&&p.setVolume) p.setVolume(CXV.deaf?0:+r.value); });
+  const pb=$('#cxPttBtn'); if(pb){ const on=v=>{ CXV.pttHeld=v; cxApplyMic(); pb.classList.toggle('gold',v); }; pb.onpointerdown=()=>on(true); pb.onpointerup=pb.onpointerleave=()=>on(false); }
+  if(CXV.room) for(const p of CXV.room.remoteParticipants.values()) for(const pub of p.trackPublications.values()) if(pub.track&&pub.kind==='video'&&!$(`#cxVideo video[data-pid="${CSS.escape(p.identity)}"]`)){ const el=pub.track.attach(); el.className='cx-vid'; el.dataset.pid=p.identity; $('#cxVideo').appendChild(el); }
+}
+document.addEventListener('keydown',e=>{ if(CXV.ptt&&CXV.roomId&&e.code==='Space'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)&&!CXV.pttHeld){ e.preventDefault(); CXV.pttHeld=true; cxApplyMic(); cxDock(); } });
+document.addEventListener('keyup',e=>{ if(CXV.ptt&&e.code==='Space'&&CXV.pttHeld){ CXV.pttHeld=false; cxApplyMic(); cxDock(); } });
+A.cxVJoin = el => cxVoiceJoin(el.dataset.id).catch(e=>{ toast(e.code==='VOICE_UNAVAILABLE'?'A hangszolgáltatás nincs beállítva ezen a szerveren.':errOf(e),'bad'); cxVoiceLeave(true); });
+A.cxVLeave = () => cxVoiceLeave();
+A.cxMic = () => { CXV.mic=!CXV.mic; cxApplyMic(); cxDock(); };
+A.cxDeaf = () => { CXV.deaf=!CXV.deaf; $$('audio[data-pid]').forEach(a=>a.volume=CXV.deaf?0:(CXV.vol[a.dataset.pid]??1)); if(CXV.deaf){ CXV.mic=false; cxApplyMic(); } cxDock(); };
+A.cxCam = () => { if(!CXV.room) return; CXV.video=!CXV.video; CXV.room.localParticipant.setCameraEnabled(CXV.video).then(()=>cxDock()).catch(e=>{ CXV.video=false; toast('Kamera: '+errOf(e),'bad'); cxDock(); }); };
+A.cxScreen = () => { if(!CXV.room) return; CXV.screen=!CXV.screen; CXV.room.localParticipant.setScreenShareEnabled(CXV.screen,{audio:true}).then(()=>cxDock()).catch(e=>{ CXV.screen=false; toast('Képernyőmegosztás: '+errOf(e),'bad'); cxDock(); }); };
+A.cxCall = el => { const c=CX.boot.channels.find(x=>x.id===CX.ch); const ids=(c.peers||[]).map(p=>p.id); cxStartCall(ids, el.dataset.k==='1'); };
+A.cxCallUser = el => { closeModal(); cxStartCall([el.dataset.id], false); };
+function cxStartCall(ids, video){ api('/connect/calls',{method:'POST',body:{userIds:ids,video}}).then(async r=>{ CXV.callId=r.callId; await cxVoiceJoin(r.roomId); if(video) A.cxCam(); toast('Hívás indítva – várakozás a másik félre…'); })
+  .catch(e=>toast(e.code==='VOICE_UNAVAILABLE'?'A hangszolgáltatás nincs beállítva ezen a szerveren.':errOf(e),'bad')); }
+function cxIncoming(m){
+  modal('Bejövő hívás', `<div style="display:flex;gap:12px;align-items:center">${cxAvatar(m.from,52)}<div><b style="font-size:16px">${esc(m.from.name)}</b><div class="hint" style="margin:0">${m.video?'videóhívás':'hanghívás'}</div></div></div>`,
+    [{t:'Elutasítás',cls:'red',fn:()=>{ api(`/connect/calls/${m.callId}/answer`,{method:'POST',body:{accept:false}}).catch(()=>null); return true; }},
+     {t:'Fogadás',cls:'gold',fn:()=>{ api(`/connect/calls/${m.callId}/answer`,{method:'POST',body:{accept:true}}).then(t=>{ CXV.callId=m.callId; return cxVoiceJoin(m.roomId,t); }).then(()=>{ if(m.video) A.cxCam(); }).catch(e=>toast(errOf(e),'bad')); return true; }}],{icon:'phone'});
+  cxBrowserNotify({title:`Bejövő hívás: ${m.from.name}`,body:m.video?'videóhívás':'hanghívás',link:'#connect'});
+}
+
+/* ================= KÖZÖSSÉG (élő) ================= */
+PAGES_LIVE.kozosseg = () => {
+  if(!cxNeed()) return hero('Közösség','Betöltés…')+loading();
+  const qs=new URLSearchParams(location.hash.split('?')[1]||''); if(qs.get('t')) CX.tab.koz={baratok:'friends',profil:'profile'}[qs.get('t')]||CX.tab.koz;
+  const t=CX.tab.koz; let body='';
+  const lazy=(k,p)=>{ if(CX[k]) return true; if(!CX['l'+k]){ CX['l'+k]=1; api(p).then(r=>{ CX[k]=r; }).catch(e=>toast(errOf(e),'bad')).finally(()=>{ delete CX['l'+k]; render(); }); } return false; };
+  if(t==='feed'){ if(!lazy('feed','/connect/feed')) body=loading(); else body=`<div class="panel"><div class="pb" style="padding-top:14px"><textarea class="inp" id="cxPost" rows="3" maxlength="5000" placeholder="Mi újság a NEMESIS-en? (OOC)"></textarea>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center"><select class="sel" id="cxPostVis" style="width:auto"><option value="PUBLIC">Nyilvános</option><option value="FRIENDS">Csak barátok</option></select><button class="btn gold" style="margin-left:auto" data-a="cxPostBtn">${I('send')}Közzététel</button></div></div></div>
+      ${CX.feed.items.map(p=>`<div class="panel mt"><div class="pb" style="padding-top:14px"><div style="display:flex;gap:10px;align-items:center"><span data-a="cxUser" data-id="${p.author.id}">${cxAvatar(p.author,38)}</span><div><b data-a="cxUser" data-id="${p.author.id}" style="cursor:pointer">${esc(p.author.name)}</b><div class="hint" style="margin:0">${dt(p.createdAt)} · ${p.visibility==='FRIENDS'?'barátoknak':'nyilvános'}</div></div>
+        <button class="ib" style="margin-left:auto" data-a="cxPostMenu" data-id="${p.id}" data-k="${p.mine?1:0}">⋯</button></div>
+        <div style="white-space:pre-wrap;margin:10px 0">${esc(p.content)}</div>
+        <div style="display:flex;gap:6px">${['👍','❤️','😂','🔥'].map(e=>{ const r=p.reactions.find(x=>x.emoji===e); return `<button class="cx-react ${r&&r.mine?'on':''}" data-a="cxPostReact" data-id="${p.id}" data-k="${e}" data-on="${r&&r.mine?0:1}">${e} ${r?r.count:''}</button>`; }).join('')}</div>
+        ${p.comments.map(c=>`<div class="cx-comment"><b>${esc(c.author.name)}</b> ${esc(c.content)} <small class="hint">${dt(c.createdAt)}</small></div>`).join('')}
+        <div style="display:flex;gap:6px;margin-top:8px"><input class="inp" style="height:34px" id="cxCm${p.id}" maxlength="2000" placeholder="Hozzászólás…" data-enter="cxComment" data-id="${p.id}"><button class="btn sm" data-a="cxComment" data-id="${p.id}">${I('send')}</button></div></div></div>`).join('')||'<div class="panel empty mt">Még nincs bejegyzés.</div>'}`; }
+  if(t==='friends'){ if(!lazy('friends','/connect/friends')) body=loading(); else { const f=CX.friends;
+    body=`<div class="grid g2"><div class="panel"><div class="ph">${I('users','gi')} Barátaim <span class="cnt" style="background:#2a2f39">${f.friends.length}</span><button class="btn sm gold" style="margin-left:auto" data-a="cxAddFriend">${I('plus')}Barát keresése</button></div><div class="pb">
+      ${f.friends.map(x=>`<div class="row"><span style="display:flex;gap:10px;align-items:center;cursor:pointer" data-a="cxUser" data-id="${x.id}">${cxAvatar(x,30)}<span>${esc(x.name)} <span class="cx-st ${x.status}"></span></span></span><b><button class="btn sm" data-a="cxDmUser" data-id="${x.id}">${I('msg')}</button> <button class="btn sm" data-a="cxCallUser" data-id="${x.id}">${I('phone')}</button></b></div>`).join('')||'<div class="hint">Még nincs barátod.</div>'}</div></div>
+      <div class="panel"><div class="ph">${I('bell','gi')} Barátkérelmek</div><div class="pb">${f.incoming.map(x=>`<div class="row">${esc(x.user.name)}<b><button class="btn sm gold" data-a="cxFrResp" data-id="${x.requestId}" data-k="1">Elfogadás</button> <button class="btn sm" data-a="cxFrResp" data-id="${x.requestId}" data-k="0">Elutasítás</button></b></div>`).join('')||'<div class="hint">Nincs új kérelem.</div>'}
+        ${f.outgoing.length?`<div class="sec-t" style="margin-top:10px">Elküldött</div>${f.outgoing.map(x=>`<div class="row">${esc(x.user.name)}<b class="hint" style="margin:0">függőben</b></div>`).join('')}`:''}
+        <button class="btn sm" style="margin-top:10px" data-a="cxBlocks">${I('lock')}Tiltott felhasználók</button></div></div></div>`; } }
+  if(t==='groups'){ if(!lazy('groups','/connect/groups')) body=loading(); else body=`<div style="margin-bottom:10px"><button class="btn gold" data-a="cxNewGroup">${I('plus')}Új csoport</button></div><div class="grid g3">${CX.groups.items.map(g=>`<div class="panel"><div class="pb" style="padding-top:14px"><b>${esc(g.name)}</b> ${g.visibility==='PRIVATE'?tg(['privát','']):''}<div class="hint">${esc(g.description||'')}</div><div class="row">Tagok<b>${g.members}</b></div>
+      <div style="display:flex;gap:6px">${g.membership==='ACTIVE'?`${g.channel?`<button class="btn sm gold" data-a="cxOpen" data-id="${g.channel}">${I('msg')}Csatorna</button>`:''}${g.role!=='OWNER'?`<button class="btn sm" data-a="cxJoin" data-id="${g.id}" data-k="0">Kilépés</button>`:''}`:g.membership==='PENDING'?'<span class="tag o">Jóváhagyásra vár</span>':`<button class="btn sm gold" data-a="cxJoin" data-id="${g.id}" data-k="1">Csatlakozás</button>`}</div></div></div>`).join('')||'<div class="panel empty">Még nincs csoport.</div>'}</div>`; }
+  if(t==='events'){ if(!lazy('events','/connect/events')) body=loading(); else body=`<div style="margin-bottom:10px"><button class="btn gold" data-a="cxNewEvent">${I('plus')}Új esemény</button></div>${CX.events.items.map(e=>`<div class="panel" style="margin-bottom:10px"><div class="pb" style="padding-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div class="cx-date"><b>${new Date(e.startsAt).getDate()}</b><small>${new Date(e.startsAt).toLocaleDateString('hu-HU',{month:'short'})}</small></div>
+      <div style="flex:1;min-width:200px"><b>${esc(e.title)}</b> ${cxScopeTag(e.scope)} ${e.ownerType==='INSTITUTION'?tg([esc(e.ownerRef),'b']):''}<div class="hint" style="margin:0">${dt(e.startsAt)}${e.location?' · '+esc(e.location):''} · ${e.going}${e.capacity?'/'+e.capacity:''} résztvevő</div><div>${esc(e.description||'')}</div></div>
+      <div style="display:flex;gap:6px">${[['GOING','Ott leszek'],['MAYBE','Talán'],['NOT_GOING','Nem']].map(([k,n])=>`<button class="btn sm ${e.myRsvp===k?'gold':''}" data-a="cxRsvp" data-id="${e.id}" data-k="${k}">${n}</button>`).join('')}${e.mine?`<button class="btn sm red" data-a="cxEvCancel" data-id="${e.id}">${I('x')}</button>`:''}</div></div></div>`).join('')||'<div class="panel empty">Nincs közelgő esemény.</div>'}`; }
+  if(t==='profile'){ const me=CX.boot.me;
+    body=`<div class="grid g2"><div class="panel"><div class="ph">${I('user','gi')} Profilom</div><div class="pb">
+      <div style="display:flex;gap:12px;align-items:center">${cxAvatar(me,64)}<div><b style="font-size:16px">${esc(me.displayName||me.username)}</b><div class="hint" style="margin:0">@${esc(me.username)} ${me.rank?`· <span style="color:${esc(me.rank.color)}">${esc(me.rank.name)}</span>`:''}</div></div></div>
+      ${me.badges.length?`<div style="margin-top:8px">${me.badges.map(b=>`<span class="tag y">${I(b.icon)}${esc(b.name)}</span>`).join(' ')}</div>`:''}
+      <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap"><label class="btn sm">${I('upload')}Profilkép<input type="file" accept="image/*" style="display:none" data-up="AVATAR"></label><label class="btn sm">${I('upload')}Borítókép<input type="file" accept="image/*" style="display:none" data-up="COVER"></label><button class="btn sm gold" data-a="cxEditProfile">${I('edit')}Szerkesztés</button></div>
+      <div class="row" style="margin-top:10px">Állapot<b>${fS('cxMode','',[['ONLINE','Elérhető'],['BUSY','Elfoglalt'],['INVISIBLE','Láthatatlan']],me.statusMode).replace('<label class="fl"></label>','').replace('class="sel"','class="sel" data-a="cxMode" style="width:auto"')}</b></div>
+      <div style="white-space:pre-wrap" class="hint">${esc(me.bio||'Még nincs bemutatkozás.')}</div></div></div>
+      <div class="panel"><div class="ph">${I('shield','gi')} Adatvédelem és értesítések</div><div class="pb">
+        <div class="row">Privát üzenetet fogadok<b>${fS('cxDm','',[['EVERYONE','mindenkitől'],['FRIENDS','csak barátoktól'],['NOBODY','senkitől']],me.privacy.dm).replace('<label class="fl"></label>','').replace('class="sel"','class="sel" style="width:auto" data-a="cxPriv"')}</b></div>
+        <div class="row">Barátkérelmet fogadok<b>${fS('cxFr','',[['EVERYONE','igen'],['NOBODY','nem']],me.privacy.friendRequests).replace('<label class="fl"></label>','').replace('class="sel"','class="sel" style="width:auto" data-a="cxPriv"')}</b></div>
+        <label class="chk"><input type="checkbox" data-a="cxPriv" id="cxShowOn" ${me.privacy.showOnline!==false?'checked':''}>Online állapotom látható a barátaimnak</label>
+        <div class="sec-t" style="margin-top:10px">Értesítések</div>${[['dm','Privát üzenet'],['mentions','Említés'],['friends','Barátkérelmek'],['tickets','Support válaszok'],['events','Események'],['sound','Hang']].map(([k,n])=>`<label class="chk"><input type="checkbox" data-a="cxNotif" data-k="${k}" ${me.notify[k]!==false?'checked':''}>${n}</label>`).join('')}
+        <button class="btn sm" style="margin-top:8px" data-a="cxNotifPerm">${I('bell')}Böngésző-értesítések engedélyezése</button>
+        <div class="hint">A PWA telepíthető (böngésző menü → „Hozzáadás a kezdőképernyőhöz”). Háttérben a böngésző-értesítés akkor működik, ha a NEMESIS lap / alkalmazás nyitva van.</div></div></div></div>`; }
+  return hero('Közösség','A NEMESIS saját közösségi tere – barátok, csoportok, események, hírfolyam. Discord nélkül.')+gTabs('koz5',[['feed','Hírfolyam','list'],['friends','Barátok','users'],['groups','Csoportok','layers'],['events','Események','cal'],['profile','Profilom','user']]).replace(/data-g="koz5"/g,'data-g="koz5"')+body;
+};
+G.tab.koz5 = 'feed';
+{ const _gt=A.gTab; A.gTab = el => { if(el.dataset.g==='koz5'){ CX.tab.koz=el.dataset.k; G.tab.koz5=el.dataset.k; return render(); } if(el.dataset.g==='tam5'){ CX.tab.tam=el.dataset.k; G.tab.tam5=el.dataset.k; return render(); } return _gt(el); }; }
+AFTER.kozosseg_live = () => { G.tab.koz5=CX.tab.koz; $$('[data-up]').forEach(i=>i.onchange=async()=>{ const f=i.files[0]; if(!f) return; const fd=new FormData(); fd.append('purpose',i.dataset.up); fd.append('file',f);
+  const r=await fetch('/api/connect/files',{method:'POST',credentials:'same-origin',headers:{authorization:'Bearer '+LIVE.token},body:fd}); const j=await r.json(); if(!r.ok) return toast(j.message,'bad');
+  await api('/connect/me',{method:'PATCH',body:i.dataset.up==='AVATAR'?{avatarFileId:j.id}:{coverFileId:j.id}}); await cxLoad(true); toast('Kép frissítve.'); render(); }); };
+A.cxPostBtn = () => { const c=$('#cxPost').value.trim(); if(!c) return; api('/connect/posts',{method:'POST',body:{content:c,visibility:$('#cxPostVis').value}}).then(()=>{ CX.feed=null; render(); }).catch(e=>toast(errOf(e),'bad')); };
+A.cxComment = el => { const i=$('#cxCm'+el.dataset.id); const v=i&&i.value.trim(); if(!v) return; api(`/connect/posts/${el.dataset.id}/comments`,{method:'POST',body:{content:v}}).then(()=>{ CX.feed=null; render(); }).catch(e=>toast(errOf(e),'bad')); };
+A.cxPostReact = el => api(`/connect/posts/${el.dataset.id}/reactions`,{method:'POST',body:{emoji:el.dataset.k,on:el.dataset.on==='1'}}).then(()=>{ CX.feed=null; render(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxPostMenu = el => modal('Bejegyzés', (el.dataset.k==='1'||cxCan('connect.moderate')?`<button class="btn red blk" data-a="cxPostDel" data-id="${el.dataset.id}" data-k="${el.dataset.k}">${I('trash')}Törlés</button>`:'')+(el.dataset.k!=='1'?`<button class="btn blk" style="margin-top:6px" data-a="cxPostReport" data-id="${el.dataset.id}">${I('flag')}Jelentés</button>`:''),[{t:'Bezárás',fn:()=>true}],{icon:'list'});
+A.cxPostDel = el => { closeModal(); const own=el.dataset.k==='1'; if(own) return api(`/connect/posts/${el.dataset.id}/delete`,{method:'POST',body:{}}).then(()=>{ CX.feed=null; render(); });
+  form3('Moderátori törlés', fI('r','Indoklás',''), 'Törlés', async f=>{ await api(`/connect/posts/${el.dataset.id}/delete`,{method:'POST',body:{reason:f.r}}); CX.feed=null; render(); return 'Törölve.'; },'trash'); };
+A.cxPostReport = el => { closeModal(); form3('Bejegyzés jelentése', fS('c','Kategória',[['SPAM','Spam'],['HARASSMENT','Zaklatás'],['HATE','Gyűlöletkeltés'],['OTHER','Egyéb']],'OTHER')+`<label class="fl">Leírás</label><textarea class="inp" name="r" rows="3"></textarea>`, 'Jelentés', async f=>{ await api('/connect/reports',{method:'POST',body:{postId:el.dataset.id,category:f.c,reason:f.r}}); return 'Elküldve.'; },'flag'); };
+A.cxAddFriend = () => form3('Barát keresése', fI('q','Felhasználónév (min. 3 karakter)',''), 'Keresés', async f=>{ const r=await api('/connect/users/search?q='+encodeURIComponent(f.q)); setTimeout(()=>modal('Találatok', r.items.map(u=>`<div class="row"><span style="display:flex;gap:8px;align-items:center">${cxAvatar(u,28)}${esc(u.name)} <small class="hint">@${esc(u.username)}</small></span><b><button class="btn sm gold" data-a="cxFriend" data-id="${u.id}">${I('plus')}Jelölés</button></b></div>`).join('')||'<div class="empty">Nincs találat.</div>',[{t:'Bezárás',fn:()=>true}],{icon:'users'}),60); return ''; },'search');
+A.cxFrResp = el => api(`/connect/friends/${el.dataset.id}/respond`,{method:'POST',body:{accept:el.dataset.k==='1'}}).then(()=>{ CX.friends=null; render(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxBlocks = () => api('/connect/blocks').then(r=>modal('Tiltott felhasználók', r.items.map(u=>`<div class="row">${esc(u.name)}<b><button class="btn sm" data-a="cxUnblock" data-id="${u.id}">Feloldás</button></b></div>`).join('')||'<div class="empty">Nincs tiltott felhasználó.</div>',[{t:'Bezárás',fn:()=>true}],{icon:'lock'}));
+A.cxUnblock = el => api('/connect/blocks',{method:'POST',body:{userId:el.dataset.id,on:false}}).then(()=>{ closeModal(); toast('Feloldva.'); });
+A.cxNewGroup = () => form3('Új közösségi csoport', fI('n','Név','')+`<label class="fl">Leírás</label><textarea class="inp" name="d" rows="3"></textarea>`+fS('v','Láthatóság',[['PUBLIC','Nyilvános (bárki csatlakozhat)'],['PRIVATE','Privát (jóváhagyással)']],'PUBLIC'), 'Létrehozás', async f=>{ await api('/connect/groups',{method:'POST',body:{name:f.n,description:f.d,visibility:f.v}}); CX.groups=null; await cxLoad(true); render(); return 'Csoport létrehozva – saját csatornával.'; },'users');
+A.cxJoin = el => api(`/connect/groups/${el.dataset.id}/join`,{method:'POST',body:{on:el.dataset.k==='1'}}).then(async r=>{ toast(r.status==='PENDING'?'Csatlakozási kérelem elküldve.':r.status==='ACTIVE'?'Csatlakoztál.':'Kiléptél.'); CX.groups=null; await cxLoad(true); cxSend({t:'sub',channels:CX.boot.channels.map(c=>c.id)}); render(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxNewEvent = () => form3('Új esemény', fI('t','Cím','')+fI('s','Kezdés','','type="datetime-local"')+fI('l','Helyszín','')+fI('c','Létszámkorlát (üres = nincs)','','inputmode="numeric"')+fS('sc','Jelleg',[['OOC','Közösségi (OOC)'],['IC','Játékbeli (IC)']],'OOC')+fI('i','Frakcióesemény intézménykódja (vezetőségnek, opcionális)','')+`<label class="fl">Leírás</label><textarea class="inp" name="d" rows="3"></textarea>`, 'Létrehozás',
+  async f=>{ await api('/connect/events',{method:'POST',body:{title:f.t,startsAt:new Date(f.s).toISOString(),location:f.l,capacity:f.c?parseAmt(f.c):undefined,scope:f.sc,institution:f.i||undefined,description:f.d}}); CX.events=null; render(); return 'Esemény létrehozva.'; },'cal');
+A.cxRsvp = el => api(`/connect/events/${el.dataset.id}/rsvp`,{method:'POST',body:{status:el.dataset.k}}).then(()=>{ CX.events=null; render(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxEvCancel = el => api(`/connect/events/${el.dataset.id}/cancel`,{method:'POST',body:{}}).then(()=>{ CX.events=null; render(); });
+A.cxEditProfile = () => { const me=CX.boot.me; form3('Profil szerkesztése', fI('n','Megjelenített név',me.displayName||'')+fI('s','Állapotüzenet',me.statusText||'')+`<label class="fl">Bemutatkozás</label><textarea class="inp" name="b" rows="4" maxlength="1000">${esc(me.bio||'')}</textarea>`, 'Mentés', async f=>{ await api('/connect/me',{method:'PATCH',body:{displayName:f.n,statusText:f.s,bio:f.b}}); await cxLoad(true); render(); return 'Mentve.'; },'edit'); };
+const cxSaveMe = body => api('/connect/me',{method:'PATCH',body}).then(()=>cxLoad(true)).then(()=>toast('Mentve.')).catch(e=>toast(errOf(e),'bad'));
+document.addEventListener('change', e=>{ const a=e.target.dataset&&e.target.dataset.a; if(!a||!a.startsWith('cx')) return;
+  if(a==='cxMode') cxSaveMe({statusMode:e.target.value});
+  if(a==='cxPriv') cxSaveMe({privacy:{dm:$('[name=cxDm]').value,friendRequests:$('[name=cxFr]').value,showOnline:$('#cxShowOn').checked}});
+  if(a==='cxNotif'){ const n={}; $$('[data-a=cxNotif]').forEach(x=>n[x.dataset.k]=x.checked); cxSaveMe({notify:n}); } });
+A.cxNotifPerm = () => { if(!('Notification' in window)) return toast('Ez a böngésző nem támogatja az értesítéseket.','bad'); Notification.requestPermission().then(p=>toast(p==='granted'?'Böngésző-értesítések engedélyezve.':'Az értesítések nincsenek engedélyezve.',p==='granted'?'ok':'bad')); };
+
+/* ================= TÁMOGATÁS – Support Center (élő) ================= */
+PAGES_LIVE.tamogatas = () => {
+  if(!cxNeed()) return hero('Támogatás','Betöltés…')+loading();
+  const staff=cxCan('support.handle')||cxCan('whitelist.review'); const t=CX.tab.tam; const cats=CX.boot.ticketCategories;
+  const qs=new URLSearchParams(location.hash.split('?')[1]||''); if(qs.get('t')&&(!CX.ticket||CX.ticket.id!==qs.get('t'))&&!CX._tl){ CX._tl=1; api('/connect/tickets/'+qs.get('t')).then(r=>{ CX.ticket=r; }).catch(()=>null).finally(()=>{ CX._tl=0; render(); }); }
+  const lazy=(k,p)=>{ if(CX[k]) return true; if(!CX['l'+k]){ CX['l'+k]=1; api(p).then(r=>{ CX[k]=r; }).catch(e=>toast(errOf(e),'bad')).finally(()=>{ delete CX['l'+k]; render(); }); } return false; };
+  const ST={OPEN:['Nyitott','o'],IN_PROGRESS:['Folyamatban','b'],WAITING_USER:['Válaszodra vár','y'],RESOLVED:['Megoldva','g'],CLOSED:['Lezárva','']};
+  const PR={LOW:['Alacsony',''],NORMAL:['Normál','b'],HIGH:['Magas','o'],URGENT:['Sürgős','r']};
+  let body='';
+  if(CX.ticket){ const k=CX.ticket, s=k.role==='STAFF';
+    body=`<div class="panel"><div class="ph">${I('ticket','gi')} ${k.id} – ${esc(k.subject)} ${tg(ST[k.status])} ${tg(PR[k.priority])} ${k.sensitive?tg(['érzékeny','r']):''}<button class="btn sm" style="margin-left:auto" data-a="cxTkClose">${I('left')}Vissza</button></div><div class="pb">
+      <div class="hint" style="margin:0 0 10px">${esc(k.categoryName)} · bejelentő: ${esc(k.user&&k.user.name)} · ügyintéző: ${esc(k.assignee?k.assignee.name:'még nincs')}${k.reportedUser?` · jelentett: ${esc(k.reportedUser.name)}`:''}</div>
+      ${k.messages.map(m=>`<div class="cx-tmsg ${m.staff?'staff':''} ${m.internal?'internal':''}"><div class="cx-meta"><b>${esc(m.author&&m.author.name)}</b>${m.staff?'<span class="tag y" style="height:18px">ügyintéző</span>':''}${m.internal?'<span class="tag r" style="height:18px">belső jegyzet</span>':''}<small>${dt(m.createdAt)}</small></div><div class="cx-text">${esc(m.content)}</div>${(m.attachments||[]).map(a=>`<a class="cx-file" data-blob="${esc(a.url)}" download="${esc(a.name)}">${I('file')} ${esc(a.name)}</a>`).join('')}</div>`).join('')}
+      ${k.status!=='CLOSED'?`<textarea class="inp" id="cxTkIn" rows="3" maxlength="8000" placeholder="Válasz…" style="margin-top:10px"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;align-items:center">
+        <label class="btn sm">${I('upload')}Csatolmány<input type="file" id="cxTkFile" style="display:none" multiple></label><span id="cxTkAtt" class="hint" style="margin:0"></span>
+        ${s?`<label class="chk" style="margin:0"><input type="checkbox" id="cxTkInt">belső jegyzet</label>`:''}<button class="btn gold" style="margin-left:auto" data-a="cxTkReply">${I('send')}Küldés</button></div>`:''}
+      <div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">${s?`${fS('cxTkSt','',Object.entries(ST).map(([k2,v])=>[k2,v[0]]),k.status).replace('<label class="fl"></label>','').replace('class="sel"','class="sel" style="width:auto" id="cxTkSt"')}
+        ${fS('cxTkPr','',Object.entries(PR).map(([k2,v])=>[k2,v[0]]),k.priority).replace('<label class="fl"></label>','').replace('class="sel"','class="sel" style="width:auto" id="cxTkPr"')}<input class="inp" id="cxTkAs" style="width:180px" placeholder="ügyintéző felhasználóneve"><button class="btn sm gold" data-a="cxTkSave">Mentés</button>`
+        :k.status==='CLOSED'||k.status==='RESOLVED'?`<button class="btn sm" data-a="cxTkMine" data-k="OPEN">Újranyitás</button>`:`<button class="btn sm" data-a="cxTkMine" data-k="CLOSED">Lezárás</button>`}</div>
+      ${s&&k.history?`<details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Előzmények (${k.history.length})</summary>${k.history.map(h=>`<div class="row" style="font-size:12px">${dt(h.at)} · ${esc(h.actor||'')}<b>${esc(h.kind)} ${esc(JSON.stringify(h.data))}</b></div>`).join('')}</details>`:''}</div></div>`;
+  } else if(t==='mine'){ if(!lazy('tickets','/connect/tickets/mine')) body=loading(); else body=`<div class="grid gside"><div class="panel">${tbl3(['Ticket','Kategória','Tárgy','Állapot','Frissítve',''],CX.tickets.items.map(x=>`<tr><td>${x.id}</td><td>${esc(x.categoryName)}</td><td>${esc(x.subject)}</td><td>${tg(ST[x.status])}</td><td>${dt(x.updatedAt)}</td><td><button class="btn sm" data-a="cxTkOpen" data-id="${x.id}">Megnyitás</button></td></tr>`),'Még nincs ticketed.')}</div>
+      <div class="panel"><div class="ph">${I('plus','gi')} Új ticket</div><div class="pb">${fS('cxTkCat','Kategória',Object.entries(cats).map(([k2,v])=>[k2,v.name]),'TECH').replace('class="sel"','class="sel" id="cxTkCat"')}${fI('cxTkSub','Tárgy','','id="cxTkSub" maxlength="120"')}
+        <label class="fl">Leírás</label><textarea class="inp" id="cxTkBody" rows="5" maxlength="8000"></textarea>${fI('cxTkRep','Jelentett felhasználó (játékosjelentésnél)','','id="cxTkRep"')}
+        <label class="btn sm" style="margin-top:8px">${I('upload')}Csatolmány<input type="file" id="cxTkFile" style="display:none" multiple></label><span id="cxTkAtt" class="hint"></span>
+        <button class="btn gold blk" style="margin-top:10px" data-a="cxTkNew">${I('send')}Beküldés</button>
+        <div class="hint">Panasz, játékosjelentés és kitiltás-fellebbezés bizalmasan, csak az illetékes munkatársakhoz kerül.</div></div></div></div>`; }
+  else if(t==='queue'&&staff){ if(!lazy('queue','/connect/tickets/queue')) body=loading(); else body=`<div class="panel">${tbl3(['Ticket','Prioritás','Kategória','Tárgy','Bejelentő','Ügyintéző','Állapot',''],CX.queue.items.map(x=>`<tr><td>${x.id}${x.sensitive?' '+tg(['érzékeny','r']):''}</td><td>${tg(PR[x.priority])}</td><td>${esc(x.categoryName)}</td><td>${esc(x.subject)}</td><td>${esc(x.user&&x.user.name)}</td><td>${esc(x.assignee?x.assignee.name:'—')}</td><td>${tg(ST[x.status])}</td><td><button class="btn sm" data-a="cxTkOpen" data-id="${x.id}">Kezelés</button></td></tr>`),'Nincs nyitott ticket.')}</div>`; }
+  else if(t==='stats'&&staff){ if(!lazy('tstats','/connect/tickets/stats')) body=loading(); else { const s=CX.tstats; body=`<div class="grid g4">${stat('ticket','Nyitott',s.open,'')+stat('plus','Új (7 nap)',s.week,'')+stat('check','Lezárt (7 nap)',s.closed_week,'')+stat('clock','Első válasz (medián)',s.medianFirstResponseSec!=null?Math.round(s.medianFirstResponseSec/60)+' perc':'—',s.medianResolutionSec!=null?'megoldás: '+Math.round(s.medianResolutionSec/3600)+' óra':'')}</div>
+      <div class="grid g2 mt"><div class="panel">${tbl3(['Kategória','>Nyitott'],s.byCategory.map(c=>`<tr><td>${esc(c.name)}</td><td class="r">${c.open}</td></tr>`))}</div><div class="panel">${tbl3(['Ügyintéző','>Nyitott','>Lezárt'],s.byAgent.map(a=>`<tr><td>${esc(a.agent||'')}</td><td class="r">${a.open}</td><td class="r">${a.done}</td></tr>`))}</div></div>`; } }
+  return hero('Támogatás','NEMESIS Support Center – hibajelentés, panasz, játékosjelentés, fellebbezés, technikai és whitelist ügyintézés.')+(CX.ticket?'':gTabs('tam5',[['mine','Ticketjeim','ticket'],...(staff?[['queue','Ügyintézői sor','list'],['stats','Statisztika','chart']]:[])]))+body;
+};
+G.tab.tam5='mine';
+AFTER.tamogatas_live = () => { G.tab.tam5=CX.tab.tam; cxHydrate($('#view')); CX.tkAtt=[]; const f=$('#cxTkFile'); if(f) f.onchange=async()=>{ for(const file of f.files){ const fd=new FormData(); fd.append('purpose','TICKET'); fd.append('file',file);
+  const r=await fetch('/api/connect/files',{method:'POST',credentials:'same-origin',headers:{authorization:'Bearer '+LIVE.token},body:fd}); const j=await r.json(); if(r.ok) CX.tkAtt.push(j); else toast(j.message,'bad'); } $('#cxTkAtt').textContent=CX.tkAtt.map(a=>a.name).join(', '); }; };
+A.cxTkOpen = el => { location.hash='#tamogatas?t='+el.dataset.id; };
+A.cxTkClose = () => { CX.ticket=null; CX.tickets=null; CX.queue=null; location.hash='#tamogatas'; };
+A.cxTkNew = () => api('/connect/tickets',{method:'POST',body:{category:$('#cxTkCat').value,subject:$('#cxTkSub').value,content:$('#cxTkBody').value,reportedUser:$('#cxTkRep').value||undefined,attachments:(CX.tkAtt||[]).map(a=>a.id)}})
+  .then(r=>{ toast(`Ticket létrehozva: ${r.id}`); CX.tickets=null; location.hash='#tamogatas?t='+r.id; }).catch(e=>toast(errOf(e),'bad'));
+A.cxTkReply = () => { const k=CX.ticket; api(`/connect/tickets/${k.id}/reply`,{method:'POST',body:{content:$('#cxTkIn').value,internal:!!($('#cxTkInt')&&$('#cxTkInt').checked),attachments:(CX.tkAtt||[]).map(a=>a.id)}}).then(()=>api('/connect/tickets/'+k.id)).then(r=>{ CX.ticket=r; render(); }).catch(e=>toast(errOf(e),'bad')); };
+A.cxTkSave = () => { const k=CX.ticket; const b={status:$('#cxTkSt').value,priority:$('#cxTkPr').value}; const as=$('#cxTkAs').value.trim(); if(as) b.assignee=as;
+  api(`/connect/tickets/${k.id}`,{method:'PATCH',body:b}).then(()=>api('/connect/tickets/'+k.id)).then(r=>{ CX.ticket=r; CX.queue=null; toast('Mentve.'); render(); }).catch(e=>toast(errOf(e),'bad')); };
+A.cxTkMine = el => api(`/connect/tickets/${CX.ticket.id}`,{method:'PATCH',body:{status:el.dataset.k}}).then(()=>api('/connect/tickets/'+CX.ticket.id)).then(r=>{ CX.ticket=r; render(); }).catch(e=>toast(errOf(e),'bad'));
+
+/* ================= WHITELIST INTERJÚKÖZPONT (interjúztatói oldal) ================= */
+PAGES_LIVE.interju = () => {
+  if(!cxNeed()) return hero('Whitelist interjú','Betöltés…')+loading();
+  if(!cxCan('whitelist.interview')) return hero('Whitelist interjú','Nincs interjúztatói jogosultságod.')+'<div class="panel empty">Csak whitelist-interjúztatóknak.</div>';
+  if(!CX.ivBoard){ if(!CX._ivl){ CX._ivl=1; api('/connect/interview/board').then(r=>{ CX.ivBoard=r; }).catch(e=>toast(errOf(e),'bad')).finally(()=>{ CX._ivl=0; render(); }); } return hero('Whitelist interjú','Betöltés…')+loading(); }
+  const b=CX.ivBoard;
+  return hero('Whitelist interjúközpont','Időpontok, váróterem, privát interjúszoba (felvétel NINCS), értékelés és döntés.',`<button class="btn gold" data-a="cxIvSlots">${I('plus')}Időpontok meghirdetése</button><button class="btn" data-a="cxIvRe">${I('refresh')}Frissítés</button>`)
+  +`<div class="panel">${tbl3(['Időpont','Interjúztató','Jelentkező','Állapot',''],b.slots.map(s=>`<tr><td class="nw">${dt(s.startsAt)} <small>(${s.durationMin} p)</small></td><td>${esc(s.interviewer&&s.interviewer.name)}</td><td>${s.applicant?esc(s.applicant.name):'—'}${s.waiting?' '+tg(['VÁRÓTEREMBEN','g']):''}</td><td>${tg({OPEN:['Szabad',''],BOOKED:['Foglalt','b'],DONE:['Lezárva','g']}[s.status]||[s.status,''])}${s.result?' '+tg([s.result,s.result==='PASSED'?'g':'r']):''}</td>
+      <td class="nw">${s.applicationId?`<button class="btn sm" data-a="cxIvSheet" data-id="${s.applicationId}">Adatlap</button> `:''}${s.status==='BOOKED'?`<button class="btn sm gold" data-a="cxIvOpen" data-id="${s.id}">${I('headset')}Interjú indítása</button>`:''}${s.interviewId&&!s.result?` <button class="btn sm" data-a="cxIvEval" data-id="${s.interviewId}">Értékelés</button>`:''}</td></tr>`),'Nincs meghirdetett időpont.')}</div>
+  <div class="panel mt"><div class="ph">${I('clock','gi')} Időpontra váró jelentkezők</div>${tbl3(['Jelentkező','Vizsga','Mióta',''],b.awaitingBooking.map(a=>`<tr><td>${esc(a.applicant&&a.applicant.name)}</td><td>${a.examScore??'—'}%</td><td>${dt(a.since)}</td><td><button class="btn sm" data-a="cxIvSheet" data-id="${a.applicationId}">Adatlap</button></td></tr>`),'Nincs várakozó jelentkező.')}</div>`;
+};
+A.cxIvRe = () => { CX.ivBoard=null; render(); };
+A.cxIvSlots = () => form3('Interjúidőpontok', fI('s','Első időpont','','type="datetime-local"')+fI('n','Darabszám','4','inputmode="numeric"')+fI('d','Időtartam (perc)','20','inputmode="numeric"'), 'Meghirdetés', async f=>{ const r=await api('/connect/interview/slots',{method:'POST',body:{startsAt:new Date(f.s).toISOString(),count:parseAmt(f.n)||1,durationMin:parseAmt(f.d)||20}}); CX.ivBoard=null; render(); return `${r.created.length} időpont meghirdetve.`; },'cal');
+A.cxIvSheet = el => api('/connect/interview/applications/'+el.dataset.id).then(a=>modal('Jelentkezői adatlap', `<div class="row">Jelentkező<b>${esc(a.applicant&&a.applicant.name)}</b></div><div class="row">Szabályzati vizsga<b>${a.examScore??'—'}%</b></div>
+  <div class="sec-t">RP tapasztalat</div><div class="cx-text">${esc(a.rpExperience)}</div><div class="sec-t">Karakterkoncepció</div><div class="cx-text">${esc(a.characterConcept)}</div><div class="sec-t">Motiváció</div><div class="cx-text">${esc(a.motivation)}</div>
+  ${a.previousApplications.length?`<div class="sec-t">Korábbi jelentkezések</div>${a.previousApplications.map(p=>`<div class="row">${dt(p.created_at)}<b>${esc(p.status)} ${esc(p.review_note||'')}</b></div>`).join('')}`:''}`,[{t:'Bezárás',fn:()=>true}],{icon:'user',wide:true})).catch(e=>toast(errOf(e),'bad'));
+A.cxIvOpen = el => api(`/connect/interview/slots/${el.dataset.id}/open`,{method:'POST',body:{}}).then(r=>{ CX.ivBoard=null; render(); return cxVoiceJoin(r.room); }).catch(e=>toast(e.code==='VOICE_UNAVAILABLE'?'Az interjú megnyílt, de a hangszolgáltatás nincs beállítva.':errOf(e),'bad'));
+A.cxIvEval = el => form3('Interjú értékelése', ['szabalyismeret','rp_kepesseg','kommunikacio','karakterkoncepcio'].map(k=>fI(k,{szabalyismeret:'Szabályismeret (0–10)',rp_kepesseg:'RP képesség (0–10)',kommunikacio:'Kommunikáció (0–10)',karakterkoncepcio:'Karakterkoncepció (0–10)'}[k],'','inputmode="numeric"')).join('')
+  +fS('res','Döntés',[['PASSED','Elfogadva – felvétel'],['FAILED','Elutasítva (újrapróbálkozhat)'],['NO_SHOW','Nem jelent meg']],'PASSED')+`<label class="fl">Értékelés (a jelentkező elutasításkor látja)</label><textarea class="inp" name="notes" rows="4"></textarea>`, 'Döntés rögzítése',
+  async f=>{ await api(`/connect/interview/${el.dataset.id}/evaluate`,{method:'POST',body:{scores:{szabalyismeret:+f.szabalyismeret||0,rp_kepesseg:+f.rp_kepesseg||0,kommunikacio:+f.kommunikacio||0,karakterkoncepcio:+f.karakterkoncepcio||0},notes:f.notes||'',result:f.res}}); await cxVoiceLeave(true); CX.ivBoard=null; render(); return 'Döntés rögzítve – a jelentkező értesítést kapott.'; },'check',true);
+
+/* ---------- jelentkező: interjúfoglalás a whitelist-nézetben ---------- */
+async function cxIvApplicant(){
+  let s; try{ s=await api('/connect/interview/status'); }catch(e){ return ''; }
+  if(!s.application||s.application.status!=='INTERVIEW') return '';
+  const b=s.booking;
+  if(b&&b.status==='BOOKED') return `<div class="panel" style="margin:10px 0;text-align:left"><div class="pb" style="padding-top:12px"><b>Foglalt interjúidőpont</b><div class="hint" style="margin:4px 0">${dt(b.startsAt)} · ${b.durationMin} perc · a beszélgetést nem rögzítjük</div>
+    ${b.room?`<button class="btn gold blk" data-a="cxIvJoin" data-id="${b.room}">${I('headset')}Belépés az interjúszobába</button>`:b.waiting?`<span class="tag g">${I('check')}A váróteremben vagy – az interjúztató hamarosan indítja az interjút</span>`:`<button class="btn gold blk" data-a="cxIvReady">${I('clock')}Belépés a váróterembe</button>`}
+    <button class="btn blk" style="margin-top:6px" data-a="cxIvCancel">${I('x')}Időpont lemondása</button></div></div>`;
+  return `<div class="panel" style="margin:10px 0;text-align:left"><div class="pb" style="padding-top:12px"><b>Válassz interjúidőpontot</b><div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${s.freeSlots.map(x=>`<button class="btn sm" data-a="cxIvBook" data-id="${x.id}">${dt(x.startsAt)}</button>`).join('')||'<span class="hint">Jelenleg nincs szabad időpont – nézz vissza később.</span>'}</div></div></div>`;
+}
+A.cxIvBook = el => api('/connect/interview/book',{method:'POST',body:{slotId:el.dataset.id}}).then(()=>{ toast('Időpont lefoglalva – értesítést küldtünk.'); wlView(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxIvCancel = () => api('/connect/interview/cancel',{method:'POST',body:{}}).then(()=>{ toast('Lemondva.'); wlView(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxIvReady = () => api('/connect/interview/ready',{method:'POST',body:{}}).then(()=>{ toast('A váróteremben vagy.'); wlView(); }).catch(e=>toast(errOf(e),'bad'));
+A.cxIvJoin = el => cxVoiceJoin(el.dataset.id).catch(e=>toast(e.code==='VOICE_UNAVAILABLE'?'A hangszolgáltatás nincs beállítva ezen a szerveren.':errOf(e),'bad'));
+
+/* ================= OWNER / MODERÁCIÓ – Connect fülek ================= */
+async function cx5Load(d){ const [o,s]=await Promise.all([api('/owner/connect'),api('/owner/connect/stats')]); d.cxo=o; d.cxs=s;
+  d.cxinv=await api('/connect/mod/investigations').catch(()=>({items:[]})); }
+async function cxModLoad(d){ const [r,a,inv]=await Promise.all([api('/connect/mod/reports'),api('/connect/mod/actions'),api('/connect/mod/investigations')]); d.cxr=r; d.cxa=a; d.cxinv=inv; d.cxlog=await api('/connect/mod/log').catch(()=>null); }
+const mb=v=>{ v=Number(v||0); return v>1073741824?(v/1073741824).toFixed(2)+' GB':v>1048576?(v/1048576).toFixed(1)+' MB':Math.round(v/1024)+' KB'; };
+function cx5Body(d){ if(!d.cxo) return loading(); const s=d.cxs, o=d.cxo, sv=s.services;
+  const ok=b=>tg(b?['működik','g']:['HIBA','r']);
+  return `<div class="grid g4">${stat('users','Online felhasználók',s.onlineUsers,`${s.users} regisztrált`)+stat('route','WebSocket-kapcsolatok',s.wsConnections,`${s.wsWorkers} worker`)+stat('msg','Üzenetek (24 óra)',s.messages_24h,`${s.messages} összesen`)+stat('headset','Hangkommunikáció',s.voice_active,`${s.voice_rooms_active} aktív szoba · ${s.voice_joins_24h} belépés/24 óra`)}</div>
+  <div class="grid g4 mt">${stat('box','Tárhely',mb(s.storage_bytes),`${s.files} fájl`)+stat('download','Sávszélesség (fájlok)',`↑ ${mb(s.bandwidth.uploadBytes)}`,`↓ ${mb(s.bandwidth.downloadBytes)}`)+stat('ticket','Nyitott ticketek',s.open_tickets,`${s.open_reports} nyitott jelentés`)+stat('shield','Szankciók (7 nap)',s.sanctions_week,`${s.posts_week} bejegyzés/7 nap`)}</div>
+  <div class="panel mt"><div class="ph">${I('check','gi')} Szolgáltatások állapota</div><div class="pb"><div class="row">Adatbázis<b>${ok(sv.database)}</b></div><div class="row">Redis (valós idejű szétosztás)<b>${ok(sv.redis)}</b></div><div class="row">Fájltároló<b>${ok(sv.uploads)}</b></div>
+    <div class="row">LiveKit (hang / videó)<b>${sv.livekit.configured?ok(sv.livekit.reachable):tg(['nincs beállítva – ELLENŐRIZETLEN','o'])}</b></div><div class="hint">${esc(s.bandwidth.note)}</div></div></div>
+  <div class="panel mt"><div class="ph">${I('msg','gi')} Csatornák <button class="btn sm gold" style="margin-left:auto" data-a="cx5Ch">${I('plus')}Új csatorna</button> <button class="btn sm" data-a="cx5Cat">${I('plus')}Kategória</button></div>${tbl3(['Azonosító','Név','Típus','Jelleg','Hozzáférés','Írás','>Üzenet/7 nap',''],o.channels.map(c=>`<tr><td>${c.id}</td><td>#${esc(c.name)}${c.archived?' '+tg(['archív','']):''}</td><td>${esc(c.kind)}</td><td>${cxScopeTag(c.scope)}</td><td><small>${esc(c.ownerType==='COMMUNITY'?[c.requiredPerm,c.requiredRoleMin&&('≥'+c.requiredRoleMin),c.minRankLevel?'rang≥'+c.minRankLevel:''].filter(Boolean).join(', ')||'mindenki':c.ownerType+' '+(c.ownerRef||''))}</small></td><td><small>${esc(c.writePerm||'—')}</small></td><td class="r">${c.messagesWeek}</td><td>${c.ownerType==='COMMUNITY'?`<button class="btn sm" data-a="cx5Ch" data-id="${c.id}">Szerk.</button>`:''}</td></tr>`))}</div>
+  <div class="grid g2 mt"><div class="panel"><div class="ph">${I('headset','gi')} Hangszobák <button class="btn sm gold" style="margin-left:auto" data-a="cx5Vr">${I('plus')}Új</button></div>${tbl3(['Azonosító','Név','Típus','Max','Videó / képernyő',''],o.voiceRooms.map(r=>`<tr><td>${r.id}</td><td>${esc(r.name)}${r.archived?' '+tg(['archív','']):''}</td><td>${esc(r.kind)}</td><td>${r.maxParticipants}</td><td>${r.allowVideo?'✓':'–'} / ${r.allowScreen?'✓':'–'}</td><td>${r.kind!=='FACTION'?`<button class="btn sm" data-a="cx5Vr" data-id="${r.id}">Szerk.</button>`:''}</td></tr>`))}</div>
+    <div class="panel"><div class="ph">${I('star','gi')} Közösségi rangok és jelvények <button class="btn sm gold" style="margin-left:auto" data-a="cx5Rank">${I('plus')}Rang</button> <button class="btn sm" data-a="cx5Assign">Kiosztás</button></div>${tbl3(['Szint','Kód','Név'],o.ranks.map(r=>`<tr><td>${r.level}</td><td>${esc(r.code)}</td><td style="color:${esc(r.color)}">${esc(r.name)}</td></tr>`))}<div class="pb">${o.badges.map(b=>`<span class="tag y">${I(b.icon)}${esc(b.name)}</span>`).join(' ')}</div></div></div>
+  ${cxInvHtml(d)}`;
+}
+function cxInvHtml(d){ if(!d.cxinv||!d.cxinv.items.length) return ''; return `<div class="panel mt"><div class="ph">${I('lock','gi')} Privátüzenet-vizsgálatok (négy szem elve)</div>${tbl3(['Azonosító','Csatorna','Indoklás','Kérelmező','Jóváhagyó','Állapot',''],d.cxinv.items.map(i=>`<tr><td>${i.id}</td><td>${i.channel}</td><td><small>${esc(i.reason)}</small></td><td>${esc(i.requester&&i.requester.name)}</td><td>${esc(i.approver?i.approver.name:'—')}</td><td>${esc(i.status)}</td>
+  <td class="nw">${i.status==='REQUESTED'&&cxCan('connect.investigate')&&!i.mine?`<button class="btn sm gold" data-a="cx5Inv" data-id="${i.id}" data-k="1">Jóváhagyás</button> <button class="btn sm" data-a="cx5Inv" data-id="${i.id}" data-k="0">Elutasítás</button>`:''}${i.status==='APPROVED'&&i.mine?`<button class="btn sm" data-a="cx5InvRead" data-id="${i.id}">Olvasás (naplózva)</button>`:''}</td></tr>`))}</div>`; }
+function cxModBody(d){ if(!d.cxr) return loading();
+  return `<div class="hint" style="margin-bottom:10px">Minden moderátori lépés indoklással, a megváltoztathatatlan moderációs naplóba kerül. Privát üzenethez csak jóváhagyott vizsgálattal lehet hozzáférni.</div>
+  <div class="panel"><div class="ph">${I('flag','gi')} Nyitott jelentések</div>${tbl3(['Azonosító','Kategória','Jelentő','Jelentett','Tartalom','Indok',''],d.cxr.items.map(r=>`<tr><td>${r.id}</td><td>${esc(r.category)}</td><td>${esc(r.reporter&&r.reporter.name)}</td><td>${esc(r.target&&r.target.name)}</td><td><small>${esc((r.snapshot&&r.snapshot.content)||'')}</small></td><td><small>${esc(r.reason)}</small></td>
+    <td class="nw"><button class="btn sm" data-a="cx5Rep" data-id="${r.id}" data-k="ACTIONED">Intézkedtem</button> <button class="btn sm" data-a="cx5Rep" data-id="${r.id}" data-k="DISMISSED">Elvetés</button>${r.target?` <button class="btn sm red" data-a="cxSanction" data-id="${r.target.id}">Szankció</button>`:''}${r.snapshot&&r.snapshot.channel&&r.snapshot.channel.startsWith('CH')?` <button class="btn sm" data-a="cx5InvReq" data-id="${r.snapshot.channel}" data-k="${r.id}">Vizsgálat kérése</button>`:''}</td></tr>`),'Nincs nyitott jelentés.')}</div>
+  <div class="panel mt"><div class="ph">${I('shield','gi')} Szankciók</div>${tbl3(['Azonosító','Típus','Felhasználó','Moderátor','Indok','Lejár','Állapot',''],d.cxa.items.map(a=>`<tr><td>${a.id}</td><td>${esc(a.kind)}</td><td>${esc(a.target&&a.target.name)}</td><td>${esc(a.actor&&a.actor.name)}</td><td><small>${esc(a.reason)}</small></td><td>${a.expiresAt?dt(a.expiresAt):'—'}</td><td>${a.active?tg(['aktív','r']):tg(['lejárt/visszavont',''])}</td><td>${a.active&&['MUTE','RESTRICT','CHAT_BAN'].includes(a.kind)?`<button class="btn sm" data-a="cx5Revoke" data-id="${a.id}">Visszavonás</button>`:''}</td></tr>`))}</div>
+  ${cxInvHtml(d)}
+  ${d.cxlog?`<div class="panel mt"><div class="ph">${I('list','gi')} Moderációs napló</div>${tbl3(['Időpont','Moderátor','Művelet','Cél','Részletek'],d.cxlog.items.slice(0,100).map(l=>`<tr><td class="nw">${dt(l.at)}</td><td>${esc(l.actor)}</td><td>${esc(l.action)}</td><td>${esc(l.targetId||'')}</td><td><small>${esc(JSON.stringify(l.data).slice(0,140))}</small></td></tr>`))}</div>`:''}`;
+}
+const cx5Do = async (p,b,m) => { await api(p,{method:'POST',body:b}); ADM.data.cxo=null; ADM.data.cxr=null; await admLoad(); return m; };
+A.cx5Ch = el => { const c=el.dataset.id?ADM.data.cxo.channels.find(x=>x.id===el.dataset.id):null; const cats=ADM.data.cxo.categories.filter(k=>k.owner_type==='COMMUNITY');
+  form3(c?`Csatorna – #${c.name}`:'Új csatorna', fI('n','Név',c?c.name:'')+fI('t','Téma',c?'':'')+(c?'':fS('k','Típus',[['TEXT','Szöveges'],['ANNOUNCEMENT','Közlemény']],'TEXT')+fS('sc','Jelleg',[['OOC','Közösségi (OOC)'],['IC','Játékbeli (IC)']],'OOC'))
+    +fS('cat','Kategória',[['','—'],...cats.map(k=>[String(k.id),k.name])],c?String(c.categoryId||''):'')+fI('rp','Olvasási jogosultság (pl. whitelist.review; üres = mindenki)',c&&c.requiredPerm||'')+fS('rr','Minimális szerepkör',[['','—'],...ADM.data.cxo.roles.map(r=>[r,ROLE_HU[r]||r])],c&&c.requiredRoleMin||'')
+    +fI('wp','Írási jogosultság (pl. connect.manage)',c&&c.writePerm||'')+fI('ml','Min. közösségi rangszint',c?c.minRankLevel:'0','inputmode="numeric"')+fI('sm','Lassított mód (mp)',c?c.slowModeSec:'0','inputmode="numeric"')+fI('rd','Adatmegőrzés (nap, üres = általános)',c&&c.retentionDays||'','inputmode="numeric"')
+    +(c?`<label class="chk"><input type="checkbox" name="ar" ${c.archived?'checked':''}>Archivált (csak olvasható)</label>`:'')+reason3, 'Mentés',
+    async f=>cx5Do('/owner/connect/channels',{id:c?c.id:undefined,name:f.n,topic:f.t,kind:f.k,scope:f.sc,categoryId:f.cat?+f.cat:undefined,requiredPerm:f.rp||null,requiredRoleMin:f.rr||null,writePerm:f.wp||null,minRankLevel:parseAmt(f.ml),slowModeSec:parseAmt(f.sm),retentionDays:f.rd?parseAmt(f.rd):null,archived:!!f.ar,reason:f.reason},'Mentve (auditálva).'),'msg',true); };
+A.cx5Cat = () => form3('Új kategória', fI('n','Név','')+fS('sc','Jelleg',[['OOC','OOC'],['IC','IC']],'OOC')+reason3, 'Létrehozás', async f=>cx5Do('/owner/connect/categories',{name:f.n,scope:f.sc,reason:f.reason},'Létrehozva.'),'layers');
+A.cx5Vr = el => { const r=el.dataset.id?ADM.data.cxo.voiceRooms.find(x=>x.id===el.dataset.id):null;
+  form3(r?`Hangszoba – ${r.name}`:'Új hangszoba', fI('n','Név',r?r.name:'')+(r?'':fS('k','Típus',[['PUBLIC','Nyilvános'],['PRIVATE','Privát (tagsággal)']],'PUBLIC')+fS('sc','Jelleg',[['OOC','OOC'],['IC','IC']],'OOC'))+fI('m','Max. résztvevő',r?r.maxParticipants:'25','inputmode="numeric"')
+    +`<label class="chk"><input type="checkbox" name="v" ${!r||r.allowVideo?'checked':''}>Videó engedélyezve</label><label class="chk"><input type="checkbox" name="s" ${!r||r.allowScreen?'checked':''}>Képernyőmegosztás engedélyezve</label>`+fI('rp','Belépési jogosultság (üres = mindenki)',r&&r.requiredPerm||'')+fI('ml','Min. rangszint',r?r.minRankLevel:'0','inputmode="numeric"')
+    +(r?`<label class="chk"><input type="checkbox" name="ar" ${r.archived?'checked':''}>Archivált</label>`:'')+reason3, 'Mentés',
+    async f=>cx5Do('/owner/connect/voice-rooms',{id:r?r.id:undefined,name:f.n,kind:f.k,scope:f.sc,maxParticipants:parseAmt(f.m),allowVideo:!!f.v,allowScreen:!!f.s,requiredPerm:f.rp||null,minRankLevel:parseAmt(f.ml),archived:!!f.ar,reason:f.reason},'Mentve.'),'headset',true); };
+A.cx5Rank = () => form3('Közösségi rang', fI('c','Kód (NAGYBETŰ)','')+fI('n','Név','')+fI('l','Szint (0–100)','10','inputmode="numeric"')+fI('col','Szín (#RRGGBB)','#d8ad56')+reason3, 'Mentés', async f=>cx5Do('/owner/connect/ranks',{code:f.c.trim().toUpperCase(),name:f.n,level:parseAmt(f.l),color:f.col,reason:f.reason},'Mentve.'),'star');
+A.cx5Assign = () => form3('Rang / jelvény kiosztása', fI('u','Felhasználónév','')+fS('r','Rang',[['','— (nem változik)'],...ADM.data.cxo.ranks.map(r=>[String(r.id),r.name])],'')+fS('b','Jelvény',[['','— (nincs)'],...ADM.data.cxo.badges.map(b=>[b.code,b.name])],'')+reason3, 'Mentés',
+  async f=>{ const s=await api('/connect/users/search?q='+encodeURIComponent(f.u)); const u=s.items.find(x=>x.username.toLowerCase()===f.u.toLowerCase().trim()); if(!u) throw new Error('Nincs ilyen felhasználó.');
+    if(f.r) await api('/owner/connect/ranks/assign',{method:'POST',body:{userId:u.id,rankId:+f.r,reason:f.reason}}); if(f.b) await api('/owner/connect/badges',{method:'POST',body:{userId:u.id,code:f.b,on:true,reason:f.reason}}); ADM.data.cxo=null; await admLoad(); return 'Kiosztva (auditálva).'; },'star');
+A.cx5Rep = el => form3('Jelentés lezárása', fI('n','Megjegyzés',''), 'Mentés', async f=>cx5Do(`/connect/mod/reports/${el.dataset.id}`,{status:el.dataset.k,note:f.n||undefined},'Mentve.'),'flag');
+A.cx5Revoke = el => form3('Szankció visszavonása', reason3, 'Visszavonás', async f=>cx5Do(`/connect/mod/sanctions/${el.dataset.id}/revoke`,{reason:f.reason},'Visszavonva.'),'unlock');
+A.cx5InvReq = el => form3('Privátüzenet-vizsgálat kérése', `<div class="hint">A kérelmet egy MÁSIK, erre jogosult vezető hagyja jóvá; a hozzáférés 24 órás, csak a tiéd, és minden olvasás naplózott.</div><label class="fl">Részletes indoklás (min. 20 karakter)</label><textarea class="inp" name="r" rows="4"></textarea>`, 'Kérelem', async f=>cx5Do('/connect/mod/investigations',{channel:el.dataset.id,reportId:el.dataset.k,reason:f.r},'Kérelem rögzítve – jóváhagyásra vár.'),'lock');
+A.cx5Inv = el => form3(el.dataset.k==='1'?'Vizsgálat jóváhagyása':'Vizsgálat elutasítása', fI('n','Indoklás',''), 'Döntés', async f=>cx5Do(`/connect/mod/investigations/${el.dataset.id}/decide`,{approve:el.dataset.k==='1',note:f.n},'Döntés rögzítve.'),'lock');
+A.cx5InvRead = el => api(`/connect/mod/investigations/${el.dataset.id}/messages`).then(r=>modal(`Vizsgálat ${esc(r.investigation)} – ${esc(r.channel)}`, `<div class="notice-f">${I('info')} Ez a megtekintés naplózásra került. Hozzáférés lejár: ${dt(r.expiresAt)}</div>`+r.items.map(m=>`<div class="cx-quote" style="margin-bottom:6px"><b>${esc(m.author.name)}</b> <small>${dt(m.createdAt)}</small><div>${m.deleted?'<i>törölt üzenet</i>':esc(m.content)}</div></div>`).join(''),[{t:'Bezárás',fn:()=>true}],{icon:'lock',wide:true})).catch(e=>toast(errOf(e),'bad'));
+
+/* ---------- élő mód: harang és levél ikon a Connectből; WebSocket indítása ---------- */
+{ const _bell=A.bell; A.bell = () => { if(!(LIVE.on&&LIVE.me)) return _bell(); const d=$('#ddBell'); const o=d.classList.contains('open'); closeDD(); if(o) return;
+    const n=CX.notif||{items:[],unread:0};
+    d.innerHTML=`<div class="ddh">Értesítések ${n.unread?`<span class="cnt" style="margin-left:8px">${n.unread}</span>`:''}<button data-a="cxReadAll">Mind olvasott</button></div><div class="ddb">${n.items.slice(0,12).map(x=>`<a class="ni ${x.read?'':'unread'}" href="${esc(x.link||'#fooldal')}" style="display:block;padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.05)"><b style="display:block;font-size:13px">${esc(x.title)}</b><small class="hint" style="margin:0">${esc(x.body||'')} · ${dt(x.createdAt)}</small></a>`).join('')||'<div class="empty">Nincs értesítés</div>'}</div>`;
+    d.classList.add('open'); };
+  A.cxReadAll = () => api('/connect/notifications/read',{method:'POST',body:{}}).then(()=>{ if(CX.notif){ CX.notif.items.forEach(x=>x.read=true); CX.notif.unread=0; } cxBadges(); closeDD(); });
+  const _mail=A.mail; A.mail = () => { if(!(LIVE.on&&LIVE.me)) return _mail(); closeDD(); location.hash='#connect'; };
+  const _upd=updBadge; updBadge = function(){ if(LIVE.on&&LIVE.me) return cxBadges(); return _upd(); };
+}
+setInterval(()=>{ if(LIVE.on&&LIVE.me&&LIVE.token&&!CX.ws){ if(!CX.boot) cxLoad().then(()=>cxConnect()).catch(()=>null); else cxConnect(); } },3000);
+if('serviceWorker' in navigator && location.protocol!=='file:') navigator.serviceWorker.register('/sw.js').catch(()=>null);
 
 /* ---------------- CLOCK & BOOT ---------------- */
 function clock(){ const n=new Date(gnow()); $('#cdate').textContent=`${n.getFullYear()}.${p2(n.getMonth()+1)}.${p2(n.getDate())}. (${WD[n.getDay()]})`; $('#ctime').textContent=fTime(gnow()); }

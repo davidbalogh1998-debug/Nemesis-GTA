@@ -16,7 +16,7 @@ export class HealthController {
       sql`SELECT 1`.execute(this.dbs.db).then(() => 'ok').catch(() => 'down'),
       this.redis.client.ping().then(() => 'ok').catch(() => 'down'),
     ]);
-    return { status: db === 'ok' && rd === 'ok' ? 'ok' : 'degraded', db, redis: rd, env: config.env, version: '4.0.0-dev', time: new Date().toISOString() };
+    return { status: db === 'ok' && rd === 'ok' ? 'ok' : 'degraded', db, redis: rd, env: config.env, version: '5.0.0-dev', time: new Date().toISOString() };
   }
   /** Csak fejlesztői környezetben: a kiküldött levelek (e-mail-hitelesítés, jelszó-visszaállítás) olvasása. */
   @Public() @Get('dev/mail')
