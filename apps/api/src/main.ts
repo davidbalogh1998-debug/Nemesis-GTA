@@ -34,9 +34,16 @@ export async function createApp() {
 }
 
 async function startWorker() {
+  const role = process.env.NEMESIS_ROLE || 'all';
+  if (role === 'ws') {
+    // CORE 5.1: a valós idejű közösségi forgalom alacsonyabb OS-prioritással fut, hogy csúcsterhelésnél se vegye el a CPU-t a gazdasági kérésektől
+    const nice = parseInt(process.env.WS_NICE || '10', 10);
+    try { require('os').setPriority(process.pid, nice); } catch (e: any) { new Logger('NEMESIS').warn(`WS-prioritás nem állítható: ${e.message}`); }
+  }
   const app = await createApp();
-  await app.listen(config.port, '0.0.0.0');
-  new Logger('NEMESIS').log(`Core Engine fut: http://0.0.0.0:${config.port}/api (${config.env}, pid ${process.pid})`);
+  const port = role === 'ws' ? parseInt(process.env.WS_PORT || '3001', 10) : config.port;
+  await app.listen(port, '0.0.0.0');
+  new Logger('NEMESIS').log(`Core Engine fut: http://0.0.0.0:${port}/api (${config.env}, szerep: ${role}, pid ${process.pid})`);
 }
 
 /**
@@ -48,14 +55,14 @@ async function startWorker() {
  * Kapcsolatkeret: a workerek összes adatbázis-kapcsolata nem lépheti túl a PostgreSQL max_connections értékét
  * (tartalékkal a mentéshez, migrációhoz, adminisztrációhoz). Túllépéskor a PostgreSQL „too many clients” hibát ad.
  */
-async function poolBudget(workers: number) {
+async function poolBudget(workers: number, extraConns = 0) {
   const { Client } = require('pg');
   const reserve = Math.max(5, parseInt(process.env.DB_RESERVED_CONNECTIONS || '15', 10));
   const c = new Client({ connectionString: config.databaseUrl });
   try {
     await c.connect();
     const max = parseInt((await c.query('SHOW max_connections')).rows[0].max_connections, 10);
-    const per = Math.max(2, Math.floor((max - reserve) / workers));
+    const per = Math.max(2, Math.floor((max - reserve - extraConns) / workers));
     const pool = Math.min(config.dbPoolMax, per);
     new Logger('NEMESIS').log(`DB-kapcsolatkeret: ${workers} worker × ${pool} = ${workers * pool} kapcsolat (PostgreSQL max_connections: ${max}, tartalék: ${reserve})`);
     if (pool < config.dbPoolMax) new Logger('NEMESIS').warn(`DB_POOL_MAX (${config.dbPoolMax}) workerenként ${pool}-ra csökkentve, hogy beleférjen a max_connections keretbe.`);
@@ -67,13 +74,20 @@ async function bootstrap() {
   // eslint-disable-next-line @typescript-eslint/no-var-requires
   const cluster = require('node:cluster');
   const workers = Math.max(1, parseInt(process.env.API_WORKERS || '1', 10));
+  // CORE 5.1: WS_WORKERS > 0 → külön WebSocket-workerek (NEMESIS_ROLE=ws, WS_PORT), a többi worker csak HTTP API (NEMESIS_ROLE=api)
+  const wsWorkers = Math.max(0, parseInt(process.env.WS_WORKERS || '0', 10));
   if (cluster.isPrimary) {
     if (process.env.MIGRATE_ON_START !== 'false') await runMigrations(config.databaseUrl);
-    const pool = await poolBudget(workers);
+    const wsPool = Math.max(2, parseInt(process.env.WS_DB_POOL || '8', 10));
+    const pool = await poolBudget(workers, wsWorkers * wsPool);
     config.dbPoolMax = pool;
-    if (workers === 1) return startWorker();
-    for (let i = 0; i < workers; i++) cluster.fork({ DB_POOL_MAX: String(pool) });
-    cluster.on('exit', (w: any, code: number) => { new Logger('NEMESIS').warn(`Worker ${w.process.pid} leállt (${code}) – újraindítás`); cluster.fork({ DB_POOL_MAX: String(pool) }); });
+    if (workers === 1 && !wsWorkers) return startWorker();
+    const spec = (role: string) => (role === 'ws' ? { NEMESIS_ROLE: 'ws', DB_POOL_MAX: String(Math.min(wsPool, pool)), SCHEDULER: 'off' } : { NEMESIS_ROLE: wsWorkers ? 'api' : 'all', DB_POOL_MAX: String(pool) });
+    const roles = new Map<number, string>();
+    const fork = (role: string) => { const w = cluster.fork(spec(role)); roles.set(w.id, role); };
+    for (let i = 0; i < workers; i++) fork('api');
+    for (let i = 0; i < wsWorkers; i++) fork('ws');
+    cluster.on('exit', (w: any, code: number) => { const role = roles.get(w.id) || 'api'; roles.delete(w.id); new Logger('NEMESIS').warn(`Worker ${w.process.pid} (${role}) leállt (${code}) – újraindítás`); fork(role); });
     return;
   }
   return startWorker();

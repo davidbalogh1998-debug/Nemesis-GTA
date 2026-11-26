@@ -36,11 +36,16 @@ export class ConnectCore {
   async modLog(actor: string | null, action: string, targetType: string, targetId: string, data: any = {}, t?: any) {
     await (t || this.db).insertInto('moderation_log').values({ actor_id: actor, action, target_type: targetType, target_id: targetId, data: JSON.stringify(data) }).execute();
   }
+  /** CORE 5.1: értesítés utáni horgok (pl. web push). Hibájuk soha nem akaszthatja meg az értesítést. */
+  readonly afterNotify: Array<(userId: string, n: { kind: string; title: string; body?: string; link?: string }) => void> = [];
   async notify(userId: string, n: { kind: string; title: string; body?: string; link?: string; data?: any }) {
     const r = await this.db.insertInto('notifications').values({ user_id: userId, kind: n.kind, title: n.title.slice(0, 200), body: (n.body || '').slice(0, 1000), link: n.link || null, data: JSON.stringify(n.data || {}) })
       .returning(['id', 'created_at']).executeTakeFirst();
     await this.pub(`u:${userId}`, { type: 'notification', notification: { id: String(r.id), ...n, createdAt: r.created_at } });
+    for (const h of this.afterNotify) { try { h(userId, n); } catch { /* */ } }
   }
+  /** Push-only jelzés (nem kerül a csengőbe): pl. új privát üzenet – a tartalom NÉLKÜL. */
+  readonly pushOnly: Array<(userId: string, n: { kind: string; title: string; body?: string; link?: string }) => void> = [];
 
   // ---------- OOC profil-nézet (soha nem tartalmaz e-mailt, szerepkört, IP-t) ----------
   async profiles(ids: string[]) {

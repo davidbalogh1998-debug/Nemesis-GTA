@@ -1,3 +1,4 @@
+import { sql } from 'kysely';
 import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { AuthUser, CurrentUser, Public, RequirePerms } from '../common/auth.decorators';
@@ -185,11 +186,35 @@ export class TransportController {
 @ApiTags('owner-state')
 @Controller('owner/state')
 export class OwnerStateController {
-  constructor(private inst: InstitutionsService, private justice: JusticeService, private prison: PrisonService, private fines: FinesService) {}
+  constructor(private inst: InstitutionsService, private justice: JusticeService, private prison: PrisonService, private fines: FinesService, private core: StateCore) {}
   @Get('fines/overdue/preview') @RequirePerms('state.manage') overduePreview() { return this.fines.preview(); }
   @Post('fines/overdue/run') @HttpCode(200) @RequirePerms('state.manage') overdueRun(@CurrentUser() u: AuthUser, @Body() d: D.OverdueRunDto) { return this.fines.run('RUN', u, d.reason); }
   @Get('fines/overdue/runs') @RequirePerms('state.audit') overdueRuns() { return this.fines.runs(); }
-  @Get('signing-keys') @RequirePerms('state.manage') keys() { return { items: StateCore.keyInfo(), note: 'Titkos kulcsok nem jelennek meg; a kulcsgyűrű a DOCUMENT_SIGNING_KEYS / DOCUMENT_SIGNING_ACTIVE_KID környezeti változókból jön.' }; }
+  @Get('signing-keys') @RequirePerms('state.manage') keys() { return this.keyStatus(); }
+  /** CORE 5.1: kulcsállapot a kezelőfelülethez – titok SOHA nem kerül a válaszba (csak kid, verzió, ujjlenyomat, okmányszám). */
+  private async keyStatus() {
+    const info = StateCore.keyInfo();
+    const counts = (await sql<any>`SELECT sig_kid, count(*)::int n, count(*) FILTER (WHERE status='VALID')::int valid FROM documents GROUP BY 1`.execute(this.core.db)).rows;
+    const by = new Map(counts.map((c: any) => [c.sig_kid, c]));
+    const known = new Set(info.map((i) => i.kid));
+    return { items: info.map((i) => ({ ...i, documents: by.get(i.kid)?.n || 0, validDocuments: by.get(i.kid)?.valid || 0 })),
+      missing: counts.filter((c: any) => !known.has(c.sig_kid)).map((c: any) => ({ kid: c.sig_kid, documents: c.n, note: 'Ezzel a kulccsal aláírt okmányok jelenleg NEM ellenőrizhetők – a kulcsot vissza kell tenni a gyűrűbe.' })),
+      configuredViaEnv: !!process.env.DOCUMENT_SIGNING_KEYS,
+      note: 'A titkos kulcsok értéke nem jelenik meg és nem módosítható a böngészőből. Kulcscsere: új "kid=titok" bejegyzés a DOCUMENT_SIGNING_KEYS-be, DOCUMENT_SIGNING_ACTIVE_KID átállítása, újraindítás. A régi kulcsot addig ne távolítsd el, amíg vele aláírt okmány létezik.' };
+  }
+  /** Mintavételes önellenőrzés: kulcsonként a legutóbbi N okmány aláírásának ellenőrzése. Auditált. */
+  @Post('signing-keys/self-check') @HttpCode(200) @RequirePerms('state.manage') async keyCheck(@CurrentUser() u: AuthUser, @Body() d: D.OverdueRunDto) {
+    const kids = (await sql<any>`SELECT DISTINCT sig_kid FROM documents`.execute(this.core.db)).rows.map((r: any) => r.sig_kid);
+    const out: any[] = [];
+    for (const kid of kids) {
+      const docs = (await sql<any>`SELECT public_id, type_code, character_id, issued_at, expires_at, data, signature, sig_kid FROM documents WHERE sig_kid = ${kid} ORDER BY issued_at DESC LIMIT 50`.execute(this.core.db)).rows;
+      let ok = 0, bad = 0, unavailable = 0;
+      for (const x of docs) { const v = this.core.verifySig(x); if (v === 'KEY_UNAVAILABLE') unavailable++; else if (v) ok++; else bad++; }
+      out.push({ kid, checked: docs.length, ok, failed: bad, keyUnavailable: unavailable });
+    }
+    await this.core.audit.log('state.signing.selfcheck', { actor: u.id, targetType: 'documents', targetId: 'keyring', data: { reason: d.reason, result: out } });
+    return { items: out };
+  }
   @Get('institutions/:id/members') @RequirePerms('state.manage') members(@Param('id') id: string) { return this.inst.ownerMembers(id); }
   @Patch('institutions/:id') @RequirePerms('state.manage') upd(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: D.OwnerInstDto) { return this.inst.ownerUpdate(u, id, d); }
   @Post('institutions/:id/ranks') @HttpCode(200) @RequirePerms('state.manage') rank(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: D.OwnerRankDto) { return this.inst.ownerRank(u, id, d); }

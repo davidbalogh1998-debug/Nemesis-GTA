@@ -3,11 +3,13 @@
  * NEMESIS fejlesztői proxy – Docker NÉLKÜLI helyi futtatáshoz (élesben a Caddy végzi ugyanezt).
  *  - /api/*  → API (alap: http://127.0.0.1:3000), a WebSocket (/api/ws) upgrade-del együtt
  *  - minden más → statikus fájl az apps/web mappából; ismeretlen útvonal → index.html
- * Használat: node scripts/dev-proxy.js [port=8080]   (környezet: API_TARGET=http://127.0.0.1:3000)
+ * Használat: node scripts/dev-proxy.js [port=8080]   (környezet: API_TARGET=http://127.0.0.1:3000, WS_TARGET=http://127.0.0.1:3001 ha WS_WORKERS>0)
  */
 const http = require('http'), fs = require('fs'), path = require('path'), net = require('net');
 const PORT = +(process.argv[2] || process.env.PORT || 8080);
 const API = new URL(process.env.API_TARGET || 'http://127.0.0.1:3000');
+// CORE 5.1: külön WebSocket-workerek esetén (WS_WORKERS>0) a /api/ws ide megy (alap: ugyanaz, mint az API)
+const WS = new URL(process.env.WS_TARGET || API.href);
 const ROOT = path.resolve(__dirname, '..', 'apps', 'web');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
 const SEC = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' };
@@ -28,7 +30,8 @@ const server = http.createServer((req, res) => {
 // WebSocket: nyers TCP-továbbítás az API felé (a fejlécekkel együtt)
 server.on('upgrade', (req, socket, head) => {
   if (!req.url.startsWith('/api/')) return socket.destroy();
-  const up = net.connect(+API.port, API.hostname, () => {
+  const T = req.url.split('?')[0] === '/api/ws' ? WS : API;
+  const up = net.connect(+T.port, T.hostname, () => {
     up.write(`${req.method} ${req.url} HTTP/1.1\r\n` + Object.entries(req.headers).map(([k, v]) => `${k}: ${v}`).join('\r\n') + `\r\nx-forwarded-for: ${req.socket.remoteAddress}\r\n\r\n`);
     if (head && head.length) up.write(head);
     socket.pipe(up).pipe(socket);

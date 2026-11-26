@@ -17,6 +17,12 @@ handle /rtc* {
 	reverse_proxy livekit:7880
 }
 
+# CORE 5.1: a WebSocket a külön (alacsonyabb prioritású) WS-workerekhez megy, ha WS_WORKERS>0 (WS_UPSTREAM=api:3001);
+# alapból ugyanaz az API-port, mint eddig.
+handle /api/ws {
+	reverse_proxy {$WS_UPSTREAM:api:3000}
+}
+
 handle /api/* {
 	reverse_proxy api:3000 {
 		header_up X-Forwarded-For {remote_host}

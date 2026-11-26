@@ -31,6 +31,9 @@ export class CxGateway implements OnApplicationBootstrap, OnModuleDestroy {
 
   get count() { return this.conns.size; }
   onApplicationBootstrap() {
+    // CORE 5.1: NEMESIS_ROLE=api esetén ez a folyamat NEM fogad WebSocketet (a gazdasági kérések dedikált workerei);
+    // a valós idejű forgalmat a NEMESIS_ROLE=ws workerek viszik külön porton (WS_PORT), alacsonyabb prioritással.
+    if (process.env.NEMESIS_ROLE === 'api') return;
     const server = this.host.httpAdapter.getHttpServer();
     this.wss = new WebSocketServer({ noServer: true, maxPayload: 64 * 1024 });
     server.on('upgrade', (req: any, socket: any, head: any) => {
@@ -46,7 +49,7 @@ export class CxGateway implements OnApplicationBootstrap, OnModuleDestroy {
     this.sub.on('pmessage', (_p: string, ch: string, msg: string) => this.route(ch.slice(CX.length), msg).catch((e) => this.log.warn(e.message)));
     this.timer = setInterval(() => this.heartbeat().catch(() => null), 25000);
   }
-  async onModuleDestroy() { clearInterval(this.timer); for (const c of this.conns) c.ws.terminate(); this.wss?.close(); this.sub?.disconnect(); }
+  async onModuleDestroy() { if (this.timer) clearInterval(this.timer); for (const c of this.conns) c.ws.terminate(); this.wss?.close(); this.sub?.disconnect(); }
 
   private send(c: Conn, m: any) { if (c.ws.readyState === WebSocket.OPEN) c.ws.send(JSON.stringify(m)); }
   private onConn(ws: WebSocket, req: any) {
@@ -130,17 +133,25 @@ export class CxGateway implements OnApplicationBootstrap, OnModuleDestroy {
     }
     if (topic.startsWith('u:')) { const uid = topic.slice(2); for (const c of this.conns) if (c.user?.id === uid) this.send(c, { t: 'event', ...ev }); return; }
     if (topic.startsWith('ch:')) {
+      // CORE 5.1 optimalizálás: kapcsolatok helyett felhasználónként egyszer ellenőrzünk jogosultságot,
+      // és a kimenő JSON-t eseményenként legfeljebb kétszer szerializáljuk (szerző / többiek) – nem kapcsolatonként.
       const chId = topic.slice(3);
-      let ch: any = null;
+      const targets = new Map<string, Conn[]>();
       for (const c of this.conns) {
-        if (!c.user || !c.subs.has(chId)) continue;
+        if (!c.user || !c.subs.has(chId) || c.ws.readyState !== WebSocket.OPEN) continue;
         if (ev.exceptUser && ev.exceptUser === c.user.id) continue;
-        ch = ch || await this.k.channel(chId);
-        const a = await this.k.access(c.user, ch);
-        if (!a.read) { c.subs.delete(chId); this.send(c, { t: 'access.revoked', channelId: ch.public_id }); continue; }
-        const out = { ...ev, exceptUser: undefined, authorUserId: undefined };
-        if (ev.type === 'message.new' && ev.authorUserId && ev.authorUserId === c.user.id) out.message = { ...ev.message, mine: true };
-        this.send(c, { t: 'event', ...out });
+        const a = targets.get(c.user.id); if (a) a.push(c); else targets.set(c.user.id, [c]);
+      }
+      if (!targets.size) return;
+      const ch = await this.k.channel(chId);
+      const base = { ...ev, exceptUser: undefined, authorUserId: undefined };
+      let plain: string | null = null, mine: string | null = null, revoked: string | null = null;
+      for (const [, cs] of targets) {
+        const a = await this.k.access(cs[0].user!, ch);
+        if (!a.read) { revoked = revoked || JSON.stringify({ t: 'access.revoked', channelId: ch.public_id }); for (const c of cs) { c.subs.delete(chId); c.ws.send(revoked); } continue; }
+        const isMine = ev.type === 'message.new' && ev.authorUserId && ev.authorUserId === cs[0].user!.id;
+        const out = isMine ? (mine = mine || JSON.stringify({ t: 'event', ...base, message: { ...ev.message, mine: true } })) : (plain = plain || JSON.stringify({ t: 'event', ...base }));
+        for (const c of cs) c.ws.send(out);
       }
     }
   }

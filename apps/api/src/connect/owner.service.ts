@@ -3,7 +3,7 @@ import { sql } from 'kysely';
 import { accessSync, constants } from 'fs';
 import { ConnectCore } from './core';
 import { VoiceService } from './voice.service';
-import { UPLOAD_DIR } from './files.service';
+import { UPLOAD_DIR, FilesService } from './files.service';
 import { AuthUser } from '../common/auth.decorators';
 import { ROLE_RANK } from '../common/roles';
 import { bad, notFound } from '../common/errors';
@@ -11,7 +11,7 @@ import { bad, notFound } from '../common/errors';
 /** Owner Control Center – NEMESIS Connect: csatornák, kategóriák, hangszobák, jogosultságok, rangok, jelvények, statisztikák, szolgáltatás-állapot. Minden módosítás auditált. */
 @Injectable()
 export class ConnectOwnerService {
-  constructor(private k: ConnectCore, private voice: VoiceService) {}
+  constructor(private k: ConnectCore, private voice: VoiceService, private files: FilesService) {}
   private get db() { return this.k.db; }
   private audit(u: AuthUser, action: string, target: string, data: any) { return this.k.audit.log(`connect.${action}`, { actor: u.id, targetType: 'connect', targetId: target, data }); }
   private perm(p?: string | null) {
@@ -113,6 +113,6 @@ export class ConnectOwnerService {
     const lk = await this.voice.health();
     return { onlineUsers: online, wsConnections: ws, wsWorkers: wsKeys.length, messagesPerDay: days.map((d, i) => ({ day: d, count: Number(msgs[i] || 0) })), ...db,
       bandwidth: { uploadBytes: Number(await r.get('cx:bw:up') || 0), downloadBytes: Number(await r.get('cx:bw:down') || 0), note: 'Fájlforgalom az API-n. A hang- és videóforgalom a LiveKit-szerveren megy (annak a metrikái mérik).' },
-      services: { database: dbOk, redis: redisOk, uploads: uploadOk, livekit: lk } };
+      services: { database: dbOk, redis: redisOk, uploads: uploadOk, livekit: lk, antivirus: await this.files.avStats() } };
   }
 }

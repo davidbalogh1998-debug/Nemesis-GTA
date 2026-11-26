@@ -1,3 +1,4 @@
+import { SERVABLE } from './files.service';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { ConnectCore } from './core';
@@ -47,8 +48,9 @@ export class SocialService {
     for (const [f, col] of [['avatarFileId', 'avatar_file_id'], ['coverFileId', 'cover_file_id']] as const) {
       if ((d as any)[f] === undefined) continue;
       if ((d as any)[f] === null) { set[col] = null; continue; }
-      const file = await this.db.selectFrom('files').select(['id', 'kind', 'owner_user_id', 'purpose']).where('id', '=', (d as any)[f]).executeTakeFirst();
+      const file = await this.db.selectFrom('files').select(['id', 'kind', 'owner_user_id', 'purpose', 'scan_status']).where('id', '=', (d as any)[f]).executeTakeFirst();
       if (!file || file.owner_user_id !== u.id || file.kind !== 'IMAGE') throw bad('BAD_FILE', 'Csak saját feltöltött kép állítható be.');
+      if (!SERVABLE.includes(file.scan_status)) throw bad('FILE_NOT_SCANNED', 'A kép vírusellenőrzése még nem fejeződött be.');
       set[col] = file.id;
     }
     if (d.privacy !== undefined) {
@@ -57,7 +59,7 @@ export class SocialService {
       if (p.friendRequests && !['EVERYONE', 'NOBODY'].includes(p.friendRequests)) throw bad('BAD_PRIVACY', 'Érvénytelen adatvédelmi beállítás.');
       set.privacy = JSON.stringify({ dm: p.dm || 'EVERYONE', friendRequests: p.friendRequests || 'EVERYONE', showOnline: p.showOnline !== false });
     }
-    if (d.notify !== undefined) { const n = d.notify || {}; set.notify = JSON.stringify(Object.fromEntries(['dm', 'mentions', 'friends', 'tickets', 'events', 'sound'].map((x) => [x, n[x] !== false]))); }
+    if (d.notify !== undefined) { const n = d.notify || {}; set.notify = JSON.stringify(Object.fromEntries(['dm', 'mentions', 'friends', 'tickets', 'events', 'sound', 'push'].map((x) => [x, n[x] !== false]))); }
     await this.db.updateTable('user_profiles').set(set).where('user_id', '=', u.id).execute();
     return this.me(u);
   }

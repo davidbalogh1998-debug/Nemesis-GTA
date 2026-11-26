@@ -4,6 +4,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { AuthUser, CurrentUser, RequirePerms } from '../common/auth.decorators';
 import { ChatService } from './chat.service';
 import { FilesService } from './files.service';
+import { PushService } from './push.service';
 import { SocialService } from './social.service';
 import { VoiceService } from './voice.service';
 import { SupportService, TICKET_CATEGORIES } from './support.service';
@@ -18,7 +19,7 @@ const U = 'connect.use' as const;
 @ApiTags('connect')
 @Controller('connect')
 export class ConnectController {
-  constructor(private chat: ChatService, private files: FilesService, private social: SocialService, private voice: VoiceService, private support: SupportService,
+  constructor(private push: PushService, private chat: ChatService, private files: FilesService, private social: SocialService, private voice: VoiceService, private support: SupportService,
     private iv: InterviewService, private mod: ModerationService) {}
 
   @Get('bootstrap') @RequirePerms(U) async boot(@CurrentUser() u: AuthUser) {
@@ -44,6 +45,12 @@ export class ConnectController {
   // ---------- fájlok ----------
   @Post('files') @HttpCode(200) @RequirePerms(U) @UseInterceptors(FileInterceptor('file', { limits: { fileSize: 105 * 1024 * 1024, files: 1 } }))
   upload(@CurrentUser() u: AuthUser, @UploadedFile() f: any, @Body() d: D.PurposeDto) { return this.files.upload(u, f, d.purpose); }
+  @Get('push/info') @RequirePerms(U) pushInfo() { return this.push.info(); }
+  @Get('push/devices') @RequirePerms(U) pushDevices(@CurrentUser() u: AuthUser) { return this.push.mine(u); }
+  @Post('push/subscribe') @HttpCode(200) @RequirePerms(U) pushSub(@CurrentUser() u: AuthUser, @Body() d: any) { return this.push.subscribe(u, d); }
+  @Post('push/unsubscribe') @HttpCode(200) @RequirePerms(U) pushUnsub(@CurrentUser() u: AuthUser, @Body() d: any) { return this.push.unsubscribe(u, d?.endpoint); }
+  @Post('push/test') @HttpCode(200) @RequirePerms(U) pushTest(@CurrentUser() u: AuthUser) { return this.push.test(u); }
+  @Get('files/:id/status') @RequirePerms(U) fileStatus(@CurrentUser() u: AuthUser, @Param('id') id: string) { return this.files.scanStatus(u, id); }
   @Get('files/:id') @RequirePerms(U) async download(@CurrentUser() u: AuthUser, @Param('id') id: string, @Res() res: any) {
     const f = await this.files.open(u, id);
     const inline = f.kind === 'IMAGE' || f.kind === 'VIDEO';

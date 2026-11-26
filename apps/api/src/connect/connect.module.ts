@@ -4,6 +4,8 @@ import { TimeService } from '../biz/time.service';
 import { WhitelistModule } from '../whitelist/whitelist.module';
 import { ConnectCore } from './core';
 import { FilesService } from './files.service';
+import { AvService } from './av.service';
+import { PushService } from './push.service';
 import { ChatService } from './chat.service';
 import { SocialService } from './social.service';
 import { VoiceService } from './voice.service';
@@ -18,7 +20,7 @@ import { ConnectController, ConnectOwnerController } from './connect.controller'
 @Module({
   imports: [BizModule, WhitelistModule],
   controllers: [ConnectController, ConnectOwnerController],
-  providers: [ConnectCore, FilesService, ChatService, SocialService, VoiceService, SupportService, InterviewService, ModerationService, ConnectOwnerService, CxGateway],
+  providers: [ConnectCore, AvService, PushService, FilesService, ChatService, SocialService, VoiceService, SupportService, InterviewService, ModerationService, ConnectOwnerService, CxGateway],
   exports: [ConnectCore, CxGateway],
 })
 export class ConnectModule implements OnModuleInit {

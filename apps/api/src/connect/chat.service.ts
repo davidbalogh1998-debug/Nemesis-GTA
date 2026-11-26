@@ -203,6 +203,7 @@ export class ChatService {
     if (ch.owner_type === 'DIRECT') {
       const others = await this.db.selectFrom('channel_members').select('user_id').where('channel_id', '=', ch.id).where('user_id', '<>', u.id).where('left_at', 'is', null).execute();
       for (const o of others) await this.k.pub(`u:${o.user_id}`, { type: 'dm', channelId: ch.public_id, preview: content.slice(0, 80), from: view.author.name });
+      for (const o of others) for (const h of this.k.pushOnly) { try { h(o.user_id, { kind: 'DM', title: `Új privát üzenet – ${view.author.name}`, body: 'Nyisd meg a NEMESIS Connectet az olvasáshoz.', link: '#connect' }); } catch { /* */ } }
     }
     return { replayed: false, message: { ...view, clientMsgId: d.clientMsgId, mine: true } };
   }

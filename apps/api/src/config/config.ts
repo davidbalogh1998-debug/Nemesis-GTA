@@ -95,6 +95,11 @@ export function assertProductionConfig(c = config) {
     if (kids.some(([k, v]) => !/^[A-Za-z0-9_.-]{2,40}$/.test(k) || v.length < 32 || /CSERELD_LE/i.test(v))) errs.push('DOCUMENT_SIGNING_KEYS: minden bejegyzés "kid=titok" formájú, a titok legalább 32 karakteres egyedi érték.');
     if (!kids.some(([k]) => k === process.env.DOCUMENT_SIGNING_ACTIVE_KID)) errs.push('DOCUMENT_SIGNING_ACTIVE_KID: a kulcsgyűrűben szereplő kulcsazonosító kell.');
   }
+  // CORE 5.1 – feltöltések vírusellenőrzése: élesben kötelező
+  if ((process.env.AV_MODE || 'clamav').toLowerCase() !== 'clamav') errs.push('AV_MODE: éles környezetben kötelező a ClamAV vírusellenőrzés (AV_MODE=clamav).');
+  if (process.env.VAPID_PUBLIC_KEY || process.env.VAPID_PRIVATE_KEY || process.env.VAPID_SUBJECT) {
+    if (!process.env.VAPID_PUBLIC_KEY || !process.env.VAPID_PRIVATE_KEY || !/^(mailto:|https:\/\/)/.test(process.env.VAPID_SUBJECT || '')) errs.push('VAPID_*: a push értesítéshez mindhárom érték kell (VAPID_SUBJECT: mailto: vagy https: cím), vagy egyik sem.');
+  }
   // CORE 5.0 – NEMESIS Connect hang (LiveKit). Ha nincs megadva, a hang funkciók kikapcsolt állapotot jeleznek (nem hiba).
   if (process.env.LIVEKIT_URL || process.env.LIVEKIT_API_KEY || process.env.LIVEKIT_API_SECRET) {
     if (!process.env.LIVEKIT_URL || !process.env.LIVEKIT_API_KEY || !process.env.LIVEKIT_API_SECRET) errs.push('LIVEKIT_URL / LIVEKIT_API_KEY / LIVEKIT_API_SECRET: mindhármat meg kell adni (vagy egyiket sem).');
