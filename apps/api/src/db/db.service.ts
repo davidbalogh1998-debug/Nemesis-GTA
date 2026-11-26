@@ -8,7 +8,7 @@ types.setTypeParser(20, (v) => v); // bigint -> string (pontos, lebegőpont nél
 
 @Injectable()
 export class DbService implements OnModuleDestroy {
-  readonly pool = new Pool({ connectionString: config.databaseUrl, max: config.dbPoolMax, idleTimeoutMillis: 30000, application_name: 'nemesis-api' });
+  readonly pool = new Pool({ connectionString: config.databaseUrl, max: config.dbPoolMax, idleTimeoutMillis: 30000, connectionTimeoutMillis: config.dbAcquireTimeoutMs, application_name: 'nemesis-api' });
   readonly db = new Kysely<DB>({ dialect: new PostgresDialect({ pool: this.pool }) });
   tx<T>(fn: (trx: Transaction<DB>) => Promise<T>) { return this.db.transaction().execute(fn); }
   async onModuleDestroy() { await this.db.destroy(); }

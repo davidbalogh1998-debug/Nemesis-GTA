@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import { randomUUID } from 'crypto';
+import { gate } from '../common/gate';
 import { sql } from 'kysely';
 import { BizCore, SHOP_TYPES } from './core';
 import { BusinessService } from './business.service';
@@ -71,26 +73,41 @@ export class RetailService {
   async buy(u: AuthUser, shopId: string, d: { characterId: string; itemCode: string; quantity: number; payMethod: 'CASH' | 'CARD'; idempotencyKey: string; expectedPrice?: string }) {
     const c = await this.k.myChar(u, d.characterId);
     if (!Number.isInteger(d.quantity) || d.quantity < 1 || d.quantity > 100) throw bad('BAD_QTY', 'A darabszám 1 és 100 között lehet.');
-    return this.k.dbs.tx(async (t) => {
+    // azonos bolt + termék vásárlásai munkafolyamatonként legfeljebb 2 egyidejű adatbázis-tranzakcióban; a többi a memóriában vár
+    return gate(`retail:${shopId.toUpperCase()}:${d.itemCode}`, 2, () => this.k.dbs.tx(async (t) => {
       const key = `retail:${c.id}:${d.idempotencyKey}`;
       await this.k.keyLock(t, key);
       const prev = await t.selectFrom('sales_receipts as r').innerJoin('journal_entries as e', 'e.id', 'r.entry_id').select(['r.public_id']).where('e.idempotency_key', '=', key).executeTakeFirst();
       if (prev) return { ok: true, replayed: true, receipt: prev.public_id };
-      const s = await t.selectFrom('shops').selectAll().where((eb) => eb.or([eb(sql`id::text`, '=', shopId), eb('public_id', '=', shopId.toUpperCase())])).executeTakeFirst();
-      if (!s || s.status !== 'OPEN') throw notFound('SHOP_NOT_FOUND', 'Az üzlet zárva van vagy nem létezik.');
-      const b = await this.k.business(s.business_id, t);
-      if (b.status !== 'ACTIVE') throw conflict('SHOP_CLOSED', 'Az üzlet üzemeltetője nem aktív.');
-      if (await t.selectFrom('business_members').select('character_id').where('business_id', '=', b.id).where('character_id', '=', c.id).executeTakeFirst()) throw bad('OWN_SHOP', 'A saját üzletedben nem vásárolhatsz (készletmozgatáshoz használd a cég funkcióit).');
-      const p = await t.selectFrom('shop_prices').selectAll().where('shop_id', '=', s.id).where('item_code', '=', d.itemCode).where('active', '=', true).executeTakeFirst();
-      if (!p) throw notFound('NOT_SOLD', 'Ezt a terméket az üzlet nem árusítja.');
-      if (d.expectedPrice && d.expectedPrice !== String(p.price)) throw conflict('PRICE_CHANGED', 'Az ár időközben megváltozott.', { price: String(p.price) });
-      const qty = BigInt(d.quantity), gross = BigInt(p.price) * qty;
+      // minden szükséges adat EGY lekérdezésben (bolt, üzemeltető, ár, termék, készletminőség, vevő számlái, tárolója és terhelése)
+      const r0 = (await sql<any>`SELECT s.id, s.public_id, s.name, s.status, s.site_id, b.id AS bid, b.public_id AS bpub, b.status AS bstatus, b.account_id,
+          p.price::text AS price, i.code AS icode, i.weight_g, i.name AS iname, i.category, i.stackable, i.max_stack, st.quality,
+          EXISTS (SELECT 1 FROM business_members m WHERE m.business_id = b.id AND m.character_id = ${c.id}) AS own,
+          (SELECT id FROM ledger_accounts WHERE owner_type = 'CHARACTER' AND owner_id = ${c.id} AND kind = 'CASH') AS cash_acc,
+          (SELECT id FROM ledger_accounts WHERE owner_type = 'CHARACTER' AND owner_id = ${c.id} AND kind = 'CHECKING') AS chk_acc,
+          (SELECT id FROM ledger_accounts WHERE owner_id IS NULL AND kind = 'TAX_REVENUE') AS tax_acc
+        FROM shops s JOIN businesses b ON b.id = s.business_id
+        LEFT JOIN shop_prices p ON p.shop_id = s.id AND p.item_code = ${d.itemCode} AND p.active
+        LEFT JOIN item_catalog i ON i.code = ${d.itemCode}
+        LEFT JOIN stock st ON st.site_id = s.site_id AND st.item_code = ${d.itemCode}
+        WHERE s.id::text = ${shopId} OR s.public_id = ${shopId.toUpperCase()}`.execute(t)).rows[0];
+      if (!r0 || r0.status !== 'OPEN') throw notFound('SHOP_NOT_FOUND', 'Az üzlet zárva van vagy nem létezik.');
+      if (r0.bstatus !== 'ACTIVE') throw conflict('SHOP_CLOSED', 'Az üzlet üzemeltetője nem aktív.');
+      if (r0.own) throw bad('OWN_SHOP', 'A saját üzletedben nem vásárolhatsz (készletmozgatáshoz használd a cég funkcióit).');
+      if (!r0.price) throw notFound('NOT_SOLD', 'Ezt a terméket az üzlet nem árusítja.');
+      if (d.expectedPrice && d.expectedPrice !== String(r0.price)) throw conflict('PRICE_CHANGED', 'Az ár időközben megváltozott.', { price: String(r0.price) });
+      const s = { id: r0.id, public_id: r0.public_id, name: r0.name, site_id: r0.site_id };
+      const b = { id: r0.bid, public_id: r0.bpub, account_id: r0.account_id };
+      const cat = { weight_g: r0.weight_g, name: r0.iname, category: r0.category };
+      const qty = BigInt(d.quantity), gross = BigInt(r0.price) * qty;
       const vatB = await this.k.bps('vat_bps');
       const vat = (gross * vatB) / (10000n + vatB), net = gross - vat;     // a polci ár bruttó (áfát tartalmaz)
-      const taken = await this.k.takeStock(t, s.site_id, d.itemCode, qty, { reason: 'RETAIL_SALE', ref: ['shop', s.public_id], actor: u.id });
-      const cont = await this.k.assets.container(t, 'CHARACTER', c.id);
-      const cat = await t.selectFrom('item_catalog').select(['weight_g', 'name', 'category']).where('code', '=', d.itemCode).executeTakeFirstOrThrow();
-      await this.inv.checkCapacity(t, cont.id, BigInt(cat.weight_g) * qty);
+      // 1) csak a vevőt érintő munka (nem versenyez más vevőkkel): tároló + kapacitás egy lekérdezésben, kártyalimit, nyugta, tárgy
+      let ct = (await sql<any>`SELECT c.id, c.capacity_g::text AS cap, (SELECT COALESCE(SUM(ii.quantity * ic.weight_g), 0) FROM item_instances ii JOIN item_catalog ic ON ic.code = ii.item_code WHERE ii.container_id = c.id)::text AS used
+        FROM containers c WHERE c.kind = 'CHARACTER' AND c.ref_id = ${c.id} FOR UPDATE`.execute(t)).rows[0];
+      if (!ct) { const cn = await this.k.assets.container(t, 'CHARACTER', c.id); ct = { id: cn.id, cap: String(cn.capacity_g), used: '0' }; }
+      const addW = BigInt(cat.weight_g) * qty;
+      if (BigInt(ct.used) + addW > BigInt(ct.cap)) throw bad('CAPACITY', `Nem fér el: ${(Number(BigInt(ct.used) + addW) / 1000).toFixed(1)} / ${(Number(ct.cap) / 1000).toFixed(1)} kg.`);
       let payAcc: string;
       if (d.payMethod === 'CARD') {
         const card = await t.selectFrom('bank_cards').selectAll().where('character_id', '=', c.id).where('status', '=', 'ACTIVE').executeTakeFirst();
@@ -100,20 +117,28 @@ export class RetailService {
         const use = await t.selectFrom('bank_card_usage').select('spent').where('card_id', '=', card.id).where('day', '=', day).forUpdate().executeTakeFirstOrThrow();
         if (BigInt(use.spent) + gross > BigInt(card.daily_limit)) throw bad('CARD_LIMIT', `A napi kártyalimit (${card.daily_limit} NFt) túllépve.`);
         await t.updateTable('bank_card_usage').set({ spent: (BigInt(use.spent) + gross).toString() }).where('card_id', '=', card.id).where('day', '=', day).execute();
-        payAcc = (await this.k.charAccount(t, c.id, 'CHECKING')).id;
-      } else payAcc = (await this.k.charAccount(t, c.id, 'CASH')).id;
-      const tax = await this.k.sys('TAX_REVENUE', t);
-      const publicId = await this.k.seqId(t, 'receipt_seq', 'NYU');
-      const e = await this.k.post({ idempotencyKey: key, type: 'RETAIL', reason: `Vásárlás – ${s.name}: ${qty} × ${cat.name} (${publicId})`.slice(0, 200), actorUserId: u.id, actorCharacterId: c.id,
+        payAcc = r0.chk_acc;
+      } else payAcc = r0.cash_acc;
+      const tax = { id: r0.tax_acc as string };
+      const entryId = randomUUID();
+      await this.inv.put(t, ct.id, d.itemCode, Number(qty), Math.max(1, Number(r0.quality || 100)), {}, { stackable: r0.stackable, max_stack: r0.max_stack });
+      // nyugta, tárgyesemény és ügyletnapló egyetlen utasításban
+      const publicId = (await sql<{ pid: string }>`WITH r AS (
+          INSERT INTO sales_receipts(public_id, shop_id, buyer_character_id, lines, net, vat, total, pay_method, entry_id)
+          VALUES ('NYU-' || lpad(nextval('receipt_seq')::text, 6, '0'), ${s.id}, ${c.id}, ${JSON.stringify([{ item: d.itemCode, name: cat.name, qty: Number(qty), unitPrice: r0.price }])}::jsonb,
+            ${net.toString()}::bigint, ${vat.toString()}::bigint, ${gross.toString()}::bigint, ${d.payMethod}, ${entryId}::uuid) RETURNING public_id),
+        ie AS (INSERT INTO item_events(idempotency_key, kind, item_code, to_container, quantity, actor_user_id, actor_character_id, entry_id)
+          VALUES (${key}, 'SHOP_PURCHASE', ${d.itemCode}, ${ct.id}::uuid, ${Number(qty)}, ${u.id}::uuid, ${c.id}::uuid, ${entryId}::uuid)),
+        te AS (INSERT INTO trade_events(kind, item_code, category, quantity, unit_price, total, ref_key, buyer_ref, seller_ref)
+          SELECT 'RETAIL', ${d.itemCode}, ${cat.category}, ${qty.toString()}::bigint, ${String(r0.price)}::bigint, ${gross.toString()}::bigint, r.public_id, ${c.public_id}, ${b.public_id} FROM r)
+        SELECT public_id AS pid FROM r`.execute(t)).rows[0].pid;
+      // a teljes versengő szakasz (lánczár → készletsor → számlák → tétel) EGY adatbázis-hívás
+      const e = await this.k.post({ id: entryId, stock: { siteId: s.site_id, item: d.itemCode, qty, reason: 'RETAIL_SALE', ref: ['shop', s.public_id], actor: u.id, label: cat.name }, idempotencyKey: key, type: 'RETAIL', reason: `Vásárlás – ${s.name}: ${qty} × ${cat.name} (${publicId})`.slice(0, 200), actorUserId: u.id, actorCharacterId: c.id,
         metadata: { receipt: publicId, shop: s.public_id, item: d.itemCode, qty: qty.toString(), net: net.toString(), vat: vat.toString() },
         lines: [{ accountId: payAcc, amount: -gross }, { accountId: b.account_id, amount: net }, ...(vat > 0n ? [{ accountId: tax.id, amount: vat }] : [])] }, t);
-      await this.inv.put(t, cont.id, d.itemCode, Number(qty), Math.max(1, taken.quality));
-      await t.insertInto('item_events').values({ idempotency_key: key, kind: 'SHOP_PURCHASE', item_code: d.itemCode, to_container: cont.id, quantity: Number(qty), actor_user_id: u.id, actor_character_id: c.id, entry_id: e.id }).execute();
-      await t.insertInto('sales_receipts').values({ public_id: publicId, shop_id: s.id, buyer_character_id: c.id, lines: JSON.stringify([{ item: d.itemCode, name: cat.name, qty: Number(qty), unitPrice: p.price }]),
-        net: net.toString(), vat: vat.toString(), total: gross.toString(), pay_method: d.payMethod, entry_id: e.id }).execute();
-      await this.k.trade(t, { kind: 'RETAIL', item: d.itemCode, category: cat.category, qty, unitPrice: BigInt(p.price), ref: publicId, buyer: c.public_id, seller: b.public_id });
+      if (e.replayed) throw conflict('IDEMPOTENCY_RACE', 'Ez a vásárlás már rögzítve van.');
       return { ok: true, replayed: false, receipt: publicId, total: gross.toString(), vat: vat.toString() };
-    });
+    }));
   }
 
   /** Üzlet forgalma és nyereségkimutatása (bevétel – eladott áru beszerzési értéke). */

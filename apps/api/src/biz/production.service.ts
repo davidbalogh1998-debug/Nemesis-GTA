@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { randomUUID } from 'crypto';
 import { sql } from 'kysely';
 import { BizCore, T } from './core';
 import { BusinessService } from './business.service';
@@ -58,11 +59,12 @@ export class ProductionService {
       const qty = BigInt(d.quantity), unit = BigInt(src.unit_price), total = qty * unit;
       const vat = this.k.pct(total, await this.k.bps('vat_bps'));
       const tre = await this.k.sys('TREASURY', t), tax = await this.k.sys('TAX_REVENUE', t);
-      const e = await this.k.post({ idempotencyKey: key, type: 'IMPORT', reason: `Nyersanyag-beszerzés – ${src.name}: ${qty} egység`.slice(0, 200), actorUserId: u.id,
+      const entryId = randomUUID();
+      await this.k.addStock(t, site.id, src.item_code, qty, { reason: 'IMPORT', ref: ['entry', entryId], unitCost: unit, quality: 70, actor: u.id });
+      const e = await this.k.post({ id: entryId, idempotencyKey: key, type: 'IMPORT', reason: `Nyersanyag-beszerzés – ${src.name}: ${qty} egység`.slice(0, 200), actorUserId: u.id,
         metadata: { source: src.code, item: src.item_code, qty: qty.toString(), unit: unit.toString(), vat: vat.toString() },
         lines: [{ accountId: b.account_id, amount: -(total + vat) }, { accountId: tre.id, amount: total }, ...(vat > 0n ? [{ accountId: tax.id, amount: vat }] : [])] }, t);
       await t.updateTable('npc_sources').set({ available: sql`available - ${qty.toString()}::bigint`, sold_today: sql`sold_today + ${qty.toString()}::bigint`, updated_at: new Date() }).where('code', '=', src.code).execute();
-      await this.k.addStock(t, site.id, src.item_code, qty, { reason: 'IMPORT', ref: ['entry', e.id], unitCost: unit, quality: 70, actor: u.id });
       await this.k.trade(t, { kind: 'NPC_IMPORT', item: src.item_code, category: 'Nyersanyag', qty, unitPrice: unit, ref: e.id, buyer: b.public_id, seller: src.code });
       return { ok: true, replayed: false, total: total.toString(), vat: vat.toString(), entryId: e.id };
     });
@@ -144,9 +146,11 @@ export class ProductionService {
     const out: any[] = [];
     for (const s of rows) {
       const limit = BigInt(s.daily_limit) || 1n, sold = BigInt(s.sold_today);
-      // kihasználtság 80% felett drágul, 20% alatt olcsóbb; a változás a kihasználtsággal arányos, de legfeljebb ±step
+      // kihasználtság 80% felett drágul, 0–20% között (de csak tényleges forgalom mellett) olcsóbb; a változás a kihasználtsággal arányos, de legfeljebb ±step
       const util = (sold * 10000n) / limit;
       let delta = 0n;
+      // forgalom hiányában (0 eladás) az ár NEM változik – üres szerveren nem csúszhat le a minimumra
+      if (sold === 0n) continue;
       if (util > 8000n) delta = ((util - 8000n) * step) / 2000n; else if (util < 2000n) delta = -((2000n - util) * step) / 2000n;
       if (delta > step) delta = step; if (delta < -step) delta = -step;
       let np = BigInt(s.unit_price) + (BigInt(s.unit_price) * delta) / 10000n;

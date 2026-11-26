@@ -192,7 +192,7 @@ export class JobsService {
       shifts, payslips: slips.map((s) => ({ ...s, employer: s.employer || 'Magyar Állam' })), mockAdapter: this.mockAllowed(u),
     };
   }
-  mockAllowed(_u: AuthUser) { return require('../config/config').config.bridgeMockEnabled as boolean; }
+  mockAllowed(_u: AuthUser) { return require('../config/config').mockAdapterAllowed() as boolean; }
 
   /**
    * Bérszámfejtés és kifizetés egy munkáltatóra (cég vagy állam): minden lezárt, ki nem fizetett műszak elszámolása

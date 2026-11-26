@@ -88,8 +88,15 @@ export class EconomyService {
       .leftJoin('characters as ch', (j) => j.onRef('ch.id', '=', 'a.owner_id').on('a.owner_type', '=', 'CHARACTER'))
       .select(['postings.entry_id', 'a.owner_type', 'a.kind', 'a.owner_id', 'ch.first_name', 'ch.last_name', 'ch.public_id'])
       .where('postings.entry_id', 'in', entryIds).where('a.owner_id', 'is distinct from', c.id).execute() : [];
-    const cp = new Map<string, string>();
-    for (const o of others) if (!cp.has(o.entry_id)) cp.set(o.entry_id, o.owner_type === 'CHARACTER' ? `${o.last_name} ${o.first_name} (${o.public_id})` : KIND_HU[o.kind] || o.kind);
+    // ellenfélnek a másik szereplő (karakter, cég) számít, nem a mellékes rendszer-számla (pl. NAV az utalási illetéknél) –
+    // determinisztikus választás, a lekérdezés sorrendjétől függetlenül
+    const rank = (t: string) => (t === 'CHARACTER' ? 0 : t === 'BUSINESS' ? 1 : 2);
+    const cp = new Map<string, string>(); const cpRank = new Map<string, number>();
+    for (const o of others) {
+      const r = rank(o.owner_type);
+      if (cp.has(o.entry_id) && cpRank.get(o.entry_id)! <= r) continue;
+      cp.set(o.entry_id, o.owner_type === 'CHARACTER' ? `${o.last_name} ${o.first_name} (${o.public_id})` : KIND_HU[o.kind] || o.kind); cpRank.set(o.entry_id, r);
+    }
     return {
       items: page.map((p) => ({ id: p.id, entryId: p.entry_id, type: p.type, reason: p.reason, amount: p.amount, balanceAfter: p.balance_after, account: p.kind, counterparty: cp.get(p.entry_id) || 'Saját számla', createdAt: p.created_at, reference: (p.metadata as any)?.reference || null })),
       next: items.length > limit ? page[page.length - 1].id : null,

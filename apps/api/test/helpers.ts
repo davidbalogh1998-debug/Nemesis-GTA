@@ -13,7 +13,7 @@ export async function freshDb() {
 export function env() {
   process.env.NODE_ENV = 'test'; process.env.DATABASE_URL = TEST_DB; process.env.REDIS_URL = 'redis://localhost:6379/5';
   process.env.MAIL_MODE = 'log'; process.env.RATE_LIMIT = 'off'; process.env.STARTING_CASH = '50000'; process.env.STARTING_BANK = '250000'; process.env.MAX_CHARACTERS = '2';
-  process.env.TRANSFER_TAX_BPS = '100'; process.env.JWT_SECRET = 'test-secret-0123456789-abcdefghij';
+  process.env.TRANSFER_TAX_BPS = '100'; process.env.DB_POOL_MAX = '10'; process.env.JWT_SECRET = 'test-secret-0123456789-abcdefghij';
 }
 export async function lastMailToken(app: any, email: string, kind: 'verify' | 'reset') {
   const r = await request(app.getHttpServer()).get(`/api/dev/mail?to=${encodeURIComponent(email)}`);

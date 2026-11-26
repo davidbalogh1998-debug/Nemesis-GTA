@@ -363,6 +363,7 @@ describe('14. kötelező biztonsági és konkurens esetek', () => {
     await t.plan(); await t.plan();
     const dup = await pg.query('SELECT idem_key, count(*) FROM scheduled_events GROUP BY idem_key HAVING count(*)>1');
     expect(dup.rowCount).toBe(0);
+    await http.patch('/api/admin/settings/auto_charges_enabled').set(auth(owner.token)).send({ value: 1, reason: 'automatikus terhelés teszthez' }).expect(200);
     const before = await bizBal(S.alfa);
     const r1 = await t.handlers.SITE_RENT({ period: '2099-01' }); const r2 = await t.handlers.SITE_RENT({ period: '2099-01' });
     expect(r1.charged).toBeGreaterThan(0);

@@ -46,14 +46,18 @@ async function setup(pool: Pool) {
       return { token: l.accessToken, cid: c.id };
     }))));
   }
+  // tesztkörnyezet: a terhelő vevők hordozókapacitása megemelve, hogy a mérés a teljes vásárlási utat mérje (ne a 30 kg-os korlát olcsó elutasítását)
+  await pool.query(`INSERT INTO containers(kind, ref_id, capacity_g) SELECT 'CHARACTER', c.id, 100000000 FROM characters c WHERE c.public_id = ANY($1::text[])
+    ON CONFLICT (kind, ref_id) DO UPDATE SET capacity_g = 100000000`, [players.map((p) => p.cid)]);
   // a boltos (utolsó fiók): cég + bolt + nagy készlet (állami importból, valódi főkönyvi tételekkel)
   const shopOwner = players.pop()!;
   const o = must(await j('POST', '/auth/login', undefined, { login: process.env.OWNER_LOGIN, password: process.env.OWNER_PASSWORD }), 'owner login');
   must(await j('POST', '/admin/economy/grant', o.accessToken, { characterId: shopOwner.cid, amount: '20000000', reason: 'Terheléses teszt – bolttőke', idempotencyKey: randomUUID() }), 'grant');
   const free = must(await j('GET', '/businesses/free-locations', shopOwner.token), 'free').items as any[];
-  const hq = free.find((l) => ['WORKPLACE', 'WAREHOUSE', 'FACTORY', 'BANK', 'FUEL', 'DEALERSHIP', 'ADMIN_AREA'].includes(l.type)) || free[0];
-  const shopLoc = free.find((l) => ['SHOP', 'FUEL', 'DEALERSHIP'].includes(l.type) && l.public_id !== hq.public_id);
-  if (!hq || !shopLoc) throw new Error('Nincs szabad helyszín a teszt-bolthoz.');
+  // ha az előző futások elfoglalták a szabad helyszíneket, a tulajdonos új teszt-helyszínt vesz fel (térképszerkesztő API)
+  const mkLoc = async (type: string, name: string) => ({ public_id: must(await j('POST', '/admin/map/locations', o.accessToken, { type, name: `${name} ${run}`, address: `XI. kerület, Terhelés utca ${run}`, district: 'XI.', x: 400 + Math.random() * 50, y: 400 + Math.random() * 50, reason: 'terheléses teszt helyszín' }), 'helyszín').publicId, type });
+  const hq = free.find((l) => ['WORKPLACE', 'WAREHOUSE', 'FACTORY', 'BANK', 'ADMIN_AREA'].includes(l.type)) || await mkLoc('WORKPLACE', 'Terhelés Iroda');
+  const shopLoc = free.find((l) => ['SHOP', 'FUEL', 'DEALERSHIP'].includes(l.type) && l.public_id !== hq.public_id) || await mkLoc('SHOP', 'Terhelés Bolt');
   const biz = must(await j('POST', '/businesses', shopOwner.token, { characterId: shopOwner.cid, name: `Terhelés Bolt ${run}`, legalForm: 'EV', capital: '5000000', hqLocationId: hq.public_id, idempotencyKey: randomUUID() }), 'cég').publicId;
   const site = must(await j('POST', `/businesses/${biz}/sites`, shopOwner.token, { characterId: shopOwner.cid, locationId: shopLoc.public_id, kind: 'SHOP' }), 'telephely').siteId;
   for (const t of ['KERESKEDELMI']) must(await j('POST', `/businesses/${biz}/licenses`, shopOwner.token, { characterId: shopOwner.cid, type: t, idempotencyKey: randomUUID() }), 'engedély');
@@ -62,7 +66,7 @@ async function setup(pool: Pool) {
   for (const code of ['IMP_BUZA', 'IMP_PAMUT', 'IMP_HOMOK', 'IMP_MESZKO']) {
     const s = srcs.find((x) => x.code === code) || srcs.find((x) => !items.includes(x.item_code));
     if (!s || items.includes(s.item_code)) continue;
-    const q = Math.min(4000, Number(s.available));
+    const q = Math.min(4900, Number(s.available));
     if (q < 100) continue;
     const r = await j('POST', `/businesses/${biz}/import`, shopOwner.token, { characterId: shopOwner.cid, sourceCode: s.code, quantity: q, siteId: site, idempotencyKey: randomUUID() });
     if (r.status === 200) items.push(s.item_code);
@@ -87,9 +91,9 @@ function sampleProcs() {
 }
 async function cpuTimes() { const s = require('fs').readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number); return { idle: s[3] + s[4], total: s.reduce((a: number, b: number) => a + b, 0) }; }
 
-async function phase(name: string, pool: Pool, ctx: { players: Pl[]; shop: string; items: string[] }, thinkMs: number) {
+async function phase(name: string, pool: Pool, ctx: { players: Pl[]; shop: string; items: string[] }, thinkMs: number, buyOnly = false) {
   const lat: Record<string, number[]> = { egyenleg: [], tortenet: [], utalas: [], bolt_olvas: [], bolt_vasarlas: [], allasok: [], cegeim: [], munkahely: [], hitel: [], statisztika: [] };
-  let ok = 0, err = 0, expected = 0, bought = 0; const errs: Record<string, number> = {};
+  let ok = 0, err = 0, expected = 0, bought = 0; const errs: Record<string, number> = {}, rej: Record<string, number> = {};
   const samples: any[] = []; const db0 = (await pool.query(`SELECT xact_commit::bigint c, xact_rollback::bigint r, tup_inserted::bigint i, tup_updated::bigint u FROM pg_stat_database WHERE datname=current_database()`)).rows[0];
   const c0 = await cpuTimes();
   const sampler = setInterval(async () => {
@@ -100,7 +104,7 @@ async function phase(name: string, pool: Pool, ctx: { players: Pl[]; shop: strin
   await Promise.all(ctx.players.map(async (p, idx) => {
     await new Promise((r) => setTimeout(r, Math.random() * Math.max(thinkMs, 50)));
     while (Date.now() < end) {
-      const x = Math.random(); let r; let k: string;
+      const x = buyOnly ? 0.65 : Math.random(); let r; let k: string;
       if (x < 0.28) { k = 'egyenleg'; r = await j('GET', `/economy/${p.cid}/summary`, p.token); }
       else if (x < 0.40) { k = 'tortenet'; r = await j('GET', `/economy/${p.cid}/transactions?limit=20`, p.token); }
       else if (x < 0.48) { k = 'utalas'; const to = ctx.players[(idx + 1 + Math.floor(Math.random() * (ctx.players.length - 1))) % ctx.players.length].cid;
@@ -113,7 +117,7 @@ async function phase(name: string, pool: Pool, ctx: { players: Pl[]; shop: strin
       else if (x < 0.96) { k = 'hitel'; r = Math.random() < 0.5 ? await j('GET', '/bank/products', p.token) : await j('POST', '/bank/preview', p.token, { productCode: 'SZEMELYI', amount: '500000', termMonths: 12 }); }
       else { k = 'statisztika'; r = await j('GET', '/stats/overview', p.token); }
       lat[k].push(r.ms);
-      if (r.status < 300) ok++; else if (EXPECTED.has(r.data?.code)) expected++; else { err++; const ek = `${k}:${r.status}:${r.data?.code}`; errs[ek] = (errs[ek] || 0) + 1; }
+      if (r.status < 300) ok++; else if (EXPECTED.has(r.data?.code)) { expected++; rej[`${k}:${r.data.code}`] = (rej[`${k}:${r.data.code}`] || 0) + 1; } else { err++; const ek = `${k}:${r.status}:${r.data?.code}`; errs[ek] = (errs[ek] || 0) + 1; }
       if (thinkMs) await new Promise((r2) => setTimeout(r2, thinkMs * (0.5 + Math.random())));
     }
   }));
@@ -121,17 +125,18 @@ async function phase(name: string, pool: Pool, ctx: { players: Pl[]; shop: strin
   const c1 = await cpuTimes();
   const db1 = (await pool.query(`SELECT xact_commit::bigint c, xact_rollback::bigint r, tup_inserted::bigint i, tup_updated::bigint u FROM pg_stat_database WHERE datname=current_database()`)).rows[0];
   const all = Object.values(lat).flat();
-  const row = (k: string, a: number[]) => `${k.padEnd(14)} n=${String(a.length).padStart(6)}  p50=${pct(a, 50).toFixed(1).padStart(7)}ms  p95=${pct(a, 95).toFixed(1).padStart(7)}ms  p99=${pct(a, 99).toFixed(1).padStart(7)}ms`;
+  const row = (k: string, a: number[]) => `${k.padEnd(14)} n=${String(a.length).padStart(6)}  p50=${pct(a, 50).toFixed(1).padStart(7)}ms  p95=${pct(a, 95).toFixed(1).padStart(7)}ms  p99=${pct(a, 99).toFixed(1).padStart(7)}ms  max=${(a.length ? Math.max(...a) : 0).toFixed(0).padStart(6)}ms`;
   const avg = (f: string) => samples.length ? samples.reduce((s, x) => s + x[f], 0) / samples.length : 0, max = (f: string) => samples.reduce((m, x) => Math.max(m, x[f]), 0);
   const hostCpu = 100 * (1 - (c1.idle - c0.idle) / Math.max(1, c1.total - c0.total));
   console.log(`\n=== ${name}: ${ctx.players.length} egyidejű játékos, ${SEC} mp ===`);
-  console.log(`kérések: ${all.length} (${(all.length / SEC).toFixed(0)}/mp)  sikeres: ${ok}  várt üzleti elutasítás: ${expected}  HIBA: ${err} (${((err / Math.max(1, all.length)) * 100).toFixed(2)}%) ${JSON.stringify(errs)}`);
+  console.log(`kérések: ${all.length} (${(all.length / SEC).toFixed(0)}/mp)  sikeres: ${ok}  várt üzleti elutasítás: ${expected} ${JSON.stringify(rej)}  HIBA: ${err} (${((err / Math.max(1, all.length)) * 100).toFixed(2)}%) ${JSON.stringify(errs)}`);
   console.log(`bolti vásárlások (sikeres): ${bought}`);
-  for (const [k, a] of Object.entries(lat)) console.log(row(k, a));
+  for (const [k, a] of Object.entries(lat)) if (a.length) console.log(row(k, a));
   console.log(row('ÖSSZES', all));
   console.log(`erőforrás: gép CPU ${hostCpu.toFixed(0)}% (2 mag) · API CPU átl. ${avg('apiCpu').toFixed(0)}% / max ${max('apiCpu').toFixed(0)}% · API RAM max ${max('apiRssMb').toFixed(0)} MB · PostgreSQL CPU átl. ${avg('pgCpu').toFixed(0)}% · PG RAM max ${max('pgRssMb').toFixed(0)} MB`);
   console.log(`adatbázis: kapcsolatok max ${max('dbConn')} (aktív max ${max('dbActive')}) · commit ${db1.c - db0.c} · rollback ${db1.r - db0.r} · beszúrt sor ${db1.i - db0.i} · frissített sor ${db1.u - db0.u}`);
-  return { requests: all.length, rps: all.length / SEC, errors: err, errorRate: err / Math.max(1, all.length), expected, bought, p50: pct(all, 50), p95: pct(all, 95), p99: pct(all, 99), hostCpu, apiCpuAvg: avg('apiCpu'), apiRamMaxMb: max('apiRssMb'), pgCpuAvg: avg('pgCpu'), dbConnMax: max('dbConn') };
+  return { requests: all.length, rps: all.length / SEC, errors: err, errorRate: err / Math.max(1, all.length), expected, bought, p50: pct(all, 50), p95: pct(all, 95), p99: pct(all, 99), max: all.length ? Math.max(...all) : 0,
+    buyP50: pct(lat.bolt_vasarlas, 50), buyP95: pct(lat.bolt_vasarlas, 95), buyP99: pct(lat.bolt_vasarlas, 99), buyMax: lat.bolt_vasarlas.length ? Math.max(...lat.bolt_vasarlas) : 0, hostCpu, apiCpuAvg: avg('apiCpu'), apiRamMaxMb: max('apiRssMb'), pgCpuAvg: avg('pgCpu'), dbConnMax: max('dbConn') };
 }
 
 (async () => {
@@ -139,14 +144,15 @@ async function phase(name: string, pool: Pool, ctx: { players: Pl[]; shop: strin
   console.log(`Előkészítés: ${N} játékos + teszt-bolt…`);
   const t0 = Date.now(); const ctx = await setup(pool); console.log(`kész (${((Date.now() - t0) / 1000).toFixed(1)} mp) · bolt: ${ctx.shop} · termékek: ${ctx.items.join(', ')}`);
   const real = await phase('VALÓS TERHELÉS (~1 kérés/mp/játékos)', pool, ctx, 1000);
+  const conc = await phase('KONCENTRÁLT VÁSÁRLÁS (mind a 300 játékos ugyanabban a boltban, ~1 vásárlás/mp/játékos)', pool, ctx, 1000, true);
   const stress = await phase('STRESSZ (gondolkodási idő nélkül)', pool, ctx, 0);
   const v = await j('GET', '/admin/economy/verify', ctx.ownerToken);
   console.log(`\nFőkönyv-ellenőrzés: ${v.data.ok ? 'HIBÁTLAN' : 'HIBA'} – ${v.data.entriesChecked} tétel, összegzett egyenleg: ${v.data.totalBalance}`);
   const st = (await pool.query(`SELECT count(*)::int bad FROM stock s WHERE quantity <> (SELECT COALESCE(SUM(delta),0) FROM stock_movements m WHERE m.site_id=s.site_id AND m.item_code=s.item_code AND reason<>'SHIPMENT_LOSS')`)).rows[0].bad;
   const neg = (await pool.query(`SELECT count(*)::int n FROM stock WHERE quantity < 0`)).rows[0].n;
   const rc = (await pool.query(`SELECT count(*)::int n FROM sales_receipts r JOIN shops s ON s.id=r.shop_id WHERE s.public_id=$1`, [ctx.shop])).rows[0].n;
-  console.log(`Készlet-audit: eltérés ${st} telephely-termékben · negatív készlet: ${neg} · nyugták a teszt-boltban: ${rc} (sikeres vásárlás: ${real.bought + stress.bought})`);
-  console.log(JSON.stringify({ real, stress, ledgerOk: v.data.ok, stockMismatch: st, negativeStock: neg, receipts: rc }));
+  console.log(`Készlet-audit: eltérés ${st} telephely-termékben · negatív készlet: ${neg} · nyugták a teszt-boltban: ${rc} (sikeres vásárlás: ${real.bought + conc.bought + stress.bought})`);
+  console.log(JSON.stringify({ real, conc, stress, ledgerOk: v.data.ok, stockMismatch: st, negativeStock: neg, receipts: rc }));
   await pool.end();
-  process.exit(real.errors + stress.errors || !v.data.ok || st || neg || rc !== real.bought + stress.bought ? 1 : 0);
+  process.exit(real.errors + conc.errors + stress.errors || !v.data.ok || st || neg || rc !== real.bought + conc.bought + stress.bought ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

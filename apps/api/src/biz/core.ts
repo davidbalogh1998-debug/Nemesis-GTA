@@ -104,16 +104,17 @@ export class BizCore {
   /** Készlet csökkentése: sorzárolás, hiány esetén hiba (nincs negatív készlet). */
   async takeStock(t: T, siteId: string, item: string, qty: bigint, o: { reason: string; ref?: [string, string]; actor?: string | null }) {
     if (qty <= 0n) throw bad('BAD_QTY', 'Érvénytelen mennyiség.');
-    const cur = await t.selectFrom('stock').selectAll().where('site_id', '=', siteId).where('item_code', '=', item).forUpdate().executeTakeFirst();
-    const have = cur ? BigInt(cur.quantity) : 0n;
-    if (have < qty) {
+    // egyetlen feltételes UPDATE: a sorzár csak a csökkentés idejére és a tranzakció végéig él, nincs külön SELECT … FOR UPDATE kör
+    const r = await sql<{ quantity: string; avg_cost: string; quality: number }>`UPDATE stock SET quantity = quantity - ${qty.toString()}::bigint, updated_at = now()
+      WHERE site_id = ${siteId} AND item_code = ${item} AND quantity >= ${qty.toString()}::bigint RETURNING quantity::text, avg_cost::text, quality`.execute(t);
+    const cur = r.rows[0];
+    if (!cur) {
+      const have = (await t.selectFrom('stock').select('quantity').where('site_id', '=', siteId).where('item_code', '=', item).executeTakeFirst())?.quantity || '0';
       const name = (await t.selectFrom('item_catalog').select('name').where('code', '=', item).executeTakeFirst())?.name || item;
-      throw bad('INSUFFICIENT_STOCK', `Nincs elég készlet: ${name} (szükséges ${qty}, van ${have}).`, { item, need: qty.toString(), have: have.toString() });
+      throw bad('INSUFFICIENT_STOCK', `Nincs elég készlet: ${name} (szükséges ${qty}, van ${have}).`, { item, need: qty.toString(), have: String(have) });
     }
-    const newQ = have - qty;
-    await t.updateTable('stock').set({ quantity: newQ.toString(), updated_at: new Date() }).where('site_id', '=', siteId).where('item_code', '=', item).execute();
-    await t.insertInto('stock_movements').values({ site_id: siteId, item_code: item, delta: (-qty).toString(), balance_after: newQ.toString(), reason: o.reason, ref_type: o.ref?.[0] || null, ref_id: o.ref?.[1] || null, unit_cost: cur!.avg_cost, actor_user_id: o.actor || null }).execute();
-    return { left: newQ, unitCost: BigInt(cur!.avg_cost), quality: Number(cur!.quality) };
+    await t.insertInto('stock_movements').values({ site_id: siteId, item_code: item, delta: (-qty).toString(), balance_after: cur.quantity, reason: o.reason, ref_type: o.ref?.[0] || null, ref_id: o.ref?.[1] || null, unit_cost: cur.avg_cost, actor_user_id: o.actor || null }).execute();
+    return { left: BigInt(cur.quantity), unitCost: BigInt(cur.avg_cost), quality: Number(cur.quality) };
   }
 
   /** Teljesült kereskedelmi ügylet rögzítése (az árindexek forrása). */

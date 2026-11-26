@@ -1,3 +1,4 @@
+import { Pool } from 'pg';
 import { Injectable } from '@nestjs/common';
 import { DbService } from '../db/db.service';
 import { config } from '../config/config';
@@ -55,6 +56,8 @@ export const SETTINGS: Record<string, Def> = {
   bank_credit_creation_limit: { group: 'Bank', label: 'Hitelből történő pénzteremtés felső határa', kind: 'int', min: 0, max: 1e15, unit: 'NFt', def: () => 0, help: '0 = tilos; a hitel csak a bank tartalékából folyósítható' },
   loan_grace_days:        { group: 'Bank', label: 'Késedelmi türelmi idő', kind: 'int', min: 0, max: 60, def: () => 3, help: 'nap' },
   loan_default_after_missed: { group: 'Bank', label: 'Nemteljesítés ennyi elmaradt részlet után', kind: 'int', min: 1, max: 24, def: () => 3 },
+  auto_charges_enabled:   { group: 'Ütemező', label: 'Adók és havi díjak automatikus beszedése', kind: 'int', min: 0, max: 1, def: () => 0, help: '0 = kikapcsolva (alap): ingatlan-, gépjármű- és vállalkozási adó, telephelydíj csak kézzel. 1 = bekapcsolva: az első terhelés a bekapcsolás UTÁN kezdődő első teljes időszakra történik, visszamenőleg soha.' },
+  auto_payroll_enabled:   { group: 'Ütemező', label: 'Automatikus bérfizetés', kind: 'int', min: 0, max: 1, def: () => 1, help: 'A lezárt műszakok bérét a munkáltató számlájáról fizeti ki (pénzt nem teremt).' },
   payroll_period_days:    { group: 'Munka', label: 'Automatikus bérfizetés gyakorisága', kind: 'int', min: 1, max: 31, def: () => 7, help: 'nap' },
   suspicious_transfer_threshold: { group: 'Kereskedelmi szabályok', label: 'Gyanús tranzakció küszöb', kind: 'int', min: 1, max: 1e15, unit: 'NFt', def: () => 50_000_000 },
 };
@@ -62,15 +65,34 @@ export const SETTINGS: Record<string, Def> = {
 @Injectable()
 export class SettingsService {
   private cache: { at: number; map: Map<string, any> } | null = null;
+  private inflight: Promise<Map<string, any>> | null = null;
+  /**
+   * Saját, 1 kapcsolatos olvasó-pool: a beállítások frissítése SOHA nem vár a fő kapcsolatkészletre.
+   * (Korábban egy telített poolnál a tranzakciók közben kért beállítás-frissítés pool-holtpontot okozhatott.)
+   */
+  private pool = new Pool({ connectionString: config.databaseUrl, max: 1, idleTimeoutMillis: 30000, application_name: 'nemesis-settings' });
   constructor(private dbs: DbService, private audit: AuditService) {}
 
-  private async load() {
-    if (this.cache && Date.now() - this.cache.at < 5000) return this.cache.map;
-    const rows = await this.dbs.db.selectFrom('economy_settings').select(['key', 'value']).execute();
-    const map = new Map(rows.map((r) => [r.key, r.value]));
-    this.cache = { at: Date.now(), map };
-    return map;
+  private fetch() {
+    if (!this.inflight) this.inflight = (async () => {
+      try {
+        const rows = (await this.pool.query('SELECT key, value FROM economy_settings')).rows;
+        const map = new Map<string, any>(rows.map((r: any) => [r.key, r.value]));
+        this.cache = { at: Date.now(), map };
+        return map;
+      } finally { this.inflight = null; }
+    })();
+    return this.inflight;
   }
+  /** Gyorsítótár 5 mp-ig friss; utána a régi értéket adja vissza, és a háttérben frissít (egyszerre egy lekérdezés). */
+  private async load() {
+    if (this.cache) {
+      if (Date.now() - this.cache.at >= 5000) this.fetch().catch(() => null);
+      return this.cache.map;
+    }
+    return this.fetch();
+  }
+  async onModuleDestroy() { await this.pool.end().catch(() => null); }
   invalidate() { this.cache = null; }
 
   async get<T = any>(key: keyof typeof SETTINGS | string): Promise<T> {

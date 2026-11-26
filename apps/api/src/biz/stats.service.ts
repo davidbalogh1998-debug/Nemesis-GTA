@@ -93,13 +93,24 @@ export class StatsService {
       moneySupplyGrowthPercent30d: first && BigInt(first.money_supply) > 0n ? Number(((BigInt(m.supply) - BigInt(first.money_supply)) * 10000n) / BigInt(first.money_supply)) / 100 : null,
       byType30d: r.rows };
   }
+  private ovCache: { at: number; v: any } | null = null; private ovInflight: Promise<any> | null = null;
+  /**
+   * Az áttekintés nehéz aggregáló lekérdezés: 30 mp-ig friss. Lejárt értéknél a kérés AZONNAL a korábbi eredményt kapja,
+   * az újraszámolás a háttérben fut (munkafolyamatonként egyszerre egy). Csak a legelső kérés vár a számításra.
+   */
   async overview() {
+    const fresh = this.ovCache && Date.now() - this.ovCache.at < 30000;
+    if (!fresh && !this.ovInflight) this.ovInflight = this.computeOverview().then((v) => { this.ovCache = { at: Date.now(), v }; return v; }).finally(() => { this.ovInflight = null; });
+    if (this.ovCache) { if (!fresh) this.ovInflight!.catch(() => null); return this.ovCache.v; }
+    return this.ovInflight;
+  }
+  async computeOverview() {
     const period = new Date().toISOString().slice(0, 7);
     const [cpi, wages, unemp, prop, veh, sd, biz, money, budget] = await Promise.all([this.cpi(), this.wages(), this.unemployment(), this.propertyIndex(), this.vehicleIndex(), this.supplyDemand(), this.businessStats(), this.moneyFlows(), this.gov.budget(period)]);
     return { generatedAt: new Date(), gameTime: this.k.gameTime(), cpi, wages, unemployment: unemp, propertyIndex: prop, vehicleIndex: veh, supplyDemand: sd, businesses: biz, money, budget };
   }
   async snapshot(day: string) {
-    const o = await this.overview();
+    const o = await this.computeOverview();
     await this.db.insertInto('economy_stats').values({ day, data: JSON.stringify(o) }).onConflict((oc) => oc.column('day').doUpdateSet({ data: JSON.stringify(o) })).execute();
     return { ok: true };
   }

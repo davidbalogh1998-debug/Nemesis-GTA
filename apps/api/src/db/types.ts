@@ -111,6 +111,6 @@ export interface DB {
   production_orders: AnyT; npc_sources: AnyT; shipments: AnyT; shipment_events: AnyT; shops: AnyT; shop_prices: AnyT; sales_receipts: AnyT; trade_events: AnyT;
   job_types: AnyT; job_postings: AnyT; job_applications: AnyT; employment_contracts: AnyT; work_shifts: AnyT; payroll_runs: AnyT; payslips: AnyT;
   banks: AnyT; loan_products: AnyT; loans: AnyT; loan_installments: AnyT; loan_applications: AnyT; bank_cards: AnyT; bank_card_usage: AnyT;
-  state_budget: AnyT; state_procurements: AnyT; economy_stats: AnyT; scheduled_events: AnyT; bridge_clients: AnyT; bridge_events: AnyT;
+  state_budget: AnyT; state_procurements: AnyT; economy_stats: AnyT; scheduler_state: AnyT; scheduled_events: AnyT; bridge_clients: AnyT; bridge_events: AnyT;
   ledger_accounts: LedgerAccountsT; journal_entries: JournalT; postings: PostingsT; economy_snapshots: SnapshotsT; audit_log: AuditT;
 }

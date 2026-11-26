@@ -13,6 +13,10 @@ export interface Line { accountId: string; amount: bigint; }
 export interface EntryInput {
   idempotencyKey: string; type: EntryType; reason: string; lines: Line[];
   actorUserId?: string | null; actorCharacterId?: string | null; metadata?: Record<string, unknown>;
+  /** Előre generált tétel-azonosító: a hívó a főkönyvi tételre hivatkozó sorokat (nyugta, tárgyesemény) a könyvelés ELŐTT is beírhatja (halasztott FK). */
+  id?: string;
+  /** Opcionális készletcsökkentés UGYANABBAN a kritikus szakaszban (bolti eladás): előbb a lánczár, aztán a készletsor, aztán a számlák. */
+  stock?: { siteId: string; item: string; qty: bigint; reason: string; ref?: [string, string]; actor?: string | null; label?: string };
 }
 export interface PostedEntry { id: string; seq: string; idempotencyKey: string; type: string; reason: string; hash: string; createdAt: Date; replayed: boolean; postings: { accountId: string; amount: string; balanceAfter: string }[]; }
 
@@ -37,6 +41,9 @@ const GENESIS = 'GENESIS';
 export class LedgerService {
   private log = new Logger('Ledger');
   constructor(private dbs: DbService) {}
+
+  /** A főkönyvi lánc zárja (tranzakció végéig). Versengő erőforrás (pl. készletsor) ELŐTT kérve elkerülhető, hogy valaki a sort fogva várjon a láncra. */
+  lockChain(t: Transaction<DB>) { return sql`SELECT pg_advisory_xact_lock(${LEDGER_LOCK})`.execute(t); }
 
   static canonical(e: { id: string; key: string; type: string; reason: string; createdAt: Date; lines: Line[] }, prev: string) {
     const lines = [...e.lines].sort((a, b) => (a.accountId < b.accountId ? -1 : 1)).map((l) => `${l.accountId}:${l.amount.toString()}`).join(',');
@@ -64,39 +71,23 @@ export class LedgerService {
     const reason = input.reason.trim();
     const requestHash = sha256(JSON.stringify({ t: input.type, r: reason, l: [...lines].sort((a, b) => (a.accountId < b.accountId ? -1 : 1)).map((l) => [l.accountId, l.amount.toString()]), a: input.actorUserId || null, c: input.actorCharacterId || null }));
     const run = async (t: Transaction<DB>): Promise<PostedEntry> => {
-      await sql`SELECT pg_advisory_xact_lock(${LEDGER_LOCK})`.execute(t);
-      const existing = await t.selectFrom('journal_entries').selectAll().where('idempotency_key', '=', input.idempotencyKey).executeTakeFirst();
-      if (existing) {
-        if (existing.request_hash !== requestHash) throw conflict('IDEMPOTENCY_MISMATCH', 'Ez az idempotencia-kulcs már egy másik művelethez tartozik.');
-        const ps = await t.selectFrom('postings').select(['account_id', 'amount', 'balance_after']).where('entry_id', '=', existing.id).orderBy('id').execute();
-        return { id: existing.id, seq: existing.seq, idempotencyKey: existing.idempotency_key, type: existing.type, reason: existing.reason, hash: existing.hash, createdAt: existing.created_at, replayed: true,
-          postings: ps.map((p) => ({ accountId: p.account_id, amount: p.amount, balanceAfter: p.balance_after })) };
+      const st = input.stock;
+      try {
+        const r = await sql<{ r: any }>`SELECT ledger_post(${input.id || randomUUID()}::uuid, ${input.idempotencyKey}, ${requestHash}, ${input.type}, ${reason},
+          ${input.actorUserId || null}::uuid, ${input.actorCharacterId || null}::uuid, ${JSON.stringify(input.metadata || {})}::jsonb,
+          ${lines.map((l) => l.accountId)}::uuid[], ${lines.map((l) => l.amount.toString())}::bigint[],
+          ${st?.siteId || null}::uuid, ${st?.item || null}, ${st ? st.qty.toString() : null}::bigint, ${st?.reason || null}, ${st?.ref?.[0] || null}, ${st?.ref?.[1] || null}, ${st?.actor || null}::uuid) AS r`.execute(t);
+        const j = r.rows[0].r;
+        return { id: j.id, seq: j.seq, idempotencyKey: input.idempotencyKey, type: j.type, reason: j.reason, hash: j.hash, createdAt: new Date(j.createdAt), replayed: j.replayed, postings: j.postings };
+      } catch (e: any) {
+        const [msg, name, accId] = String(e?.message || '').split('|');
+        if (e?.code === 'NL001') throw conflict('IDEMPOTENCY_MISMATCH', 'Ez az idempotencia-kulcs már egy másik művelethez tartozik.');
+        if (e?.code === 'NL002') throw bad('INSUFFICIENT_FUNDS', `Nincs elég fedezet: ${name}`, { accountId: accId });
+        if (e?.code === 'NL003') throw bad('INSUFFICIENT_STOCK', `Nincs elég készlet${st?.label ? ': ' + st.label : ''}.`, { item: st?.item });
+        if (e?.code === 'NL004') throw bad('ACCOUNT_FROZEN', `A számla zárolva van: ${name}`);
+        if (e?.code === 'NL005') throw notFound('ACCOUNT_NOT_FOUND', 'Ismeretlen számla.');
+        void msg; throw e;
       }
-      const ids = lines.map((l) => l.accountId).sort();
-      const accs = await sql<{ id: string; balance: string; allow_negative: boolean; frozen: boolean; name: string }>`
-        SELECT id, balance, allow_negative, frozen, name FROM ledger_accounts WHERE id = ANY(${ids}::uuid[]) ORDER BY id FOR UPDATE`.execute(t);
-      if (accs.rows.length !== ids.length) throw notFound('ACCOUNT_NOT_FOUND', 'Ismeretlen számla.');
-      const byId = new Map(accs.rows.map((a) => [a.id, a]));
-      const after = new Map<string, bigint>();
-      for (const l of lines) {
-        const a = byId.get(l.accountId)!;
-        if (a.frozen && input.type !== 'ADJUSTMENT') throw bad('ACCOUNT_FROZEN', `A számla zárolva van: ${a.name}`);
-        const nb = BigInt(a.balance) + l.amount;
-        if (nb < 0n && !a.allow_negative) throw bad('INSUFFICIENT_FUNDS', `Nincs elég fedezet: ${a.name}`, { accountId: a.id });
-        after.set(l.accountId, nb);
-      }
-      const prev = (await t.selectFrom('journal_entries').select('hash').orderBy('seq', 'desc').limit(1).executeTakeFirst())?.hash || GENESIS;
-      const id = randomUUID(); const createdAt = new Date();
-      const hash = LedgerService.canonical({ id, key: input.idempotencyKey, type: input.type, reason, createdAt, lines }, prev);
-      const e = await t.insertInto('journal_entries').values({
-        id, idempotency_key: input.idempotencyKey, request_hash: requestHash, type: input.type, reason,
-        actor_user_id: input.actorUserId || null, actor_character_id: input.actorCharacterId || null,
-        metadata: JSON.stringify(input.metadata || {}), prev_hash: prev, hash, created_at: createdAt,
-      }).returning(['seq']).executeTakeFirstOrThrow();
-      await t.insertInto('postings').values(lines.map((l) => ({ entry_id: id, account_id: l.accountId, amount: l.amount.toString(), balance_after: after.get(l.accountId)!.toString() }))).execute();
-      for (const l of lines) await t.updateTable('ledger_accounts').set({ balance: after.get(l.accountId)!.toString() }).where('id', '=', l.accountId).execute();
-      return { id, seq: e.seq, idempotencyKey: input.idempotencyKey, type: input.type, reason, hash, createdAt, replayed: false,
-        postings: lines.map((l) => ({ accountId: l.accountId, amount: l.amount.toString(), balanceAfter: after.get(l.accountId)!.toString() })) };
     };
     return trx ? run(trx) : this.dbs.tx(run);
   }

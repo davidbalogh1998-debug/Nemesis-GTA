@@ -52,8 +52,8 @@ export class InventoryService {
   }
 
   /** Tárgy elhelyezése tárolóba (halmozás a meglévő teljes állapotú készletre). A kapacitást a hívó ellenőrzi. */
-  async put(t: T, containerId: string, code: string, qty: number, condition = 100, meta: any = {}) {
-    const it = await t.selectFrom('item_catalog').selectAll().where('code', '=', code).executeTakeFirstOrThrow();
+  async put(t: T, containerId: string, code: string, qty: number, condition = 100, meta: any = {}, known?: { stackable: boolean; max_stack: number }) {
+    const it: any = known ? { code, ...known } : await t.selectFrom('item_catalog').selectAll().where('code', '=', code).executeTakeFirstOrThrow();
     const created: string[] = [];
     if (it.stackable) {
       let left = qty;

@@ -8,7 +8,7 @@ import { ProductionService } from './production.service';
 import { RetailService } from './retail.service';
 import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
-import { config } from '../config/config';
+import { config, mockAdapterAllowed } from '../config/config';
 
 export const BRIDGE_API_VERSION = '1';
 const unauthorized = (code: string, msg: string) => { const { UnauthorizedException } = require('@nestjs/common'); return new UnauthorizedException({ code, message: msg }); };
@@ -30,13 +30,14 @@ export class BridgeService {
 
   // ---------- kliensek (Owner) ----------
   async createClient(u: AuthUser, d: { name: string; mode: 'MOCK' | 'LIVE'; reason: string }) {
+    if (d.mode === 'MOCK' && !mockAdapterAllowed()) throw forbidden('BRIDGE_MOCK_DISABLED', 'Szimulált adapter éles környezetben nem hozható létre.');
     if (d.mode === 'LIVE' && !config.bridgeLiveEnabled) throw forbidden('BRIDGE_LIVE_DISABLED', 'Éles bridge-kliens csak BRIDGE_LIVE=on mellett hozható létre (jelenleg nincs hivatalos játékszerver-integráció).');
     const keyId = `nbk_${randomBytes(8).toString('hex')}`, secret = `nbs_${randomBytes(32).toString('base64url')}`;
     await this.db.insertInto('bridge_clients').values({ name: d.name, mode: d.mode, key_id: keyId, secret_hash: createHash('sha256').update(secret).digest('hex'), created_by: u.id }).execute();
     await this.k.audit.log('bridge.client_create', { actor: u.id, targetType: 'bridge', targetId: keyId, data: { name: d.name, mode: d.mode, reason: d.reason } });
     return { keyId, secret, mode: d.mode, note: 'A titkot csak most látod – tárold biztonságosan. Aláíró kulcs = SHA-256(titok) hex.' };
   }
-  async clients() { return { items: await this.db.selectFrom('bridge_clients').select(['id', 'name', 'mode', 'key_id', 'active', 'created_at']).orderBy('created_at', 'desc').execute(), mockEnabled: config.bridgeMockEnabled, liveEnabled: config.bridgeLiveEnabled }; }
+  async clients() { return { items: await this.db.selectFrom('bridge_clients').select(['id', 'name', 'mode', 'key_id', 'active', 'created_at']).orderBy('created_at', 'desc').execute(), mockEnabled: mockAdapterAllowed(), liveEnabled: config.bridgeLiveEnabled }; }
   async setClientActive(u: AuthUser, keyId: string, active: boolean, reason: string) {
     const r = await this.db.updateTable('bridge_clients').set({ active }).where('key_id', '=', keyId).executeTakeFirst();
     if (!Number(r.numUpdatedRows)) throw notFound('NOT_FOUND', 'Nincs ilyen kliens.');
@@ -56,7 +57,7 @@ export class BridgeService {
     const expect = createHmac('sha256', c.secret_hash).update(`${ts}.${raw.toString()}`).digest('hex');
     const a = Buffer.from(expect), b = Buffer.from(sig.toLowerCase());
     if (a.length !== b.length || !timingSafeEqual(a, b)) throw unauthorized('BRIDGE_SIGNATURE', 'Érvénytelen aláírás.');
-    if (c.mode === 'MOCK' && !config.bridgeMockEnabled) throw forbidden('BRIDGE_MOCK_DISABLED', 'A Mock Game Adapter ebben a környezetben ki van kapcsolva.');
+    if (c.mode === 'MOCK' && !mockAdapterAllowed()) throw forbidden('BRIDGE_MOCK_DISABLED', 'A Mock Game Adapter ebben a környezetben ki van kapcsolva.');
     if (c.mode === 'LIVE' && !config.bridgeLiveEnabled) throw forbidden('BRIDGE_LIVE_DISABLED', 'Éles bridge jelenleg nem engedélyezett.');
     return c;
   }
@@ -67,6 +68,7 @@ export class BridgeService {
     const ch = await this.db.selectFrom('characters as c').innerJoin('users as u', 'u.id', 'c.user_id').select(['c.id', 'c.public_id', 'c.user_id', 'c.status', 'u.is_test'])
       .where((eb) => eb.or([eb(sql`c.id::text`, '=', characterId), eb('c.public_id', '=', characterId.toUpperCase())])).executeTakeFirst();
     if (!ch) throw notFound('CHARACTER_NOT_FOUND', 'Nincs ilyen karakter.');
+    if (client.mode === 'MOCK' && !mockAdapterAllowed()) throw forbidden('BRIDGE_MOCK_DISABLED', 'A szimulált adapter éles környezetben nem fér hozzá semmilyen adathoz.');
     if (client.mode === 'MOCK' && !ch.is_test) throw forbidden('MOCK_LIVE_ACCOUNT', 'A Mock Game Adapter éles játékos pénzéhez és vagyonához nem férhet hozzá – csak teszt-fiók karakteréhez.');
     if (ch.status !== 'ACTIVE') throw forbidden('CHARACTER_INACTIVE', 'A karakter nem aktív.');
     return { ch, user: { id: ch.user_id, role: 'PLAYER', sid: 'bridge' } as AuthUser };

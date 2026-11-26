@@ -30,12 +30,12 @@ def found(p,name,form,cap,hq):
     mine=req('GET',f"/api/businesses?characterId={p['c']}",tok=p['t'])['items']
     ex=[b for b in mine if b['name']==name]
     if ex: return ex[0]['publicId']
-    return req('POST','/api/businesses',{'characterId':p['c'],'name':name,'legalForm':form,'capital':cap,'hqLocationId':hq,'idempotencyKey':'f-'+name+K},A['t'] if p is A else p['t'])['publicId']
+    return req('POST','/api/businesses',{'characterId':p['c'],'name':name,'legalForm':form,'capital':cap,'hqLocationId':hq(),'idempotencyKey':'f-'+name+K},A['t'] if p is A else p['t'])['publicId']
 fac=pick('FACTORY')[0]['public_id'] if pick('FACTORY') else None
 wh=pick('WAREHOUSE'); shops=pick('SHOP'); wp=pick('WORKPLACE')
-alfa=found(A,'Kiss Malom Kft.','KFT','3000000',wp[0]['public_id'])
-beta=found(R,'Nagy ABC','EV','800000',shops[0]['public_id'] if False else wp[1]['public_id'])
-gamma=found(C,'Gábor Fuvar','EV','300000',wh[0]['public_id'])
+alfa=found(A,'Kiss Malom Kft.','KFT','3000000',lambda: wp[0]['public_id'])
+beta=found(R,'Nagy ABC','EV','800000',lambda: wp[1]['public_id'])
+gamma=found(C,'Gábor Fuvar','EV','300000',lambda: wh[0]['public_id'])
 def detail(p,b): return req('GET',f"/api/businesses/{b}?characterId={p['c']}",tok=p['t'])
 d=detail(A,alfa)
 if not [s for s in d['sites'] if s['kind']=='FACTORY']: req('POST',f'/api/businesses/{alfa}/sites',{'characterId':A['c'],'locationId':fac,'kind':'FACTORY','name':'Csepeli malom'},A['t'])

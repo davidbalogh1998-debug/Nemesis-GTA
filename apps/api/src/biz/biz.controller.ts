@@ -2,7 +2,7 @@ import { Body, Controller, Get, Headers, HttpCode, Param, Patch, Post, Query, Re
 import { ApiTags } from '@nestjs/swagger';
 import { AuthUser, CurrentUser, Public, RequirePerms } from '../common/auth.decorators';
 import { forbidden } from '../common/errors';
-import { config } from '../config/config';
+import { config, mockAdapterAllowed } from '../config/config';
 import { BizCore, SHOP_TYPES } from './core';
 import { BusinessService, LICENSES } from './business.service';
 import { ProductionService } from './production.service';
@@ -108,7 +108,7 @@ export class JobsController {
    * Éles játékban a munkaidő kizárólag a Game Bridge-ből érkezhet.
    */
   @Post('mock-shift') @HttpCode(200) @RequirePerms(P) async mock(@CurrentUser() u: AuthUser, @Body() d: D.MockShiftDto) {
-    if (!config.bridgeMockEnabled) throw forbidden('BRIDGE_MOCK_DISABLED', 'A Mock Game Adapter ki van kapcsolva.');
+    if (!mockAdapterAllowed()) throw forbidden('BRIDGE_MOCK_DISABLED', 'A Mock Game Adapter ki van kapcsolva.');
     const usr = await this.k.db.selectFrom('users').select('is_test').where('id', '=', u.id).executeTakeFirstOrThrow();
     if (!usr.is_test) throw forbidden('MOCK_LIVE_ACCOUNT', 'A szimulált munkavégzés csak teszt-fiókkal használható.');
     const c = await this.k.myChar(u, d.characterId);
@@ -177,7 +177,7 @@ export class OwnerEconomyController {
 @Controller('bridge/v1')
 export class BridgeController {
   constructor(private s: BridgeService) {}
-  @Get('info') @Public() info() { return { apiVersion: BRIDGE_API_VERSION, mockEnabled: config.bridgeMockEnabled, liveEnabled: config.bridgeLiveEnabled,
+  @Get('info') @Public() info() { return { apiVersion: BRIDGE_API_VERSION, mockEnabled: mockAdapterAllowed(), liveEnabled: config.bridgeLiveEnabled,
     eventTypes: ['WORK_SHIFT_START', 'WORK_SHIFT_END', 'SHIPMENT_PICKUP', 'SHIPMENT_DELIVER', 'PRODUCTION_CHECK', 'RETAIL_PURCHASE', 'CHARACTER_STATE'],
     auth: 'X-Bridge-Key, X-Bridge-Timestamp, X-Bridge-Signature = hex(HMAC-SHA256(hex(SHA-256(secret)), `${timestamp}.${rawBody}`))' }; }
   @Post('events') @Public() @HttpCode(200) async event(@Req() req: any, @Headers() h: Record<string, any>, @Body() d: D.BridgeEventDto) {

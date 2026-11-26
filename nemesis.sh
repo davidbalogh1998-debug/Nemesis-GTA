@@ -24,7 +24,8 @@ case "$CMD" in
   migrate) $DC exec api node dist/db/migrate-cli.js ;;
   seed)    if [ "$ENVN" = dev ]; then $DC exec api node dist/db/seed.js --dev; else $DC exec api node dist/db/seed.js; fi ;;
   verify)  $DC exec api node dist/db/verify-cli.js ;;
-  psql)    $DC exec postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" ;;
+  psql)    shift 2   # minden további paraméter a psql-é (pl. -c "SELECT …"); nem interaktív hívásnál -T
+           if [ $# -gt 0 ]; then $DC exec -T postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB" "$@"; else $DC exec postgres psql -U "$POSTGRES_USER" -d "$POSTGRES_DB"; fi ;;
   backup)  TS=$(date +%Y%m%d_%H%M%S); mkdir -p "$BACKUP_DIR"
            $DC exec -T postgres pg_dump -U "$POSTGRES_USER" -d "$POSTGRES_DB" -Fc -Z 6 > "$BACKUP_DIR/nemesis_${TS}_manual.dump"
            echo "Mentés kész: $BACKUP_DIR/nemesis_${TS}_manual.dump" ;;

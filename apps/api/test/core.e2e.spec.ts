@@ -170,6 +170,8 @@ describe('NFt gazdaság', () => {
     const reqs = Array.from({ length: 60 }, () => http.post(`/api/economy/${b.cid}/transfer`).set(auth(b.token)).send({ to: a.cid, amount: amt.toString(), idempotencyKey: key() }));
     const res = await Promise.all(reqs);
     const ok = res.filter((r) => r.status === 200).length, fail = res.filter((r) => r.body.code === 'INSUFFICIENT_FUNDS').length;
+    const other = res.filter((r) => r.status !== 200 && r.body.code !== 'INSUFFICIENT_FUNDS').map((r) => `${r.status}:${r.body.code}:${r.body.message}`);
+    expect(other).toEqual([]);
     expect(ok + fail).toBe(60);
     const after = (await http.get(`/api/economy/${b.cid}/summary`).set(auth(b.token))).body;
     const left = BigInt(after.accounts.find((x: any) => x.kind === 'CHECKING').balance);

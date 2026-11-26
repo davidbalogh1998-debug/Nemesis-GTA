@@ -20,6 +20,8 @@ export const config = {
   publicUrl: env.PUBLIC_URL || 'http://localhost:8080',
   databaseUrl: req('DATABASE_URL', 'postgresql://postgres@localhost:5432/nemesis_dev'),
   dbPoolMax: int('DB_POOL_MAX', 40),
+  /** Ennyi ideig vár egy kérés szabad adatbázis-kapcsolatra; utána 503 (nem vár a végtelenségig). */
+  dbAcquireTimeoutMs: int('DB_ACQUIRE_TIMEOUT_MS', 15000),
   redisUrl: req('REDIS_URL', 'redis://localhost:6379'),
   jwtSecret: req('JWT_SECRET', 'dev-only-secret-change-me-0123456789abcdef'),
   accessTtlSec: int('ACCESS_TTL_SEC', 900),
@@ -53,7 +55,9 @@ export const config = {
   timezone: env.TZ_GAME || 'Europe/Budapest',
   rateLimit: env.RATE_LIMIT !== 'off',
   /** Mock Game Adapter: fejlesztői/teszt környezetben alapból engedélyezett, élesben tilos. */
-  bridgeMockEnabled: env.BRIDGE_MOCK ? env.BRIDGE_MOCK === 'on' : env.NODE_ENV !== 'production',
+  /** Szimulált játékadapter (Mock Game Adapter). ÉLES KÖRNYEZETBEN TECHNIKAILAG MINDIG KI VAN KAPCSOLVA, a BRIDGE_MOCK értékétől függetlenül. */
+  bridgeMockEnabled: env.NODE_ENV !== 'production' && (env.BRIDGE_MOCK ? env.BRIDGE_MOCK === 'on' : true),
+  bridgeMockRequested: env.BRIDGE_MOCK === 'on',
   /** Játékidő: 1 valós perc = timeScale játékperc (alap: 4 → egy játéknap 6 valós óra). */
   timeScale: int('GAME_TIME_SCALE', 4),
   /** A játékóra indulópontja (valós idő; ekkor játékidő = valós idő). */
@@ -61,7 +65,9 @@ export const config = {
   /** Éles Game Bridge kliensek (GTA VI szerveroldali integráció) – amíg nincs hivatalos RP-platform, kikapcsolva. */
   bridgeLiveEnabled: env.BRIDGE_LIVE === 'on',
   schedulerIntervalMs: int('SCHEDULER_INTERVAL_MS', 15000),
-  schedulerEnabled: env.SCHEDULER !== 'off',
+  /** Ütemező: SCHEDULER=on|off. Éles környezetben kötelező kifejezetten megadni; fejlesztésben alapból on. */
+  schedulerEnabled: env.SCHEDULER ? env.SCHEDULER === 'on' : env.NODE_ENV !== 'production',
+  schedulerExplicit: env.SCHEDULER === 'on' || env.SCHEDULER === 'off',
   /** Adminisztrátori végpontokhoz kötelező 2FA (élesben alapból be). */
   adminRequire2fa: env.ADMIN_REQUIRE_2FA ? env.ADMIN_REQUIRE_2FA === 'true' : env.NODE_ENV === 'production',
   /** A fejlesztői tulajdonosi alapjelszó – élesben ezzel belépni tilos. */
@@ -80,7 +86,11 @@ export function assertProductionConfig(c = config) {
   if (!c.adminRequire2fa) errs.push('ADMIN_REQUIRE_2FA nem kapcsolható ki éles környezetben.');
   if (c.mail.mode === 'smtp' && (/CSERELD_LE/i.test(c.mail.pass) || !c.mail.host || /example\.com/.test(c.mail.host))) errs.push('SMTP_*: valós levelezőszerver-beállítás kell.');
   if (/localhost/.test(c.webOrigin) || /localhost/.test(c.publicUrl)) errs.push('WEB_ORIGIN / PUBLIC_URL: a valós domain kell (nem localhost).');
-  if (c.bridgeMockEnabled) errs.push('BRIDGE_MOCK=on éles környezetben tilos (a szimulált adapter nem férhet hozzá éles adatokhoz).');
+  if (!c.schedulerExplicit) errs.push('SCHEDULER: éles környezetben kötelező kifejezetten megadni (on vagy off).');
+  if (c.bridgeMockRequested || c.bridgeMockEnabled) errs.push('BRIDGE_MOCK=on éles környezetben tilos (a szimulált adapter nem férhet hozzá éles adatokhoz).');
   if (errs.length) throw new Error('Éles konfigurációs hiba:\n - ' + errs.join('\n - '));
   return errs;
 }
+
+/** A szimulált adapter hozzáférhet-e pénzügyi / vagyoni műveletekhez. Éles környezetben SOHA (kódszintű tiltás, nem csak konfiguráció). */
+export function mockAdapterAllowed(c = config) { return !c.isProd && c.env !== 'production' && c.bridgeMockEnabled; }
