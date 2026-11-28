@@ -1,0 +1,102 @@
+{
+  "at": "2026-11-28T22:39:02.834Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Étel vásárlása és elfogyasztása",
+      "ok": true,
+      "note": "jóllakottság 55 → 73"
+    },
+    {
+      "n": 2,
+      "name": "Ivás és pihenés",
+      "ok": true,
+      "note": "hidratáltság 48 → 78; fáradtság 45 → 30 (30 mp valós időtartam)"
+    },
+    {
+      "n": 3,
+      "name": "Sérülés a Mock Adapterrel",
+      "ok": true,
+      "note": "bridge: ACCEPTED; életerő 84; vérző sebesülés rögzítve"
+    },
+    {
+      "n": 4,
+      "name": "Orvosi ellátás",
+      "ok": true,
+      "note": "mentőorvos látta el; orvosi dokumentáció rögzítve"
+    },
+    {
+      "n": 5,
+      "name": "Képességek fejlesztése",
+      "ok": true,
+      "note": "Erőnlét 54 → 62 XP"
+    },
+    {
+      "n": 6,
+      "name": "Beiratkozás képzésre",
+      "ok": true,
+      "note": "Autószerelő-képzés, tandíj a főkönyvön"
+    },
+    {
+      "n": 7,
+      "name": "Szakmai vizsga letétele",
+      "ok": true,
+      "note": "bizonyítvány BIZ-000002, okmány NRP-SZB-000002 – ellenőrzés: {\"valid\":true,\"publicId\":\"NRP-SZB-000002\",\"type\":\"NEMESIS szakmai bizonyítvány\","
+    },
+    {
+      "n": 8,
+      "name": "Ruha vásárlása",
+      "ok": true,
+      "note": "NMS-CL-00001 – felvéve, játékbeli modell: nincs (nem igazolt)"
+    },
+    {
+      "n": 9,
+      "name": "Bútor vásárlása",
+      "ok": true,
+      "note": "Franciaágy (BTR-000001) a(z) Liget lakás 3 szobás ingatlanban, tulajdonos: NB-10604"
+    },
+    {
+      "n": 10,
+      "name": "Kapcsolat létrehozása egy másik karakterrel",
+      "ok": true,
+      "note": "IC barát – mindkét fél hozzájárulásával"
+    },
+    {
+      "n": 11,
+      "name": "Telefon vásárlása",
+      "ok": true,
+      "note": "A: +36 99 648 6331, B: +36 99 678 4913"
+    },
+    {
+      "n": 12,
+      "name": "IC üzenet küldése",
+      "ok": true,
+      "note": "valós idejű értesítés B felületén; OOC felhasználónév nem szerepel"
+    },
+    {
+      "n": 13,
+      "name": "NFt átutalás telefonon",
+      "ok": true,
+      "note": "B egyenlege +12 500 NFt (főkönyvi átutalás)"
+    },
+    {
+      "n": 14,
+      "name": "Biztonságos kijelentkezés és visszatérés",
+      "ok": true,
+      "note": "kijelentkezve 15 mp – jóllakottság 72.85 → 72.85, életerő 100 → 100"
+    },
+    {
+      "n": 15,
+      "name": "Szerver-újraindítás után minden adat változatlan",
+      "ok": true,
+      "note": "11 adatcsoport összevetve (állapot, képesség, bizonyítvány, ruha, bútor, kapcsolat, telefon, SMS, sérülés, egyenlegek)"
+    }
+  ],
+  "pageErrors": [
+    "console: WebSocket connection to 'ws://localhost:8080/api/ws' failed: Connection closed before receiving a handshake response @ http://localhost:8080/",
+    "console: WebSocket connection to 'ws://localhost:8080/api/ws' failed: Connection closed before receiving a handshake response @ http://localhost:8080/",
+    "console: WebSocket connection to 'ws://localhost:8080/api/ws' failed: Connection closed before receiving a handshake response @ http://localhost:8080/",
+    "console: WebSocket connection to 'ws://localhost:8080/api/ws' failed: Connection closed before receiving a handshake response @ http://localhost:8080/",
+    "console: WebSocket connection to 'ws://localhost:8080/api/ws' failed: Connection closed before receiving a handshake response @ http://localhost:8080/"
+  ]
+}
