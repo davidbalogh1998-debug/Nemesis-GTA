@@ -73,7 +73,7 @@ export class LifeModule implements OnModuleInit {
     };
 
     // ---------- ütemezett feladatok (idempotens) ----------
-    this.time.handlers.LIFE_TICK = async () => ({ health: await this.health.tick(), divorces: await this.rel.finalizeDivorces(),
+    this.time.handlers.LIFE_TICK = async () => ({ health: await this.health.tick(), divorces: await this.rel.finalizeDivorces(), certificatesExpired: await this.edu.expireCertificates(),
       expired: Number((await this.k.db.updateTable('interaction_runs').set({ status: 'EXPIRED', finished_at: new Date(), error: 'Időtúllépés' }).where('status', '=', 'STARTED').where('completes_at', '<', new Date(Date.now() - 10 * 60000)).executeTakeFirst()).numUpdatedRows) });
     this.time.handlers.UTILITY_BILLING = (p: any) => this.housing.billUtilities(p.period);
     this.time.planners.push(async (now) => {

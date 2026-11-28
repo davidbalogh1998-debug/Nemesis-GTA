@@ -280,6 +280,30 @@ describe('Oktatás – képzés, vizsga, bizonyítvány, munkaerőpiac', () => {
     await http.post(`/api/jobs/postings/${postingId}/apply`).set(auth(B.token)).send({ characterId: B.cid }).expect(200);
     expect((await pg.query(`SELECT count(*)::int n FROM skill_xp_events WHERE character_id=$1 AND skill_code='AUTOSZERELES'`, [B.uuid])).rows[0].n).toBeGreaterThan(0);
   });
+  it('több különböző szakmai bizonyítvány egy karakternél (regresszió: documents_one_valid); érvényes bizonyítvány mellett nincs újra-beiratkozás; lejárat után megújítható', async () => {
+    const pass = async (p: P, course: string) => {
+      await pg.query(`UPDATE courses SET lesson_gap_min = 0 WHERE code = $1`, [course]);
+      const e = await http.post('/api/life/education/enroll').set(auth(p.token)).send({ characterId: p.cid, course, idempotencyKey: key() }).expect(200);
+      const n = (await pg.query(`SELECT lessons FROM courses WHERE code=$1`, [course])).rows[0].lessons;
+      for (let i = 0; i < n; i++) await http.post('/api/life/education/lesson').set(auth(p.token)).send({ characterId: p.cid, enrollment: e.body.enrollment }).expect(200);
+      const ex = await http.post('/api/life/education/exam/start').set(auth(p.token)).send({ characterId: p.cid, enrollment: e.body.enrollment }).expect(200);
+      const correct = new Map((await pg.query(`SELECT id, correct FROM course_questions WHERE course_code=$1`, [course])).rows.map((r: any) => [r.id, r.correct]));
+      return (await http.post('/api/life/education/exam/submit').set(auth(p.token)).send({ characterId: p.cid, attemptId: ex.body.attemptId, answers: ex.body.questions.map((q: any) => correct.get(q.id)) }).expect(200)).body;
+    };
+    const t1 = await pass(B, 'TARGONCA'); expect(t1.passed).toBe(true);
+    const valid = async () => (await pg.query(`SELECT subject_ref FROM documents WHERE character_id=$1 AND type_code='SZAKMAI_BIZONYITVANY' AND status='VALID' ORDER BY subject_ref`, [B.uuid])).rows.map((r: any) => r.subject_ref);
+    expect(await valid()).toEqual(['AUTOSZERELO', 'TARGONCA']);
+    // érvényes bizonyítvány mellett ugyanarra a képzésre nem lehet újra beiratkozni
+    expect((await http.post('/api/life/education/enroll').set(auth(B.token)).send({ characterId: B.cid, course: 'TARGONCA', idempotencyKey: key() }).expect(409)).body.code).toBe('ALREADY_CERTIFIED');
+    // lejárat után a LIFE-ütem lejárttá teszi, és megújítható
+    await pg.query(`UPDATE certificates SET expires_at = now() - interval '1 day' WHERE character_id=$1 AND course_code='TARGONCA'`, [B.uuid]);
+    expect((await http.post('/api/owner/life/tick').set(auth(owner.token)).send({}).expect(200)).body.certificatesExpired).toBe(1);
+    expect((await pg.query(`SELECT status FROM documents WHERE public_id=$1`, [t1.document])).rows[0].status).toBe('EXPIRED');
+    const t2 = await pass(B, 'TARGONCA'); expect(t2.passed).toBe(true);
+    expect(await valid()).toEqual(['AUTOSZERELO', 'TARGONCA']);
+    expect((await http.post('/api/gov/citizen/verify').send({ publicId: t1.document }).expect(200)).body.valid).toBe(false);
+    expect((await http.post('/api/gov/citizen/verify').send({ publicId: t2.document }).expect(200)).body.valid).toBe(true);
+  });
   it('a tulajdonos kikapcsolhatja a képesítési követelményt (auditált beállítás); előfeltétel nélküli képzésre nem lehet beiratkozni', async () => {
     expect((await http.post('/api/life/education/enroll').set(auth(C.token)).send({ characterId: C.cid, course: 'ORVOSI_KEPZES', idempotencyKey: key() }).expect(400)).body.code).toBe('REQUIREMENTS');
     await http.patch('/api/admin/settings/edu_requirements_enabled').set(auth(owner.token)).send({ value: 0 }).expect(400); // indoklás kötelező

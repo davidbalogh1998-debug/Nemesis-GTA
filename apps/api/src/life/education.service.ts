@@ -60,7 +60,7 @@ export class EducationService {
       if (!co) throw notFound('COURSE_NOT_FOUND', 'Nincs ilyen képzés.');
       const prev = await t.selectFrom('course_enrollments').selectAll().where('character_id', '=', c.id).where('course_code', '=', co.code).where('status', 'in', ['ENROLLED', 'EXAM_READY']).executeTakeFirst();
       if (prev) { if (prev.fee_entry_id && (await t.selectFrom('journal_entries').select('id').where('id', '=', prev.fee_entry_id).where('idempotency_key', '=', key).executeTakeFirst())) return { ok: true, replayed: true, enrollment: prev.public_id }; throw conflict('ALREADY_ENROLLED', 'Erre a képzésre már beiratkoztál.'); }
-      if (await t.selectFrom('certificates').select('id').where('character_id', '=', c.id).where('course_code', '=', co.code).where('status', '=', 'VALID').executeTakeFirst()) throw conflict('ALREADY_CERTIFIED', 'Már van érvényes bizonyítványod erről a képzésről.');
+      if (await t.selectFrom('certificates').select('id').where('character_id', '=', c.id).where('course_code', '=', co.code).where('status', '=', 'VALID').where((eb: any) => eb.or([eb('expires_at', 'is', null), eb('expires_at', '>', new Date())])).executeTakeFirst()) throw conflict('ALREADY_CERTIFIED', 'Már van érvényes bizonyítványod erről a képzésről.');
       const miss = await this.missing(c.id, co, t);
       if (miss.length) throw bad('REQUIREMENTS', `Hiányzó feltétel: ${miss.join(', ')}.`);
       const fee = await this.fee(co.fee);
@@ -142,7 +142,11 @@ export class EducationService {
     const data = { holder: `${ch.last_name} ${ch.first_name}`, holderId: ch.public_id, personalId: ch.personal_id, title: dt.name, course: co.name, courseCode: co.code, provider: co.provider, scorePct: score,
       license: co.grants_license || null, notice: 'Fiktív, kizárólag a NEMESIS RP játékvilágában érvényes okmány.' };
     const sg = this.k.state.sign({ public_id: publicId, type_code: dt.code, character_id: charId, issued_at: issuedAt, expires_at: expiresAt, data });
-    const doc = await t.insertInto('documents').values({ public_id: publicId, type_code: dt.code, character_id: charId, issuer_institution_id: inst.id, issued_by_character_id: null, data: JSON.stringify(data),
+    // ugyanarra a képzésre korábban kiadott, még érvényes bizonyítvány lecserélése (újravizsgázás / megújítás); más képzések bizonyítványai érintetlenek
+    const prev = await t.selectFrom('documents').select('id').where('character_id', '=', charId).where('type_code', '=', dt.code).where('subject_ref', '=', co.code).where('status', 'in', ['VALID', 'SUSPENDED']).execute();
+    for (const p of prev) { await t.updateTable('documents').set({ status: 'REPLACED' }).where('id', '=', p.id).execute(); await t.insertInto('document_events').values({ document_id: p.id, status: 'REPLACED', note: 'Új bizonyítvány ugyanarra a képzésre' }).execute(); }
+    await t.updateTable('certificates').set({ status: 'REVOKED' }).where('character_id', '=', charId).where('course_code', '=', co.code).where('status', '=', 'VALID').execute();
+    const doc = await t.insertInto('documents').values({ public_id: publicId, type_code: dt.code, character_id: charId, subject_ref: co.code, issuer_institution_id: inst.id, issued_by_character_id: null, data: JSON.stringify(data),
       issued_at: issuedAt, expires_at: expiresAt, signature: sg.signature, sig_kid: sg.kid, sig_version: sg.version }).returning('id').executeTakeFirstOrThrow();
     await t.insertInto('document_events').values({ document_id: doc.id, status: 'VALID', note: `Kiállítva – ${co.provider}` }).execute();
     const pid = await this.k.nextId('BIZ', t);
@@ -159,5 +163,16 @@ export class EducationService {
     const c = need[institutionCode]; if (!c) return;
     if (!(await this.db.selectFrom('certificates').select('id').where('character_id', '=', charId).where('course_code', '=', c).where('status', '=', 'VALID').executeTakeFirst()))
       throw forbidden('REQUIREMENTS', `Felvételhez szükséges képzés: ${c}.`);
+  }
+  /** Lejárt bizonyítványok és okmányaik lejárttá tétele (LIFE-ütem). Idempotens. */
+  async expireCertificates() {
+    return this.k.tx(async (t) => {
+      const rows = await t.updateTable('certificates').set({ status: 'EXPIRED' }).where('status', '=', 'VALID').where('expires_at', '<', new Date()).returning(['document_id']).execute();
+      for (const r of rows) if (r.document_id) {
+        const d = await t.updateTable('documents').set({ status: 'EXPIRED' }).where('id', '=', r.document_id).where('status', 'in', ['VALID', 'SUSPENDED']).returning('id').executeTakeFirst();
+        if (d) await t.insertInto('document_events').values({ document_id: d.id, status: 'EXPIRED', note: 'A szakmai bizonyítvány érvényessége lejárt' }).execute();
+      }
+      return rows.length;
+    });
   }
 }

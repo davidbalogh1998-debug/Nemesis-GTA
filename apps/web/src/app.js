@@ -1605,10 +1605,11 @@ async function admLoad(){
     if(t==='allam') await allamLoad(d);
     if(t==='connect5') await cx5Load(d);
     if(t==='cxmod') await cxModLoad(d);
+    if(t==='life') await lifeAdmLoad(d);
   }catch(e){ toast(e.message,'bad'); }
   if(cur()==='admin') render();
 }
-const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate']].filter(t=>can(t[2]));
+const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate'],['life','Életvitel (LIFE)','life.manage']].filter(t=>can(t[2]));
 PAGES_LIVE.admin = () => {
   const d=ADM.data, tabs=admTabs(); if(!tabs.find(t=>t[0]===ADM.tab)) ADM.tab=(tabs[0]||['overview'])[0];
   let body='<div class="panel empty">Betöltés…</div>';
@@ -1648,6 +1649,7 @@ PAGES_LIVE.admin = () => {
   if(ADM.tab==='mapedit') body=mapEditBody(d);
   if(ADM.tab==='eco3') body=eco3Body(d);
   if(ADM.tab==='allam') body=allamBody(d);
+  if(ADM.tab==='life') body=lifeAdmBody(d);
   if(ADM.tab==='connect5') body=cx5Body(d);
   if(ADM.tab==='cxmod') body=cxModBody(d);
   return hero('Adminisztráció',`${ROLE_HU[LIVE.me.role]} – jogosultságaid szerinti kezelőfelület.`,`<button class="btn" data-a="admReload">${I('refresh')}Frissítés</button>`)+
@@ -3522,6 +3524,7 @@ G.tab.koz5 = 'feed';
 { const _gt=A.gTab; A.gTab = el => { if(el.dataset.g==='koz5'){ CX.tab.koz=el.dataset.k; G.tab.koz5=el.dataset.k; return render(); } if(el.dataset.g==='tam5'){ CX.tab.tam=el.dataset.k; G.tab.tam5=el.dataset.k; return render(); } return _gt(el); }; }
 AFTER.kozosseg_live = () => { G.tab.koz5=CX.tab.koz; $$('[data-up]').forEach(i=>i.onchange=async()=>{ const f=i.files[0]; if(!f) return; const fd=new FormData(); fd.append('purpose',i.dataset.up); fd.append('file',f);
   const r=await fetch('/api/connect/files',{method:'POST',credentials:'same-origin',headers:{authorization:'Bearer '+LIVE.token},body:fd}); const j=await r.json(); if(!r.ok) return toast(j.message,'bad');
+  await cxWaitScan(j,'Profilkép'); if(!['CLEAN','SKIPPED'].includes(j.scanStatus)) return toast(j.scanStatus==='INFECTED'?'A képben kártevőt találtunk – töröltük.':'A kép vírusellenőrzése nem fejeződött be; próbáld újra később.','bad');
   await api('/connect/me',{method:'PATCH',body:i.dataset.up==='AVATAR'?{avatarFileId:j.id}:{coverFileId:j.id}}); await cxLoad(true); toast('Kép frissítve.'); render(); }); };
 A.cxPostBtn = () => { const c=$('#cxPost').value.trim(); if(!c) return; api('/connect/posts',{method:'POST',body:{content:c,visibility:$('#cxPostVis').value}}).then(()=>{ CX.feed=null; render(); }).catch(e=>toast(errOf(e),'bad')); };
 A.cxComment = el => { const i=$('#cxCm'+el.dataset.id); const v=i&&i.value.trim(); if(!v) return; api(`/connect/posts/${el.dataset.id}/comments`,{method:'POST',body:{content:v}}).then(()=>{ CX.feed=null; render(); }).catch(e=>toast(errOf(e),'bad')); };

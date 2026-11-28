@@ -132,7 +132,7 @@ export class LifeController {
 /** Owner Control Center – NEMESIS LIFE (/api/owner/life/…). Minden érzékeny módosítás indoklással, auditálva. */
 @Controller('owner/life')
 export class LifeOwnerController {
-  constructor(private o: LifeOwnerService, private reg: ModuleRegistry, private assets: AssetsCatalogService, private health: Health2Service, private rep: ReputationService, private rel: RelationshipsService, private housing: HousingService, private ix: InteractionsService) {}
+  constructor(private o: LifeOwnerService, private reg: ModuleRegistry, private assets: AssetsCatalogService, private health: Health2Service, private rep: ReputationService, private rel: RelationshipsService, private housing: HousingService, private ix: InteractionsService, private edu: EducationService) {}
   @Get('overview') @RequirePerms('life.manage') ov() { return this.o.overview(); }
   @Get('modules') @RequirePerms('life.manage') mods() { return this.reg.list(); }
   @Post('modules/:id/config') @HttpCode(200) @RequirePerms('life.manage') modC(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: any) { return this.reg.setConfig(u, id, d); }
@@ -154,6 +154,6 @@ export class LifeOwnerController {
   @Post('criminal-reputation/view') @HttpCode(200) @RequirePerms('life.criminal_audit') crv(@CurrentUser() u: AuthUser, @Body() d: any) { return this.rep.criminalOwnerView(u, d.character, d.reason); }
   @Get('audit') @RequirePerms('life.manage') aud(@Query('limit') l?: string) { return this.o.auditTrail(Number(l) || 100); }
   /** kézi futtatás (az ütemező 5 percenként futtatja): gyógyulás, kórházba szállítás, válások, lejárt interakciók */
-  @Post('tick') @HttpCode(200) @RequirePerms('life.manage') async tick() { return { health: await this.health.tick(), divorces: await this.rel.finalizeDivorces() }; }
+  @Post('tick') @HttpCode(200) @RequirePerms('life.manage') async tick() { return { health: await this.health.tick(), divorces: await this.rel.finalizeDivorces(), certificatesExpired: await this.edu.expireCertificates() }; }
   @Post('utilities/bill') @HttpCode(200) @RequirePerms('life.manage') bill(@Body() d: any) { return this.housing.billUtilities(String(d?.period || new Date().toISOString().slice(0, 7))); }
 }
