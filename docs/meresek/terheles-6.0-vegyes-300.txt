@@ -1,0 +1,32 @@
+NEMESIS CORE 6.0 – vegyes terheléses teszt: 300 egyidejű felhasználó, 60 mp, API: http://localhost:3000
+  előkészítés: 34.2 mp (fiókok, karakterek, kezdőtőke, 75 telefon + SIM)
+  WebSocket: 300/300 kapcsolat hitelesítve
+
+  Kérések: 16818 (280.3 kérés/s) – sikeres 16818, várt üzleti elutasítás 0, HIBA 0 (hibaarány 0.000%)
+  Összesen        n= 16818  p50= 106  p95= 1827  p99= 2399  max=5633 ms
+  csoport kozosseg  n=  4563  p50=  65  p95= 2021  p99= 4459  max=5633 ms
+  csoport gazdasag  n=  4510  p50=  91  p95= 1900  p99= 2247  max=2791 ms
+  csoport allam     n=  3339  p50=  71  p95=  270  p99=  407  max=1012 ms
+  csoport life      n=  4406  p50= 187  p95= 1866  p99= 2199  max=2914 ms
+    connect.bootstrap      n=  1858  p50= 728  p95= 2763  p99= 5001  max=5633 ms
+    connect.feed           n=  1576  p50=  36  p95=  105  p99=  234  max=701 ms
+    connect.notifications  n=  1129  p50=  37  p95=   93  p99=  251  max=763 ms
+    eco.history            n=  1338  p50=  94  p95=  257  p99=  385  max=996 ms
+    eco.summary            n=  2026  p50=  58  p95=  159  p99=  292  max=936 ms
+    eco.transfer           n=  1146  p50=1661  p95= 2226  p99= 2431  max=2791 ms
+    gov.documents          n=  1377  p50= 127  p95=  334  p99=  445  max=1012 ms
+    gov.fines              n=  1147  p50=  58  p95=  157  p99=  236  max=778 ms
+    gov.institutions       n=   815  p50=  31  p95=   85  p99=  220  max=812 ms
+    life.buy               n=   808  p50=1712  p95= 2221  p99= 2322  max=2914 ms
+    life.consume           n=   433  p50= 226  p95=  400  p99=  485  max=565 ms
+    life.food              n=   808  p50=  91  p95=  200  p99=  305  max=797 ms
+    life.ix.complete       n=   375  p50= 361  p95=  636  p99=  844  max=904 ms
+    life.ix.start          n=   375  p50= 170  p95=  336  p99=  457  max=564 ms
+    life.skills            n=   380  p50= 114  p95=  307  p99=  458  max=894 ms
+    life.sms               n=   239  p50= 283  p95=  632  p99= 1371  max=1750 ms
+    life.threads           n=   388  p50= 146  p95=  315  p99=  645  max=923 ms
+    life.vitals            n=   600  p50= 147  p95=  325  p99=  463  max=961 ms
+  SMS: 239 elküldve, 239 kézbesítve WS-en (100.0%), kézbesítés n=   239  p50= 288  p95=  633  p99= 1371  max=1757 ms
+  CPU (100% = 1 mag): API átlag 54% / csúcs 58%, PostgreSQL átlag 124% / csúcs 129%; gép összesen átlag 98% (2 mag)
+  Memória (PSS): API csúcs 578 MB, PostgreSQL (összes folyamat) csúcs 638 MB
+  Főkönyv-ellenőrzés: {"ok":true,"entriesChecked":144777,"totalBalance":"0","balanceMismatches":[],"unbalancedEntries":[],"brokenHashChain":[]}; negatív készlet: 0
