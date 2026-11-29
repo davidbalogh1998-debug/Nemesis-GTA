@@ -103,7 +103,8 @@ beforeAll(async () => {
   await http.post('/api/admin/economy/mint').set(auth(owner.token)).send({ amount: '100000000000', reason: 'Kezdő pénzkínálat', idempotencyKey: 'mint-initial-070' }).expect(200);
   // 7.1 környezeti beállítás: a tesztkarakterek másodpercekkel korábban jönnek létre, ezért a kezdővédelem, a rendőri létszám szerinti szorzó és az ismétlési
   // jutalomcsökkenés itt semleges értékű – ezeket a szabályokat a core71.e2e.spec.ts külön teszteli
-  for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['crime_police_base_pct', 100], ['crime_repeat_decay_pct', 0], ['crime_repeat_cooldown_pct', 0]] as [string, number][])
+  // CORE 7.2: a karakterenkénti illegális keret alapból a referencia nettó bérhez kötött (automatikus); a 7.0-s elvárt jutalmak a kézi (7.0/7.1) kerettel érvényesek
+  for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['crime_police_base_pct', 100], ['crime_repeat_decay_pct', 0], ['crime_repeat_cooldown_pct', 0], ['crime_char_cap_auto', 0]] as [string, number][])
     await http.patch(`/api/admin/settings/${k}`).set(auth(owner.token)).send({ value: v, reason: '7.0 tesztkörnyezet (7.1)' }).expect(200);
   [A, B, C, D, E, COP, COP2] = [await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer()];
   LIVE = await makePlayer(false);

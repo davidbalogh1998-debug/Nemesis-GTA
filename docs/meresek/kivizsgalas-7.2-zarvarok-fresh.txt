@@ -1,0 +1,40 @@
+0|
+1|active:-:SELECT ledger_post($1::uuid, $2, $3, $4,
+4|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+18|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|
+0|
+0|
+3|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+2|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|active:-:SELECT ledger_post($1::uuid, $2, $3, $4,
+8|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+3|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+7|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|
+2|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+11|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+5|active:WALSync:commit
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+4|idle in transaction:ClientRead:insert into "crime_group_history" ("grou
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+2|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+1|active:WALSync:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|active:-:SELECT ledger_post($1::uuid, $2, $3, $4,
+2|active:-:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|idle in transaction:ClientRead:SELECT ledger_post($1::uuid, $2, $3, $4,
+0|
+0|

@@ -3,6 +3,7 @@ import { sql } from 'kysely';
 import { randomUUID } from 'crypto';
 import { UwCore } from './uw.core';
 import { CrimeService } from './crime.service';
+import { InteractionsService } from '../life/interactions.service';
 import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
 
@@ -18,7 +19,7 @@ const ILLEGAL_TYPES = ['CRIME_PAYOUT', 'ILLEGAL_PURCHASE', 'ILLEGAL_SALE', 'CONF
 
 @Injectable()
 export class MarketService {
-  constructor(private c: UwCore, private crime: CrimeService) {}
+  constructor(private c: UwCore, private crime: CrimeService, private ix: InteractionsService) {}
   private get db() { return this.c.db; }
 
   // ---------- hozzáférés ----------
@@ -119,14 +120,17 @@ export class MarketService {
         this.c.assert(cr >= total, 'MARKET_CLOSED', 'A piac ma már nem vásárol (napi / heti keret).', 'conflict');
         await this.c.emit(t, { source: 'MARKET_BUYBACK', module: 'crime.blackmarket', charId: ch.id, amount: total, ref: key, entryId });
       }
-      // atomi készletmozgás (sorzár csak innen a COMMIT-ig)
+      // CORE 7.2: főkönyvi tétel ELŐBB, a készletsor zárolása utána. A 7.1-es sorrendben a népszerű áru sorzárját a vevő a globális
+      // főkönyvi zárra várakozás alatt is fogta, így a többi vevő előbb a sorzáron, majd a főkönyvi záron is sorban állt (p95 3 s).
+      // Most a készletsort csak az zárolja, aki a globális zárat már birtokolja → nincs második sor. Atomicitás változatlan: ha a készlet
+      // időközben elfogyott, a kivétel az egész tranzakciót (a főkönyvi tételt is) visszagörgeti. Holtpont nincs: a többi készletmódosító
+      // (pótlás, tulajdonosi szerkesztés) nem kéri a globális zárat.
+      await this.c.post(t, { id: entryId, idempotencyKey: key, type: d.side === 'BUY' ? 'ILLEGAL_PURCHASE' : 'ILLEGAL_SALE', reason, actorUserId: u.id, actorCharacterId: ch.id, metadata: { trade: pid, group: grp?.public_id || null }, lines });
       const dq = d.quantity / Math.max(1, i.max_stock) * 10;
       const upd = d.side === 'BUY'
         ? await sql<any>`UPDATE blackmarket_items SET stock = stock - ${d.quantity}, demand = demand + ${dq} WHERE item_code = ${i.item_code} AND stock >= ${d.quantity} RETURNING stock`.execute(t)
         : await sql<any>`UPDATE blackmarket_items SET stock = LEAST(max_stock, stock + ${d.quantity}), demand = GREATEST(0, demand - ${dq}) WHERE item_code = ${i.item_code} RETURNING stock`.execute(t);
       if (!upd.rows.length) throw conflict('OUT_OF_STOCK', 'Időközben elfogyott.');
-      // főkönyvi tétel utoljára (a globális sorrendi zár a lehető legrövidebb ideig)
-      await this.c.post(t, { id: entryId, idempotencyKey: key, type: d.side === 'BUY' ? 'ILLEGAL_PURCHASE' : 'ILLEGAL_SALE', reason, actorUserId: u.id, actorCharacterId: ch.id, metadata: { trade: pid, group: grp?.public_id || null }, lines });
       return { ok: true, replayed: false, id: pid, unitPrice: unit.toString(), total: total.toString(), riskEvent: risk };
     });
   }
@@ -301,6 +305,58 @@ export class MarketService {
       return { ok: true, replayed: false, id: pid, readyAt: ready, fee: fee.toString(), net: (amt - fee).toString() };
     });
   }
+  /** CORE 7.2: a karakterenkénti keret és a referenciabér számítása (tulajdonosi nézet) */
+  async capsView() {
+    const c = await this.c.charCaps(); const r = c.reference;
+    return { mode: c.mode, daily: c.daily.toString(), weekly: c.weekly.toString(), factorPct: await this.c.int('crime_char_cap_factor_pct'), weeklyDays: await this.c.int('crime_char_weekly_days'),
+      globalDaily: String(await this.c.int('crime_daily_payout_cap')), globalWeekly: String(await this.c.int('crime_weekly_payout_cap')),
+      reference: { hourly: r.hourly.toString(), hours: Number(r.hours), incomeTaxBps: Number(r.incomeTaxBps), employeeContribBps: Number(r.employeeContribBps), grossDaily: r.grossDaily.toString(), netDaily: r.netDaily.toString(), source: r.source } };
+  }
+  // ---------- CORE 7.2: absztrakt, fiktív pénzügyi minijáték a tisztázáshoz (Interaction Engine) ----------
+  /** a feladvány a tisztázási tétel saját magjából (azonosító) származik – a kliens csak a megoldás nélküli részt kapja */
+  private financePuzzle(job: any) {
+    const type = this.c.rand(job.id, 'mg:type') < 0.5 ? 'EGYEZTETES' : 'ARFOLYAM';
+    return this.c.puzzle(job.id, 'mg', type, 1 + Math.floor(this.c.rand(job.id, 'mg:d') * 3));
+  }
+  async minigameStart(u: AuthUser, d: { characterId: string; job: string; idempotencyKey: string }) {
+    const ch = await this.c.myChar(u, d.characterId);
+    const r = await this.ix.start({ userId: u.id, role: u.role, charId: ch.id, code: 'PENZUGYI_MINIJATEK', target: { job: String(d.job).toUpperCase() }, key: `launder-mg:${d.idempotencyKey}`, source: 'WEB' } as any);
+    const j = await this.db.selectFrom('laundering_jobs').selectAll().where('public_id', '=', String(d.job).toUpperCase()).executeTakeFirstOrThrow();
+    return { interaction: r, puzzle: this.financePuzzle(j).pub };
+  }
+  async minigameSubmit(u: AuthUser, d: { characterId: string; interactionId: string; answer: any }) {
+    const ch = await this.c.myChar(u, d.characterId);
+    await this.db.updateTable('interaction_runs').set({ target: sql`target || ${JSON.stringify({ answer: d.answer ?? null })}::jsonb` })
+      .where('public_id', '=', String(d.interactionId).toUpperCase()).where('character_id', '=', ch.id).where('status', '=', 'STARTED').execute();
+    return this.ix.complete({ userId: u.id, role: u.role, charId: ch.id, runId: d.interactionId });
+  }
+  minigameHandler() {
+    const load = async (t: any, ctx: any, lock = false) => {
+      let q = t.selectFrom('laundering_jobs').selectAll().where('public_id', '=', String(ctx.target.job || '').toUpperCase()); if (lock) q = q.forUpdate();
+      const j = await q.executeTakeFirst();
+      if (!j) throw notFound('JOB_NOT_FOUND', 'Nincs ilyen tisztázás.');
+      this.c.assert(j.character_id === ctx.characterId, 'NOT_OWNER', 'Ez nem a te tisztázásod.', 'forbidden');
+      this.c.assert(j.status === 'PENDING', 'NOT_PENDING', 'A tisztázás már lezárult.', 'conflict');
+      this.c.assert(!j.minigame_status, 'ALREADY_PLAYED', 'Ehhez a tisztázáshoz már volt minijáték.', 'conflict');
+      return j;
+    };
+    return {
+      validate: async (ctx: any) => { await this.c.k.requireModule('crime.economy', 'a pénzügyi minijáték'); await load(this.db, ctx); },
+      complete: async (ctx: any) => this.c.tx(async (t) => {
+        const j = await load(t, ctx, true);
+        const pz = this.financePuzzle(j); const ok = this.c.checkFinance(pz, ctx.target.answer);
+        if (ok) {
+          const cut = (BigInt(j.fee) * BigInt(await this.c.int('laundering_minigame_fee_cut_pct'))) / 100n;
+          await t.updateTable('laundering_jobs').set({ minigame_status: 'SUCCESS', minigame_type: pz.pub.type, fee: (BigInt(j.fee) - cut).toString() }).where('id', '=', j.id).execute();
+          return { success: true, type: pz.pub.type, feeBefore: String(j.fee), fee: (BigInt(j.fee) - cut).toString() };
+        }
+        const delay = await this.c.int('laundering_minigame_fail_delay_min');
+        const ready = new Date(new Date(j.ready_at).getTime() + delay * 60000);
+        await t.updateTable('laundering_jobs').set({ minigame_status: 'FAILED', minigame_type: pz.pub.type, ready_at: ready }).where('id', '=', j.id).execute();
+        return { success: false, type: pz.pub.type, readyAt: ready };
+      }),
+    };
+  }
   async launderComplete(jobPid: string) {
     return this.c.tx(async (t) => {
       const j = await t.selectFrom('laundering_jobs').selectAll().where('public_id', '=', jobPid).forUpdate().executeTakeFirst();
@@ -316,7 +372,7 @@ export class MarketService {
     const ch = await this.c.myChar(u, cid);
     for (const j of await this.db.selectFrom('laundering_jobs').select('public_id').where('character_id', '=', ch.id).where('status', '=', 'PENDING').where('ready_at', '<=', new Date()).execute()) await this.launderComplete(j.public_id);
     const dirty = await this.db.selectFrom('ledger_accounts').select(['balance']).where('owner_type', '=', 'CHARACTER').where('owner_id', '=', ch.id).where('kind', '=', 'DIRTY_CASH').executeTakeFirst();
-    return { dirtyBalance: dirty?.balance || '0', jobs: await this.db.selectFrom('laundering_jobs').select(['public_id', 'amount', 'fee', 'status', 'ready_at', 'created_at']).where('character_id', '=', ch.id).orderBy('id', 'desc').limit(30).execute() };
+    return { dirtyBalance: dirty?.balance || '0', jobs: await this.db.selectFrom('laundering_jobs').select(['public_id', 'amount', 'fee', 'status', 'ready_at', 'created_at', 'minigame_status']).where('character_id', '=', ch.id).orderBy('id', 'desc').limit(30).execute() };
   }
   async launderTick() { let n = 0; for (const j of await this.db.selectFrom('laundering_jobs').select('public_id').where('status', '=', 'PENDING').where('ready_at', '<=', new Date()).limit(200).execute()) if (await this.launderComplete(j.public_id)) n++; return { laundered: n }; }
 

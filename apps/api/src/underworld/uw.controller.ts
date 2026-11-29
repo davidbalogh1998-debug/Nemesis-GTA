@@ -80,6 +80,8 @@ export class UwController {
   @Post('labs/batch') @HttpCode(200) @RequirePerms(U) batch(@CurrentUser() u: AuthUser, @Body() d: any) { return this.market.startBatch(u, d); }
   @Post('labs/collect') @HttpCode(200) @RequirePerms(U) collect(@CurrentUser() u: AuthUser, @Body() d: any) { return this.market.collect(u, d); }
   @Get('launder') @RequirePerms(U) lmine(@CurrentUser() u: AuthUser, @Query() q: any) { return this.market.launderMine(u, cid(q)); }
+  @Post('launder/minigame/start') @HttpCode(200) @RequirePerms(U) mgStart(@CurrentUser() u: AuthUser, @Body() d: any) { return this.market.minigameStart(u, d); }
+  @Post('launder/minigame/submit') @HttpCode(200) @RequirePerms(U) mgSubmit(@CurrentUser() u: AuthUser, @Body() d: any) { return this.market.minigameSubmit(u, d); }
   @Post('launder') @HttpCode(200) @RequirePerms(U) launder(@CurrentUser() u: AuthUser, @Body() d: any) { return this.market.launderStart(u, d); }
   @Get('report') @RequirePerms(U) report(@CurrentUser() u: AuthUser, @Query() q: any) { return this.market.report(u, cid(q)); }
   @Post('police/confiscate') @HttpCode(200) @RequirePerms(U) confiscate(@CurrentUser() u: AuthUser, @Body() d: any) { return this.market.confiscate(u, d); }
@@ -113,6 +115,7 @@ export class UwOwnerController {
   @Get('locations') @RequirePerms('crime.manage') locs() { return this.eco.locations(); }
   @Patch('locations/:id') @RequirePerms('crime.manage') loc(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: any) { return this.eco.setLocation(u, id, d); }
   @Post('defs/:code/clone') @HttpCode(200) @RequirePerms('crime.manage') clone(@CurrentUser() u: AuthUser, @Param('code') c: string, @Body() d: any) { return this.eco.cloneDef(u, c, d); }
+  @Get('economy/reference') @RequirePerms('crime.manage') async reference() { const c = await this.market.capsView(); return c; }
   @Get('economy/emissions') @RequirePerms('crime.manage') em(@Query('days') days?: string) { return this.eco.emissions(Number(days) || 30); }
   @Get('economy/compare') @RequirePerms('crime.manage') cmp(@Query('days') days?: string) { return this.eco.compare(Number(days) || 30); }
   @Get('economy/inflation') @RequirePerms('crime.manage') infl(@Query('days') days?: string) { return this.eco.inflation(Number(days) || 30); }

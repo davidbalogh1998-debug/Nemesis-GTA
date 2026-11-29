@@ -48,9 +48,34 @@ export class UwCore {
       const order = [...tiles].sort((x, y) => ((x.a * x.b) % 10) - ((y.a * y.b) % 10) || x.id.localeCompare(y.id)).map((t) => t.id);
       return { pub: { type, tiles, hint: 'Rendezd a csempéket a kulcsérték szerint növekvően: kulcs = (a × b) utolsó számjegye; egyenlőségnél betűrendben.' }, solution: order };
     }
+    // CORE 7.2 – absztrakt, teljesen fiktív pénzügyi minijátékok (valós pénzügyi technikához semmi közük)
+    if (type === 'EGYEZTETES') {                 // „számlaegyeztetés”: fiktív tételek közül azokat kell kiválasztani, amelyek összege a célérték
+      const n = 5 + d, k = 2 + Math.floor(d / 2);
+      const items = Array.from({ length: n }, (_, i) => ({ id: `T${i + 1}`, value: this.randInt(seed, `${label}:v${i}`, 100, 999) }));
+      const pick: string[] = []; for (let i = 0; pick.length < k && i < 50; i++) { const id = items[this.randInt(seed, `${label}:p${i}`, 0, n - 1)].id; if (!pick.includes(id)) pick.push(id); }
+      const target = items.filter((x) => pick.includes(x.id)).reduce((a, x) => a + x.value, 0);
+      return { pub: { type, items, target, hint: 'Válaszd ki azokat a fiktív tételeket, amelyek összege pontosan a célérték (bármely helyes kombináció elfogadott).' }, solution: { target } };
+    }
+    if (type === 'ARFOLYAM') {                   // „árfolyamsor”: fiktív, szabályos sorozat következő tagja
+      const a0 = this.randInt(seed, `${label}:a`, 10, 60), st = this.randInt(seed, `${label}:s`, 1, 9), q = this.randInt(seed, `${label}:q`, 1, 2 + d);
+      const vals: number[] = [a0]; for (let i = 1; i < 6; i++) vals.push(vals[i - 1] + st + (i - 1) * q);
+      return { pub: { type, values: vals.slice(0, 5), hint: 'A fiktív árfolyamsor lépésköze minden lépésben ugyanannyival nő. Mi a következő érték?' }, solution: { next: vals[5] } };
+    }
     // IDOZITES: időablak – a lépés indulásától számított „céltartományban” kell beküldeni (szerveridő szerint mérve)
     const targetMs = this.randInt(seed, `${label}:t`, 6000, 14000), windowMs = Math.max(700, 2600 - d * 400);
     return { pub: { type, targetMs, windowMs, hint: `Küldd be a választ az indulás után ${(targetMs / 1000).toFixed(1)} másodperccel (±${(windowMs / 2000).toFixed(1)} mp).` }, solution: { targetMs, windowMs } };
+  }
+  /** CORE 7.2: pénzügyi minijáték válaszának ellenőrzése (a feladvány a szerver magjából újraszámolva) */
+  checkFinance(pz: { pub: any; solution: any }, answer: any) {
+    if (pz.pub.type === 'EGYEZTETES') {
+      if (!Array.isArray(answer) || !answer.length || answer.length > pz.pub.items.length) return false;
+      const ids = [...new Set(answer.map(String))]; if (ids.length !== answer.length) return false;
+      const by = new Map(pz.pub.items.map((x: any) => [x.id, x.value]));
+      if (ids.some((x) => !by.has(x))) return false;
+      return ids.reduce((a: number, x) => a + (by.get(x) as number), 0) === pz.solution.target;
+    }
+    if (pz.pub.type === 'ARFOLYAM') return Number(answer) === pz.solution.next;
+    return false;
   }
   /** Mastermind-visszajelzés */
   feedback(secret: number[], guess: number[]) {
@@ -99,6 +124,30 @@ export class UwCore {
     const room = dayRoom < weekRoom ? dayRoom : weekRoom;
     return room <= 0n ? 0n : want > room ? room : want;
   }
+  /**
+   * CORE 7.2: referencia legális napi nettó bér = referencia órabér × referencia óraszám × (1 − SZJA − munkavállalói járulék).
+   * Referencia órabér: `economy_reference_hourly_wage`, vagy ha 0, az aktív órabéres munkakörök alapórabérének mediánja.
+   */
+  async referenceWage(t?: any) {
+    const db = t || this.db;
+    let hourly = BigInt(await this.int('economy_reference_hourly_wage')), source = 'BEALLITAS';
+    if (hourly <= 0n) {
+      const r = (await sql<any>`SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY default_rate)::text m, count(*)::int n FROM job_types WHERE pay_type = 'HOURLY'`.execute(db)).rows[0];
+      hourly = BigInt(r?.m || '0'); source = `MEDIAN(${r?.n || 0} órabéres munkakör)`;
+    }
+    const hours = BigInt(await this.int('economy_reference_hours')), it = BigInt(await this.int('income_tax_bps')), ee = BigInt(await this.int('employee_contrib_bps'));
+    const gross = hourly * hours, net = (gross * (10000n - it - ee)) / 10000n;
+    return { hourly, hours, incomeTaxBps: it, employeeContribBps: ee, grossDaily: gross, netDaily: net, source };
+  }
+  /** karakterenkénti illegális NPC-kibocsátási keret: automatikus (referencia nettó bér × szorzó) vagy kézi */
+  async charCaps(t?: any) {
+    if (await this.int('crime_char_cap_auto')) {
+      const ref = await this.referenceWage(t);
+      const daily = (ref.netDaily * BigInt(await this.int('crime_char_cap_factor_pct'))) / 100n;
+      return { mode: 'AUTO', daily, weekly: daily * BigInt(await this.int('crime_char_weekly_days')), reference: ref };
+    }
+    return { mode: 'KEZI', daily: BigInt(await this.int('crime_char_daily_cap')), weekly: BigInt(await this.int('crime_char_weekly_cap')), reference: await this.referenceWage(t) };
+  }
   /** karakterenkénti napi / heti keret (illegális NPC-forrású bevétel) – a karakterre zárolva */
   async charRoom(t: any, charId: string, want: bigint) {
     if (want <= 0n) return 0n;
@@ -106,7 +155,8 @@ export class UwCore {
     const day = this.gameDay();
     const r = (await sql<any>`SELECT COALESCE(sum(amount) FILTER (WHERE day = ${day}),0)::text d, COALESCE(sum(amount),0)::text w FROM uw_emissions
       WHERE character_id = ${charId} AND day > (${day}::date - 7) AND source IN ('CRIME_PAYOUT','MARKET_BUYBACK','TERRITORY_REWARD')`.execute(t)).rows[0];
-    const dRoom = BigInt(await this.int('crime_char_daily_cap')) - BigInt(r.d), wRoom = BigInt(await this.int('crime_char_weekly_cap')) - BigInt(r.w);
+    const caps = await this.charCaps(t);
+    const dRoom = caps.daily - BigInt(r.d), wRoom = caps.weekly - BigInt(r.w);
     const room = dRoom < wRoom ? dRoom : wRoom;
     return room <= 0n ? 0n : want > room ? room : want;
   }

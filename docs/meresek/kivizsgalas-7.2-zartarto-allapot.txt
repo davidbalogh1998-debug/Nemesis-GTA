@@ -1,0 +1,54 @@
+idle in transaction|-|select "number" from "phone_numbers" where "number" = $1
+active|-|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|insert into "crime_group_history" ("group_id", "kind", "text", "actor_
+active|IO|commit
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|LWLock|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|commit
+idle in transaction|Client|insert into "crime_group_history" ("group_id", "kind", "text", "actor_
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|UPDATE blackmarket_items SET stock = stock - $1, demand = demand + $2 
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|-|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|insert into "crime_group_history" ("group_id", "kind", "text", "actor_
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|LWLock|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|LWLock|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|-|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|commit
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|UPDATE blackmarket_items SET stock = stock - $1, demand = demand + $2 
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|insert into "crime_group_history" ("group_id", "kind", "text", "actor_
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|commit
+active|-|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|Lock|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+idle in transaction|Client|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|-|SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::j
+active|IO|commit

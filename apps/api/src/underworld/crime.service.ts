@@ -270,6 +270,10 @@ export class CrimeService {
   }
 
   /** Interaction Engine-kezelők (a crime.core modul regisztrálja) */
+  /** CORE 7.2: fizikai lépés az Interaction Engine-ben – webről nem indítható, csak a Game Bridge hozza létre (bridgeStep) */
+  physicalHandler() {
+    return { validate: async () => { throw conflict('ADAPTER_REQUIRED', 'A fizikai lépést csak a játékszerver (Game Bridge) igazolhatja.'); }, complete: async () => ({}) };
+  }
   handlers() {
     return {
       validate: async (ctx: any) => {
@@ -352,7 +356,15 @@ export class CrimeService {
       this.c.assert(!stage.role || me.role_code === stage.role || !roleTaken, 'WRONG_ROLE', `Ezt a lépést a(z) ${stage.role} szerepű résztvevő végzi.`, 'forbidden');
       await t.insertInto('crime_run_stages').values({ run_id: r.id, stage_index: r.stage_index, stage_code: stage.code, character_id: charId, puzzle: JSON.stringify({ type: 'PHYSICAL', source }), solution_hash: '-', status: p.outcome === 'FAIL' ? 'FAILED' : 'PASSED', attempts: 1, finished_at: new Date() })
         .onConflict((oc: any) => oc.columns(['run_id', 'stage_index']).doNothing()).execute();
-      await this.ev(t, r.id, 'PHYSICAL_STEP', { stage: stage.code, outcome: p.outcome || 'OK', source, physicalVerified: source === 'GAME_BRIDGE' }, charId);
+      // CORE 7.2: a fizikai lépés is az Interaction Engine futásaként rögzül (közös napló, egységes állapot) – ugyanabban a tranzakcióban.
+      // A futást csak a játékszerver (vagy teszt-fiókon a Mock adapter) hozhatja létre; a webről indítva a kezelő elutasítja.
+      const ixPid = await this.c.nextId('IX', t, 8);
+      const ixr = await t.insertInto('interaction_runs').values({ public_id: ixPid, def_code: 'BUNOZES_FIZIKAI', character_id: charId, target: JSON.stringify({ run: r.public_id, stage: stage.code }),
+        status: p.outcome === 'FAIL' ? 'FAILED' : 'COMPLETED', source: source === 'GAME_BRIDGE' ? 'GAME_BRIDGE' : 'MOCK_ADAPTER', physical_verified: source === 'GAME_BRIDGE',
+        idempotency_key: `crime-phys:${r.id}:${r.stage_index}`, completes_at: new Date(), finished_at: new Date(), result: JSON.stringify({ outcome: p.outcome || 'OK' }) } as any)
+        .onConflict((oc: any) => oc.column('idempotency_key').doNothing()).returning('id').executeTakeFirst();
+      if (ixr) await t.updateTable('crime_run_stages').set({ interaction_run_id: ixr.id } as any).where('run_id', '=', r.id).where('stage_index', '=', r.stage_index).execute();
+      await this.ev(t, r.id, 'PHYSICAL_STEP', { stage: stage.code, outcome: p.outcome || 'OK', source, physicalVerified: source === 'GAME_BRIDGE', interaction: ixPid }, charId);
       if (p.outcome === 'FAIL') { await this.finalize(t, r, def, false, 'A játékszerver sikertelen fizikai lépést jelentett.'); return { ok: true, state: 'FAILED' }; }
       const res = await this.advance(t, r, def);
       return { ok: true, ...res };

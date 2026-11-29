@@ -1,0 +1,44 @@
+NEMESIS CORE 7.0 – vegyes terheléses teszt: 300 egyidejű felhasználó, 60 mp, API: http://localhost:3000
+  előkészítés: 40.0 mp (fiókok, karakterek, kezdőtőke, 75 telefon + SIM)
+  WebSocket: 300/300 kapcsolat hitelesítve
+
+  Kérések: 19896 (331.6 kérés/s) – sikeres 19896, várt üzleti elutasítás 0, HIBA 0 (hibaarány 0.000%)
+  Összesen        n= 19896  p50= 142  p95=  692  p99= 1771  max=9442 ms
+  PÉNZÜGYI        n=  3180  p50= 395  p95= 1757  p99= 4089  max=9442 ms   (átutalás, vásárlás – főkönyvi tétel)
+  NEM PÉNZÜGYI    n= 16716  p50= 120  p95=  479  p99=  877  max=2888 ms
+  csoport kozosseg  n=  3126  p50=  98  p95=  411  p99=  691  max=2682 ms
+  csoport gazdasag  n=  6230  p50= 112  p95=  515  p99= 1000  max=3185 ms
+  csoport allam     n=  3227  p50=  92  p95=  331  p99=  589  max=2569 ms
+  csoport life      n=  5063  p50= 258  p95=  828  p99= 1306  max=3381 ms
+  csoport alvilag   n=  2250  p50= 210  p95= 2277  p99= 4436  max=9442 ms
+    connect.bootstrap      n=  1287  p50= 207  p95=  519  p99=  802  max=2682 ms
+    connect.feed           n=  1060  p50=  62  p95=  166  p99=  331  max=2041 ms
+    connect.notifications  n=   779  p50=  59  p95=  172  p99=  322  max=2133 ms
+    eco.history            n=  1798  p50= 117  p95=  305  p99=  431  max=2575 ms
+    eco.summary            n=  2851  p50=  77  p95=  215  p99=  373  max=2192 ms
+    eco.transfer           n=  1581  p50= 289  p95=  808  p99= 1313  max=3185 ms
+    gov.documents          n=  1295  p50= 155  p95=  432  p99=  679  max=2569 ms
+    gov.fines              n=  1123  p50=  81  p95=  213  p99=  331  max=2053 ms
+    gov.institutions       n=   809  p50=  44  p95=  130  p99=  203  max=2092 ms
+    life.buy               n=   940  p50= 542  p95= 1123  p99= 1481  max=3381 ms
+    life.consume           n=   512  p50= 347  p95=  747  p99=  833  max=2576 ms
+    life.food              n=   940  p50= 137  p95=  328  p99=  397  max=2248 ms
+    life.ix.complete       n=   428  p50= 471  p95=  990  p99= 1144  max=1197 ms
+    life.ix.start          n=   428  p50= 233  p95=  559  p99=  707  max=1889 ms
+    life.skills            n=   420  p50= 128  p95=  391  p99=  828  max=2347 ms
+    life.sms               n=   254  p50= 418  p95=  889  p99= 1726  max=2613 ms
+    life.threads           n=   434  p50= 234  p95=  483  p99=  732  max=2405 ms
+    life.vitals            n=   707  p50= 204  p95=  484  p99=  704  max=2352 ms
+    prison.me              n=   123  p50= 234  p95=  698  p99= 1018  max=2888 ms
+    uw.crimes              n=   597  p50= 126  p95=  354  p99=  543  max=2402 ms
+    uw.deposit             n=   304  p50= 335  p95=  858  p99= 1162  max=2837 ms
+    uw.groups              n=   328  p50= 264  p95=  772  p99= 1203  max=2740 ms
+    uw.market              n=   398  p50= 163  p95=  508  p99=  872  max=1533 ms
+    uw.reputation          n=   145  p50= 116  p95=  354  p99= 1009  max=1939 ms
+    uw.trade               n=   355  p50=1364  p95= 5241  p99= 8637  max=9442 ms
+  SMS: 254 elküldve, 254 kézbesítve WS-en (100.0%), kézbesítés n=   254  p50= 428  p95=  921  p99= 1761  max=2613 ms
+  CPU (100% = 1 mag): API átlag 72% / csúcs 76%, PostgreSQL átlag 101% / csúcs 106%; gép összesen átlag 99% (2 mag)
+  Terhelésgenerátor (ugyanezen a gépen) CPU: 19% (1 mag = 100%)
+  Memória (PSS): API csúcs 566 MB, PostgreSQL (összes folyamat) csúcs 709 MB
+  Elveszett tranzakció: átutalás 0 / 1497, vásárlás 0 / 1171  ·  Duplikációs próba: 84 kettős kérés, ebből 84 ugyanarra az egy tételre futott (0 eltérés)
+  Főkönyv-ellenőrzés: {"ok":true,"entriesChecked":386861,"totalBalance":"0","balanceMismatches":[],"unbalancedEntries":[],"brokenHashChain":[]}; negatív készlet: 0

@@ -108,7 +108,8 @@ beforeAll(async () => {
   const l = await http.post('/api/auth/login').set('x-nemesis-client', 'native').send({ login: 'owner71', password: o.password }).expect(200);
   owner = { token: l.body.accessToken, id: (await http.get('/api/auth/me').set(auth(l.body.accessToken))).body.id };
   await http.post('/api/admin/economy/mint').set(auth(owner.token)).send({ amount: '100000000000', reason: 'Kezdő pénzkínálat', idempotencyKey: 'mint-initial-071' }).expect(200);
-  for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['prison_routine_enforced', 0], ['org_found_min_rep', 0]] as [string, number][]) await setS(k, v);
+  // CORE 7.2: a karakterenkénti keret alapból automatikus (referenciabér × 150%); ez a csomag a 7.1-es kézi keretet teszteli → kézi mód
+  for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['prison_routine_enforced', 0], ['org_found_min_rep', 0], ['crime_char_cap_auto', 0]] as [string, number][]) await setS(k, v);
   [A, B, C, D, E, COP, COP2, PROS, JUDGE, GUARD, WARDEN, LAWYER, I1, I2, I3] = await Promise.all([...Array(15)].map(() => makePlayer()));
   LIVE = await makePlayer(false);
   await hire(COP, 'RENDORSEG', 'JARORI'); await hire(COP2, 'RENDORSEG', 'JARORI'); await hire(PROS, 'UGYESZSEG', 'UGYESZ'); await hire(JUDGE, 'BIROSAG', 'BIRO');

@@ -467,7 +467,7 @@ body.noanim *{animation:none!important;transition:none!important}
   <aside class="side" id="side">
     <a class="logo" href="#fooldal"><img id="logoImg" alt="NEMESIS – Budapest RP"></a>
     <nav class="nav" id="nav"></nav>
-    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v7.0.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
+    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v7.1.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
   </aside>
   <div class="main">
     <header class="top">
@@ -4919,7 +4919,8 @@ function uwLab(){
     <div class="pb">${tbl3(['Ciklus','Alapanyag','Eredmény','>Idő','>Szint'],L.recipes.map(r=>`<tr><td><b>${esc(r.name)}</b><br><small>${esc(r.description)}</small></td><td><small>${r.inputs.map(i=>`${i.qty}× ${esc(i.code)}`).join(', ')}</small></td><td>${r.output_qty}× ${esc(r.output_item)}</td><td class="r">${Math.round(r.cycle_s/60)} perc</td><td class="r">${r.min_group_level}</td></tr>`))}</div>
     <div class="hint" style="margin:0 16px 14px">Absztrakt játékmenet: fiktív komponensekből időzített ciklus – valós összetevő, eljárás vagy elrejtési módszer nincs. A gyakori használat növeli a feltűnést, magas feltűnésnél razzia jöhet (lefoglalás + nyom).</div></div>`;
   return labs+`<div class="panel mt"><div class="ph">${I('swap','gi')} Tisztázás (absztrakt) <button class="btn sm gold" style="margin-left:auto" data-a="uwLaunder">Új tisztázás</button></div><div class="pb"><div class="row">${I('cash')}Tisztázatlan egyenlegem<b>${money(N(J.dirtyBalance))}</b></div></div>
-    ${tbl3(['Azonosító','>Összeg','>Díj','Állapot','Elkészül'],J.jobs.map(j=>`<tr><td>${j.public_id}</td><td class="r">${money(N(j.amount))}</td><td class="r">${money(N(j.fee))}</td><td>${tg({PENDING:['Folyamatban','o'],DONE:['Kész','g'],SEIZED:['Lefoglalva','r'],CANCELLED:['Törölve','']}[j.status]||[j.status,''])}</td><td class="nw">${dt(j.ready_at)}</td></tr>`),'Nincs.')}
+    ${tbl3(['Azonosító','>Összeg','>Díj','Állapot','Elkészül','Pénzügyi minijáték'],J.jobs.map(j=>`<tr><td>${j.public_id}</td><td class="r">${money(N(j.amount))}</td><td class="r">${money(N(j.fee))}</td><td>${tg({PENDING:['Folyamatban','o'],DONE:['Kész','g'],SEIZED:['Lefoglalva','r'],CANCELLED:['Törölve','']}[j.status]||[j.status,''])}</td><td class="nw">${dt(j.ready_at)}</td>
+      <td>${j.minigame_status==='SUCCESS'?'<span class="tag g">Sikeres – kisebb díj</span>':j.minigame_status==='FAILED'?'<span class="tag r">Sikertelen – késik</span>':j.status==='PENDING'?`<button class="btn sm" data-a="uwMg" data-id="${j.public_id}">Lejátszás</button>`:'—'}</td></tr>`),'Nincs.')}
     <div class="hint" style="margin:0 16px 14px">A „tisztázás” kizárólag játékbeli állapotváltás (tisztázatlan → tiszta) díjjal, napi kerettel és átfutási idővel – nem valós pénzügyi módszer. A tisztázott összeg a bankszámládra érkezik, a teljes út a főkönyvön követhető.</div></div>`;
 }
 const lP = (path,b,msg) => P3(path,{characterId:LIVE.char.id,...b}).then(()=>{ re7('labs','laund'); return msg; });
@@ -4931,6 +4932,19 @@ A.uwLabIn = async el => { let inv; try{ inv=(await api(`/inventory?${cidQ()}`)).
 A.uwLabOut = el => form3('Kivétel a műhelyből', fI('q','Mennyiség',el.dataset.q,'inputmode="numeric"'), 'Kivétel', async f=>lP('/uw/labs/stock',{lab:el.dataset.l,instanceId:el.dataset.id,quantity:parseInt(f.q,10),direction:'OUT',idempotencyKey:newKey()},'Kivéve.'), 'box');
 A.uwBatch = el => form3('Ciklus indítása', fS('r','Ciklus',UW.d.labs.recipes.map(r=>[r.code,r.name]),(UW.d.labs.recipes[0]||{}).code), 'Indítás', async f=>lP('/uw/labs/batch',{lab:el.dataset.l,recipe:f.r,idempotencyKey:newKey()},'A ciklus elindult.'), 'wrench');
 A.uwCollect = el => lP('/uw/labs/collect',{lab:el.dataset.l,batch:Number(el.dataset.id)},'Begyűjtve a műhely készletébe.').then(toast).catch(ERR7);
+/* CORE 7.2 – absztrakt, fiktív pénzügyi minijáték (Interaction Engine; a megoldást csak a szerver ismeri) */
+A.uwMg = async el => { try{ const r=await P3('/uw/launder/minigame/start',{characterId:LIVE.char.id,job:el.dataset.id,idempotencyKey:newKey()}); const pz=r.puzzle;
+  const body = pz.type==='EGYEZTETES'
+    ? `<div class="hint">${esc(pz.hint)}</div><div class="row">${I('target')}Célérték<b>${pz.target}</b></div>${pz.items.map(x=>`<label class="fl" style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="i_${x.id}"> ${x.id}: <b>${x.value}</b></label>`).join('')}`
+    : `<div class="hint">${esc(pz.hint)}</div><div class="row">${I('chart')}Fiktív árfolyamsor<b>${pz.values.join(' → ')} → ?</b></div>`+fI('n','Következő érték','','inputmode="numeric"');
+  const wait=Math.max(0,new Date(r.interaction.completesAt)-Date.now());
+  form3(pz.type==='EGYEZTETES'?'Számlaegyeztetés (fiktív)':'Árfolyamsor (fiktív)', body+`<div class="hint">Siker: kisebb tisztázási díj. Kudarc: a tisztázás később készül el. Tisztázásonként egyszer játszható.</div>`, 'Beküldés', async f=>{
+    await new Promise(res=>setTimeout(res,Math.max(0,new Date(r.interaction.completesAt)-Date.now())+200));
+    const answer = pz.type==='EGYEZTETES' ? pz.items.filter(x=>f['i_'+x.id]).map(x=>x.id) : Number(f.n);
+    const d=await P3('/uw/launder/minigame/submit',{characterId:LIVE.char.id,interactionId:r.interaction.id,answer}); const x=d.result||d; re7('laund');
+    return x.success?`Sikeres! Új díj: ${money(N(x.fee))}.`:`Nem sikerült – a tisztázás később készül el (${dt(x.readyAt)}).`; }, 'coins');
+  if(wait>0) toast(`A feladvány ${Math.ceil(wait/1000)} mp múlva küldhető be.`);
+  }catch(e){ ERR7(e); } };
 A.uwLaunder = () => { const gs=((UW.d.grp&&UW.d.grp.items)||[]).filter(g=>g.me.permissions.includes('LAUNDER')||g.me.permissions.includes('MANAGE'));
   form3('Tisztázás indítása', fI('a','Összeg (NFt)','','inputmode="numeric"')+(gs.length?fS('g','Csoport kapcsolatain keresztül',[['','Egyénileg']].concat(gs.map(g=>[g.id,g.name])),''):'')+'<div class="hint">Díj és napi keret a szabályozás szerint; bizonyos szervezeti kapcsolatok kedvezményt adnak.</div>', 'Indítás', async f=>{
     const a=parseAmt(f.a); if(!(a>0)) throw new Error('Adj meg összeget.'); const r=await P3('/uw/launder',{characterId:LIVE.char.id,amount:String(a),group:f.g||undefined,idempotencyKey:newKey()}); re7('laund'); return `Elindítva – díj: ${money(N(r.fee))}, elkészül: ${dt(r.readyAt)}.`; }, 'swap'); };
@@ -5009,7 +5023,7 @@ async function uwAdmLoad(d){
   if(t==='kat') d.uw_cat=await api('/uw/owner/catalog');
   if(t==='mod') d.uw_mod=await api('/uw/owner/modules');
   if(t==='stat'){ d.uw_stat=await api('/uw/owner/stats?days=30'); d.uw_runs=await api('/uw/owner/runs'); }
-  if(t==='gazd'){ d.uw_em=await api('/uw/owner/economy/emissions?days=30'); d.uw_cmp=await api('/uw/owner/economy/compare?days=30'); d.uw_inf=await api('/uw/owner/economy/inflation?days=30'); }
+  if(t==='gazd'){ d.uw_ref=await api('/uw/owner/economy/reference'); d.uw_em=await api('/uw/owner/economy/emissions?days=30'); d.uw_cmp=await api('/uw/owner/economy/compare?days=30'); d.uw_inf=await api('/uw/owner/economy/inflation?days=30'); }
   if(t==='hely') d.uw_loc=await api('/uw/owner/locations');
   if(t==='bort') d.uw_pl=await api('/prison-life/owner/overview');
 }
@@ -5040,6 +5054,11 @@ function uwAdmBody(d){
       <td class="r">${['PLANNING','ACTIVE'].includes(x.state)?`<button class="btn sm red" data-a="uwRunRes" data-id="${x.public_id}">Lezárás</button>`:''}</td></tr>`))}</div>`; }
   if(t==='gazd'){ const e=d.uw_em, c=d.uw_cmp, f=d.uw_inf; b=!e||!c||!f?loading():`<div class="grid g4 mt">${stat('shieldc','Fedezetlen kibocsátás',e.unbackedMoneyEmissions,e.unbackedMoneyEmissions?'HIBA – vizsgálandó':'minden kibocsátás mögött főkönyvi tétel')+stat('cash','Napi keret',money(N(e.caps.daily)),`heti: ${money(N(e.caps.weekly))}`)
       +stat('users','Karakterenkénti keret',money(N(e.caps.charDaily)),`heti: ${money(N(e.caps.charWeekly))}`)+stat('trend','Pénzmennyiség változása',f.summary?`${f.summary.moneySupplyChangePct}%`:'—',f.summary?`bolti árindex: ${f.summary.shopPriceChangePct}%`:'legalább két pillanatkép kell')}</div>
+    ${(()=>{ const R=d.uw_ref; if(!R) return ''; const r=R.reference; return `<div class="panel mt"><div class="ph">${I('cash','gi')} Karakterenkénti illegális keret – ${R.mode==='AUTO'?'automatikus':'kézi'}</div><div class="pb">
+      <div class="row">${I('building')}Referencia órabér (${esc(r.source)})<b>${money(N(r.hourly))}</b></div><div class="row">${I('clock')}Referencia napi bruttó (${r.hours} óra)<b>${money(N(r.grossDaily))}</b></div>
+      <div class="row">${I('check')}Referencia napi nettó (SZJA ${r.incomeTaxBps/100}%, járulék ${r.employeeContribBps/100}%)<b>${money(N(r.netDaily))}</b></div>
+      <div class="row">${I('lock')}Napi keret${R.mode==='AUTO'?` (${R.factorPct}%)`:''}<b>${money(N(R.daily))}</b></div><div class="row">${I('lock')}Heti keret${R.mode==='AUTO'?` (× ${R.weeklyDays} nap)`:''}<b>${money(N(R.weekly))}</b></div>
+      <div class="hint">Módosítás: Gazdasági szabályozás → „Alvilág – gazdasági egyensúly” (indoklással, előzménnyel). A globális napi / heti keret (${money(N(R.globalDaily))} / ${money(N(R.globalWeekly))}) ettől függetlenül érvényes.</div></div></div>`; })()}
     <div class="grid g2 mt"><div class="panel"><div class="ph">${I('coins','gi')} Legális – illegális órabér (30 nap)</div><div class="pb">
       <div class="row">${I('building')}Legális munka<b>${c.hourly.legalWage!=null?money(c.hourly.legalWage)+' / óra':'—'}</b></div><div class="row">${I('target')}Bűnözés (bruttó)<b>${c.hourly.crimeGross!=null?money(c.hourly.crimeGross)+' / óra':'—'}</b></div>
       <div class="row">${I('lock')}Bűnözés (elkobzás és börtönidő után)<b>${c.hourly.crimeNetOfConfiscation!=null?money(c.hourly.crimeNetOfConfiscation)+' / óra':'—'}</b></div><div class="row">${I('wrench')}Börtönmunka<b>${c.hourly.prisonWage!=null?money(c.hourly.prisonWage)+' / óra':'—'}</b></div>

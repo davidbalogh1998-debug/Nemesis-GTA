@@ -411,6 +411,9 @@ export class PrisonLifeService {
       if (x.status !== 'ACTIVE') throw conflict('ALREADY_ANNULLED', 'Már megsemmisítve.');
       await t.updateTable('prison_discipline').set({ status: 'ANNULLED', annul_reason: d.reason.trim().slice(0, 500) } as any).where('id', '=', x.id).execute();
       if (x.istatus === 'IN_CUSTODY') await t.updateTable('inmates').set({ discipline_minutes: sql`GREATEST(0, discipline_minutes - ${x.added_minutes})`, conduct: sql`LEAST(100, conduct - ${x.conduct_delta})` } as any).where('id', '=', x.inmate_id).execute();
+      // CORE 7.2 javítás: a megsemmisített fegyelmi kiváltság-felfüggesztése is megszűnik – a még hatályos fegyelmikből újraszámolva
+      await sql`UPDATE inmates SET privileges_suspended_until = (SELECT max(d.created_at + make_interval(days => d.privileges_days)) FROM prison_discipline d
+        WHERE d.inmate_id = ${x.inmate_id} AND d.status = 'ACTIVE' AND d.privileges_days > 0) WHERE id = ${x.inmate_id}`.execute(t);
       await this.prison.timeEvent(t, x.inmate_id, 'DISCIPLINE_ANNULLED', x.added_minutes, `${x.public_id}: ${d.reason.trim().slice(0, 200)}`, c.id);
       await this.k.log('prison.discipline.annul', u.id, 'discipline', x.public_id, { reason: d.reason }, t);
       return { ok: true };

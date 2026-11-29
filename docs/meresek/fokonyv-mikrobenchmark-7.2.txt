@@ -1,0 +1,11 @@
+CORE 7.2 – főkönyvi mikrobenchmark (ledger-bench.js, azonos szkript mint 6.1), 2026-11-29 ~16:30, terhelés nélkül
+== nemesis_fresh
+80 MB|19430|39760|2988
+párhuzamosság   1:   501 könyvelés/s   p50 1.9 ms  p95 2.9 ms  p99 4.3 ms
+párhuzamosság  16:   459 könyvelés/s   p50 34.3 ms  p95 42.0 ms  p99 57.5 ms
+párhuzamosság  50:   438 könyvelés/s   p50 108.6 ms  p95 141.1 ms  p99 300.1 ms
+== nemesis_dev
+896 MB|399120|899272|39869
+párhuzamosság   1:   417 könyvelés/s   p50 2.2 ms  p95 3.5 ms  p99 5.0 ms
+párhuzamosság  16:   414 könyvelés/s   p50 37.4 ms  p95 46.9 ms  p99 85.8 ms
+párhuzamosság  50:   418 könyvelés/s   p50 115.2 ms  p95 145.8 ms  p99 287.4 ms

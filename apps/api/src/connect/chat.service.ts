@@ -66,11 +66,19 @@ export class ChatService {
   async list(u: AuthUser) {
     await this.ensureOrgSpaces();
     const cats = await this.db.selectFrom('chat_categories').selectAll().orderBy('position').orderBy('id').execute();
+    // CORE 7.2: intézményi / céges / banda-csatornához kivétel nélkül tagság kell (core.access: NOT_MEMBER, adminisztrátori megkerülés nincs),
+    // ezért a nem-tag szervezetek csatornái már SQL-ben kiszűrhetők – a jogosultság-kiértékelés eredménye változatlan, de a lista nem nő
+    // a szerveren lévő összes szervezet csatornáival (7.1-es terhelési kivizsgálás: TELJESITMENY_8.0 / CORE72_JAVITASI_JELENTES).
+    const pre = await this.k.orgMemberships(u);
+    const inst = [...pre.inst.keys()], biz = [...pre.biz.keys()], crime = [...(pre.crime?.keys() || [])];
     const chans = (await sql<any>`SELECT c.* FROM chat_channels c LEFT JOIN channel_members m ON m.channel_id = c.id AND m.user_id = ${u.id} AND m.left_at IS NULL
-      WHERE c.owner_type <> 'DIRECT' OR m.user_id IS NOT NULL ORDER BY c.position, c.created_at`.execute(this.db)).rows;
+      WHERE (c.owner_type <> 'DIRECT' OR m.user_id IS NOT NULL)
+        AND (c.owner_type <> 'INSTITUTION' OR c.owner_ref = ANY(${inst}::text[]))
+        AND (c.owner_type <> 'BUSINESS' OR c.owner_ref = ANY(${biz}::text[]))
+        AND (c.owner_type <> 'CRIME_GROUP' OR c.owner_ref = ANY(${crime}::text[]))
+      ORDER BY c.position, c.created_at`.execute(this.db)).rows;
     const visible: any[] = [];
     // CORE 6.1: a csatornánkénti jogosultság-kiértékelés korlátozott párhuzamossággal (6) – sorrendtartóan, a kapcsolatkészletet kímélve
-    const pre = await this.k.orgMemberships(u);
     for (let i = 0; i < chans.length; i += 6) {
       const part = chans.slice(i, i + 6); const acc = await Promise.all(part.map((c: any) => this.k.access(u, c, { pre })));
       part.forEach((c: any, j: number) => { if (acc[j].read) visible.push({ c, a: acc[j] }); });
