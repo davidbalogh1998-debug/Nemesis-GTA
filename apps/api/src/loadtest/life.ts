@@ -23,7 +23,7 @@ import WebSocket from 'ws';
 
 const BASE = process.env.API_URL || 'http://localhost:3000';
 const API = BASE + '/api';
-const WS_URL = BASE.replace(/^http/, 'ws') + '/api/ws';
+const WS_URL = process.env.WS_URL || BASE.replace(/^http/, 'ws') + '/api/ws';
 const N = +(process.argv[2] || 300), SEC = +(process.argv[3] || 60);
 const EXPECTED = new Set(['COOLDOWN', 'BUSY', 'RATE_LIMIT', 'TOO_EARLY', 'INSUFFICIENT_FUNDS', 'TOO_TIRED', 'NOT_EDIBLE', 'SPOILED', 'CAPACITY']);
 const pct = (a: number[], p: number) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))] : 0; };
@@ -60,7 +60,7 @@ function procs() {
 const totalCpu = () => { const s = readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number); return { idle: s[3] + s[4], total: s.reduce((a, b) => a + b, 0) }; };
 
 type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life';
-type Usr = { name: string; token: string; cid: string; grp: Grp; number?: string; ws?: WebSocket; wsReady?: boolean };
+type Usr = { name: string; token: string; cid: string; uuid?: string; grp: Grp; number?: string; ws?: WebSocket; wsReady?: boolean };
 
 async function setup(pool: Pool) {
   const hash = await argon2.hash('LoadTest12345', { type: argon2.argon2id });
@@ -79,6 +79,8 @@ async function setup(pool: Pool) {
       return { name: n, token: l.accessToken, cid: c.id, grp: grpOf(i + k) } as Usr;
     }))));
   }
+  const um = new Map((await pool.query(`SELECT public_id, id FROM characters WHERE public_id = ANY($1::text[])`, [users.map((u) => u.cid)])).rows.map((r: any) => [r.public_id, r.id]));
+  for (const u of users) u.uuid = um.get(u.cid);
   // LIFE-felhasználók: telefon + SIM (valódi vásárlás a főkönyvön)
   const life = users.filter((u) => u.grp === 'life');
   for (let i = 0; i < life.length; i += 10) {
@@ -94,6 +96,7 @@ async function setup(pool: Pool) {
 }
 
 const sms = { sent: 0, delivered: 0, lat: [] as number[] };
+const dup = { tried: 0, sameEntry: 0 }; const audit = { entries: new Set<string>(), keys: new Set<string>() };
 const pendingSms = new Map<string, number>();
 function connectWs(u: Usr) {
   return new Promise<void>((res) => {
@@ -132,7 +135,14 @@ async function run(users: Usr[], sec: number) {
         if (x < 0.45) record(u, 'eco.summary', await j('GET', `/economy/${u.cid}/summary`, u.token));
         else if (x < 0.75) record(u, 'eco.history', await j('GET', `/economy/${u.cid}/transactions?limit=20`, u.token));
         else { const to = users[(idx + 1 + Math.floor(Math.random() * (users.length - 1))) % users.length].cid;
-          record(u, 'eco.transfer', await j('POST', `/economy/${u.cid}/transfer`, u.token, { to, amount: String(1 + Math.floor(Math.random() * 50)), reference: 'terhelés', idempotencyKey: randomUUID() })); }
+          const body = { to, amount: String(1 + Math.floor(Math.random() * 50)), reference: 'terhelés', idempotencyKey: randomUUID() };
+          if (Math.random() < 0.05) { // duplikációs próba: ugyanaz a kérés kétszer, párhuzamosan (pl. kliensoldali újraküldés)
+            const [a, b] = await Promise.all([j('POST', `/economy/${u.cid}/transfer`, u.token, body), j('POST', `/economy/${u.cid}/transfer`, u.token, body)]);
+            record(u, 'eco.transfer', a); record(u, 'eco.transfer', b);
+            dup.tried++; if (a.status === 200 && b.status === 200 && a.data.entryId === b.data.entryId) dup.sameEntry++;
+            for (const x of [a, b]) if (x.status === 200) audit.entries.add(x.data.entryId);
+          } else { const r = await j('POST', `/economy/${u.cid}/transfer`, u.token, body); record(u, 'eco.transfer', r); if (r.status === 200) audit.entries.add(r.data.entryId); }
+        }
       } else if (u.grp === 'allam') {
         if (x < 0.4) record(u, 'gov.documents', await j('GET', `/gov/citizen/documents?characterId=${u.cid}`, u.token));
         else if (x < 0.75) record(u, 'gov.fines', await j('GET', `/gov/citizen/fines?characterId=${u.cid}`, u.token));
@@ -141,7 +151,8 @@ async function run(users: Usr[], sec: number) {
         if (x < 0.25) record(u, 'life.vitals', await j('GET', `/life/vitals?characterId=${u.cid}`, u.token));
         else if (x < 0.40) record(u, 'life.skills', await j('GET', `/life/skills?characterId=${u.cid}`, u.token));
         else if (x < 0.60) { // vásárlás + elfogyasztás (két atomi tranzakció)
-          const b = await j('POST', '/inventory/shop', u.token, { characterId: u.cid, itemCode: Math.random() < 0.5 ? 'KENYER' : 'VIZ', quantity: 1, payFrom: 'CHECKING', idempotencyKey: randomUUID() }); record(u, 'life.buy', b);
+          const bk = randomUUID(); const b = await j('POST', '/inventory/shop', u.token, { characterId: u.cid, itemCode: Math.random() < 0.5 ? 'KENYER' : 'VIZ', quantity: 1, payFrom: 'CHECKING', idempotencyKey: bk }); record(u, 'life.buy', b);
+          if (b.status === 200) audit.keys.add(`shop:${u.uuid}:${bk}`);
           const f = await j('GET', `/life/food?characterId=${u.cid}`, u.token); record(u, 'life.food', f);
           const it = f.data?.items?.find((i: any) => i.edible); if (it) record(u, 'life.consume', await j('POST', '/life/food/consume', u.token, { characterId: u.cid, instanceId: it.id, idempotencyKey: randomUUID() }));
         } else if (x < 0.75) { // tevékenység: ital vásárlása → „Ivás” indítása → a szerveroldali 2 mp után lezárás
@@ -170,6 +181,7 @@ async function main() {
   console.log(`  előkészítés: ${((Date.now() - t0) / 1000).toFixed(1)} mp (fiókok, karakterek, kezdőtőke, ${users.filter((u) => u.grp === 'life').length} telefon + SIM)`);
   for (let i = 0; i < users.length; i += 50) await Promise.all(users.slice(i, i + 50).map(connectWs));
   console.log(`  WebSocket: ${users.filter((u) => u.wsReady).length}/${users.length} kapcsolat hitelesítve`);
+  const gen0 = process.cpuUsage(), genT0 = Date.now();
   const c0 = procs(), s0 = totalCpu(); const samples: { api: number; pg: number; apiRss: number; pgRss: number; host: number }[] = [];
   let prev = c0, prevS = s0;
   const timer = setInterval(() => { const c = procs(), s = totalCpu(); const dt = (c.at - prev.at) / 1000;
@@ -177,8 +189,12 @@ async function main() {
   const r = await run(users, SEC);
   clearInterval(timer); await sleep(1500);
   const all = Object.values(r.lat).flat(); const total = r.ok + r.expected + r.errors;
+  const FIN = new Set(['eco.transfer', 'life.buy']); // pénzmozgással járó (főkönyvi tételt író) kérések
+  const fin = Object.entries(r.lat).filter(([k]) => FIN.has(k)).flatMap(([, v]) => v), nonfin = Object.entries(r.lat).filter(([k]) => !FIN.has(k)).flatMap(([, v]) => v);
   console.log(`\n  Kérések: ${total} (${(total / SEC).toFixed(1)} kérés/s) – sikeres ${r.ok}, várt üzleti elutasítás ${r.expected}, HIBA ${r.errors} (hibaarány ${(100 * r.errors / Math.max(1, total)).toFixed(3)}%)`);
   console.log(`  Összesen        ${fmt(all)}`);
+  console.log(`  PÉNZÜGYI        ${fmt(fin)}   (átutalás, vásárlás – főkönyvi tétel)`);
+  console.log(`  NEM PÉNZÜGYI    ${fmt(nonfin)}`);
   for (const [g, v] of Object.entries(r.byGrp)) console.log(`  csoport ${g.padEnd(9)} ${fmt(v)}`);
   for (const [k, v] of Object.entries(r.lat).sort()) console.log(`    ${k.padEnd(22)} ${fmt(v)}`);
   if (Object.keys(r.errSamples).length) console.log('  Hibák:', r.errSamples);
@@ -186,10 +202,17 @@ async function main() {
   const avg = (k: 'api' | 'pg' | 'host') => samples.length ? samples.reduce((a, s) => a + s[k], 0) / samples.length : 0;
   const mx = (k: 'api' | 'pg' | 'host' | 'apiRss' | 'pgRss') => samples.reduce((a, s) => Math.max(a, s[k]), 0);
   console.log(`  CPU (100% = 1 mag): API átlag ${avg('api').toFixed(0)}% / csúcs ${mx('api').toFixed(0)}%, PostgreSQL átlag ${avg('pg').toFixed(0)}% / csúcs ${mx('pg').toFixed(0)}%; gép összesen átlag ${avg('host').toFixed(0)}% (${require('os').cpus().length} mag)`);
+  { const g = process.cpuUsage(gen0); console.log(`  Terhelésgenerátor (ugyanezen a gépen) CPU: ${(((g.user + g.system) / 1000) / (Date.now() - genT0) * 100).toFixed(0)}% (1 mag = 100%)`); }
   console.log(`  Memória (PSS): API csúcs ${mx('apiRss').toFixed(0)} MB, PostgreSQL (összes folyamat) csúcs ${mx('pgRss').toFixed(0)} MB`);
   const o = must(await j('POST', '/auth/login', undefined, { login: process.env.OWNER_LOGIN, password: process.env.OWNER_PASSWORD }), 'owner');
   const v = await j('GET', '/admin/economy/verify', o.accessToken);
   const neg = (await pool.query(`SELECT count(*)::int n FROM item_instances WHERE quantity < 0`)).rows[0].n;
+  // elveszett tranzakció: minden sikeresnek jelzett pénzügyi művelet tétele megvan a főkönyvben; duplikáció: kulcsonként pontosan egy tétel
+  const ids = [...audit.entries]; let found = 0;
+  for (let i = 0; i < ids.length; i += 5000) found += (await pool.query(`SELECT count(*)::int n FROM journal_entries WHERE id = ANY($1::uuid[])`, [ids.slice(i, i + 5000)])).rows[0].n;
+  const ks = [...audit.keys]; let kf = 0;
+  for (let i = 0; i < ks.length; i += 5000) kf += (await pool.query(`SELECT count(*)::int n FROM journal_entries WHERE idempotency_key = ANY($1::text[])`, [ks.slice(i, i + 5000)])).rows[0].n;
+  console.log(`  Elveszett tranzakció: átutalás ${ids.length - found} / ${ids.length}, vásárlás ${ks.length - kf} / ${ks.length}  ·  Duplikációs próba: ${dup.tried} kettős kérés, ebből ${dup.sameEntry} ugyanarra az egy tételre futott (${dup.tried - dup.sameEntry} eltérés)`);
   console.log(`  Főkönyv-ellenőrzés: ${v.status === 200 ? JSON.stringify(v.data).slice(0, 160) : 'HIBA ' + v.status}; negatív készlet: ${neg}`);
   for (const u of users) u.ws?.close();
   await pool.end();

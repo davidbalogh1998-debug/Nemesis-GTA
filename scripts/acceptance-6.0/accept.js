@@ -139,7 +139,7 @@ const bal = async (tok, cid) => { const s = await raw(`/economy/${cid}/summary`,
       return (await L.api(p, `/life/phone?characterId=${cid}`)).phones[0].number;
     };
     const numA = await phoneSetup(A, A_ID), numB = await phoneSetup(B, B_ID);
-    await wait(700); await L.shot(A, '11_telefon'); L.step(11, 'Telefon vásárlása', /^\+36 99/.test(numA || '') && /^\+36 99/.test(numB || ''), `A: ${numA}, B: ${numB}`);
+    await wait(700); await L.shot(A, '11_telefon'); L.step(11, 'Telefon vásárlása', /^NMS-\d{3}-\d{4}$/.test(numA || '') && /^NMS-\d{3}-\d{4}$/.test(numB || ''), `A: ${numA}, B: ${numB}`);
 
     // 12. IC üzenet küldése (valós idejű kézbesítés WebSocketen)
     const smsText = `Szia, este hétkor a Gozsdunál? (${Date.now() % 100000})`;

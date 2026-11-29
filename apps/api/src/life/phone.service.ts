@@ -10,8 +10,12 @@ import { JobsService } from '../biz/jobs.service';
 import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
 
-const NUM_RE = /^\+36 \d{2} \d{3} \d{4}$/;
-export const normNumber = (s: string) => { const d = String(s || '').replace(/\D/g, ''); const x = d.startsWith('36') ? d.slice(2) : d.startsWith('06') ? d.slice(2) : d; return x.length === 9 ? `+36 ${x.slice(0, 2)} ${x.slice(2, 5)} ${x.slice(5)}` : String(s || '').trim(); };
+/** CORE 6.1: belső, NEM tárcsázható NEMESIS-hívószám (NMS-ddd-dddd) – valódi telefonszámmal nem ütközhet. */
+export const NUM_RE = /^NMS-\d{3}-\d{4}$/;
+/** Beírt hívószám egységesítése: „nms 482 1977”, „NMS4821977”, „482-1977” → „NMS-482-1977”. Valódi (+36 …) számot NEM alakít át. */
+export const normNumber = (s: string) => { const raw = String(s || '').trim(); const u = raw.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const d = u.startsWith('NMS') ? u.slice(3) : /^\d{7}$/.test(u) ? u : null;
+  return d && /^\d{7}$/.test(d) ? `NMS-${d.slice(0, 3)}-${d.slice(3)}` : raw; };
 
 /**
  * PHONE ENGINE – prémium magyar IC telefon.
@@ -101,7 +105,7 @@ export class PhoneService {
   // ---------- SIM és előfizetés ----------
   private async newNumber(t: any) {
     for (let i = 0; i < 20; i++) {
-      const n = `+36 99 ${String(randomInt(100, 1000))} ${String(randomInt(0, 10000)).padStart(4, '0')}`;
+      const n = `NMS-${String(randomInt(100, 1000))}-${String(randomInt(0, 10000)).padStart(4, '0')}`;
       if (!(await t.selectFrom('phone_numbers').select('number').where('number', '=', n).executeTakeFirst())) return n;
     }
     throw conflict('NUMBER_POOL', 'Nem sikerült szabad számot kiosztani – próbáld újra.');
@@ -204,7 +208,7 @@ export class PhoneService {
   }
   async addContact(u: AuthUser, d: { characterId: string; phoneId?: string; name: string; number: string; favorite?: boolean }) {
     const c = await this.k.myChar(u, d.characterId);
-    const number = normNumber(d.number); if (!NUM_RE.test(number)) throw bad('BAD_NUMBER', 'Érvénytelen telefonszám (formátum: +36 99 123 4567).');
+    const number = normNumber(d.number); if (!NUM_RE.test(number)) throw bad('BAD_NUMBER', 'Érvénytelen hívószám – a NEMESIS-telefon belső azonosítót használ (formátum: NMS-123-4567).');
     const name = this.k.cx.validText(d.name, 60, 'A név').trim(); if (!name) throw bad('NAME', 'Adj meg nevet.');
     return this.k.tx(async (t) => { const p = await this.use(t, c.id, d.phoneId, { network: false });
       await t.insertInto('phone_contacts').values({ phone_id: p.id, name, number, favorite: !!d.favorite }).onConflict((oc: any) => oc.columns(['phone_id', 'number']).doUpdateSet({ name, favorite: !!d.favorite })).execute();

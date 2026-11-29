@@ -90,7 +90,10 @@ export class LedgerService {
         void msg; throw e;
       }
     };
-    return trx ? run(trx) : this.dbs.tx(run);
+    // CORE 6.1: önálló könyvelés EGYETLEN autocommit utasításként fut – a főkönyvi lánczár így a PostgreSQL-en belül, a commit végén
+    // szabadul fel, és nem várja meg a Node eseményhurkát egy külön COMMIT-oda-vissza útra (terhelés alatt ez okozta a konvojt).
+    // A ledger_post egy utasításon belül atomi (minden írása egy implicit tranzakcióban), így a garanciák változatlanok.
+    return trx ? run(trx) : run(this.dbs.db as unknown as Transaction<DB>);
   }
 
   /** Teljes főkönyv-ellenőrzés: egyenlegek újraszámolása, nullösszeg, hash-lánc. */

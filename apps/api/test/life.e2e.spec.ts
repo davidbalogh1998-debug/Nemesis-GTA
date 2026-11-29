@@ -453,9 +453,14 @@ describe('Telefon (IC)', () => {
     for (const p of [A, B]) { await buy(p, 'NEMESIS_N1', 1).expect(200); }
     const sa = await http.post('/api/life/phone/sim/buy').set(auth(A.token)).send({ characterId: A.cid, idempotencyKey: key() }).expect(200);
     const sb = await http.post('/api/life/phone/sim/buy').set(auth(B.token)).send({ characterId: B.cid, idempotencyKey: key() }).expect(200);
-    expect(sa.body.number).toMatch(/^\+36 99 \d{3} \d{4}$/);
+    expect(sa.body.number).toMatch(/^NMS-\d{3}-\d{4}$/); // CORE 6.1: belső, nem tárcsázható azonosító
     for (const [p, s] of [[A, sa], [B, sb]] as const) { const st = await http.get(`/api/life/phone?characterId=${p.cid}`).set(auth(p.token)).expect(200); await http.post('/api/life/phone/sim/insert').set(auth(p.token)).send({ characterId: p.cid, phoneId: st.body.phones[0].id, simInstanceId: s.body.simInstanceId }).expect(200); }
-    await http.post('/api/life/phone/contacts').set(auth(B.token)).send({ characterId: B.cid, name: 'Anna (IC)', number: sa.body.number }).expect(200);
+    // CORE 6.1: valódi telefonszám-formátum nem használható, a belső azonosító kötetlen beírása egységesítődik
+    expect((await http.post('/api/life/phone/contacts').set(auth(B.token)).send({ characterId: B.cid, name: 'Valódi szám', number: '+36 30 123 4567' }).expect(400)).body.code).toBe('BAD_NUMBER');
+    const loose = sa.body.number.replace(/-/g, ' ').toLowerCase();
+    await http.post('/api/life/phone/contacts').set(auth(B.token)).send({ characterId: B.cid, name: 'Anna (IC)', number: loose }).expect(200);
+    expect((await http.get(`/api/life/phone/contacts?characterId=${B.cid}`).set(auth(B.token)).expect(200)).body.items.map((x: any) => x.number)).toContain(sa.body.number);
+    const { normNumber } = require('../src/life/phone.service'); expect(normNumber('+36 99 648 6331')).toBe('+36 99 648 6331'); expect(normNumber('4821977')).toBe('NMS-482-1977');
     // B WebSocketen figyel
     const ws = new WebSocket(`ws://127.0.0.1:${port}/api/ws`); const evs: any[] = [];
     await new Promise<void>((res) => { ws.on('open', () => ws.send(JSON.stringify({ t: 'auth', token: B.token }))); ws.on('message', (m) => { const x = JSON.parse(m.toString()); evs.push(x); if (x.t === 'ready') res(); }); });
@@ -485,11 +490,11 @@ describe('Telefon (IC)', () => {
     const st = await http.get(`/api/life/phone?characterId=${A.cid}`).set(auth(A.token)).expect(200);
     const number = st.body.phones[0].number;
     await http.post('/api/inventory/transfer').set(auth(A.token)).send({ characterId: A.cid, instanceId: st.body.phones[0].instanceId, quantity: 1, to: C.cid, idempotencyKey: key() }).expect(200);
-    expect((await http.post('/api/life/phone/sms').set(auth(A.token)).send({ characterId: A.cid, to: ['+36 99 000 0000'], body: 'x', clientId: `x-${randomUUID()}` }).expect(404)).body.code).toBe('NO_PHONE');
+    expect((await http.post('/api/life/phone/sms').set(auth(A.token)).send({ characterId: A.cid, to: ['NMS-000-0000'], body: 'x', clientId: `x-${randomUUID()}` }).expect(404)).body.code).toBe('NO_PHONE');
     const sc = await http.get(`/api/life/phone?characterId=${C.cid}`).set(auth(C.token)).expect(200);
     expect(sc.body.phones[0].number).toBe(number);
     await http.post('/api/life/phone/sim/block').set(auth(A.token)).send({ characterId: A.cid, number }).expect(200);
-    expect((await http.post('/api/life/phone/sms').set(auth(C.token)).send({ characterId: C.cid, to: ['+36 99 000 0000'], body: 'x', clientId: `x-${randomUUID()}` }).expect(409)).body.code).toBe('NO_SERVICE');
+    expect((await http.post('/api/life/phone/sms').set(auth(C.token)).send({ characterId: C.cid, to: ['NMS-000-0000'], body: 'x', clientId: `x-${randomUUID()}` }).expect(409)).body.code).toBe('NO_SERVICE');
     await http.post('/api/life/phone/sim/block').set(auth(C.token)).send({ characterId: C.cid, number }).expect(404); // nem az ő előfizetése
     const rep = await http.post('/api/life/phone/sim/replace').set(auth(A.token)).send({ characterId: A.cid, number, idempotencyKey: key() }).expect(200);
     expect(rep.body.number).toBe(number);

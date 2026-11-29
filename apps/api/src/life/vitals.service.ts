@@ -19,6 +19,9 @@ export class VitalsService {
   constructor(private k: LifeCore) {}
 
   async ensure(t: any, charId: string) {
+    // CORE 6.1: előbb zárolt olvasás; beszúrás csak, ha még nincs sor (korábban minden olvasás egy INSERT…ON CONFLICT-tal kezdődött)
+    const row = await t.selectFrom('character_vitals').selectAll().where('character_id', '=', charId).forUpdate().executeTakeFirst();
+    if (row) return row;
     await t.insertInto('character_vitals').values({ character_id: charId }).onConflict((oc: any) => oc.column('character_id').doNothing()).execute();
     return t.selectFrom('character_vitals').selectAll().where('character_id', '=', charId).forUpdate().executeTakeFirstOrThrow();
   }
@@ -28,7 +31,8 @@ export class VitalsService {
    * A legutóbbi számítás óta eltelt idő lezárása. Az `online` a jelenlegi jelenlét (a jelenlétváltáskor a hívó a VÁLTÁS ELŐTTI
    * állapottal hívja meg, így az online szakasz beszámít, az offline nem).
    */
-  async settle(t: any, charId: string, now = new Date()) {
+  /** force: jelenlétváltáskor (onPresence) MINDIG lezárja az időszakot (last_calc_at = most), hogy az offline idő később ne számítson online-nak. */
+  async settle(t: any, charId: string, now = new Date(), force = false) {
     const row = await this.ensure(t, charId);
     const v = this.num(row);
     const hours = Math.max(0, (now.getTime() - new Date(v.last_calc_at).getTime()) / 3600e3);
@@ -61,6 +65,8 @@ export class VitalsService {
       }
       if (v.health <= 0 && v.life_state === 'ALIVE') { v.life_state = 'DOWNED'; v.downed_at = now; }
     }
+    // CORE 6.1: offline védelem mellett, változás nélkül nem írunk (a lekérdezések többsége ilyen) – a jelenlétváltás (force) mindig ír
+    if (!force && h === 0 && v.bac === before.bac && v.life_state === before.life_state) return v;
     await this.save(t, charId, v, now);
     if (h > 0) {
       const delta: any = {}; for (const key of [...VITAL_KEYS, 'bac']) { const d = r2((v as any)[key] - (before as any)[key]); if (d) delta[key] = d; }
@@ -152,7 +158,7 @@ export class VitalsService {
     return { items: r.map((x: any) => ({ source: x.source, delta: x.delta, at: x.created_at })) };
   }
   /** Jelenlétváltás (Game Bridge CHARACTER_STATE): előbb a régi állapot szerint lezárjuk az időt. */
-  async onPresence(charId: string) { await this.k.tx((t) => this.settle(t, charId)); }
+  async onPresence(charId: string) { await this.k.tx((t) => this.settle(t, charId, new Date(), true)); }
   /** élő állapot ellenőrzése egy művelethez */
   async requireAlive(t: any, charId: string) {
     const v = await this.settle(t, charId);

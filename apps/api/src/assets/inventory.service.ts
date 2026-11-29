@@ -1,3 +1,4 @@
+import { randomUUID } from 'crypto';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { AssetsCore, T } from './core.service';
@@ -91,11 +92,15 @@ export class InventoryService {
       await this.checkCapacity(t, cont.id, BigInt(it.weight_g) * BigInt(d.quantity));
       const price = BigInt(it.base_price) * BigInt(d.quantity);
       const acc = await this.core.account(t, c.id, d.payFrom === 'CHECKING' ? 'CHECKING' : 'CASH'); const tre = await this.core.sys('TREASURY', t);
-      const e = await this.ledger.post({ idempotencyKey: key, type: 'PURCHASE', reason: `Bolti vásárlás – ${d.quantity} × ${it.name}`, actorUserId: u.id, actorCharacterId: c.id,
-        metadata: { item: it.code, qty: d.quantity }, lines: [{ accountId: acc.id, amount: -price }, { accountId: tre.id, amount: price }] }, t);
+      // CORE 6.1: előbb a csak a vevőt érintő írások (tárgy, tárgyesemény, ügyletnapló) előre generált tétel-azonosítóval (halasztott FK),
+      // a főkönyvi könyvelés UTOLSÓKÉNT – így a globális lánczár csak a könyveléstől a commitig él.
+      const entryId = randomUUID();
       const r = await this.put(t, cont.id, it.code, d.quantity);
-      await t.insertInto('item_events').values({ idempotency_key: key, kind: 'SHOP_PURCHASE', item_code: it.code, to_instance_id: r.ids[0], to_container: cont.id, quantity: d.quantity, actor_user_id: u.id, actor_character_id: c.id, entry_id: e.id }).execute();
-      await this.core.trade(t, { kind: 'RETAIL', item: it.code, category: it.category, qty: d.quantity, unitPrice: BigInt(it.base_price), ref: e.id, buyer: c.public_id, seller: 'ALLAMI_BOLT' });
+      await t.insertInto('item_events').values({ idempotency_key: key, kind: 'SHOP_PURCHASE', item_code: it.code, to_instance_id: r.ids[0], to_container: cont.id, quantity: d.quantity, actor_user_id: u.id, actor_character_id: c.id, entry_id: entryId }).execute();
+      await this.core.trade(t, { kind: 'RETAIL', item: it.code, category: it.category, qty: d.quantity, unitPrice: BigInt(it.base_price), ref: entryId, buyer: c.public_id, seller: 'ALLAMI_BOLT' });
+      const e = await this.ledger.post({ id: entryId, idempotencyKey: key, type: 'PURCHASE', reason: `Bolti vásárlás – ${d.quantity} × ${it.name}`, actorUserId: u.id, actorCharacterId: c.id,
+        metadata: { item: it.code, qty: d.quantity }, lines: [{ accountId: acc.id, amount: -price }, { accountId: tre.id, amount: price }] }, t);
+      if (e.replayed) throw conflict('IDEMPOTENCY_RACE', 'Ez a vásárlás már rögzítve van.');
       return { ok: true, replayed: false, paid: price.toString() };
     });
   }

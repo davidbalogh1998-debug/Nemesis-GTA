@@ -37,12 +37,16 @@ export class ChatService {
   }
 
   // ---------- frakció- és vállalkozási terek automatikus létrehozása ----------
+  /** Intézményi / céges belső csatornák pótlása. CORE 6.1: egyetlen lekérdezés keresi a HIÁNYZÓKAT (korábban szervezetenként egy
+   *  külön lekérdezés futott minden csatornalistánál – sok cégnél ez tette lassúvá a bootstrapot). */
   async ensureOrgSpaces() {
-    const insts = (await sql<any>`SELECT code, short_name, name FROM institutions WHERE status = 'ACTIVE'`.execute(this.db)).rows;
-    const biz = (await sql<any>`SELECT public_id, name FROM businesses WHERE status = 'ACTIVE'`.execute(this.db)).rows;
-    for (const [type, ref, name] of [...insts.map((i: any) => ['INSTITUTION', i.code, i.short_name || i.name]), ...biz.map((b: any) => ['BUSINESS', b.public_id, b.name])]) {
-      const exists = await this.db.selectFrom('chat_channels').select('id').where('owner_type', '=', type).where('owner_ref', '=', ref).executeTakeFirst();
-      if (exists) continue;
+    const missing = (await sql<any>`
+      SELECT 'INSTITUTION' AS type, i.code AS ref, COALESCE(i.short_name, i.name) AS name FROM institutions i
+        WHERE i.status = 'ACTIVE' AND NOT EXISTS (SELECT 1 FROM chat_channels c WHERE c.owner_type = 'INSTITUTION' AND c.owner_ref = i.code)
+      UNION ALL
+      SELECT 'BUSINESS', b.public_id, b.name FROM businesses b
+        WHERE b.status = 'ACTIVE' AND NOT EXISTS (SELECT 1 FROM chat_channels c WHERE c.owner_type = 'BUSINESS' AND c.owner_ref = b.public_id)`.execute(this.db)).rows;
+    for (const { type, ref, name } of missing as { type: string; ref: string; name: string }[]) {
       await this.k.tx(async (t) => {
         await sql`SELECT pg_advisory_xact_lock(hashtext(${'cx-org:' + ref}))`.execute(t);
         if (await t.selectFrom('chat_channels').select('id').where('owner_type', '=', type).where('owner_ref', '=', ref).executeTakeFirst()) return;
@@ -65,11 +69,20 @@ export class ChatService {
     const chans = (await sql<any>`SELECT c.* FROM chat_channels c LEFT JOIN channel_members m ON m.channel_id = c.id AND m.user_id = ${u.id} AND m.left_at IS NULL
       WHERE c.owner_type <> 'DIRECT' OR m.user_id IS NOT NULL ORDER BY c.position, c.created_at`.execute(this.db)).rows;
     const visible: any[] = [];
-    for (const c of chans) { const a = await this.k.access(u, c); if (a.read) visible.push({ c, a }); }
+    // CORE 6.1: a csatornánkénti jogosultság-kiértékelés korlátozott párhuzamossággal (6) – sorrendtartóan, a kapcsolatkészletet kímélve
+    const pre = await this.k.orgMemberships(u);
+    for (let i = 0; i < chans.length; i += 6) {
+      const part = chans.slice(i, i + 6); const acc = await Promise.all(part.map((c: any) => this.k.access(u, c, { pre })));
+      part.forEach((c: any, j: number) => { if (acc[j].read) visible.push({ c, a: acc[j] }); });
+    }
     const ids = visible.map((x) => x.c.id);
-    const unread = ids.length ? (await sql<any>`SELECT m.channel_id, count(*)::int AS n, count(*) FILTER (WHERE ${u.id}::uuid = ANY(m.mentions))::int AS mentions FROM messages m
-      LEFT JOIN read_states r ON r.channel_id = m.channel_id AND r.user_id = ${u.id} WHERE m.channel_id = ANY(${ids}::uuid[]) AND m.id > COALESCE(r.last_read_id, 0) AND m.deleted_at IS NULL AND m.author_user_id <> ${u.id}
-      GROUP BY 1`.execute(this.db)).rows : [];
+    // CORE 6.1: csatornánként legfeljebb 100 olvasatlant számolunk (a felület 99 fölött „99+”-t mutat) – a (channel_id, id) indexen
+    // visszafelé olvasva, így a régóta nem olvasott, nagy forgalmú csatornák nem lassítják a belépést. Az említések is ebben az ablakban.
+    const unread = ids.length ? (await sql<any>`SELECT ch.id AS channel_id, count(x.id)::int AS n, count(x.id) FILTER (WHERE ${u.id}::uuid = ANY(x.mentions))::int AS mentions
+      FROM unnest(${ids}::uuid[]) AS ch(id) LEFT JOIN read_states r ON r.channel_id = ch.id AND r.user_id = ${u.id}
+      CROSS JOIN LATERAL (SELECT m.id, m.mentions FROM messages m WHERE m.channel_id = ch.id AND m.id > COALESCE(r.last_read_id, 0) AND m.deleted_at IS NULL AND m.author_user_id <> ${u.id}
+        ORDER BY m.id DESC LIMIT 100) x
+      GROUP BY ch.id`.execute(this.db)).rows : [];
     const un = new Map(unread.map((x: any) => [x.channel_id, x]));
     // privát beszélgetések: a másik fél (OOC: profil; IC: karakter) – a saját nevünk helyett
     const dmIds = visible.filter((x) => x.c.owner_type === 'DIRECT').map((x) => x.c.id);

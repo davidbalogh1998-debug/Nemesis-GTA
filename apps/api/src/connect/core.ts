@@ -86,16 +86,28 @@ export class ConnectCore {
     if (!c) throw notFound('CHANNEL_NOT_FOUND', 'Nincs ilyen csatorna.');
     return c;
   }
-  async access(u: AuthUser, ch: any, opts: { fresh?: boolean } = {}): Promise<Access> {
+  /** CORE 6.1: a felhasználó intézményi és céges tagságai EGY-EGY lekérdezéssel (a csatornalistához) – ugyanaz a logika és sorrend,
+   *  mint a computeAccess csatornánkénti lekérdezéseinél (legmagasabb rang / ügyvezetés elöl). */
+  async orgMemberships(u: AuthUser) {
+    const inst = (await sql<any>`SELECT DISTINCT ON (i.code) i.code, m.character_id, m.is_leader, r.permissions FROM institution_members m JOIN institutions i ON i.id = m.institution_id
+      JOIN institution_ranks r ON r.id = m.rank_id JOIN characters c ON c.id = m.character_id
+      WHERE m.status = 'ACTIVE' AND c.user_id = ${u.id} AND c.status = 'ACTIVE' ORDER BY i.code, r.level DESC`.execute(this.db)).rows;
+    const biz = (await sql<any>`SELECT DISTINCT ON (b.public_id) b.public_id, c.id AS character_id, bm.is_manager FROM businesses b JOIN characters c ON c.user_id = ${u.id} AND c.status = 'ACTIVE'
+      LEFT JOIN business_members bm ON bm.business_id = b.id AND bm.character_id = c.id AND (bm.share_bps > 0 OR bm.is_manager)
+      LEFT JOIN employment_contracts e ON e.business_id = b.id AND e.character_id = c.id AND e.status = 'ACTIVE'
+      WHERE b.status = 'ACTIVE' AND (bm.character_id IS NOT NULL OR e.id IS NOT NULL) ORDER BY b.public_id, bm.is_manager DESC NULLS LAST`.execute(this.db)).rows;
+    return { inst: new Map(inst.map((r: any) => [r.code, r])), biz: new Map(biz.map((r: any) => [r.public_id, r])) };
+  }
+  async access(u: AuthUser, ch: any, opts: { fresh?: boolean; pre?: { inst: Map<string, any>; biz: Map<string, any> } } = {}): Promise<Access> {
     const key = `${u.id}:${ch.id}`;
     const hit = this.cache.get(key);
     if (!opts.fresh && hit && hit.exp > Date.now()) return hit.a;
-    const a = await this.computeAccess(u, ch);
+    const a = await this.computeAccess(u, ch, opts.pre);
     this.cache.set(key, { a, exp: Date.now() + 10000 });
     if (this.cache.size > 50000) this.cache.clear();
     return a;
   }
-  private async computeAccess(u: AuthUser, ch: any): Promise<Access> {
+  private async computeAccess(u: AuthUser, ch: any, pre?: { inst: Map<string, any>; biz: Map<string, any> }): Promise<Access> {
     const no = (reason: string): Access => ({ read: false, write: false, reason });
     if (!this.can(u, 'connect.use')) return no('NO_PERMISSION');
     const mgr = this.can(u, 'connect.manage');
@@ -115,14 +127,14 @@ export class ConnectCore {
         if (other && await this.db.selectFrom('user_blocks').select('blocker_id').where((eb: any) => eb.or([eb.and([eb('blocker_id', '=', other.user_id), eb('blocked_id', '=', u.id)]), eb.and([eb('blocker_id', '=', u.id), eb('blocked_id', '=', other.user_id)])])).executeTakeFirst()) write = false;
       }
     } else if (ch.owner_type === 'INSTITUTION') {
-      const m = (await sql<any>`SELECT m.character_id, m.is_leader, r.permissions FROM institution_members m JOIN institutions i ON i.id = m.institution_id JOIN institution_ranks r ON r.id = m.rank_id
+      const m = pre ? pre.inst.get(ch.owner_ref) : (await sql<any>`SELECT m.character_id, m.is_leader, r.permissions FROM institution_members m JOIN institutions i ON i.id = m.institution_id JOIN institution_ranks r ON r.id = m.rank_id
         JOIN characters c ON c.id = m.character_id WHERE i.code = ${ch.owner_ref} AND m.status = 'ACTIVE' AND c.user_id = ${u.id} AND c.status = 'ACTIVE' ORDER BY r.level DESC LIMIT 1`.execute(this.db)).rows[0];
       if (!m) return no('NOT_MEMBER');            // a tagság megszűnésével a hozzáférés AZONNAL megszűnik
       characterId = m.character_id;
       manage = m.is_leader || (m.permissions || []).includes('faction.manage');
       if (ch.write_perm) write = manage || (m.permissions || []).includes(ch.write_perm);
     } else if (ch.owner_type === 'BUSINESS') {
-      const m = (await sql<any>`SELECT c.id AS character_id, bm.is_manager FROM businesses b JOIN characters c ON c.user_id = ${u.id} AND c.status = 'ACTIVE'
+      const m = pre ? pre.biz.get(ch.owner_ref) : (await sql<any>`SELECT c.id AS character_id, bm.is_manager FROM businesses b JOIN characters c ON c.user_id = ${u.id} AND c.status = 'ACTIVE'
         LEFT JOIN business_members bm ON bm.business_id = b.id AND bm.character_id = c.id AND (bm.share_bps > 0 OR bm.is_manager)
         LEFT JOIN employment_contracts e ON e.business_id = b.id AND e.character_id = c.id AND e.status = 'ACTIVE'
         WHERE b.public_id = ${ch.owner_ref} AND b.status = 'ACTIVE' AND (bm.character_id IS NOT NULL OR e.id IS NOT NULL) ORDER BY bm.is_manager DESC NULLS LAST LIMIT 1`.execute(this.db)).rows[0];
