@@ -64,6 +64,9 @@ const BANK: Record<string, { q: string; o: string[]; a: number }[]> = {
   ],
 };
 
+/** a virtuális vizsga kérdésbankja (a tesztek a játékoshoz hasonlóan a „tananyagból” válaszolnak) */
+export const EXAM_BANK = BANK;
+
 @Injectable()
 export class PoliceOrgService {
   constructor(private p: PoliceCore) {}
@@ -77,7 +80,7 @@ export class PoliceOrgService {
     const m = ms[0];
     const duty = await this.db.selectFrom('duty_sessions').select(['id', 'started_at', 'unit_id']).where('character_id', '=', c.id).where('ended_at', 'is', null).executeTakeFirst();
     const units = (await sql<any>`SELECT a.id, a.position, a.is_commander, a.started_at, pu.code, pu.name, pu.kind, pu.permissions FROM police_assignments a JOIN police_units pu ON pu.id = a.unit_id WHERE a.character_id = ${c.id} AND a.status = 'ACTIVE'`.execute(this.db)).rows;
-    const perms = new Set<string>(m.permissions); if (duty) for (const x of units) for (const q of x.permissions) perms.add(q);
+    const perms = new Set<string>(m.permissions); for (const x of units) for (const q of x.permissions) perms.add(q);   // szolgálaton kívül: szunnyadó jogok
     const susp = await this.db.selectFrom('police_discipline').select(['public_id', 'suspended_until']).where('character_id', '=', c.id).where('status', '=', 'ACTIVE').where('sanction', '=', 'FELFUGGESZTES').where('suspended_until', '>', new Date()).executeTakeFirst();
     return {
       character: c.public_id, rank: { name: m.rank_name, level: m.level }, badge: m.badge_no, onDuty: !!duty, dutyStartedAt: duty?.started_at || null, suspended: susp || null,
@@ -324,7 +327,7 @@ export class PoliceOrgService {
     const mem = await t.updateTable('dispatch_unit_members').set({ left_at: new Date() }).where('character_id', '=', charId).where('left_at', 'is', null).returning('unit_id').execute();
     for (const m of mem) {
       const left = await t.selectFrom('dispatch_unit_members').select('id').where('unit_id', '=', m.unit_id).where('left_at', 'is', null).executeTakeFirst();
-      if (!left) await t.updateTable('dispatch_units').set({ status: 'OFFLINE', disbanded_at: new Date(), status_changed_at: new Date() }).where('id', '=', m.unit_id).where('police_unit_id', 'is not', null).execute();
+      if (!left) await t.updateTable('dispatch_units').set({ status: 'OFFLINE', disbanded_at: new Date(), status_changed_at: new Date() }).where('id', '=', m.unit_id).where('unit_kind', 'is not', null).execute();   // csak a 8.0 járőregység (a 4.0 egységek kézi kezelésűek)
     }
   }
   async forceEndDuty(t: any, charId: string, why: string) {

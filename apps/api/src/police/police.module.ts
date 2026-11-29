@@ -62,8 +62,12 @@ export class PoliceModule implements OnModuleInit {
     })) as any);
 
     // szolgálati horgok, befogadás
-    InstitutionsService.hooks.start.push((t, c, type) => this.org.onDutyStart(t, c, type));
-    InstitutionsService.hooks.end.push((t, c, d) => this.org.onDutyEnd(t, c, d));
+    // statikus horog-lista: újrainicializáláskor (pl. teszt-újraindítás) a korábbi példány horgát lecseréljük, nem duplikáljuk
+    const tag = (f: any) => Object.assign(f, { __police: true });
+    InstitutionsService.hooks.start = InstitutionsService.hooks.start.filter((h: any) => !h.__police);
+    InstitutionsService.hooks.end = InstitutionsService.hooks.end.filter((h: any) => !h.__police);
+    InstitutionsService.hooks.start.push(tag((t: any, c: string, type: string) => this.org.onDutyStart(t, c, type)));
+    InstitutionsService.hooks.end.push(tag((t: any, c: string, d: string) => this.org.onDutyEnd(t, c, d)));
     this.prison.hooks.afterAdmit.push(async (t, i, fresh) => { if (fresh) await this.cu.onPrisonAdmit(t, i.character_id); });
 
     // Game Bridge v1 bővítés

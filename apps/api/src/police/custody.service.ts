@@ -222,7 +222,8 @@ export class CustodyService {
         if (Date.now() - new Date(a.lawyer_requested_at).getTime() < wait * 60000) throw conflict('LAWYER_REQUIRED', `Ügyvédet kértek: a kihallgatás csak az ügyvéd jelenlétében, lemondással, vagy ${wait} perc várakozás után kezdhető.`);
       }
       let st: any = null;
-      if (a.case_id) st = await t.insertInto('statements').values({ public_id: await this.p.k.state.nextId(t, 'VAL'), case_id: a.case_id, witness_character_id: a.subject_character_id, witness_name: null, text: `[Kihallgatás – ${a.public_id}] ${d.summary.trim()}`.slice(0, 10000), taken_by_character_id: o.c.id }).returning('id').executeTakeFirstOrThrow();
+      const subj = await t.selectFrom('characters').select(['first_name', 'last_name']).where('id', '=', a.subject_character_id).executeTakeFirst();
+      if (a.case_id) st = await t.insertInto('statements').values({ public_id: await this.p.k.state.nextId(t, 'VAL'), case_id: a.case_id, witness_character_id: a.subject_character_id, witness_name: subj ? `${subj.first_name} ${subj.last_name} (gyanúsított)` : 'Gyanúsított', text: `[Kihallgatás – ${a.public_id}] ${d.summary.trim()}`.slice(0, 10000), taken_by_character_id: o.c.id }).returning('id').executeTakeFirstOrThrow();
       const pid = await this.p.nextId('KIH', t);
       await t.insertInto('police_interrogations').values({ public_id: pid, action_id: a.id, case_id: a.case_id, officer_character_id: o.c.id, lawyer_present: !!d.lawyerPresent, waived_lawyer: !!d.waived, statement_id: st?.id || null, summary: d.summary.trim().slice(0, 5000) }).execute();
       if (a.state !== 'KIHALLGATVA') await this.move(t, a, 'KIHALLGATVA', o, 'Kihallgatás', { interrogation: pid, lawyerPresent: !!d.lawyerPresent, waived: !!d.waived });

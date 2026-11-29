@@ -127,7 +127,7 @@ CREATE TABLE police_equipment_checkouts (
   public_id text UNIQUE NOT NULL,
   asset_code text NOT NULL REFERENCES police_assets(code),
   character_id uuid NOT NULL REFERENCES characters(id),
-  duty_session_id bigint NOT NULL,
+  duty_session_id uuid NOT NULL,
   vehicle_id uuid REFERENCES vehicles(id),
   checked_out_at timestamptz NOT NULL DEFAULT now(),
   returned_at timestamptz,
@@ -146,7 +146,7 @@ CREATE TABLE dispatch_unit_members (
   id bigserial PRIMARY KEY,
   unit_id uuid NOT NULL REFERENCES dispatch_units(id),
   character_id uuid NOT NULL REFERENCES characters(id),
-  duty_session_id bigint NOT NULL,
+  duty_session_id uuid NOT NULL,
   joined_at timestamptz NOT NULL DEFAULT now(),
   left_at timestamptz
 );
@@ -169,7 +169,7 @@ CREATE TABLE dispatch_backup_requests (
 CREATE TABLE police_shift_reports (
   id bigserial PRIMARY KEY,
   public_id text UNIQUE NOT NULL,
-  duty_session_id bigint NOT NULL,
+  duty_session_id uuid NOT NULL,
   character_id uuid NOT NULL REFERENCES characters(id),
   unit_id uuid REFERENCES dispatch_units(id),
   text text NOT NULL,
