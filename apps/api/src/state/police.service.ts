@@ -216,7 +216,7 @@ export class PoliceService {
 
   // ---------- bírság (helyszíni) ----------
   /** Bírság a tényállás ELKÖVETÉSKOR hatályos verziója szerint, annak keretein belül; büntetőpont a közlekedési tényállásoknál. */
-  async issueFine(u: AuthUser, d: { characterId: string; target: string; lawCode: string; amount: string; reason: string; offenseAt?: string; plate?: string; caseId?: string }) {
+  async issueFine(u: AuthUser, d: { characterId: string; target: string; lawCode: string; amount: string; reason: string; offenseAt?: string; plate?: string; caseId?: string ; idempotencyKey?: string }) {
     const { c, m } = await this.duty(u, d.characterId, 'police.fine');
     const target = await this.k.icChar(d.target);
     if (target.id === c.id) throw forbidden('SELF', 'Saját magadat nem bírságolhatod meg.');
@@ -235,7 +235,7 @@ export class PoliceService {
       const pid = await this.k.nextId(t, 'BIR');
       const due = new Date(Date.now() + (await this.k.int('fine_due_days')) * 86400000);
       const f = await t.insertInto('fines').values({ public_id: pid, character_id: target.id, institution_id: m.institution_id, officer_character_id: c.id, law_id: law.id, offense_at: at, amount: amount.toString(),
-        license_points: law.license_points, reason: d.reason.slice(0, 500), case_id: caseId, vehicle_id: vehicleId, due_at: due }).returning('id').executeTakeFirstOrThrow();
+        license_points: law.license_points, reason: d.reason.slice(0, 500), case_id: caseId, vehicle_id: vehicleId, due_at: due, idempotency_key: d.idempotencyKey ?? null } as any).returning('id').executeTakeFirstOrThrow();
       let revoked = false;
       if (law.license_points > 0) {
         await t.insertInto('license_points').values({ character_id: target.id, points: law.license_points, law_id: law.id, fine_id: f.id, expires_at: new Date(Date.now() + (await this.k.int('license_points_days')) * 86400000) }).execute();

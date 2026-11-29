@@ -3,7 +3,7 @@ import { sql } from 'kysely';
 import { StateCore } from './core';
 import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
-import { mockAdapterAllowed } from '../config/config';
+import { config, mockAdapterAllowed } from '../config/config';
 
 const SERVICE_OF: Record<string, string> = { POLICE: 'POLICE', EMS: 'EMS', FIRE: 'FIRE' };
 const UNIT_KIND: Record<string, string[]> = { POLICE: ['PATROL', 'COMMAND'], EMS: ['AMBULANCE', 'COMMAND'], FIRE: ['FIRE_ENGINE', 'COMMAND'] };
@@ -57,10 +57,13 @@ export class DispatchService {
       FROM dispatch_calls dc LEFT JOIN police_cases pc ON pc.id = dc.case_id WHERE dc.service = ANY(${s.services}::text[]) AND (dc.status NOT IN ('CLOSED','CANCELLED') OR dc.closed_at > now() - interval '2 hours')
       ORDER BY (dc.status IN ('CLOSED','CANCELLED')), dc.priority, dc.created_at LIMIT 200`.execute(this.db);
     const units = await sql<any>`SELECT u.public_id, u.callsign, u.kind, u.status, u.x, u.y, u.position_source, u.position_at, i.short_name AS institution, i.type AS inst_type, v.plate,
-        (SELECT json_agg(c.last_name || ' ' || c.first_name) FROM duty_sessions d JOIN characters c ON c.id = d.character_id WHERE d.unit_id = u.id AND d.ended_at IS NULL) AS crew
-      FROM dispatch_units u JOIN institutions i ON i.id = u.institution_id LEFT JOIN vehicles v ON v.id = u.vehicle_id WHERE u.institution_id = ANY(${s.instIds}::uuid[]) ORDER BY u.callsign`.execute(this.db);
+        COALESCE((SELECT json_agg(c.last_name || ' ' || c.first_name) FROM duty_sessions d JOIN characters c ON c.id = d.character_id WHERE d.unit_id = u.id AND d.ended_at IS NULL),
+          (SELECT json_agg(c.last_name || ' ' || c.first_name) FROM dispatch_unit_members m JOIN characters c ON c.id = m.character_id WHERE m.unit_id = u.id AND m.left_at IS NULL)) AS crew
+      FROM dispatch_units u JOIN institutions i ON i.id = u.institution_id LEFT JOIN vehicles v ON v.id = u.vehicle_id WHERE u.institution_id = ANY(${s.instIds}::uuid[]) AND u.disbanded_at IS NULL ORDER BY u.callsign`.execute(this.db);
+    // CORE 8.0: élesben egységpozíció csak hiteles játékadapterből (GAME_BRIDGE) jelenhet meg a térképen
+    const hide = config.isProd || config.env === 'production';
     return { services: s.services, canManage: s.ms.some((m) => m.permissions.includes('dispatch.manage')), simulationAllowed: mockAdapterAllowed() && (await this.k.int('dispatch_sim_enabled')) === 1,
-      calls: calls.rows.map((x: any) => ({ ...x, id: undefined, x: Number(x.x), y: Number(x.y) })), units: units.rows.map((x: any) => ({ ...x, x: x.x == null ? null : Number(x.x), y: x.y == null ? null : Number(x.y) })) };
+      calls: calls.rows.map((x: any) => ({ ...x, id: undefined, x: Number(x.x), y: Number(x.y) })), units: units.rows.map((x: any) => (hide && x.position_source !== 'GAME_BRIDGE') ? { ...x, x: null, y: null, positionHidden: true } : ({ ...x, x: x.x == null ? null : Number(x.x), y: x.y == null ? null : Number(x.y) })) };
   }
   async callDetail(u: AuthUser, cid: string, id: string) {
     const s = await this.scope(u, cid);

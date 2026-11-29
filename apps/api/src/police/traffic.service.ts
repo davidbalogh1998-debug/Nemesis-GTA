@@ -85,9 +85,10 @@ export class TrafficService {
     this.p.assert(d.idempotencyKey, 'KEY_REQUIRED', 'idempotencyKey kötelező.');
     return this.p.tx(async (t) => {
       await this.p.k.lock(t, `traffic-fine:${d.idempotencyKey}`);
-      const prev = (await sql<any>`SELECT public_id FROM fines WHERE reason LIKE ${'%[' + d.idempotencyKey.slice(0, 40) + ']'}`.execute(t)).rows[0];
+      const key = `traffic:${String(d.idempotencyKey).slice(0, 80)}`;
+      const prev = await t.selectFrom('fines').select('public_id').where('idempotency_key' as any, '=', key).executeTakeFirst();
       if (prev) return { ok: true, publicId: prev.public_id, replayed: true };
-      const r = await this.police.issueFine(u, { characterId: d.characterId, target: d.target, lawCode: d.lawCode, amount: d.amount, reason: `${d.reason} [${d.idempotencyKey.slice(0, 40)}]`.slice(0, 300), plate: d.plate });
+      const r = await this.police.issueFine(u, { characterId: d.characterId, target: d.target, lawCode: d.lawCode, amount: d.amount, reason: String(d.reason).slice(0, 300), plate: d.plate, idempotencyKey: key });
       if (d.stop) await t.updateTable('traffic_stops').set({ checks: sql`checks || ${JSON.stringify({ BIRSAG: { fine: r.publicId } })}::jsonb` }).where('public_id', '=', String(d.stop).toUpperCase()).execute();
       return { ...r, replayed: false };
     });

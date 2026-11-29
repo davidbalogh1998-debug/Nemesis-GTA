@@ -1,0 +1,100 @@
+{
+  "at": "2026-11-29T20:10:54.716Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "MDT 2.0: a 17 menüpont látszik; szolgálaton kívül az adatbázis zárva",
+      "ok": true,
+      "note": "17 menüpont"
+    },
+    {
+      "n": 2,
+      "name": "Szolgálatba lépés → vezérlőpult (szolgálatban, események, intézkedések, ügyek, jogok)",
+      "ok": true
+    },
+    {
+      "n": 3,
+      "name": "Szolgálati jármű és bilincs kivétele (jogosultság, képzés, készlet szerveroldalon)",
+      "ok": true,
+      "note": "2 eszköz"
+    },
+    {
+      "n": 4,
+      "name": "Járőregység létrehozása szolgálati járművel; az aktív egységek táblán látszik",
+      "ok": true
+    },
+    {
+      "n": 5,
+      "name": "Riasztások nézet (személyazonosság nélküli eseménylista)",
+      "ok": true
+    },
+    {
+      "n": 6,
+      "name": "Intézkedés megnyitása jogalappal; kezelőablak naplóval; elfogás rögzítve",
+      "ok": true,
+      "note": "INT-002847 ELFOGVA"
+    },
+    {
+      "n": 7,
+      "name": "Bilincselés: szerveroldalon rögzítve, fizikai igazolás a játékadapterre vár",
+      "ok": true
+    },
+    {
+      "n": 8,
+      "name": "Személykeresés a 4.0 nyilvántartásból; az adatlapon nincs bandatagság / alvilági hírnév",
+      "ok": true
+    },
+    {
+      "n": 9,
+      "name": "Járműkeresés: körözött járművek, rendszámfelismerés, traffipax-események, lefoglalt járművek",
+      "ok": true
+    },
+    {
+      "n": 10,
+      "name": "Képzés: virtuális vizsga szerveroldali kérdésekkel és értékeléssel",
+      "ok": true,
+      "note": "FAILED"
+    },
+    {
+      "n": 11,
+      "name": "Owner: szerkezet, rangok/fizetés, képzések, riasztási szabályok, eszközkatalógus, járművek, statisztika",
+      "ok": true
+    },
+    {
+      "n": 12,
+      "name": "Owner: rendfokozat órabérének módosítása indoklással, auditban",
+      "ok": true,
+      "note": "3600"
+    },
+    {
+      "n": 13,
+      "name": "OOC adminjog nem ad IC rendőri hozzáférést",
+      "ok": true,
+      "note": "403"
+    },
+    {
+      "n": 14,
+      "name": "Szolgálat vége: eszközök automatikusan vissza, az intézkedési adatbázis zárva",
+      "ok": true,
+      "note": "0 kint maradt"
+    },
+    {
+      "n": 15,
+      "name": "Mobil nézet (390 px): nincs vízszintes túlcsordulás",
+      "ok": true,
+      "note": "0px"
+    },
+    {
+      "n": 16,
+      "name": "Főkönyv: hash-lánc ép, összeg 0",
+      "ok": true
+    },
+    {
+      "n": 17,
+      "name": "Nincs JavaScript-hiba a böngészőben",
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "pageErrors": []
+}

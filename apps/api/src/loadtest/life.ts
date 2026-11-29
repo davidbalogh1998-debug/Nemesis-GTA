@@ -25,7 +25,7 @@ const BASE = process.env.API_URL || 'http://localhost:3000';
 const API = BASE + '/api';
 const WS_URL = process.env.WS_URL || BASE.replace(/^http/, 'ws') + '/api/ws';
 const N = +(process.argv[2] || 300), SEC = +(process.argv[3] || 60);
-const EXPECTED = new Set(['OUT_OF_STOCK', 'COOLDOWN', 'BUSY', 'RATE_LIMIT', 'TOO_EARLY', 'INSUFFICIENT_FUNDS', 'TOO_TIRED', 'NOT_EDIBLE', 'SPOILED', 'CAPACITY']);
+const EXPECTED = new Set(['ACTION_OPEN', 'OUT_OF_STOCK', 'COOLDOWN', 'BUSY', 'RATE_LIMIT', 'TOO_EARLY', 'INSUFFICIENT_FUNDS', 'TOO_TIRED', 'NOT_EDIBLE', 'SPOILED', 'CAPACITY']);
 const pct = (a: number[], p: number) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))] : 0; };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const fmt = (a: number[]) => a.length ? `n=${String(a.length).padStart(6)}  p50=${pct(a, 50).toFixed(0).padStart(4)}  p95=${pct(a, 95).toFixed(0).padStart(5)}  p99=${pct(a, 99).toFixed(0).padStart(5)}  max=${a.reduce((m, x) => (x > m ? x : m), 0).toFixed(0)} ms` : 'n=0';
@@ -59,7 +59,9 @@ function procs() {
 }
 const totalCpu = () => { const s = readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number); return { idle: s[3] + s[4], total: s.reduce((a, b) => a + b, 0) }; };
 
-type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life' | 'alvilag';
+type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life' | 'alvilag' | 'rendor';
+// CORE 8.0: LT_POLICE=1 → a 15% „állam” csoportból 10% rendőr (szolgálatban, MDT 2.0 + intézkedés + bírság); nélküle a profil a 7.1-gyel azonos
+const POLICE = process.env.LT_POLICE === '1';
 type Usr = { name: string; token: string; cid: string; uuid?: string; grp: Grp; number?: string; group?: string; ws?: WebSocket; wsReady?: boolean };
 
 async function setup(pool: Pool) {
@@ -69,7 +71,7 @@ async function setup(pool: Pool) {
   await pool.query(`INSERT INTO users(email, username, password_hash, role, email_verified_at, birth_year, is_test)
     SELECT n || '@load.test', n, $1, 'PLAYER', now(), 1995, true FROM unnest($2::text[]) n`, [hash, names]);
   const o = must(await j('POST', '/auth/login', undefined, { login: process.env.OWNER_LOGIN, password: process.env.OWNER_PASSWORD }), 'owner login');
-  const grpOf = (i: number): Grp => { const x = i % 20; return x < 3 ? 'alvilag' : x < 6 ? 'kozosseg' : x < 12 ? 'gazdasag' : x < 15 ? 'allam' : 'life'; };
+  const grpOf = (i: number): Grp => { const x = i % 20; return x < 3 ? 'alvilag' : x < 6 ? 'kozosseg' : x < 12 ? 'gazdasag' : (POLICE && (x === 13 || x === 14)) ? 'rendor' : x < 15 ? 'allam' : 'life'; };
   const users: Usr[] = [];
   for (let i = 0; i < names.length; i += 20) {
     users.push(...(await Promise.all(names.slice(i, i + 20).map(async (n, k) => {
@@ -103,10 +105,22 @@ async function setup(pool: Pool) {
       must(await j('POST', `/economy/${u.cid}/move`, u.token, { op: 'CASH_WITHDRAW', amount: '100000', idempotencyKey: randomUUID() }), 'készpénz');
     }));
   }
+  // CORE 8.0 rendőrök: felvétel (tulajdonosi, auditált), alapképzés rögzítése, szolgálatba lépés
+  const cops = users.filter((u) => u.grp === 'rendor');
+  if (cops.length) {
+    const ranks = must(await j('GET', '/owner/state/institutions/RENDORSEG/members', o.accessToken), 'rangok').ranks;
+    const rk = String(ranks.find((r: any) => r.code === 'JARORI').id);
+    for (let i = 0; i < cops.length; i += 10) await Promise.all(cops.slice(i, i + 10).map(async (u) => {
+      must(await j('POST', '/owner/state/institutions/RENDORSEG/members', o.accessToken, { target: u.cid, rankId: rk, reason: 'Vegyes terheléses teszt (rendőr)' }), 'felvétel');
+      await pool.query(`INSERT INTO police_training_records(public_id, character_id, training_code, status, score, passed_at) VALUES ($1,$2,'ALAPKEPZES','PASSED',100,now())`, [`RKP-LT${randomUUID().slice(0, 10)}`, u.uuid]);
+      must(await j('POST', '/gov/institutions/duty/start', u.token, { characterId: u.cid, institutionId: 'RENDORSEG' }), 'szolgálat');
+    }));
+  }
   return { users, owner: o.accessToken };
 }
 
 const sms = { sent: 0, delivered: 0, lat: [] as number[] };
+const polDup = { tried: 0, same: 0 };
 const dup = { tried: 0, sameEntry: 0 }; const audit = { entries: new Set<string>(), keys: new Set<string>() };
 const pendingSms = new Map<string, number>();
 function connectWs(u: Usr) {
@@ -124,7 +138,8 @@ function connectWs(u: Usr) {
 
 async function run(users: Usr[], sec: number) {
   const lat: Record<string, number[]> = {}; const add = (k: string, ms: number) => (lat[k] = lat[k] || []).push(ms);
-  const byGrp: Record<Grp, number[]> = { kozosseg: [], gazdasag: [], allam: [], life: [], alvilag: [] };
+  const byGrp: Record<Grp, number[]> = { kozosseg: [], gazdasag: [], allam: [], life: [], alvilag: [], rendor: [] };
+  const civ = users.filter((u) => u.grp === 'allam' || u.grp === 'kozosseg');
   let ok = 0, expected = 0, errors = 0; const errSamples: Record<string, number> = {};
   const record = (u: Usr, k: string, r: any) => {
     add(k, r.ms); byGrp[u.grp].push(r.ms);
@@ -162,6 +177,26 @@ async function run(users: Usr[], sec: number) {
             for (const x of [a, b]) if (x.status === 200) audit.entries.add(x.data.entryId);
           } else { const r = await j('POST', `/economy/${u.cid}/transfer`, u.token, body); record(u, 'eco.transfer', r); if (r.status === 200) audit.entries.add(r.data.entryId); }
         }
+      } else if (u.grp === 'rendor') {
+        if (x < 0.20) record(u, 'police.dashboard', await j('GET', `/police/dashboard?characterId=${u.cid}`, u.token));
+        else if (x < 0.35) record(u, 'police.board', await j('GET', `/police/patrol/board?characterId=${u.cid}`, u.token));
+        else if (x < 0.50) record(u, 'police.search', await j('GET', `/gov/police/search?characterId=${u.cid}&q=Terhel`, u.token));
+        else if (x < 0.60) record(u, 'police.actions', await j('GET', `/police/actions?characterId=${u.cid}`, u.token));
+        else if (x < 0.75 && civ.length) { // intézkedés: megnyitás → igazoltatás → szabadon engedés (egy személynél egyszerre csak egy nyitott)
+          const s = civ[Math.floor(Math.random() * civ.length)];
+          const a = await j('POST', '/police/actions', u.token, { characterId: u.cid, subject: s.cid, legalBasisKind: 'IGAZOLTATAS', legalBasis: 'Terheléses teszt igazoltatás', reason: 'Vegyes terheléses teszt' }); record(u, 'police.action.open', a);
+          if (a.status === 200) {
+            record(u, 'police.action.identify', await j('POST', `/police/actions/${a.data.id}/identify`, u.token, { characterId: u.cid }));
+            record(u, 'police.action.release', await j('POST', `/police/actions/${a.data.id}/release`, u.token, { characterId: u.cid, reason: 'Igazoltatás után elengedve' }));
+          }
+        } else if (x < 0.85 && civ.length) { // bírság (idempotens kulccsal; 5%-ban ugyanaz a kérés kétszer párhuzamosan)
+          const s = civ[Math.floor(Math.random() * civ.length)];
+          const body = { characterId: u.cid, target: s.cid, lawCode: 'NKRESZ-1', amount: '15000', reason: 'Terheléses teszt: gyorshajtás', idempotencyKey: randomUUID() };
+          if (Math.random() < 0.05) { const [a, b] = await Promise.all([j('POST', '/police/traffic/fines', u.token, body), j('POST', '/police/traffic/fines', u.token, body)]);
+            record(u, 'police.fine', a); record(u, 'police.fine', b); polDup.tried++; if (a.status === 200 && b.status === 200 && a.data.publicId === b.data.publicId) polDup.same++; }
+          else record(u, 'police.fine', await j('POST', '/police/traffic/fines', u.token, body));
+        } else if (x < 0.95) record(u, 'police.me', await j('GET', `/police/me?characterId=${u.cid}`, u.token));
+        else record(u, 'police.lists', await j('GET', `/police/lists/fines?characterId=${u.cid}`, u.token));
       } else if (u.grp === 'allam') {
         if (x < 0.4) record(u, 'gov.documents', await j('GET', `/gov/citizen/documents?characterId=${u.cid}`, u.token));
         else if (x < 0.75) record(u, 'gov.fines', await j('GET', `/gov/citizen/fines?characterId=${u.cid}`, u.token));
@@ -195,7 +230,7 @@ async function run(users: Usr[], sec: number) {
 
 async function main() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 4 });
-  console.log(`NEMESIS CORE 7.0 – vegyes terheléses teszt: ${N} egyidejű felhasználó, ${SEC} mp, API: ${BASE}`);
+  console.log(`NEMESIS CORE 8.0 – vegyes terheléses teszt: ${N} egyidejű felhasználó, ${SEC} mp, API: ${BASE}${POLICE ? ' · rendőrségi profil (LT_POLICE=1)' : ' · 7.1-es profil'}`);
   const t0 = Date.now(); const { users } = await setup(pool);
   console.log(`  előkészítés: ${((Date.now() - t0) / 1000).toFixed(1)} mp (fiókok, karakterek, kezdőtőke, ${users.filter((u) => u.grp === 'life').length} telefon + SIM)`);
   for (let i = 0; i < users.length; i += 50) await Promise.all(users.slice(i, i + 50).map(connectWs));
@@ -232,6 +267,11 @@ async function main() {
   const ks = [...audit.keys]; let kf = 0;
   for (let i = 0; i < ks.length; i += 5000) kf += (await pool.query(`SELECT count(*)::int n FROM journal_entries WHERE idempotency_key = ANY($1::text[])`, [ks.slice(i, i + 5000)])).rows[0].n;
   console.log(`  Elveszett tranzakció: átutalás ${ids.length - found} / ${ids.length}, vásárlás ${ks.length - kf} / ${ks.length}  ·  Duplikációs próba: ${dup.tried} kettős kérés, ebből ${dup.sameEntry} ugyanarra az egy tételre futott (${dup.tried - dup.sameEntry} eltérés)`);
+  if (POLICE) {
+    const multi = (await pool.query(`SELECT count(*)::int n FROM (SELECT subject_character_id FROM police_actions WHERE closed_at IS NULL GROUP BY 1 HAVING count(*) > 1) x`)).rows[0].n;
+    const dupF = (await pool.query(`SELECT count(*)::int n FROM (SELECT idempotency_key FROM fines WHERE idempotency_key LIKE 'traffic:%' GROUP BY 1 HAVING count(*) > 1) x`)).rows[0].n;
+    console.log(`  Rendőrség: kettős bírság-próba ${polDup.tried}, ebből ugyanaz a bírság ${polDup.same}; ismétlődő bírság-kulcs az adatbázisban: ${dupF}; egy személynél több nyitott intézkedés: ${multi}`);
+  }
   console.log(`  Főkönyv-ellenőrzés: ${v.status === 200 ? JSON.stringify(v.data).slice(0, 160) : 'HIBA ' + v.status}; negatív készlet: ${neg}`);
   for (const u of users) u.ws?.close();
   await pool.end();

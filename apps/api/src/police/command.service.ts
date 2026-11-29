@@ -147,23 +147,23 @@ export class CommandService {
   // ---------- MDT 2.0 vezérlőpult ----------
   async dashboard(u: AuthUser, cid: string) {
     const o = await this.p.officer(u, cid, 'police.mdt', { module: 'police.mdt' });
-    const n = async (s: any) => Number((await s.execute(this.db)).rows[0].n);
     return {
       officer: { name: `${o.c.last_name} ${o.c.first_name}`, rank: o.m.rank_name, units: o.units.map((x: any) => ({ code: x.code, name: x.name, kind: x.kind, position: x.position })), permissions: [...o.perms].sort() },
-      counts: {
-        activeUnits: await n(sql`SELECT count(*)::int n FROM dispatch_units WHERE institution_id = ${o.m.institution_id} AND disbanded_at IS NULL AND status <> 'OFFLINE'`),
-        onDuty: await n(sql`SELECT count(*)::int n FROM duty_sessions WHERE institution_id = ${o.m.institution_id} AND ended_at IS NULL`),
-        openCalls: await n(sql`SELECT count(*)::int n FROM dispatch_calls WHERE service = 'POLICE' AND status NOT IN ('CLOSED','CANCELLED')`),
-        openBackup: await n(sql`SELECT count(*)::int n FROM dispatch_backup_requests b JOIN dispatch_units u ON u.id = b.unit_id WHERE b.status = 'OPEN' AND u.institution_id = ${o.m.institution_id}`),
-        openActions: await n(sql`SELECT count(*)::int n FROM police_actions WHERE institution_id = ${o.m.institution_id} AND closed_at IS NULL`),
-        inCustody: await n(sql`SELECT count(*)::int n FROM police_actions WHERE institution_id = ${o.m.institution_id} AND state IN ('ORIZETBEN','KIHALLGATVA') AND closed_at IS NULL`),
-        openCases: await n(sql`SELECT count(*)::int n FROM police_cases WHERE institution_id = ${o.m.institution_id} AND status IN ('OPEN','INVESTIGATING')`),
-        activeWarrants: await n(sql`SELECT count(*)::int n FROM warrants WHERE status = 'ACTIVE'`),
-        activeBolos: await n(sql`SELECT count(*)::int n FROM bolos WHERE status = 'ACTIVE'`),
-        impounded: await n(sql`SELECT count(*)::int n FROM vehicle_impounds WHERE status = 'IMPOUNDED'`),
-        newSpeedEvents: await n(sql`SELECT count(*)::int n FROM traffic_speed_events WHERE status = 'NEW'`),
-        inmates: await n(sql`SELECT count(*)::int n FROM inmates WHERE status = 'IN_CUSTODY'`),
-      },
+      // egyetlen lekérdezés (12 külön kör helyett) – terhelés alatt ez a vezérlőpult fő költsége
+      counts: await (async () => { const r = (await sql<any>`SELECT
+        (SELECT count(*)::int FROM dispatch_units WHERE institution_id = ${o.m.institution_id} AND disbanded_at IS NULL AND status <> 'OFFLINE') AS "activeUnits",
+        (SELECT count(*)::int FROM duty_sessions WHERE institution_id = ${o.m.institution_id} AND ended_at IS NULL) AS "onDuty",
+        (SELECT count(*)::int FROM dispatch_calls WHERE service = 'POLICE' AND status NOT IN ('CLOSED','CANCELLED')) AS "openCalls",
+        (SELECT count(*)::int FROM dispatch_backup_requests b JOIN dispatch_units u ON u.id = b.unit_id WHERE b.status = 'OPEN' AND u.institution_id = ${o.m.institution_id}) AS "openBackup",
+        (SELECT count(*)::int FROM police_actions WHERE institution_id = ${o.m.institution_id} AND closed_at IS NULL) AS "openActions",
+        (SELECT count(*)::int FROM police_actions WHERE institution_id = ${o.m.institution_id} AND state IN ('ORIZETBEN','KIHALLGATVA') AND closed_at IS NULL) AS "inCustody",
+        (SELECT count(*)::int FROM police_cases WHERE institution_id = ${o.m.institution_id} AND status IN ('OPEN','INVESTIGATING')) AS "openCases",
+        (SELECT count(*)::int FROM warrants WHERE status = 'ACTIVE') AS "activeWarrants",
+        (SELECT count(*)::int FROM bolos WHERE status = 'ACTIVE') AS "activeBolos",
+        (SELECT count(*)::int FROM vehicle_impounds WHERE status = 'IMPOUNDED') AS "impounded",
+        (SELECT count(*)::int FROM traffic_speed_events WHERE status = 'NEW') AS "newSpeedEvents",
+        (SELECT count(*)::int FROM inmates WHERE status = 'IN_CUSTODY') AS "inmates"`.execute(this.db)).rows[0];
+        return Object.fromEntries(Object.entries(r).map(([k, v]) => [k, Number(v)])); })(),
     };
   }
   /** a rendőr saját korábbi szolgálati eseményei (MDT „Bírságok”, „Lefoglalások”, „Fogvatartottak” lista) */

@@ -296,6 +296,21 @@ describe('Közlekedésrendészet', () => {
     expect((await pg.query(`SELECT COALESCE(sum(points),0)::int p FROM license_points WHERE character_id=$1`, [C.uuid])).rows[0].p).toBe(3);
     ok(await pol(TRAF, `traffic/stops/${s.id}/close`, { outcome: 'Bírság' }));
   });
+  it('büntetőpont-határ: a határ elérésekor a jogosítvány automatikusan visszavonódik (4.0 bírságút a 8.0 végponton át)', async () => {
+    const DRV = await makePlayer();
+    await pg.query(`INSERT INTO character_licenses(character_id, type) VALUES ($1, 'JOGOSITVANY_B')`, [DRV.uuid]);
+    await setS('license_points_limit', 4);
+    const f1 = ok(await pol(TRAF, 'traffic/fines', { target: DRV.cid, lawCode: 'NKRESZ-2', amount: '40000', reason: 'Piros jelzés (1.)', idempotencyKey: key() })).body;
+    expect(f1.licenseRevoked).toBe(false);
+    const f2 = ok(await pol(TRAF, 'traffic/fines', { target: DRV.cid, lawCode: 'NKRESZ-2', amount: '40000', reason: 'Piros jelzés (2.)', idempotencyKey: key() })).body;
+    expect(f2.licenseRevoked).toBe(true);
+    expect((await pg.query(`SELECT status FROM character_licenses WHERE character_id=$1 AND type='JOGOSITVANY_B'`, [DRV.uuid])).rows[0].status).toBe('REVOKED');
+    const chk = ok(await pol(TRAF, 'traffic/stops', { subject: DRV.cid, reason: 'Ellenőrzés', legalBasis: 'Közlekedésrendészeti ellenőrzés' })).body;
+    const lic = ok(await pol(TRAF, `traffic/stops/${chk.id}/check`, { kind: 'JOGOSITVANY' })).body.result;
+    expect(lic.valid).toBe(false); expect(lic.categories.find((x: any) => x.type === 'JOGOSITVANY_B').status).toBe('REVOKED');
+    ok(await pol(TRAF, `traffic/stops/${chk.id}/close`, { outcome: 'Visszavont jogosítvány' }));
+    await setS('license_points_limit', 12);
+  });
   it('traffipax (közlekedésrendészeti joggal), sebességmérési esemény Mock adapterrel; éles járműre elutasítva; feldolgozás egyszer (párhuzamosan is)', async () => {
     ok(await pol(TRAF, 'traffic/cameras', { code: 'TP-HUNGARIA-1', kind: 'FIX', name: 'Hungária krt. fix traffipax', speedLimit: 50 }));
     expect((await bridge('SPEED_EVENT', { camera: 'TP-HUNGARIA-1', plate: PLATE, speed: 52 })).result.violation).toBe(false);
