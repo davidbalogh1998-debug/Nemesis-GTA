@@ -1606,10 +1606,11 @@ async function admLoad(){
     if(t==='connect5') await cx5Load(d);
     if(t==='cxmod') await cxModLoad(d);
     if(t==='life') await lifeAdmLoad(d);
+    if(t==='uw') await uwAdmLoad(d);
   }catch(e){ toast(e.message,'bad'); }
   if(cur()==='admin') render();
 }
-const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate'],['life','Életvitel (LIFE)','life.manage']].filter(t=>can(t[2]));
+const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate'],['life','Életvitel (LIFE)','life.manage'],['uw','Alvilág','crime.manage']].filter(t=>can(t[2]));
 PAGES_LIVE.admin = () => {
   const d=ADM.data, tabs=admTabs(); if(!tabs.find(t=>t[0]===ADM.tab)) ADM.tab=(tabs[0]||['overview'])[0];
   let body='<div class="panel empty">Betöltés…</div>';
@@ -1650,6 +1651,7 @@ PAGES_LIVE.admin = () => {
   if(ADM.tab==='eco3') body=eco3Body(d);
   if(ADM.tab==='allam') body=allamBody(d);
   if(ADM.tab==='life') body=lifeAdmBody(d);
+  if(ADM.tab==='uw') body=uwAdmBody(d);
   if(ADM.tab==='connect5') body=cx5Body(d);
   if(ADM.tab==='cxmod') body=cxModBody(d);
   return hero('Adminisztráció',`${ROLE_HU[LIVE.me.role]} – jogosultságaid szerinti kezelőfelület.`,`<button class="btn" data-a="admReload">${I('refresh')}Frissítés</button>`)+

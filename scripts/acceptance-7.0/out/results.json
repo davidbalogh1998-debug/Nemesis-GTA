@@ -1,0 +1,96 @@
+{
+  "at": "2026-11-29T09:46:16.315Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Alvilág oldal: 7 fül, valódi API-adatokkal",
+      "ok": true,
+      "note": "7/7 fül"
+    },
+    {
+      "n": 2,
+      "name": "Kívülálló számára a feketepiac nem érhető el",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 3,
+      "name": "Banda alapítása – díj a főkönyvön",
+      "ok": true,
+      "note": "BND-000004"
+    },
+    {
+      "n": 4,
+      "name": "Bizalmas meghívás és elfogadás",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 5,
+      "name": "Feketepiaci vásárlás (inventory + ILLEGAL_PURCHASE a főkönyvön)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 6,
+      "name": "Akció tervezése és indítása (szerveroldali állapotgép)",
+      "ok": true,
+      "note": "AKC-000002"
+    },
+    {
+      "n": 7,
+      "name": "Fizikai lépés: Mock adapter teszt-fiókon elfogadva, éles fiókon elutasítva",
+      "ok": true,
+      "note": "ACCEPTED / MOCK_LIVE_ACCOUNT: A Mock Game Adapter éles játékos pénzéhez és vagyonához nem férhet hozzá – csak teszt-fiók karakteréhez."
+    },
+    {
+      "n": 8,
+      "name": "Fejtörő: feladvány megoldás nélkül, tipp-visszajelzés, szerveroldali ellenőrzés",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 9,
+      "name": "Siker: szerveroldali jutalom tisztázatlan pénzként, hírnév",
+      "ok": true,
+      "note": "23111 NFt"
+    },
+    {
+      "n": 10,
+      "name": "Helyszínelés (Interakciós keretrendszer, szolgálatban): nyom → CORE 4.0 esetbizonyíték, csak 1. szintű tények",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 11,
+      "name": "Laborvizsgálat: 2. szintű tények felfedése az adott esetben",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 12,
+      "name": "Verseny létrehozása (letétszámla a főkönyvön, Mock-only időmérés)",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 13,
+      "name": "Tulajdonosi Alvilág fül: szerkesztés indoklással, auditnaplóban",
+      "ok": true,
+      "note": "cooldown 2700 s"
+    },
+    {
+      "n": 14,
+      "name": "Mobil nézet (390 px): nincs vízszintes túlcsordulás",
+      "ok": true,
+      "note": "0px"
+    },
+    {
+      "n": 15,
+      "name": "Főkönyv: hash-lánc ép, összeg 0",
+      "ok": true,
+      "note": " tétel"
+    }
+  ],
+  "pageErrors": []
+}
