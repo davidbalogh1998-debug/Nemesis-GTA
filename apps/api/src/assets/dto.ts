@@ -51,7 +51,7 @@ class PropertyBlock {
   @IsOptional() @Matches(/^[0-9]{1,12}$/) utilitiesMonthly?: string;
 }
 export class LocationDto {
-  @IsIn(['PROPERTY', 'APARTMENT', 'GARAGE', 'SHOP', 'BANK', 'ATM', 'POLICE', 'HOSPITAL', 'FUEL', 'DEALERSHIP', 'WAREHOUSE', 'FACTORY', 'WORKPLACE', 'ADMIN_AREA']) type: string;
+  @IsIn(['PROPERTY', 'APARTMENT', 'GARAGE', 'SHOP', 'BANK', 'ATM', 'POLICE', 'HOSPITAL', 'FUEL', 'DEALERSHIP', 'WAREHOUSE', 'FACTORY', 'WORKPLACE', 'ADMIN_AREA', 'JEWELRY', 'CASINO', 'TERRITORY']) type: string;
   @IsString() @Length(2, 120) name: string;
   @IsOptional() @IsString() @Length(0, 200) address?: string;
   @IsOptional() @IsString() @Length(0, 80) settlement?: string;
@@ -68,7 +68,7 @@ export class LocationDto {
   @IsOptional() @IsString() @Length(0, 300) reason?: string;
 }
 export class UpdateLocationDto {
-  @IsOptional() @IsIn(['PROPERTY', 'APARTMENT', 'GARAGE', 'SHOP', 'BANK', 'ATM', 'POLICE', 'HOSPITAL', 'FUEL', 'DEALERSHIP', 'WAREHOUSE', 'FACTORY', 'WORKPLACE', 'ADMIN_AREA']) type?: string;
+  @IsOptional() @IsIn(['PROPERTY', 'APARTMENT', 'GARAGE', 'SHOP', 'BANK', 'ATM', 'POLICE', 'HOSPITAL', 'FUEL', 'DEALERSHIP', 'WAREHOUSE', 'FACTORY', 'WORKPLACE', 'ADMIN_AREA', 'JEWELRY', 'CASINO', 'TERRITORY']) type?: string;
   @IsOptional() @IsString() @Length(2, 120) name?: string;
   @IsOptional() @IsString() @Length(0, 200) address?: string;
   @IsOptional() @IsString() @Length(0, 80) settlement?: string;
