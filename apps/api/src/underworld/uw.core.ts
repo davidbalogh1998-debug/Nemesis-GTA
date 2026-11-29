@@ -1,0 +1,163 @@
+import { Injectable } from '@nestjs/common';
+import { sql } from 'kysely';
+import { createHmac, randomBytes, timingSafeEqual } from 'crypto';
+import { LifeCore } from '../life/life.core';
+import { DispatchService } from '../state/dispatch.service';
+import { config } from '../config/config';
+import { bad, conflict, forbidden, notFound } from '../common/errors';
+import { AuthUser } from '../common/auth.decorators';
+
+/**
+ * CORE 7.0 – NEMESIS UNDERWORLD közös mag.
+ * Minden bűnözési mechanika FIKTÍV, absztrakt játékelem. A kliens soha nem dönti el egy esemény sikerét vagy jutalmát:
+ * a véletlen a szerver titkos magjából (seed) származik, a fejtörők megoldását csak a szerver ismeri, a jutalmat csak a szerver számolja.
+ */
+export type GroupPerm = 'INVITE' | 'KICK' | 'PROMOTE' | 'TREASURY' | 'INVENTORY' | 'MISSIONS' | 'TERRITORY' | 'DIPLOMACY' | 'MANAGE' | 'LAUNDER' | 'LAB';
+export const ALL_GROUP_PERMS: GroupPerm[] = ['INVITE', 'KICK', 'PROMOTE', 'TREASURY', 'INVENTORY', 'MISSIONS', 'TERRITORY', 'DIPLOMACY', 'MANAGE', 'LAUNDER', 'LAB'];
+const SECRET = () => createHmac('sha256', config.jwtSecret).update('nemesis-underworld-v1').digest();
+
+@Injectable()
+export class UwCore {
+  constructor(public k: LifeCore, public dispatch: DispatchService) {}
+  get db() { return this.k.db; }
+  tx<T>(fn: (t: any) => Promise<T>) { return this.k.dbs.tx(fn as any) as Promise<T>; }
+  int(key: string) { return this.k.int(key); }
+  log(action: string, actor: string | null, type: string, id: string, data: any, t?: any) { return this.k.log(action, actor, type, id, data, t); }
+  nextId(prefix: string, t?: any, pad = 6) { return this.k.nextId(prefix, t, pad); }
+
+  // ---------- szerveroldali, determinisztikus véletlen (visszajátszható, a kliens nem látja a magot) ----------
+  newSeed() { return randomBytes(24).toString('hex'); }
+  /** 0 ≤ x < 1, a mag és a címke függvényében */
+  rand(seed: string, label: string) { const h = createHmac('sha256', SECRET()).update(`${seed}|${label}`).digest(); return h.readUInt32BE(0) / 0x100000000; }
+  randInt(seed: string, label: string, min: number, max: number) { return min + Math.floor(this.rand(seed, label) * (max - min + 1)); }
+  chance(seed: string, label: string, pct: number) { return this.rand(seed, label) * 100 < pct; }
+  hmac(data: string) { return createHmac('sha256', SECRET()).update(data).digest('hex'); }
+  safeEq(a: string, b: string) { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); }
+
+  // ---------- absztrakt fejtörők (általános logikai / ügyességi feladványok, valós biztonsági rendszerrel semmi kapcsolat) ----------
+  /** A feladvány a szerver magjából származik; a kliens csak a megoldás NÉLKÜLI részt kapja. */
+  puzzle(seed: string, label: string, type: string, difficulty: number) {
+    const d = Math.max(1, Math.min(5, difficulty));
+    if (type === 'KODFEJTES') {                  // „mastermind”: titkos számsor, a szerver találat-visszajelzést ad
+      const len = 3 + Math.floor(d / 2), digits = 6;
+      const secret = Array.from({ length: len }, (_, i) => this.randInt(seed, `${label}:k${i}`, 0, digits - 1));
+      return { pub: { type, length: len, symbols: digits, maxGuesses: 0, hint: 'Találd ki a számsort: a szerver megmondja, hány számjegy van jó helyen és hány rossz helyen.' }, solution: secret };
+    }
+    if (type === 'SORRENDBE') {                  // csempék: a „kulcsérték” (a × b mod 10, majd a betűjel) szerint növekvő sorrend
+      const n = 4 + d; const tiles = Array.from({ length: n }, (_, i) => ({ id: String.fromCharCode(65 + i), a: this.randInt(seed, `${label}:a${i}`, 1, 9), b: this.randInt(seed, `${label}:b${i}`, 1, 9) }));
+      const order = [...tiles].sort((x, y) => ((x.a * x.b) % 10) - ((y.a * y.b) % 10) || x.id.localeCompare(y.id)).map((t) => t.id);
+      return { pub: { type, tiles, hint: 'Rendezd a csempéket a kulcsérték szerint növekvően: kulcs = (a × b) utolsó számjegye; egyenlőségnél betűrendben.' }, solution: order };
+    }
+    // IDOZITES: időablak – a lépés indulásától számított „céltartományban” kell beküldeni (szerveridő szerint mérve)
+    const targetMs = this.randInt(seed, `${label}:t`, 6000, 14000), windowMs = Math.max(700, 2600 - d * 400);
+    return { pub: { type, targetMs, windowMs, hint: `Küldd be a választ az indulás után ${(targetMs / 1000).toFixed(1)} másodperccel (±${(windowMs / 2000).toFixed(1)} mp).` }, solution: { targetMs, windowMs } };
+  }
+  /** Mastermind-visszajelzés */
+  feedback(secret: number[], guess: number[]) {
+    let exact = 0; const s: number[] = [], g: number[] = [];
+    secret.forEach((v, i) => { if (guess[i] === v) exact++; else { s.push(v); g.push(guess[i]); } });
+    let near = 0; for (const v of g) { const j = s.indexOf(v); if (j >= 0) { near++; s.splice(j, 1); } }
+    return { exact, near };
+  }
+
+  // ---------- számlák: tisztázatlan készpénz és csoportkassza (ugyanazon a főkönyvön) ----------
+  async dirtyAccount(t: any, charId: string) {
+    const ex = await t.selectFrom('ledger_accounts').selectAll().where('owner_type', '=', 'CHARACTER').where('owner_id', '=', charId).where('kind', '=', 'DIRTY_CASH').executeTakeFirst();
+    if (ex) return ex;
+    const c = await t.selectFrom('characters').select(['last_name', 'first_name']).where('id', '=', charId).executeTakeFirstOrThrow();
+    return this.newAccount(t, 'CHARACTER', charId, 'DIRTY_CASH', `${c.last_name} ${c.first_name} – tisztázatlan készpénz`);
+  }
+  async groupAccount(t: any, groupId: string, kind: 'GROUP_FUND' | 'DIRTY_CASH') {
+    const ex = await t.selectFrom('ledger_accounts').selectAll().where('owner_type', '=', 'CRIME_GROUP').where('owner_id', '=', groupId).where('kind', '=', kind).executeTakeFirst();
+    if (ex) return ex;
+    const g = await t.selectFrom('crime_groups').select(['name']).where('id', '=', groupId).executeTakeFirstOrThrow();
+    return this.newAccount(t, 'CRIME_GROUP', groupId, kind, `${g.name} – ${kind === 'GROUP_FUND' ? 'kassza' : 'tisztázatlan kassza'}`);
+  }
+  private async newAccount(t: any, ownerType: string, ownerId: string, kind: string, name: string) {
+    const seq = (await sql<{ n: string }>`SELECT nextval('ledger_account_seq')::text AS n`.execute(t)).rows[0].n;
+    const d4 = () => String(Math.floor(Math.random() * 10000)).padStart(4, '0');
+    await t.insertInto('ledger_accounts').values({ number: `NFT-${seq.padStart(4, '0')}-${d4()}-${d4()}`, owner_type: ownerType, owner_id: ownerId, kind, name }).onConflict((oc: any) => oc.doNothing()).execute();
+    return t.selectFrom('ledger_accounts').selectAll().where('owner_type', '=', ownerType).where('owner_id', '=', ownerId).where('kind', '=', kind).executeTakeFirstOrThrow();
+  }
+  treasury(t: any) { return this.k.treasury(t); }
+  post(t: any, e: any) { return this.k.ledger.post(e, t); }
+
+  /** Napi kifizetési keret (NPC-gazdaságból): a mai CRIME_PAYOUT tételek összege + a kért összeg ≤ keret */
+  async payoutRoom(t: any, want: bigint) {
+    const cap = BigInt(await this.int('crime_daily_payout_cap'));
+    const used = BigInt((await sql<any>`SELECT COALESCE(sum(p.amount),0)::text s FROM journal_entries e JOIN postings p ON p.entry_id = e.id JOIN ledger_accounts a ON a.id = p.account_id
+      WHERE e.type = 'CRIME_PAYOUT' AND a.kind = 'TREASURY' AND e.created_at >= date_trunc('day', now())`.execute(t)).rows[0].s) * -1n;
+    const room = cap - used; return room <= 0n ? 0n : want > room ? room : want;
+  }
+
+  // ---------- csoportok ----------
+  async membership(t: any, charId: string, kind?: 'GANG' | 'ORG') {
+    let q = t.selectFrom('crime_group_members as m').innerJoin('crime_groups as g', 'g.id', 'm.group_id').innerJoin('crime_group_roles as r', 'r.id', 'm.role_id')
+      .select(['g.id as group_id', 'g.public_id', 'g.kind', 'g.name', 'g.tag', 'g.level', 'g.reputation', 'g.status', 'm.id as member_id', 'm.trust', 'r.id as role_id', 'r.code as role_code', 'r.name as role_name', 'r.level as role_level', 'r.permissions', 'r.payout_share_bps'])
+      .where('m.character_id', '=', charId).where('m.status', '=', 'ACTIVE').where('g.status', '=', 'ACTIVE');
+    if (kind) q = q.where('g.kind', '=', kind);
+    return q.orderBy('g.kind').execute();
+  }
+  async requireGroupPerm(t: any, charId: string, groupRef: string, perm?: GroupPerm) {
+    const ms = await this.membership(t, charId);
+    const m = ms.find((x: any) => x.public_id === String(groupRef).toUpperCase());
+    if (!m) throw notFound('GROUP_NOT_FOUND', 'Nincs ilyen csoport, vagy nem vagy a tagja.'); // a csoport létezése sem derül ki kívülállónak
+    if (perm && !(m.permissions || []).includes(perm) && !(m.permissions || []).includes('MANAGE')) throw forbidden('GROUP_PERMISSION', 'Ehhez a csoporton belüli jogosultságod nincs.');
+    return m;
+  }
+  async groupHistory(t: any, groupId: string, kind: string, text: string, actor: string | null, data: any = {}) {
+    await t.insertInto('crime_group_history').values({ group_id: groupId, kind, text: text.slice(0, 300), actor_character_id: actor, data: JSON.stringify(data) }).execute();
+  }
+
+  // ---------- bizalmas hírnév ----------
+  async repAdjust(t: any, charId: string, delta: number, ref: string, moduleId = 'crime.reputation') {
+    if (!delta) return;
+    try { await t.insertInto('criminal_reputation_events').values({ character_id: charId, module_id: moduleId, delta: Math.round(delta), ref }).execute(); }
+    catch (e: any) { if (e?.code === '23505') return; throw e; }
+    const r = await t.insertInto('criminal_reputation').values({ character_id: charId, score: Math.max(0, Math.round(delta)) })
+      .onConflict((oc: any) => oc.column('character_id').doUpdateSet({ score: sql`GREATEST(0, criminal_reputation.score + ${Math.round(delta)})`, updated_at: new Date() })).returning(['score']).executeTakeFirst();
+    const tier = r.score >= 500 ? 'HIRHEDT' : r.score >= 150 ? 'ISMERT' : r.score >= 30 ? 'FELTUNO' : 'ISMERETLEN';
+    await t.updateTable('criminal_reputation').set({ tier }).where('character_id', '=', charId).execute();
+  }
+  async repOf(t: any, charId: string) { return Number((await t.selectFrom('criminal_reputation').select('score').where('character_id', '=', charId).executeTakeFirst())?.score || 0); }
+  async groupRep(t: any, groupId: string, delta: number, reason: string, ref: string) {
+    try { await t.insertInto('crime_group_rep_events').values({ group_id: groupId, delta, reason: reason.slice(0, 200), ref }).execute(); } catch (e: any) { if (e?.code === '23505') return; throw e; }
+    await t.updateTable('crime_groups').set({ reputation: sql`GREATEST(0, reputation + ${delta})` }).where('id', '=', groupId).execute();
+  }
+  async groupXp(t: any, groupId: string, xp: number) {
+    if (!xp) return;
+    const g = await t.updateTable('crime_groups').set({ xp: sql`xp + ${xp}` }).where('id', '=', groupId).returning(['xp', 'level']).executeTakeFirst();
+    const lvl = Math.min(10, 1 + Math.floor(Math.sqrt(Number(g.xp) / 500)));
+    if (lvl > g.level) { await t.updateTable('crime_groups').set({ level: lvl }).where('id', '=', groupId).execute(); await this.groupHistory(t, groupId, 'LEVEL_UP', `A csoport elérte a(z) ${lvl}. szintet.`, null); }
+  }
+  async experience(t: any, charId: string, category: string, success: boolean, xp: number) {
+    await t.insertInto('criminal_experience').values({ character_id: charId, category, missions: 1, successes: success ? 1 : 0, xp })
+      .onConflict((oc: any) => oc.columns(['character_id', 'category']).doUpdateSet({ missions: sql`criminal_experience.missions + 1`, successes: sql`criminal_experience.successes + ${success ? 1 : 0}`, xp: sql`criminal_experience.xp + ${xp}` })).execute();
+  }
+
+  // ---------- segédek ----------
+  async policeOnDuty(t: any) {
+    return Number((await sql<any>`SELECT count(*)::int n FROM duty_sessions d JOIN institutions i ON i.id = d.institution_id WHERE d.ended_at IS NULL AND i.type = 'POLICE'`.execute(t)).rows[0].n);
+  }
+  async location(t: any, ref: string) {
+    const l = await t.selectFrom('map_locations').selectAll().where((eb: any) => eb.or([eb('public_id', '=', String(ref).toUpperCase()), eb(sql`id::text`, '=', String(ref))])).where('deleted_at', 'is', null).executeTakeFirst();
+    if (!l) throw notFound('LOCATION_NOT_FOUND', 'Nincs ilyen helyszín.');
+    return l;
+  }
+  /** Védett RP-zóna: ha a helyszín egy PROTECTED terület sokszögén belül van, bűnözés tilos. */
+  async inProtectedZone(t: any, x: number, y: number) {
+    const zones = (await sql<any>`SELECT l.area FROM territories tr JOIN map_locations l ON l.id = tr.location_id WHERE tr.kind = 'PROTECTED' AND tr.active AND l.deleted_at IS NULL AND l.area IS NOT NULL`.execute(t)).rows;
+    return zones.some((z: any) => pointInPolygon([x, y], z.area));
+  }
+  assert(c: any, code: string, msg: string, kind: 'bad' | 'forbidden' | 'conflict' | 'notFound' = 'bad') { if (!c) throw (kind === 'forbidden' ? forbidden : kind === 'conflict' ? conflict : kind === 'notFound' ? notFound : bad)(code, msg); }
+  myChar(u: AuthUser, cid: string, t?: any) { return this.k.myChar(u, cid, t); }
+}
+
+export function pointInPolygon(p: [number, number], poly: [number, number][]) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const [xi, yi] = poly[i], [xj, yj] = poly[j];
+    if ((yi > p[1]) !== (yj > p[1]) && p[0] < ((xj - xi) * (p[1] - yi)) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}

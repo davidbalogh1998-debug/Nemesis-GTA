@@ -4507,7 +4507,7 @@ PAGES_LIVE.telefon = () => {
   return head + `<div class="grid" style="grid-template-columns:minmax(260px,1fr) 2.4fr;gap:14px;align-items:start">${side}<div>${tabs6('tel',[['uzenetek','Üzenetek','msg'],['nevjegy','Névjegyek','users'],['hivas','Hívások','phone'],['bank','Mobilbank','bank'],['appok','Alkalmazások','layers']])}${body}</div></div>`;
 };
 AFTER.telefon_live = () => { const m=$('#l6Msgs'); if(m) m.scrollTop=m.scrollHeight;  };
-A.l6Sim = () => confirmBox('SIM-kártya vásárlása','Új előfizetés és véletlenszerű +36 99 hívószám. A díj a bankszámládról kerül levonásra.', ()=>{ P3('/life/phone/sim/buy',{characterId:LIVE.char.id,idempotencyKey:newKey()}).then(r=>{ toast(`Új szám: ${r.number}`); loadEco(); re6('ph'); }).catch(ERR6); return true; });
+A.l6Sim = () => confirmBox('SIM-kártya vásárlása','Új előfizetés és belső NEMESIS-hívószám (NMS-…, nem valódi telefonszám). A díj a bankszámládról kerül levonásra.', ()=>{ P3('/life/phone/sim/buy',{characterId:LIVE.char.id,idempotencyKey:newKey()}).then(r=>{ toast(`Új szám: ${r.number}`); loadEco(); re6('ph'); }).catch(ERR6); return true; });
 A.l6SimIn = el => { const sims=L6.d.ph.sims||[]; if(!sims.length) return toast('Nincs nálad SIM-kártya – vásárolj egyet.','bad');
   form3('SIM behelyezése', fS('s','SIM-kártya',sims.map(s=>[s.instanceId||s.id,`${s.number} (${s.status||'aktív'})`]),sims[0].instanceId||sims[0].id), 'Behelyezés', async f=>{ await P3('/life/phone/sim/insert',{characterId:LIVE.char.id,phoneId:el.dataset.id,simInstanceId:f.s}); re6('ph','th'); return 'SIM behelyezve.'; }, 'phone'); };
 A.l6SimOut = el => P3('/life/phone/sim/eject',{characterId:LIVE.char.id,phoneId:el.dataset.id}).then(()=>{ toast('SIM kivéve.'); re6('ph','th'); }).catch(ERR6);
@@ -4518,10 +4518,10 @@ A.l6Th = async el => { try{ L6.thread=await api(`/life/phone/threads/${el.datase
 A.l6ThBack = () => { L6.thread=null; re6('th'); };
 A.l6SmsSend = () => { const i=$('#l6SmsIn'), b=i&&i.value.trim(); if(!b||!L6.thread) return; const id=L6.thread.id; i.value='';
   P3('/life/phone/sms',{characterId:LIVE.char.id,threadId:id,body:b,clientId:newKey()}).then(async()=>{ L6.thread=await api(`/life/phone/threads/${id}?${cidQ()}`); render(); }).catch(ERR6); };
-const smsNew = (to='') => form3('Új SMS', fI('to','Címzett(ek) hívószáma – vesszővel elválasztva',to,'placeholder="+36 99 123 4567"')+`<label class="fl">Üzenet</label><textarea class="ta" name="b" maxlength="1000"></textarea>`, 'Küldés', async f=>{
+const smsNew = (to='') => form3('Új SMS', fI('to','Címzett(ek) hívószáma – vesszővel elválasztva',to,'placeholder="NMS-123-4567"')+`<label class="fl">Üzenet</label><textarea class="ta" name="b" maxlength="1000"></textarea>`, 'Küldés', async f=>{
   const r=await P3('/life/phone/sms',{characterId:LIVE.char.id,to:f.to.split(',').map(s=>s.trim()).filter(Boolean),body:f.b,clientId:newKey()}); L6.tab.tel='uzenetek'; await re6('th'); if(r.threadId){ L6.thread=await api(`/life/phone/threads/${r.threadId}?${cidQ()}`); render(); } return 'Elküldve.'; }, 'send');
 A.l6SmsNew = () => smsNew(); A.l6SmsTo = el => smsNew(el.dataset.k);
-A.l6Contact = () => form3('Új névjegy', fI('n','Név (IC)','')+fI('num','Hívószám','','placeholder="+36 99 123 4567"'), 'Mentés', async f=>{ await P3('/life/phone/contacts',{characterId:LIVE.char.id,name:f.n,number:f.num.trim()}); re6('ct'); return 'Névjegy mentve.'; }, 'users');
+A.l6Contact = () => form3('Új névjegy', fI('n','Név (IC)','')+fI('num','Hívószám','','placeholder="NMS-123-4567"'), 'Mentés', async f=>{ await P3('/life/phone/contacts',{characterId:LIVE.char.id,name:f.n,number:f.num.trim()}); re6('ct'); return 'Névjegy mentve.'; }, 'users');
 A.l6CtDel = el => P3(`/life/phone/contacts/${el.dataset.id}/remove`,{characterId:LIVE.char.id}).then(()=>re6('ct')).catch(ERR6);
 A.l6Call = el => { const go=n=>P3('/life/phone/call',{characterId:LIVE.char.id,to:n}).then(r=>{ toast(r.status==='UNAVAILABLE'?'A hanghívás jelenleg nem elérhető – a hívás a híváslistában rögzült.':`Hívás: ${r.status}`, r.status==='UNAVAILABLE'?'info':'ok'); re6('calls'); }).catch(ERR6);
   if(el.dataset.k) return go(el.dataset.k); form3('Hívás', fI('n','Hívószám',''), 'Hívás', async f=>{ await go(f.n.trim()); }, 'phone'); };

@@ -38,6 +38,8 @@ export type InteractionHandler = {
   validate?: (run: InteractionRunCtx) => Promise<void>;
   /** a tényleges eredmény – egy adatbázis-tranzakcióban, a CORE szolgáltatásain keresztül */
   complete: (run: InteractionRunCtx) => Promise<any>;
+  /** CORE 7.0: opcionális, futásonkénti időtartam (ms) – pl. bűnözési lépésenként eltérő; 1 s és 10 perc közé szorítva */
+  duration?: (run: InteractionRunCtx) => Promise<number | null | undefined>;
 };
 export type InteractionRunCtx = { characterId: string; userId: string; target: any; def: { code: string; config: any }; source: string; runId: string };
 

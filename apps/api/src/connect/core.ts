@@ -141,6 +141,14 @@ export class ConnectCore {
       if (!m) return no('NOT_MEMBER');
       characterId = m.character_id; manage = !!m.is_manager;
       if (ch.write_perm) write = manage;
+    } else if (ch.owner_type === 'CRIME_GROUP') {
+      // CORE 7.0: banda / bűnszervezet belső csatornája – csak aktív tag; a tagság nem nyilvános, a csatorna létezése sem látszik másnak
+      const m = (await sql<any>`SELECT gm.character_id, r.permissions FROM crime_groups g JOIN crime_group_members gm ON gm.group_id = g.id AND gm.status = 'ACTIVE'
+        JOIN crime_group_roles r ON r.id = gm.role_id JOIN characters c ON c.id = gm.character_id
+        WHERE g.public_id = ${ch.owner_ref} AND g.status = 'ACTIVE' AND c.user_id = ${u.id} AND c.status = 'ACTIVE' ORDER BY r.level DESC LIMIT 1`.execute(this.db)).rows[0];
+      if (!m) return no('NOT_MEMBER');
+      characterId = m.character_id; manage = (m.permissions || []).includes('MANAGE');
+      if (ch.write_perm) write = manage;
     } else if (ch.owner_type === 'GROUP') {
       const m = (await sql<any>`SELECT gm.role FROM community_groups g JOIN group_members gm ON gm.group_id = g.id WHERE g.public_id = ${ch.owner_ref} AND gm.user_id = ${u.id} AND gm.status = 'ACTIVE'`.execute(this.db)).rows[0];
       if (!m) return no('NOT_MEMBER');

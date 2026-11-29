@@ -11,6 +11,7 @@ export const LOCATION_TYPES: Record<string, string> = {
   PROPERTY: 'Ingatlan (ház)', APARTMENT: 'Lakás', GARAGE: 'Garázs', SHOP: 'Üzlet', BANK: 'Bank', ATM: 'ATM', POLICE: 'Rendőrkapitányság', HOSPITAL: 'Kórház',
   FUEL: 'Benzinkút', DEALERSHIP: 'Autókereskedés', WAREHOUSE: 'Raktár', FACTORY: 'Gyár', WORKPLACE: 'Munkahely', ADMIN_AREA: 'Közigazgatási terület',
   FIRE_STATION: 'Tűzoltóság', COURT: 'Bíróság', PRISON: 'Büntetés-végrehajtási intézet', GOV_OFFICE: 'Állami hivatal',
+  JEWELRY: 'Ékszerüzlet', CASINO: 'Kaszinó', TERRITORY: 'Bűnözői terület (bizalmas – csak stáb)',
 };
 const PROPERTY_TYPES: Record<string, string> = { PROPERTY: 'HOUSE', APARTMENT: 'APARTMENT', GARAGE: 'GARAGE', SHOP: 'COMMERCIAL' };
 
@@ -76,7 +77,7 @@ export class MapService {
     return this.core.dbs.tx(async (t) => {
       const publicId = await this.core.seqId(t, 'map_location_seq', 'HLY');
       const l = await t.insertInto('map_locations').values({ public_id: publicId, type: d.type, name: d.name.trim(), address: (d.address || '').trim(), settlement: (d.settlement || 'Budapest').trim(),
-        district: d.district || null, x: d.x, y: d.y, area: d.area ? JSON.stringify(d.area) : null, price: d.price ?? null, status: d.status || 'ACTIVE', visibility: d.visibility || 'PUBLIC',
+        district: d.district || null, x: d.x, y: d.y, area: d.area ? JSON.stringify(d.area) : null, price: d.price ?? null, status: d.status || 'ACTIVE', visibility: d.type === 'TERRITORY' ? 'STAFF' : (d.visibility || 'PUBLIC'),
         required_permission: d.requiredPermission || null, metadata: JSON.stringify(d.metadata || {}), created_by: u.id }).returning(['id', 'public_id']).executeTakeFirstOrThrow();
       let property: any = null;
       const pk = d.property ? (d.property.kind || PROPERTY_TYPES[d.type]) : null;
@@ -85,6 +86,11 @@ export class MapService {
         property = await t.insertInto('properties').values({ public_id: pid, location_id: l.id, kind: pk, list_price: d.property.listPrice, for_sale: d.property.forSale ?? true, rooms: d.property.rooms ?? 1,
           size_m2: d.property.sizeM2 ?? 50, garage_capacity: d.property.garageCapacity ?? (pk === 'GARAGE' ? 2 : 0), storage_capacity_g: String(Math.round((d.property.storageKg ?? 200) * 1000)),
           utilities_monthly: d.property.utilitiesMonthly ?? '0' }).returning(['id', 'public_id']).executeTakeFirstOrThrow();
+      }
+      // CORE 7.0: a bűnözői terület határa a térképszerkesztőben él, a bizalmas adat (befolyás, irányító) a territories táblában
+      if (d.type === 'TERRITORY') {
+        const tk = String((d.metadata as any)?.territoryKind || 'NORMAL');
+        await t.insertInto('territories' as any).values({ location_id: l.id, kind: ['NORMAL', 'NEUTRAL', 'PROTECTED'].includes(tk) ? tk : 'NORMAL', reward_per_cycle: String(Math.max(0, Number((d.metadata as any)?.rewardPerCycle) || 0)) } as any).execute();
       }
       await t.insertInto('map_location_history').values({ location_id: l.id, action: 'CREATE', changes: JSON.stringify(d), reason: d.reason || null, actor_user_id: u.id }).execute();
       await this.audit.log('map.create', { actor: u.id, targetType: 'location', targetId: publicId, data: { type: d.type, name: d.name } }, t);
@@ -100,6 +106,7 @@ export class MapService {
       const set: any = {}; const changes: any = {};
       const map: Record<string, string> = { type: 'type', name: 'name', address: 'address', settlement: 'settlement', district: 'district', x: 'x', y: 'y', price: 'price', status: 'status', visibility: 'visibility', requiredPermission: 'required_permission' };
       for (const [k, col] of Object.entries(map)) if ((d as any)[k] !== undefined) { set[col] = (d as any)[k]; changes[k] = { from: (l as any)[col], to: (d as any)[k] }; }
+      if ((set.type || l.type) === 'TERRITORY') set.visibility = 'STAFF'; // a terület soha nem nyilvános
       if (d.area !== undefined) { set.area = d.area ? JSON.stringify(d.area) : null; changes.area = { from: l.area, to: d.area }; }
       if (d.metadata !== undefined) { set.metadata = JSON.stringify(d.metadata); changes.metadata = { from: l.metadata, to: d.metadata }; }
       if (Object.keys(set).length) await t.updateTable('map_locations').set(set).where('id', '=', l.id).execute();

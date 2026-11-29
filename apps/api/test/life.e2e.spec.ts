@@ -515,7 +515,7 @@ describe('Jogosulatlan interakció és modulok', () => {
     await http.post('/api/owner/life/modules/life.phone/status').set(auth(owner.token)).send({ status: 'DISABLED', reason: 'teszt kikapcsolás' }).expect(200);
     expect((await ix(B, 'TELEFON_TOLTES', {})).body.code).toBe('MODULE_DISABLED');
     await http.post('/api/owner/life/modules/life.phone/status').set(auth(owner.token)).send({ status: 'ACTIVE', reason: 'teszt visszakapcsolás' }).expect(200);
-    expect((await http.post('/api/owner/life/modules/game.crime/status').set(auth(owner.token)).send({ status: 'ACTIVE', reason: 'próba' }).expect(409)).body.code).toBe('NOT_IMPLEMENTED');
+    expect((await http.post('/api/owner/life/modules/game.fuel/status').set(auth(owner.token)).send({ status: 'ACTIVE', reason: 'próba' }).expect(409)).body.code).toBe('NOT_IMPLEMENTED');
     await http.post('/api/owner/life/modules/life.phone/status').set(auth(A.token)).send({ status: 'DISABLED', reason: 'játékos próbálkozás' }).expect(403);
     expect((await pg.query(`SELECT count(*)::int n FROM interaction_runs WHERE physical_verified`)).rows[0].n).toBe(0);
   });

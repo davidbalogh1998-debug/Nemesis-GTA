@@ -79,8 +79,10 @@ export class InteractionsService {
       const pid = await this.k.nextId('IX', t, 8);
       const ctx = { characterId: o.charId, userId: o.userId, target: o.target || {}, def: { code: def.code, config: def.config }, source: o.source, runId: pid };
       if (h.validate) await h.validate(ctx);
+      const custom = h.duration ? await h.duration(ctx) : null;
+      const dur = custom != null ? Math.min(600000, Math.max(1000, Math.round(custom))) : def.duration_ms;
       const run = await t.insertInto('interaction_runs').values({ public_id: pid, def_code: def.code, character_id: o.charId, target: JSON.stringify(o.target || {}), source: o.source, idempotency_key: key,
-        physical_verified: false, completes_at: new Date(Date.now() + def.duration_ms) }).returningAll().executeTakeFirstOrThrow();
+        physical_verified: false, completes_at: new Date(Date.now() + dur) }).returningAll().executeTakeFirstOrThrow();
       return this.view(run, false);
     });
   }
