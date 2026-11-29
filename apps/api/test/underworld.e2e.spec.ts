@@ -606,7 +606,9 @@ describe('Evidence Engine – rendőrségi nyomok', () => {
     }
     const L3 = ok(await get(COP, 'police/evidence')).body.items.find((x: any) => x.id === ev.public_id);
     expect(L3.facts.some((f: any) => f.level === 2)).toBe(true);
-    if (ev.quality >= 70) expect(L3.facts.find((f: any) => f.level === 3).value).toBe(E.cid);
+    // CORE 8.0 (7. pont): az ujjlenyomat-nyom 3. szintű ténye a fiktív ujjlenyomat-AZONOSÍTÓ – a személyt csak a szabályosan rögzített
+    // mintákkal való összevetés azonosíthatja (core80.e2e.spec.ts); a 7.0-ban itt közvetlenül a személy azonosítója jelent meg
+    if (ev.quality >= 70) { const v = L3.facts.find((f: any) => f.level === 3).value; expect(v).toMatch(/^UJJ-[0-9A-F]{4}-[0-9A-F]{4}$/); expect(v).not.toBe(E.cid); }
     // hozzáférés-adás indoklással → a második rendőr is látja; a kezelési lánc hash-lánca ép
     ok(await post(COP, 'police/evidence/grant', { evidence: ev.public_id, officer: COP2.cid, reason: 'Közös nyomozás' }));
     expect(ok(await get(COP2, 'police/evidence')).body.items.map((x: any) => x.id)).toContain(ev.public_id);

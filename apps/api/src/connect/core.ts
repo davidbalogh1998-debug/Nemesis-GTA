@@ -105,7 +105,7 @@ export class ConnectCore {
   async access(u: AuthUser, ch: any, opts: { fresh?: boolean; pre?: { inst: Map<string, any>; biz: Map<string, any>; crime?: Map<string, any> } } = {}): Promise<Access> {
     const key = `${u.id}:${ch.id}`;
     const hit = this.cache.get(key);
-    if (!opts.fresh && hit && hit.exp > Date.now()) return hit.a;
+    if (!opts.fresh && hit && hit.exp > Date.now() && !ch.required_duty) return hit.a;   // 8.0: rádió – szolgálati állapot mindig friss
     const a = await this.computeAccess(u, ch, opts.pre);
     this.cache.set(key, { a, exp: Date.now() + 10000 });
     if (this.cache.size > 50000) this.cache.clear();
@@ -134,6 +134,15 @@ export class ConnectCore {
       const m = pre ? pre.inst.get(ch.owner_ref) : (await sql<any>`SELECT m.character_id, m.is_leader, r.permissions FROM institution_members m JOIN institutions i ON i.id = m.institution_id JOIN institution_ranks r ON r.id = m.rank_id
         JOIN characters c ON c.id = m.character_id WHERE i.code = ${ch.owner_ref} AND m.status = 'ACTIVE' AND c.user_id = ${u.id} AND c.status = 'ACTIVE' ORDER BY r.level DESC LIMIT 1`.execute(this.db)).rows[0];
       if (!m) return no('NOT_MEMBER');            // a tagság megszűnésével a hozzáférés AZONNAL megszűnik
+      // CORE 8.0: szolgálati rádió – csak szolgálatban (és adott egységtípusú beosztással); szolgálat végén a hozzáférés azonnal megszűnik
+      if (ch.required_duty) {
+        const d = await this.db.selectFrom('duty_sessions as d').innerJoin('institutions as i', 'i.id', 'd.institution_id').select('d.id').where('d.character_id', '=', m.character_id).where('d.ended_at', 'is', null).where('i.code', '=', ch.owner_ref).executeTakeFirst();
+        if (!d) return no('NOT_ON_DUTY');
+        if (ch.required_unit_kinds?.length) {
+          const a = (await sql<any>`SELECT 1 FROM police_assignments a JOIN police_units u ON u.id = a.unit_id WHERE a.character_id = ${m.character_id} AND a.status = 'ACTIVE' AND u.kind = ANY(${ch.required_unit_kinds}::text[]) LIMIT 1`.execute(this.db)).rows[0];
+          if (!a) return no('UNIT_REQUIRED');
+        }
+      }
       characterId = m.character_id;
       manage = m.is_leader || (m.permissions || []).includes('faction.manage');
       if (ch.write_perm) write = manage || (m.permissions || []).includes(ch.write_perm);

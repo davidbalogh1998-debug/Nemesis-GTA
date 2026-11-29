@@ -124,6 +124,8 @@ export class InstitutionsService {
 
   // ---------- szolgálat ----------
   /** Szolgálatba lépés. A webes (WEB) szolgálat az MDT-hozzáférést adja; bért csak a játékból (Game Bridge / Mock Adapter) érkező szolgálati idő után kap a tag. */
+  /** CORE 8.0: szolgálati horgok (pl. rendőrségi felfüggesztés, felszerelés automatikus visszavétele) – ugyanabban a tranzakcióban */
+  static hooks: { start: ((t: any, charId: string, instType: string) => Promise<void>)[]; end: ((t: any, charId: string, dutyId: string) => Promise<void>)[] } = { start: [], end: [] };
   async dutyStart(u: AuthUser | null, d: { characterId: string; institutionId?: string; callsign?: string; unitId?: string }, source: 'WEB' | 'GAME_BRIDGE' | 'MOCK_ADAPTER' = 'WEB', charIdDirect?: string) {
     return this.k.tx(async (t) => {
       const charId = charIdDirect || (await this.k.myChar(u!, d.characterId, t)).id;
@@ -132,6 +134,7 @@ export class InstitutionsService {
       const m = ms[0];
       const open = await t.selectFrom('duty_sessions').select(['id', 'institution_id']).where('character_id', '=', charId).where('ended_at', 'is', null).executeTakeFirst();
       if (open) throw conflict('ALREADY_ON_DUTY', 'Már szolgálatban vagy.');
+      for (const h of InstitutionsService.hooks.start) await h(t, charId, (m as any).inst_type);
       let unitId: string | null = null;
       if (d.unitId) {
         const un = await t.selectFrom('dispatch_units').select(['id', 'institution_id']).where((eb: any) => eb.or([eb('public_id', '=', String(d.unitId).toUpperCase()), eb('callsign', '=', String(d.unitId).toUpperCase())])).executeTakeFirst();
@@ -157,6 +160,7 @@ export class InstitutionsService {
       if (!s) throw conflict('NOT_ON_DUTY', 'Nem vagy szolgálatban.');
       const minutes = Math.max(0, Math.min(960, Math.round((Date.now() - new Date(s.started_at).getTime()) / 60000)));
       await t.updateTable('duty_sessions').set({ ended_at: new Date(), minutes }).where('id', '=', s.id).execute();
+      for (const h of InstitutionsService.hooks.end) await h(t, charId, s.id);
       if (s.unit_id) {
         const others = await t.selectFrom('duty_sessions').select('id').where('unit_id', '=', s.unit_id).where('ended_at', 'is', null).executeTakeFirst();
         if (!others) await t.updateTable('dispatch_units').set({ status: 'OFFLINE' }).where('id', '=', s.unit_id).execute();

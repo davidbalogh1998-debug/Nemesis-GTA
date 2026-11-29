@@ -60,6 +60,21 @@ export class ChatService {
         await t.insertInto('voice_rooms').values({ public_id: await this.k.nextId('VR', t), name: `${String(name).slice(0, 60)} – belső hangszoba`, kind: 'FACTION', scope: 'IC', owner_type: type, owner_ref: ref, category_id: cat.id, max_participants: 50 }).execute();
       });
     }
+    // CORE 8.0: szolgálati rádiócsatornák (csak szolgálatban; egyes csatornák csak adott egységtípusnak) – a hangforgalom (LiveKit) ellenőrizetlen
+    if (!(await this.db.selectFrom('chat_channels').select('id').where('owner_type', '=', 'INSTITUTION').where('owner_ref', '=', 'RENDORSEG').where('required_duty', '=', true).executeTakeFirst())
+      && await this.db.selectFrom('institutions').select('id').where('code', '=', 'RENDORSEG').executeTakeFirst()) {
+      await this.k.tx(async (t) => {
+        await sql`SELECT pg_advisory_xact_lock(hashtext('cx-radio:RENDORSEG'))`.execute(t);
+        if (await t.selectFrom('chat_channels').select('id').where('owner_type', '=', 'INSTITUTION').where('owner_ref', '=', 'RENDORSEG').where('required_duty', '=', true).executeTakeFirst()) return;
+        const cat = await t.insertInto('chat_categories').values({ name: 'Rendőrség – szolgálati rádió', scope: 'IC', owner_type: 'INSTITUTION', owner_ref: 'RENDORSEG-RADIO', position: 101 }).onConflict((oc: any) => oc.doNothing()).returning('id').executeTakeFirst()
+          || await t.selectFrom('chat_categories').select('id').where('owner_type', '=', 'INSTITUTION').where('owner_ref', '=', 'RENDORSEG-RADIO').executeTakeFirst();
+        const R: [string, string, string[] | null][] = [['rádió-központi', 'Központi forgalmazás (diszpécser)', null], ['rádió-járőr', 'Járőrszolgálat', null], ['rádió-közlekedés', 'Közlekedésrendészet', ['KOZLEKEDES']],
+          ['rádió-bűnügy', 'Bűnügyi és nyomozói forgalmazás', ['BUNUGYI', 'NYOMOZO']], ['rádió-különleges', 'Különleges műveleti egység', ['KULONLEGES']]];
+        let pos = 10;
+        for (const [nm, topic, kinds] of R) await t.insertInto('chat_channels').values({ public_id: await this.k.nextId('CH', t), kind: 'TEXT', scope: 'IC', visibility: 'PRIVATE', category_id: cat.id,
+          name: nm, topic: `Szolgálati rádió – ${topic} (csak szolgálatban)`, owner_type: 'INSTITUTION', owner_ref: 'RENDORSEG', position: pos++, write_perm: 'dispatch.radio', required_duty: true, required_unit_kinds: kinds } as any).execute();
+      });
+    }
   }
 
   // ---------- csatornalista (csak amihez hozzáfér) + olvasatlanok ----------

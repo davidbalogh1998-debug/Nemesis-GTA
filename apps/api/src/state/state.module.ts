@@ -22,7 +22,7 @@ import { CitizenController, DispatchController, HealthGovController, Institution
   imports: [AssetsModule, BizModule],
   controllers: [InstitutionsController, CitizenController, PoliceController, DispatchController, HealthGovController, JusticeController, PrisonController, TransportController, OwnerStateController],
   providers: [StateCore, InstitutionsService, CitizenService, PoliceService, DispatchService, HealthService, JusticeService, PrisonService, TransportService, FinesService],
-  exports: [StateCore, InstitutionsService, HealthService, DispatchService, CitizenService, PrisonService],
+  exports: [StateCore, InstitutionsService, HealthService, DispatchService, CitizenService, PrisonService, PoliceService, JusticeService],
 })
 export class StateModule implements OnModuleInit {
   constructor(private time: TimeService, private bridge: BridgeService, private k: StateCore, private inst: InstitutionsService, private police: PoliceService,

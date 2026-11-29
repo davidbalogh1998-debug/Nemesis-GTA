@@ -74,6 +74,14 @@ export class StateCore {
     const ms = (await this.memberships(c.id, t)).filter((m) => (!o.type || m.inst_type === o.type) && (!o.institutionId || m.institution_id === o.institutionId)
       && (m.permissions.includes(perm) || (perm === 'faction.manage' && m.is_leader)));
     if (!ms.length) throw forbidden('IC_PERMISSION', `Ehhez a művelethez nincs IC jogosultságod (${IC_PERMISSIONS[perm] || perm}).`);
+    // CORE 8.0: rendőrségi jog (police.* / dispatch.*) rendőrségi tagságon át – felfüggesztett rendőr semmit sem érhet el,
+    // és szolgálaton kívül a rendőrségi adatbázisok sem (police_offduty_access = 0, alapértelmezés).
+    if ((perm.startsWith('police.') || perm.startsWith('dispatch.')) && perm !== 'police.warrant.approve' && ms.some((x) => x.inst_type === 'POLICE')) {
+      const susp = await (t || this.dbs.db).selectFrom('police_discipline' as any).select('public_id').where('character_id', '=', c.id).where('status', '=', 'ACTIVE')
+        .where('sanction', '=', 'FELFUGGESZTES').where('suspended_until', '>', new Date()).executeTakeFirst();
+      if (susp) throw forbidden('SUSPENDED', 'A szolgálatból fel vagy függesztve (fegyelmi) – rendőrségi hozzáférésed szünetel.');
+      if (!o.duty && ms.every((x) => x.inst_type === 'POLICE') && !(await this.settings.int('police_offduty_access'))) o = { ...o, duty: true };
+    }
     let m = ms[0];
     if (o.duty) {
       const d = await (t || this.dbs.db).selectFrom('duty_sessions' as any).select(['institution_id', 'id', 'unit_id']).where('character_id', '=', c.id).where('ended_at', 'is', null).executeTakeFirst() as any;

@@ -17,9 +17,10 @@ import { ConnectModule } from './connect/connect.module';
 import { LifeModule } from './life/life.module';
 import { UnderworldModule } from './underworld/uw.module';
 import { PrisonLifeModule } from './prisonlife/prisonlife.module';
+import { PoliceModule } from './police/police.module';
 
 @Module({
-  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule, UnderworldModule, PrisonLifeModule],
+  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule, UnderworldModule, PrisonLifeModule, PoliceModule],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })

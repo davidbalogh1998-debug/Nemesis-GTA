@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
+import { randomBytes } from 'crypto';
 import { randomUUID } from 'crypto';
 import { UwCore } from './uw.core';
 import { AuthUser } from '../common/auth.decorators';
@@ -480,7 +481,16 @@ export class CrimeService {
         if (f === 'JARMU_SZIN') { if (!veh) continue; value = veh.color; }
         if (f === 'JARMU_TIPUS') { if (!veh) continue; value = veh.model_code; lvl = 2; }
         if (f === 'RENDSZAM_RESZLET') { if (!veh) continue; value = `…${String(veh.plate).slice(-3)}`; lvl = 2; }
-        if (f === 'SZEMELY') { if (quality < 70) continue; value = subject?.public_id; subj = subject?.character_id; lvl = 3; } // csak jó minőségű nyomból, összevetés után
+        if (f === 'SZEMELY') { if (quality < 70 || !subject) continue; subj = subject.character_id; lvl = 3;
+          // CORE 8.0: ujjlenyomat / DNS-nyom a fiktív biometrikus AZONOSÍTÓT adja – személyt csak a szabályosan (előállításkor) rögzített mintákkal
+          // való összevetés azonosíthat (police/bio/match); más nyomfajtánál (pl. tanú) a 7.0 szerinti személyleírás marad
+          if (e.kind === 'UJJLENYOMAT' || e.kind === 'DNS_MINTA') {
+            const hx = () => { const h = randomBytes(4).toString('hex').toUpperCase(); return `${h.slice(0, 4)}-${h.slice(4)}`; };
+            await t.insertInto('character_bio_ids').values({ character_id: subj, fingerprint_id: `UJJ-${hx()}`, dna_id: `DNS-${hx()}` }).onConflict((oc: any) => oc.column('character_id').doNothing()).execute();
+            const b = await t.selectFrom('character_bio_ids').selectAll().where('character_id', '=', subj).executeTakeFirstOrThrow();
+            value = e.kind === 'UJJLENYOMAT' ? b.fingerprint_id : b.dna_id;
+          } else value = subject.public_id;
+        }
         if (value) await t.insertInto('crime_evidence_facts').values({ evidence_id: ev.id, fact_kind: f, value, subject_character_id: subj, reveal_level: lvl }).execute();
       }
       await this.evLog(t, ev.id, 'KELETKEZETT', null, `Esemény: ${def.code}`);
@@ -497,10 +507,15 @@ export class CrimeService {
   // ---------- rendőrségi riasztás (késleltetve, idempotensen) ----------
   async raiseAlert(t: any, runId: string) {
     const r = await t.selectFrom('crime_runs as r').innerJoin('crime_defs as d', 'd.code', 'r.def_code').leftJoin('map_locations as l', 'l.id', 'r.location_id')
-      .select(['r.id', 'r.public_id', 'r.alert_call_id', 'd.category', 'd.police_alert', 'l.x', 'l.y', 'l.district', 'l.address']).where('r.id', '=', runId).forUpdate('r').executeTakeFirst();
+      .select(['r.id', 'r.public_id', 'r.alert_call_id', 'r.alert_due_at', 'd.category', 'd.police_alert', 'l.x', 'l.y', 'l.district', 'l.address']).where('r.id', '=', runId).forUpdate('r').executeTakeFirst();
     if (!r || r.alert_call_id) return null;
     const x = Number(r.x ?? 550), y = Number(r.y ?? 550);
-    const call = await this.c.dispatch.create(t, { service: 'POLICE', description: `Automatikus jelzés: ${CAT_HU[r.category] || 'bűncselekmény'} gyanúja${r.district ? ' – ' + r.district + ' kerület' : ''}`, x, y, address: r.address || undefined, source: 'CRIME_ENGINE', priority: Number(r.police_alert?.priority || 2) });
+    // CORE 8.0: tulajdonosi riasztási szabályok (kategóriánként / '*'): ki-be, prioritás, többletkésleltetés, részletesség – személyazonosság SOHA
+    const rule = (await t.selectFrom('police_alert_rules').selectAll().where('category', 'in', [r.category, '*']).execute()).sort((a: any, b: any) => (a.category === '*' ? 1 : 0) - (b.category === '*' ? 1 : 0))[0];
+    if (rule && !rule.enabled) { await t.updateTable('crime_runs').set({ alert_due_at: null }).where('id', '=', r.id).execute(); await this.ev(t, r.id, 'POLICE_ALERT_SUPPRESSED', { rule: rule.category }); return null; }
+    if (rule?.extra_delay_s && r.alert_due_at && Date.now() < new Date(r.alert_due_at).getTime() + rule.extra_delay_s * 1000) return null;
+    const what = rule?.detail_level === 'HELYSZIN' ? 'rendellenes esemény' : `${CAT_HU[r.category] || 'bűncselekmény'} gyanúja`;
+    const call = await this.c.dispatch.create(t, { service: 'POLICE', description: `Automatikus jelzés: ${what}${r.district ? ' – ' + r.district + ' kerület' : ''}`, x, y, address: r.address || undefined, source: 'CRIME_ENGINE', priority: Number(rule?.priority || r.police_alert?.priority || 2) });
     const callId = (call as any)?.id || (await t.selectFrom('dispatch_calls').select('id').orderBy('created_at', 'desc').executeTakeFirst())?.id;
     await t.updateTable('crime_runs').set({ alert_call_id: callId }).where('id', '=', r.id).execute();
     await this.ev(t, r.id, 'POLICE_ALERTED', { call: (call as any)?.publicId || null });
