@@ -467,7 +467,7 @@ body.noanim *{animation:none!important;transition:none!important}
   <aside class="side" id="side">
     <a class="logo" href="#fooldal"><img id="logoImg" alt="NEMESIS – Budapest RP"></a>
     <nav class="nav" id="nav"></nav>
-    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v7.1.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
+    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v8.0.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
   </aside>
   <div class="main">
     <header class="top">
@@ -2103,10 +2103,11 @@ async function admLoad(){
     if(t==='cxmod') await cxModLoad(d);
     if(t==='life') await lifeAdmLoad(d);
     if(t==='uw') await uwAdmLoad(d);
+    if(t==='rend') await polAdmLoad(d);
   }catch(e){ toast(e.message,'bad'); }
   if(cur()==='admin') render();
 }
-const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate'],['life','Életvitel (LIFE)','life.manage'],['uw','Alvilág','crime.manage']].filter(t=>can(t[2]));
+const admTabs = () => [['owner','Irányítóközpont','economy.read_all'],['overview','Áttekintés','users.read'],['whitelist','Whitelist','whitelist.review'],['users','Felhasználók','users.read'],['economy','Gazdaság','economy.read_all'],['audit','Napló','audit.read'],['settings','Gazdasági szabályozás','settings.read'],['mapedit','Térképszerkesztő','map.edit'],['suspicious','Gyanús tranzakciók','economy.read_all'],['eco3','Élő gazdaság','economy.read_all'],['allam','Állam','state.manage'],['connect5','Connect','connect.manage'],['cxmod','Moderáció','connect.moderate'],['life','Életvitel (LIFE)','life.manage'],['uw','Alvilág','crime.manage'],['rend','Rendőrség','state.manage']].filter(t=>can(t[2]));
 PAGES_LIVE.admin = () => {
   const d=ADM.data, tabs=admTabs(); if(!tabs.find(t=>t[0]===ADM.tab)) ADM.tab=(tabs[0]||['overview'])[0];
   let body='<div class="panel empty">Betöltés…</div>';
@@ -2148,6 +2149,7 @@ PAGES_LIVE.admin = () => {
   if(ADM.tab==='allam') body=allamBody(d);
   if(ADM.tab==='life') body=lifeAdmBody(d);
   if(ADM.tab==='uw') body=uwAdmBody(d);
+  if(ADM.tab==='rend') body=polAdmBody(d);
   if(ADM.tab==='connect5') body=cx5Body(d);
   if(ADM.tab==='cxmod') body=cxModBody(d);
   return hero('Adminisztráció',`${ROLE_HU[LIVE.me.role]} – jogosultságaid szerinti kezelőfelület.`,`<button class="btn" data-a="admReload">${I('refresh')}Frissítés</button>`)+
@@ -5228,6 +5230,287 @@ A.plAssign = el => form3('Munkakör kijelölése', fI('j','Munkakör kódja (KON
 A.plRevoke = el => form3('Feltételes szabadság visszavonása', fI('r','Indoklás (min. 10 karakter)',''), 'Visszavonás', async f=>{ await P3(`/prison-life/inmates/${el.dataset.id}/revoke-parole`,{characterId:LIVE.char.id,reason:f.r}); return 'Visszavonva – a hátralévő idő újra letöltendő.'; }, 'lock');
 A.plAnnul = el => form3('Fegyelmi megsemmisítése', fI('r','Indoklás (min. 10 karakter)',''), 'Megsemmisítés', async f=>{ await P3(`/prison-life/discipline/${el.dataset.id}/annul`,{characterId:LIVE.char.id,reason:f.r}); if(PL.file) await plFile(PL.file.inmate.id); return 'Megsemmisítve (naplózva).'; }, 'check');
 window.addEventListener('hashchange', () => { if(cur()==='borton'){ PL.me=undefined; render(); } });
+
+/* =========================================================
+   CORE 8.0 – LAW ENFORCEMENT: MDT 2.0 és tulajdonosi rendőrségi konfiguráció
+   A CORE 4.0 MDT-t bővíti (nem párhuzamos nyilvántartás): a személy- / járműkeresés, a körözések és
+   a bűnügyi esetek a 4.0 nézeteket használják, minden más az /api/police végpontokra épül.
+   Minden döntés szerveroldali; a felület csak megjelenít és kérést küld. A fizikai lépések
+   (bilincselés, mozgatás, sebességmérés, rendszámolvasás, kamera) a játékadapter dolga – itt csak
+   a szerver által rögzített állapot látszik.
+   ========================================================= */
+const PO = { cid:null, m:'dash', d:{}, ld:{} };
+const PO_MENU = [
+  ['dash','Vezérlőpult','chart'],['egys','Aktív egységek','car'],['riaszt','Riasztások','bell'],['szem','Személykeresés','search'],['jarmu','Járműkeresés','car'],
+  ['koroz','Körözések','target'],['intez','Intézkedések','shield'],['birsag','Bírságok','coins'],['ugyek','Bűnügyi ügyek','file'],['bizony','Bizonyítékok','lock'],
+  ['nyomoz','Nyomozások','search'],['kihall','Kihallgatások','msg'],['lefogl','Lefoglalások','box'],['fogv','Fogvatartottak','lock'],['jelent','Szolgálati jelentések','edit'],
+  ['komm','Kommunikáció','headset'],['kepz','Képzések','star'],
+];
+const PO_EXTRA = [['tek','Különleges műveletek','shieldstar','police.special'],['bel','Belső ellenőrzés','shieldc','police.ia']];
+const PO_LEGACY = { szem:'keres', jarmu:'keres', koroz:'bolo', ugyek:'eset' };
+const PO_STATE = { NYITOTT:'Nyitott', IGAZOLTATVA:'Igazoltatva', ELFOGVA:'Elfogva', BILINCSBEN:'Bilincsben', MOTOZVA:'Motozva', ELOALLITVA:'Előállítva', ORIZETBEN:'Őrizetben',
+  KIHALLGATVA:'Kihallgatva', SZABADON_ENGEDVE:'Szabadon engedve', BIROSAGNAK_ATADVA:'Bíróságnak átadva', BV_BE_SZALLITVA:'Bv. intézetbe szállítva', LEZARVA:'Lezárva' };
+const PO_UST = { AVAILABLE:['Szabad','g'], EN_ROUTE:['Úton','y'], ON_SCENE:['Helyszínen','g'], BUSY:['Foglalt','o'], BREAK:['Szünet',''], TRANSPORT:['Szállítás','b'], OFFLINE:['Nem elérhető',''] };
+const PO_UKIND = { KAPITANYSAG:'Kapitányság', JAROR:'Járőr', KOZLEKEDES:'Közlekedésrendészet', BUNUGYI:'Bűnügyi', NYOMOZO:'Nyomozó', KULONLEGES:'Különleges műveleti', BELSO_ELLENORZES:'Belső ellenőrzés', AKADEMIA:'Rendőrakadémia' };
+const poHas = p => { const me=PO.d.me; return !!(me && (me.effectivePermissions||[]).includes(p)); };
+const poQ = () => 'characterId='+encodeURIComponent(LIVE.char.id);
+const poErr = e => { toast(errOf(e),'bad'); };
+/** betöltés kulcs szerint; hiba esetén {__err} – a felület kiírja (pl. NOT_ON_DUTY), nem ismétli végtelenül */
+function poNeed(k, url){
+  if(PO.d[k]!==undefined) return PO.d[k];
+  if(!PO.ld[k]){ PO.ld[k]=1; api(url.includes('?')?`${url}&${poQ()}`:`${url}?${poQ()}`).then(r=>{ PO.d[k]=r; }).catch(e=>{ PO.d[k]={__err:errOf(e), code:e&&e.code}; }).finally(()=>{ delete PO.ld[k]; if(cur()==='mdt') render(); }); }
+  return undefined;
+}
+const poRe = (...ks) => { for(const k of ks) delete PO.d[k]; render(); };
+const poP = (path, body={}) => P3(`/police/${path}`, { characterId:LIVE.char.id, ...body });
+const poBox = (x, fn) => x===undefined ? loading() : x.__err ? `<div class="panel empty">${I('lock')} ${esc(x.__err)}</div>` : fn(x);
+const poTag = s => tg(PO_UST[s]||[s||'—','']);
+const poSt = s => `<span class="tag ${['SZABADON_ENGEDVE','LEZARVA'].includes(s)?'':['ORIZETBEN','KIHALLGATVA','BILINCSBEN'].includes(s)?'r':'o'}">${esc(PO_STATE[s]||s)}</span>`;
+
+/* ---------------- MDT 2.0 oldal: a 4.0 MDT kibővítése ---------------- */
+{ const _mdt = PAGES_LIVE.mdt;
+  const legacyTabs = () => gTabs('mdt',[['keres','Lekérdezés','search'],['eset','Esetek','file'],['bolo','Körözések','target'],['let','Letartóztatások','lock'],['fel','Feljelentések','msg'],['nap','Lekérdezési napló','list']]);
+  PAGES_LIVE.mdt = () => {
+    const c=LIVE.char&&LIVE.char.id; if(PO.cid!==c){ PO.cid=c; PO.d={}; PO.m='dash'; }
+    if(!needG('mine')) return hero('Rendőrségi MDT 2.0','Betöltés…')+loading();
+    if(!gp('police.mdt')) return _mdt();
+    poNeed('me','/police/me');
+    const menu = poMenu();
+    if(PO_LEGACY[PO.m]){ G.tab.mdt=PO_LEGACY[PO.m]; const h=_mdt(); return h.replace('Rendőrségi MDT</h1>','Rendőrségi MDT 2.0</h1>').replace(legacyTabs(), menu+poLegacyNote(PO.m)) + (PO.m==='jarmu'?poVehExtra():''); }
+    return hero('Rendőrségi MDT 2.0','Mobil adatterminál – csak virtuális karakteradatok. A jogosultságok szolgálatban élnek; minden lekérdezés naplózott.',
+      `<button class="btn" data-a="poRefresh">${I('refresh')}Frissítés</button>`) + dutyBar('POLICE','MDT') + menu + poBody(PO.m);
+  };
+}
+function poMenu(){ const me=PO.d.me, perms=new Set([...(me&&me.effectivePermissions)||[],...(me&&me.dormantPermissions)||[]]);
+  const items=PO_MENU.concat(PO_EXTRA.filter(x=>perms.has(x[3])));
+  return `<div class="tabs" style="flex-wrap:wrap">${items.map(([k,n,ic])=>`<button style="display:inline-flex;align-items:center;gap:6px" class="${PO.m===k?'on':''}" data-a="poMenu" data-k="${k}">${I(ic)}${n}</button>`).join('')}</div>`
+    + (me&&!me.__err&&me.suspended?`<div class="hint" style="margin:0 0 12px;color:#ff8a8f">${I('alert')} Fegyelmi felfüggesztés alatt állsz (${esc(me.suspended.public_id)}) – szolgálatba lépni és a rendőrségi adatbázist használni nem lehet.</div>`:'')
+    + (me&&!me.__err&&!me.onDuty?`<div class="hint" style="margin:0 0 12px">Szolgálaton kívül vagy: az egységjogaid szunnyadnak, az adatbázisok nem érhetők el.</div>`:''); }
+function poLegacyNote(k){ return k==='szem'?`<div class="hint" style="margin:0 0 10px">Személykeresés (CORE 4.0 nyilvántartás). A titkos bandatagság, alvilági küldetés vagy hírnév nem látható – csak a szabályosan megszerzett RP-információ.</div>`
+  : k==='jarmu'?`<div class="hint" style="margin:0 0 10px">Járműkeresés rendszám alapján (jobb oldali mező). Lent: körözött járművek és rendszámfelismerési találatok.</div>`:''; }
+A.poMenu = el => { PO.m=el.dataset.k; render(); };
+A.poGo = el => go(el.dataset.k);
+A.poRefresh = () => { PO.d={}; render(); };
+
+function poBody(m){
+  if(m==='dash') return poDash();
+  if(m==='egys') return poUnits();
+  if(m==='riaszt') return poAlerts();
+  if(m==='intez') return poActions();
+  if(m==='birsag') return poFines();
+  if(m==='bizony') return poEvidence();
+  if(m==='nyomoz') return poInvest();
+  if(m==='kihall') return poList('interrogations',['Azonosító','Intézkedés','Ügyvéd','Összefoglaló','Időpont'],x=>`<tr><td>${x.public_id}</td><td>${x.action}</td><td>${x.lawyer_present?'<span class="tag g">Jelen volt</span>':x.waived_lawyer?'<span class="tag">Lemondott</span>':'—'}</td><td><small>${esc(x.summary)}</small></td><td class="nw">${dt(x.created_at)}</td></tr>`);
+  if(m==='lefogl') return poList('seizures',['Azonosító','Tárgy','>Db','Indok','Állapot','Intézkedés',''],x=>`<tr><td>${x.public_id}</td><td>${esc(x.item_code)}</td><td class="r">${x.quantity}</td><td><small>${esc(x.reason)}</small></td><td>${x.status==='ACTIVE'?'<span class="tag o">Bizonyítéktárban</span>':'<span class="tag g">Visszaadva</span>'}</td><td>${x.action}</td><td class="r">${x.status==='ACTIVE'?`<button class="btn sm" data-a="poSeizeRet" data-id="${x.public_id}">Visszaadás</button>`:''}</td></tr>`,
+    '<div class="hint" style="margin:0 0 10px">A lefoglalás áthelyezi a tárgyat a bizonyítéktárba – másolat nem keletkezik; ugyanaz a tárgy egyszerre egyszer foglalható le.</div>');
+  if(m==='fogv') return poList('inmates',['Fogvatartott','Személy','>Büntetés','>Letöltve','Befogadva'],x=>`<tr><td>${x.public_id}</td><td><b>${esc(x.name)}</b> <small>${x.person}</small></td><td class="r">${mins(x.sentence_minutes)}</td><td class="r">${mins(x.served_minutes)}</td><td class="nw">${dt(x.admitted_at)}</td></tr>`);
+  if(m==='jelent') return poReports();
+  if(m==='komm') return poComm();
+  if(m==='kepz') return poTraining();
+  if(m==='tek') return poSpecial();
+  if(m==='bel') return poIA();
+  return '';
+}
+function poList(kind, head, row, pre=''){ const x=poNeed('l_'+kind,`/police/lists/${kind}`); return pre+poBox(x, r=>`<div class="panel">${tbl3(head, r.items.map(row))}</div>`); }
+
+/* ---- Vezérlőpult ---- */
+function poDash(){ const x=poNeed('dash','/police/dashboard'), me=PO.d.me;
+  return poBox(x, d=>{ const c=d.counts;
+    return `<div class="grid g4">${stat('users','Szolgálatban',c.onDuty,`${c.activeUnits} aktív egység`)+stat('bell','Nyitott események',c.openCalls,`${c.openBackup} erősítéskérés`)+stat('shield','Nyitott intézkedések',c.openActions,`${c.inCustody} őrizetben`)+stat('file','Nyitott ügyek',c.openCases,`${c.activeWarrants} elfogatóparancs · ${c.activeBolos} körözés`)}</div>
+    <div class="grid g4 mt">${stat('car','Lefoglalt járművek',c.impounded,'')+stat('alert','Feldolgozatlan sebességmérés',c.newSpeedEvents,'csak adapter-eseményből')+stat('lock','Fogvatartottak',c.inmates,'')+stat('star','Rendfokozat',esc(d.officer.rank||'—'),esc(d.officer.name))}</div>
+    <div class="grid g2 mt"><div class="panel"><div class="ph">${I('building','gi')} Beosztásaim</div>${tbl3(['Egység','Típus','Beosztás'],d.officer.units.map(u=>`<tr><td><b>${esc(u.name)}</b> <small>${u.code}</small></td><td>${esc(PO_UKIND[u.kind]||u.kind)}</td><td>${esc(u.position||'')}</td></tr>`),'Nincs egységbeosztás.')}</div>
+      <div class="panel"><div class="ph">${I('key','gi')} Szolgálati felszerelésem</div>${me&&!me.__err?tbl3(['Eszköz','Kategória','Rendszám','Kivéve'],me.equipment.map(e=>`<tr><td><b>${esc(e.name_hu)}</b> <small>${e.asset_code}</small></td><td>${esc(e.category)}</td><td>${esc(e.plate||'—')}</td><td class="nw">${dt(e.checked_out_at)}</td></tr>`),'Nincs kivett eszköz.'):loading()}
+        <div class="pb" style="display:flex;gap:8px"><button class="btn sm gold" data-a="poCheckout">${I('key')}Eszköz kivétele</button></div><div class="hint" style="margin:0 16px 12px">Szolgálat végén minden eszköz automatikusan visszakerül.</div></div></div>
+    <div class="panel mt"><div class="ph">${I('shieldc','gi')} Érvényes jogosultságaim</div><div class="pb">${d.officer.permissions.map(p=>`<span class="tag" style="margin:0 6px 6px 0">${esc(p)}</span>`).join('')}</div></div>`; }); }
+A.poCheckout = async () => { let a=PO.d.assets; if(!a||a.__err){ try{ a=PO.d.assets=await api(`/police/assets?${poQ()}`); }catch(e){ return poErr(e); } }
+  form3('Szolgálati eszköz kivétele', fS('asset','Eszköz',a.items.filter(x=>x.checkout).map(x=>[x.code,`${x.name_hu} (${x.category})`]),'')+fI('plate','Szolgálati jármű rendszáma (járműnél kötelező)',''), 'Kivétel',
+    async f=>{ await poP('equipment/checkout',{asset:f.asset, plate:f.plate.trim().toUpperCase()||undefined}); poRe('me','dash'); return 'Eszköz kivéve.'; },'key'); };
+
+/* ---- Aktív egységek / élő tábla ---- */
+function poUnits(){ const b=poNeed('board','/police/patrol/board');
+  return `<div style="margin-bottom:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn gold" data-a="poUnitNew">${I('plus')}Járőregység létrehozása</button><button class="btn" data-a="poUnitJoin">${I('users')}Csatlakozás egységhez</button><button class="btn" data-a="poUnitStatus">${I('flag')}Státusz</button><button class="btn" data-a="poBackup">${I('alert')}Erősítés kérése</button><button class="btn" data-a="poUnitLeave">${I('x')}Kilépés az egységből</button><button class="btn" data-a="poGo" data-k="diszpecser">${I('map')}Élő diszpécsertérkép</button></div>`
+  + poBox(b, d=>`<div class="grid g2"><div class="panel"><div class="ph">${I('car','gi')} Egységek <span class="cnt" style="background:#2a2f39">${d.units.length}</span></div>${tbl3(['Hívójel','Típus / terület','Személyzet','Jármű','Pozíció','Állapot'],d.units.map(u=>`<tr><td><b>${esc(u.callsign)}</b>${u.call?`<br><small>${u.call}</small>`:''}</td><td>${esc(PO_UKIND[u.unit_kind]||u.unit_kind||'—')}<br><small>${esc(u.area||'')}</small></td><td><small>${(u.crew||[]).map(esc).join(', ')||'—'}</small></td><td>${esc(u.plate||'—')}</td><td><small>${u.positionHidden?esc(u.positionHidden):u.x!=null?`${Math.round(u.x)}, ${Math.round(u.y)} · ${u.position_source==='GAME_BRIDGE'?'játékadapter':'szimuláció'}`:'nincs adat'}</small></td><td>${poTag(u.status)}</td></tr>`),'Nincs aktív egység.')}</div>
+    <div class="panel"><div class="ph">${I('alert','gi')} Nyitott erősítéskérések</div>${tbl3(['Azonosító','Kérő','Típus','Indok',''],d.backup.map(x=>`<tr><td>${x.public_id}</td><td>${esc(x.callsign)}</td><td>${esc(PO_UKIND[x.kind]||x.kind||'bármely')} · P${x.priority}</td><td><small>${esc(x.reason)}</small></td><td class="r"><button class="btn sm gold" data-a="poBackupAns" data-id="${x.public_id}">Vállalom</button></td></tr>`),'Nincs nyitott kérés.')}
+      <div class="hint" style="margin:0 16px 12px">Élesben az egységpozíció csak hiteles játékadapterből jelenhet meg; a fejlesztői szimuláció ott rejtett.</div></div></div>`); }
+A.poUnitNew = () => form3('Járőregység', fS('kind','Egységtípus',Object.entries(PO_UKIND).filter(([k])=>['JAROR','KOZLEKEDES','BUNUGYI','NYOMOZO','KULONLEGES'].includes(k)),'JAROR')+fI('area','Terület','')+fI('plate','Kivett szolgálati jármű rendszáma (opcionális)',''),'Létrehozás',
+  async f=>{ const r=await poP('patrol/units',{kind:f.kind, area:f.area||undefined, plate:f.plate.trim().toUpperCase()||undefined}); poRe('board','dash'); return `Egység: ${r.callsign}`; },'car');
+A.poUnitJoin = () => form3('Csatlakozás egységhez', fI('u','Egység azonosítója vagy hívójele',''),'Csatlakozás', async f=>{ await poP(`patrol/units/${encodeURIComponent(f.u.trim().toUpperCase())}/join`); poRe('board'); return 'Csatlakoztál.'; },'users');
+A.poUnitLeave = () => poP('patrol/units/leave').then(()=>{ toast('Kiléptél az egységből.'); poRe('board'); }).catch(poErr);
+A.poUnitStatus = () => form3('Egység státusza', fS('s','Státusz',Object.entries(PO_UST).filter(([k])=>k!=='OFFLINE').map(([k,v])=>[k,v[0]]),'AVAILABLE'),'Mentés', async f=>{ await poP('patrol/status',{status:f.s}); poRe('board'); return 'Státusz frissítve.'; },'flag');
+A.poBackup = () => form3('Erősítés kérése', fS('k','Kért egységtípus',[['','Bármely'],...Object.entries(PO_UKIND)]  ,'')+fS('p','Prioritás',[['1','P1 – sürgős'],['2','P2'],['3','P3']],'2')+fI('r','Indok',''),'Kérés',
+  async f=>{ await poP('patrol/backup',{kind:f.k||undefined, priority:Number(f.p), reason:f.r}); poRe('board'); return 'Erősítéskérés elküldve.'; },'alert');
+A.poBackupAns = el => poP(`patrol/backup/${el.dataset.id}/answer`).then(()=>{ toast('Vállaltad az erősítést.'); poRe('board'); }).catch(poErr);
+
+/* ---- Riasztások ---- */
+function poAlerts(){ const b=poNeed('board','/police/patrol/board');
+  return poBox(b, d=>`<div class="panel"><div class="ph">${I('bell','gi')} Rendőrségi események és riasztások <span class="cnt" style="background:#2a2f39">${d.calls.length}</span></div>${tbl3(['Azonosító','Prioritás','Forrás','Leírás','Helyszín','Állapot','Időpont'],d.calls.map(c=>`<tr><td>${c.public_id}</td><td>P${c.priority}</td><td>${esc({CRIME:'Bűnözési riasztás',CAMERA:'Kamera / ANPR',TRAFFIC:'Közlekedés',CITIZEN:'Bejelentés',SIMULATION:'Szimuláció'}[c.source]||c.source)}</td><td><small>${esc(c.description)}</small></td><td><small>${esc(c.address||'')}</small></td><td>${gst(c.status)}</td><td class="nw">${dt(c.created_at)}</td></tr>`),'Nincs nyitott esemény.')}
+    <div class="hint" style="margin:0 16px 12px">A riasztás soha nem tartalmazza az elkövető személyazonosságát. A részletességet és a prioritást a tulajdonos szabályai határozzák meg. Kirendelés: Diszpécserközpont.</div></div>`); }
+
+/* ---- Járműkeresés kiegészítés ---- */
+function poVehExtra(){ const w=poNeed('wanted','/police/traffic/wanted'), h=poNeed('anpr','/police/traffic/anpr'), s=poNeed('speed','/police/traffic/speed'), im=poNeed('imp','/police/traffic/impounds');
+  return `<div class="grid g2 mt"><div class="panel"><div class="ph">${I('target','gi')} Körözött járművek</div>${poBox(w,d=>tbl3(['Rendszám','Típus','Ok','Mióta'],d.items.map(x=>`<tr><td><b>${esc(x.plate)}</b></td><td>${esc(x.model_code)}</td><td>${x.kind==='KOROZES'?'Körözés':'Lopottként bejelentve'}</td><td class="nw">${dt(x.created_at)}</td></tr>`),'Nincs körözött jármű.'))}</div>
+    <div class="panel"><div class="ph">${I('eye','gi')} Rendszámfelismerés (ANPR)</div>${poBox(h,d=>tbl3(['Rendszám','Hely','Találat','Időpont'],d.items.map(x=>`<tr><td>${esc(x.plate)}</td><td>${esc(x.at||'')}</td><td>${x.hit?`<span class="tag r">${esc(x.hit_reason||'Találat')}</span>`:'—'}</td><td class="nw">${dt(x.occurred_at)}</td></tr>`),'Nincs esemény.'))}</div></div>
+    <div class="grid g2 mt"><div class="panel"><div class="ph">${I('alert','gi')} Sebességmérési események (traffipax)</div>${poBox(s,d=>tbl3(['Rendszám','Kamera','>Sebesség','Állapot',''],d.items.map(x=>`<tr><td>${esc(x.plate)}</td><td><small>${esc(x.camera_name)}</small></td><td class="r">${x.speed} / ${x.speed_limit} km/h</td><td>${x.status==='NEW'?'<span class="tag o">Feldolgozatlan</span>':esc(x.status)}</td><td class="r">${x.status==='NEW'?`<button class="btn sm gold" data-a="poSpeed" data-id="${x.public_id}" data-k="FINE">Bírság</button> <button class="btn sm" data-a="poSpeed" data-id="${x.public_id}" data-k="DISMISS">Elvetés</button>`:''}</td></tr>`),'Nincs esemény.'))}
+      <div class="hint" style="margin:0 16px 12px">Fizikai sebességmérés nincs: az esemény csak a játékadaptertől (teszten: Mock) érkezhet.</div></div>
+    <div class="panel"><div class="ph">${I('building','gi')} Lefoglalt járművek</div>${poBox(im,d=>tbl3(['Azonosító','Rendszám','Indok','Állapot',''],d.items.map(x=>`<tr><td>${x.public_id}</td><td><b>${esc(x.plate)}</b></td><td><small>${esc(x.reason)}</small></td><td>${x.status==='IMPOUNDED'?'<span class="tag o">Telepen</span>':'<span class="tag g">Kiadva</span>'}</td><td class="r">${x.status==='IMPOUNDED'&&poHas('police.impound.release')?`<button class="btn sm" data-a="poImpLift" data-id="${x.public_id}">Visszatartás feloldása</button>`:''}</td></tr>`),'Nincs lefoglalt jármű.'))}
+      <div class="pb" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm gold" data-a="poStop">${I('shield')}Igazoltatás</button><button class="btn sm" data-a="poImpound">${I('lock')}Jármű lefoglalása</button><button class="btn sm" data-a="poAccident">${I('file')}Baleseti jegyzőkönyv</button></div></div></div>`; }
+A.poSpeed = el => poP(`traffic/speed/${el.dataset.id}`,{action:el.dataset.k}).then(()=>{ toast(el.dataset.k==='FINE'?'Bírság kiszabva.':'Esemény elvetve.'); poRe('speed'); }).catch(poErr);
+A.poImpLift = el => form3('Visszatartás feloldása', fI('r','Indoklás',''),'Feloldás', async f=>{ await poP(`traffic/impounds/${el.dataset.id}/lift`,{reason:f.r}); poRe('imp'); return 'Feloldva.'; },'unlock');
+A.poImpound = () => form3('Jármű lefoglalása', fI('plate','Rendszám','')+fI('lb','Jogalap (pl. NKRESZ-6)','')+fI('r','Indok','')+`<label class="fl"><input type="checkbox" name="tow" checked> Autómentő értesítése</label>`,'Lefoglalás',
+  async f=>{ const r=await poP('traffic/impounds',{plate:f.plate.trim().toUpperCase(), legalBasis:f.lb, reason:f.r, tow:!!f.tow}); poRe('imp'); return `Lefoglalva: ${r.id}${r.tow?` · autómentő: ${r.tow}`:''}`; },'lock');
+A.poAccident = () => form3('Baleseti jegyzőkönyv', fI('loc','Helyszín','')+`<label class="fl">Leírás</label><textarea class="inp" name="d" rows="3" maxlength="4000"></textarea>`+fI('p','Érintett személy (NB-…)','')+fI('pl','Érintett jármű rendszáma',''),'Rögzítés',
+  async f=>{ await poP('traffic/accidents',{location:f.loc, description:f.d, involved:f.p?[{person:f.p.trim().toUpperCase(), plate:f.pl.trim().toUpperCase()||undefined, role:'RESZTVEVO'}]:[]}); return 'Jegyzőkönyv rögzítve.'; },'file');
+A.poStop = () => form3('Igazoltatás / közúti ellenőrzés', charIn('s','Ellenőrzött személy')+fI('pl','Jármű rendszáma (opcionális)','')+fI('lb','Jogalap','Közlekedésrendészeti ellenőrzés')+fI('r','Ok',''),'Megkezdés',
+  async f=>{ const r=await poP('traffic/stops',{subject:f.s.trim().toUpperCase(), plate:f.pl.trim().toUpperCase()||undefined, legalBasis:f.lb, reason:f.r}); PO.stop=r.id; poStopCard(r.id); return null; },'shield');
+function poStopCard(id){ modal(`Ellenőrzés – ${id}`, `<div class="pb" style="display:flex;gap:8px;flex-wrap:wrap">${[['SZEMELYI','Személyazonosság'],['JOGOSITVANY','Jogosítvány'],['FORGALMI','Forgalmi'],['BIZTOSITAS','Biztosítás'],['KOROZES','Körözés']].map(([k,n])=>`<button class="btn sm" data-a="poCheck" data-id="${id}" data-k="${k}">${n}</button>`).join('')}</div><div id="pochk"></div>
+  <div class="hint">Minden ellenőrzés a meglévő nyilvántartásból fut és naplózott.</div>`, [{t:'Bírság',fn:()=>{ A.poFineNew({dataset:{stop:id}}); return false; }},{t:'Lezárás',cls:'gold',fn:()=>{ poP(`traffic/stops/${id}/close`,{outcome:'Ellenőrzés lezárva'}).then(()=>toast('Lezárva.')).catch(poErr); return true; }}],{icon:'shield',wide:true}); }
+A.poCheck = el => poP(`traffic/stops/${el.dataset.id}/check`,{kind:el.dataset.k}).then(r=>{ const box=$('#pochk'); if(box) box.insertAdjacentHTML('beforeend',`<div class="row">${I(r.ok===false?'alert':'check')}${esc(r.kind)}<b>${esc(typeof r.result==='string'?r.result:JSON.stringify(r.result))}</b></div>`); }).catch(poErr);
+
+/* ---- Intézkedések (állapotgép) ---- */
+function poActions(){ const x=poNeed('acts','/police/actions');
+  return `<div style="margin-bottom:10px;display:flex;gap:8px"><button class="btn gold" data-a="poActNew">${I('plus')}Intézkedés megnyitása</button></div>`
+   + poBox(x, d=>`<div class="panel">${tbl3(['Azonosító','Személy','Jogalap','Rendőr','Állapot','Őrizet vége',''],d.items.map(a=>`<tr><td>${a.public_id}${a.case?`<br><small>${a.case}</small>`:''}</td><td><b>${esc(a.name)}</b> <small>${a.subject}</small></td><td><small>${esc(a.legal_basis_kind)}: ${esc(a.legal_basis)}</small></td><td><small>${esc(a.officer)}</small></td><td>${poSt(a.state)}${a.cuffed?' <span class="tag r">bilincs</span>':''}</td><td class="nw">${a.custody_until?dt(a.custody_until):'—'}</td><td class="r"><button class="btn sm" data-a="poAct" data-id="${a.public_id}">Kezelés</button></td></tr>`),'Nincs nyitott intézkedés.')}
+     <div class="hint" style="margin:0 16px 12px">Minden lépéshez jogalap, indok és időbélyeg tartozik (megváltoztathatatlan napló). Az őrizet a beállított maximumnál nem tarthat tovább – lejáratkor automatikusan megszűnik, és belső ellenőrzési jelzés keletkezik. A bilincselés és mozgatás fizikai része a játékadapter dolga.</div></div>`); }
+A.poActNew = () => form3('Intézkedés megnyitása', charIn('s','Érintett személy')+fS('k','Jogalap típusa',[['TORVENY','Törvényi tényállás'],['TETTENERES','Tettenérés'],['ELFOGATOPARANCS','Elfogatóparancs'],['KOZLEKEDESI','Közlekedési'],['IGAZOLTATAS','Igazoltatás']],'TORVENY')+fI('lb','Jogalap (tényálláskód vagy hivatkozás)','')+fI('c','Eset (opcionális)','')+fI('r','Indok',''),'Megnyitás',
+  async f=>{ const r=await poP('actions',{subject:f.s.trim().toUpperCase(), legalBasisKind:f.k, legalBasis:f.lb.trim(), caseId:f.c.trim().toUpperCase()||undefined, reason:f.r}); poRe('acts','dash'); setTimeout(()=>A.poAct({dataset:{id:r.id}}),50); return `Intézkedés: ${r.id}`; },'shield');
+A.poAct = el => api(`/police/actions/${el.dataset.id}?${poQ()}`).then(d=>{ const a=d.action||d, id=el.dataset.id, st=a.state;
+  const b=(k,n,cls='')=>`<button class="btn sm ${cls}" data-a="poActDo" data-id="${id}" data-k="${k}">${n}</button>`;
+  modal(`Intézkedés – ${id}`, `<div class="row">Állapot<b>${poSt(st)}</b></div><div class="row">Jogalap<b>${esc(a.legal_basis_kind||'')}: ${esc(a.legal_basis||'')}</b></div>
+    <div class="pb" style="display:flex;gap:6px;flex-wrap:wrap;padding:10px 0">${b('identify','Igazoltatás')}${b('t:ELFOGVA','Elfogás')}${b('t:BILINCSBEN','Bilincselés')}${b('search','Motozás')}${b('book','Előállítás','gold')}${b('custody','Őrizetbe vétel')}${b('interrogate','Kihallgatás')}${b('release','Szabadon engedés')}${b('handover','Átadás (ügyészség/bíróság)')}</div>
+    ${d.seizures&&d.seizures.length?`<div class="sec-t">Lefoglalások</div>${tbl3(['Azonosító','Tárgy','Állapot'],d.seizures.map(s=>`<tr><td>${s.public_id}</td><td>${esc(s.item_code)} × ${s.quantity}</td><td>${esc(s.status)}</td></tr>`))}`:''}
+    <div class="sec-t">Eseménynapló (megváltoztathatatlan)</div>${tbl3(['Időpont','Állapot','Rendőr','Indok','Fizikai'],(d.events||[]).map(e=>`<tr><td class="nw">${dt(e.created_at)}</td><td>${esc(PO_STATE[e.to_state]||e.to_state)}</td><td><small>${esc(e.actor||'')}</small></td><td><small>${esc(e.reason||'')}</small></td><td>${!e.physicalRequired?'—':e.physical_verified?'<span class="tag g">adapter igazolta</span>':'<span class="tag o">adapterre vár</span>'}</td></tr>`))}`,
+    [{t:'Bezárás',fn:()=>true}],{icon:'shield',wide:true}); }).catch(poErr);
+A.poActDo = el => { const id=el.dataset.id, k=el.dataset.k; closeModal();
+  if(k==='identify') return poP(`actions/${id}/identify`).then(()=>{ toast('Igazoltatva.'); poRe('acts'); }).catch(poErr);
+  if(k.startsWith('t:')) return form3('Átmenet', fI('r','Indok',''),'Rögzítés', async f=>{ const r=await poP(`actions/${id}/transition`,{to:k.slice(2), reason:f.r}); poRe('acts'); return r.physicalPending?'Rögzítve – a fizikai végrehajtást a játékadapter igazolja.':'Rögzítve.'; });
+  if(k==='search') return form3('Motozás', fI('r','Indok',''),'Motozás', async f=>{ const r=await poP(`actions/${id}/search`,{reason:f.r}); poSearchView(id,r); return null; },'search');
+  if(k==='book') return form3('Előállítás', fI('r','Indok',''),'Előállítás', async f=>{ const r=await poP(`actions/${id}/book`,{reason:f.r}); poRe('acts'); return `Előállítva (${r.arrest}) – fiktív minták rögzítve.`; },'lock');
+  if(k==='custody') return form3('Őrizetbe vétel', fI('r','Indok','')+fI('m','Időtartam (perc, a maximum fölé nem mehet)','','inputmode="numeric"'),'Őrizetbe vétel', async f=>{ const r=await poP(`actions/${id}/custody`,{reason:f.r, minutes:f.m?Number(f.m):undefined}); poRe('acts'); return `Őrizet vége: ${dt(r.until)}`; },'lock');
+  if(k==='interrogate') return form3('Kihallgatás', `<label class="fl">Összefoglaló</label><textarea class="inp" name="s" rows="4" maxlength="5000"></textarea><label class="fl"><input type="checkbox" name="lp"> Az ügyvéd jelen van</label><label class="fl"><input type="checkbox" name="w"> A gyanúsított lemondott az ügyvédről</label>`,'Rögzítés',
+    async f=>{ await poP(`actions/${id}/interrogate`,{summary:f.s, lawyerPresent:!!f.lp, waived:!!f.w}); poRe('acts','l_interrogations'); return 'Kihallgatás rögzítve.'; },'msg');
+  if(k==='release') return form3('Szabadon engedés', fI('r','Indok',''),'Szabadon engedés', async f=>{ await poP(`actions/${id}/release`,{reason:f.r}); poRe('acts'); return 'Szabadon engedve.'; },'unlock');
+  if(k==='handover') return form3('Átadás', fI('r','Indok',''),'Átadás', async f=>{ await poP(`actions/${id}/handover`,{reason:f.r}); poRe('acts'); return 'Az ügy átadva.'; },'hammer');
+};
+function poSearchView(id, r){ modal(`Motozás eredménye – ${id}`, `<div class="hint">A motozás csak listáz – a tárgyak a helyükön maradnak. Lefoglalás tárgyanként, indoklással.</div>${tbl3(['Tárgy','>Db','Gyanús',''],r.items.map(x=>`<tr><td>${esc(x.name||x.item)}</td><td class="r">${x.quantity}</td><td>${x.suspicious?'<span class="tag r">igen</span>':'—'}</td><td class="r"><button class="btn sm" data-a="poSeize" data-id="${id}" data-k="${x.instanceId}">Lefoglalás</button></td></tr>`),'Nincs tárgy.')}`,[{t:'Bezárás',fn:()=>true}],{icon:'search',wide:true}); }
+A.poSeize = el => { const id=el.dataset.id, inst=el.dataset.k; closeModal(); form3('Lefoglalás', fI('r','Indok',''),'Lefoglalás', async f=>{ const r=await poP(`actions/${id}/seize`,{instanceId:inst, reason:f.r}); poRe('l_seizures'); return `Lefoglalva: ${r.id}`; },'box'); };
+A.poSeizeRet = el => form3('Lefoglalt tárgy visszaadása', fI('r','Indoklás',''),'Visszaadás', async f=>{ await poP(`seizures/${el.dataset.id}/return`,{reason:f.r}); poRe('l_seizures'); return 'Visszaadva.'; },'box');
+
+/* ---- Bírságok ---- */
+function poFines(){ return `<div style="margin-bottom:10px;display:flex;gap:8px"><button class="btn gold" data-a="poFineNew">${I('coins')}Közlekedési bírság</button><button class="btn" data-a="gFineNew">${I('alert')}Helyszíni bírság (4.0)</button></div>`
+  + poList('fines',['Azonosító','Személy','Tényállás','>Összeg','Indok','Állapot','Időpont'],x=>`<tr><td>${x.public_id}</td><td><b>${esc(x.name)}</b> <small>${x.person}</small></td><td>${esc(x.law||'')}</td><td class="r">${money(N(x.amount))}</td><td><small>${esc(x.reason)}</small></td><td>${gst(x.status)}</td><td class="nw">${dt(x.created_at)}</td></tr>`,
+   '<div class="hint" style="margin:0 0 10px">A bírság a törvénykönyv tartományán belül szabható ki; a büntetőpontok elérésekor a jogosítvány automatikusan felfüggesztődik. Ugyanaz a kérés kétszer nem rögzít két bírságot.</div>'); }
+A.poFineNew = el => form3('Közlekedési bírság', (el&&el.dataset&&el.dataset.stop?'':fI('stop','Ellenőrzés azonosítója (IGZ-…, opcionális)',''))+charIn('t','Érintett személy')+fI('law','Tényálláskód (NKRESZ-…)','NKRESZ-1')+fI('a','Összeg (NFt)','','inputmode="numeric"')+fI('pl','Rendszám (opcionális)','')+fI('r','Indok',''),'Kiszabás',
+  async f=>{ const r=await poP('traffic/fines',{stop:(el&&el.dataset&&el.dataset.stop)||f.stop||undefined, target:f.t.trim().toUpperCase(), lawCode:f.law.trim().toUpperCase(), amount:String(parseAmt(f.a)), plate:f.pl.trim().toUpperCase()||undefined, reason:f.r, idempotencyKey:'fine-'+Math.random().toString(36).slice(2)+Date.now()}); poRe('l_fines'); return `Bírság: ${r.publicId||''}`; },'coins');
+
+/* ---- Bizonyítékok, kamerák ---- */
+function poEvidence(){ const rec=poHas('police.camera')?poNeed('rec','/police/recordings'):{__err:'Kamerafelvételekhez kamerajog (nyomozó egység) szükséges.'};
+  return `<div class="grid g2"><div class="panel"><div class="ph">${I('lock','gi')} Bizonyíték felügyeleti lánca</div><div class="pb" style="display:flex;gap:8px"><input class="inp" id="poev" style="flex:1" placeholder="Bizonyíték azonosítója (BIZ-…)" data-enter="poChain"><button class="btn gold" data-a="poChain">${I('search')}Lánc</button></div><div id="pochain"></div>
+      <div class="hint" style="margin:0 16px 12px">A bizonyíték nem törölhető; minden módosítás hash-láncolt, utólag nem módosítható naplóba kerül.</div></div>
+    <div class="panel"><div class="ph">${I('eye','gi')} Kamerafelvétel-események</div>${poBox(rec,d=>tbl3(['Azonosító','Forrás','Esemény','Megőrzés',''],d.items.map(x=>`<tr><td>${x.public_id}</td><td><small>${esc(x.camera||x.unit||x.source_kind||'')}</small></td><td><small>${esc(x.event_kind||'')} ${esc((x.meta&&x.meta.description)||'')}</small></td><td class="nw">${x.case?'<span class="tag g">bizonyíték</span>':dt(x.retain_until)}</td><td class="r"><button class="btn sm" data-a="poAttach" data-id="${x.public_id}">Ügyhöz</button></td></tr>`),'Nincs felvétel-esemény.'))}
+      <div class="pb" style="display:flex;gap:8px"><button class="btn sm" data-a="poBodycam" data-k="START">${I('eye')}Testkamera indítása</button><button class="btn sm" data-a="poBodycam" data-k="STOP">Leállítás</button></div>
+      <div class="hint" style="margin:0 16px 12px">Csak metaadat: valódi kamerakép, élő videó vagy játékos-számítógép megfigyelése nincs. A bizonyítékhoz nem rendelt felvétel a megőrzési idő után törlődik.</div></div></div>`; }
+A.poChain = () => { const v=($('#poev')||{}).value; if(!v) return; api(`/police/evidence/${encodeURIComponent(v.trim().toUpperCase())}/chain?${poQ()}`).then(d=>{ const b=$('#pochain'); if(b) b.innerHTML=tbl3(['Időpont','Művelet','Hash'],d.items.map(x=>`<tr><td class="nw">${dt(x.created_at)}</td><td>${esc(x.op)}</td><td style="font-family:monospace;font-size:11px">${esc(String(x.hash).slice(0,16))}…</td></tr>`)); }).catch(poErr); };
+A.poAttach = el => form3('Felvétel csatolása ügyhöz', fI('c','Eset azonosítója',''),'Csatolás', async f=>{ await poP(`recordings/${el.dataset.id}/attach`,{caseId:f.c.trim().toUpperCase()}); poRe('rec'); return 'Bizonyítékként csatolva.'; },'file');
+A.poBodycam = el => poP('bodycam',{event:el.dataset.k}).then(()=>toast('Testkamera-esemény rögzítve.')).catch(poErr);
+
+/* ---- Nyomozások ---- */
+function poInvest(){ return `<div class="grid g2"><div class="panel"><div class="ph">${I('search','gi')} Ügy idővonala és nyomozói</div><div class="pb" style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="pocase" style="flex:1;min-width:160px" placeholder="Eset azonosítója" data-enter="poTimeline"><button class="btn gold" data-a="poTimeline">Idővonal</button><button class="btn" data-a="poCaseAssign">Nyomozó kijelölése</button><button class="btn" data-a="poCaseFwd">Ügyészségnek</button><button class="btn" data-a="poCaseClose">Lezárás</button></div><div id="potl"></div></div>
+  <div class="panel"><div class="ph">${I('key','gi')} Laboratóriumi összevetés (fiktív)</div><div class="pb"><div class="hint" style="margin:0 0 8px">Csak fiktív játékbeli azonosítók (UJJ-…, DNS-…). Valódi biometrikus vagy személyes adat nincs. Egyezés csak szabályos előállításkor rögzített mintával lehetséges; minden összevetés naplózott.</div>
+    <button class="btn gold" data-a="poBio" ${poHas('police.lab')?'':'disabled'}>${I('search')}Minta összevetése</button>${poHas('police.lab')?'':'<span class="hint">laborjog szükséges</span>'}</div></div></div>`; }
+const poCaseId = () => (($('#pocase')||{}).value||'').trim().toUpperCase();
+A.poTimeline = () => { const id=poCaseId(); if(!id) return; api(`/police/cases/${encodeURIComponent(id)}/timeline?${poQ()}`).then(d=>{ const b=$('#potl'); if(b) b.innerHTML=tbl3(['Időpont','Esemény','Leírás'],d.items.map(x=>`<tr><td class="nw">${dt(x.created_at)}</td><td>${esc(x.kind)}</td><td><small>${esc(x.text||x.summary||'')}</small></td></tr>`),'Nincs bejegyzés.'); }).catch(poErr); };
+A.poCaseAssign = () => { const id=poCaseId(); if(!id) return toast('Add meg az eset azonosítóját.','bad'); form3('Nyomozó kijelölése', charIn('t','Rendőr')+fS('r','Szerep',[['VEZETO_NYOMOZO','Vezető nyomozó'],['NYOMOZO','Nyomozó'],['HELYSZINELO','Helyszínelő']],'NYOMOZO'),'Kijelölés', async f=>{ await poP(`cases/${id}/assign`,{target:f.t.trim().toUpperCase(), role:f.r}); A.poTimeline(); return 'Kijelölve.'; },'users'); };
+A.poCaseFwd = () => { const id=poCaseId(); if(!id) return; form3('Továbbítás az ügyészségnek', fI('n','Megjegyzés',''),'Továbbítás', async f=>{ await poP(`cases/${id}/forward`,{note:f.n}); return 'Továbbítva.'; },'send'); };
+A.poCaseClose = () => { const id=poCaseId(); if(!id) return; form3('Ügy lezárása', fI('r','Indoklás (min. 10 karakter)',''),'Lezárás', async f=>{ await poP(`cases/${id}/close`,{reason:f.r}); return 'Lezárva.'; },'lock'); };
+A.poBio = () => form3('Fiktív minta összevetése', fI('b','Minta azonosítója (UJJ-… / DNS-…)','')+fI('c','Eset azonosítója',''),'Összevetés', async f=>{ const r=await poP('bio/match',{bioId:f.b.trim().toUpperCase(), caseId:f.c.trim().toUpperCase()}); return r.match?`Egyezés: ${r.person.name} (${r.person.id})`:'Nincs egyezés a nyilvántartott mintákkal.'; },'search');
+
+/* ---- Szolgálati jelentések ---- */
+function poReports(){ const s=poNeed('shifts','/police/patrol/shifts');
+  return `<div style="margin-bottom:10px"><button class="btn gold" data-a="poReport">${I('edit')}Szolgálati jelentés írása</button></div>
+   <div class="grid g2"><div class="panel"><div class="ph">${I('clock','gi')} Szolgálati napló (saját)</div>${poBox(s,d=>tbl3(['Kezdet','Vége','>Perc','Hívójel','Jelentés'],d.items.map(x=>`<tr><td class="nw">${dt(x.started_at)}</td><td class="nw">${x.ended_at?dt(x.ended_at):'folyamatban'}</td><td class="r">${x.minutes||'—'}</td><td>${esc(x.callsign||'')}</td><td>${x.report?`${x.report}<br><small>${x.stats?`${x.stats.actions} intézkedés · ${x.stats.stops} ellenőrzés · ${x.stats.fines} bírság`:''}</small>`:'—'}</td></tr>`),'Nincs szolgálat.'))}</div>
+   <div class="panel"><div class="ph">${I('file','gi')} Jelentések</div>${poList('reports',['Rendőr','Jelentés','Időpont'],x=>`<tr><td>${esc(x.officer)}</td><td><small>${esc(x.text)}</small></td><td class="nw">${dt(x.created_at)}</td></tr>`).replace('<div class="panel">','<div>')}<div class="hint" style="margin:0 16px 12px">A statisztikát a szerver számolja – a jelentés szövege nem írhatja felül.</div></div></div>`; }
+A.poReport = () => form3('Szolgálati jelentés', `<label class="fl">Jelentés</label><textarea class="inp" name="t" rows="5" maxlength="5000"></textarea>`,'Beküldés', async f=>{ await poP('patrol/reports',{text:f.t}); poRe('shifts','l_reports'); return 'Jelentés rögzítve.'; },'edit');
+
+/* ---- Kommunikáció ---- */
+function poComm(){ return `<div class="grid g2"><div class="panel"><div class="ph">${I('headset','gi')} Szolgálati rádió (Connect)</div><div class="pb">
+    <div class="row">${I('msg')}rádió-központi<b>minden szolgálatban lévő rendőr</b></div><div class="row">${I('msg')}rádió-járőr<b>szolgálatban</b></div><div class="row">${I('msg')}rádió-közlekedés<b>közlekedésrendészeti beosztás</b></div><div class="row">${I('msg')}rádió-bűnügy<b>bűnügyi / nyomozói beosztás</b></div><div class="row">${I('msg')}rádió-különleges<b>különleges műveleti beosztás</b></div>
+    <button class="btn gold" data-a="poGo" data-k="kapcsolatok" style="margin-top:10px">${I('msg')}Megnyitás a Connectben</button>
+    <div class="hint">A csatornák szöveges rádióként működnek, jogosultság és szolgálat szerint. Szolgálat végén a hozzáférés azonnal megszűnik. Hangalapú rádió (LiveKit) csak valódi teszt után jelölhető működőnek – jelenleg nincs tesztelve.</div></div></div>
+  <div class="panel"><div class="ph">${I('alert','gi')} Erősítés és belső jelzés</div><div class="pb" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="poBackup">${I('alert')}Erősítés kérése</button><button class="btn" data-a="poMenu" data-k="egys">${I('car')}Egységek</button></div></div></div>`; }
+
+/* ---- Képzések, előmenetel ---- */
+function poTraining(){ const me=PO.d.me, t=poNeed('trn','/police/trainings');
+  return `<div class="grid g2"><div class="panel"><div class="ph">${I('star','gi')} Rendőrakadémia – képzések</div>${poBox(t,d=>tbl3(['Képzés','Leírás','Állapotom',''],d.items.map(x=>`<tr><td><b>${esc(x.name)}</b> <small>${x.code}</small></td><td><small>${esc(x.description||'')}</small></td><td>${x.my_status==='PASSED'?'<span class="tag g">Teljesítve</span>':x.my_status?esc(x.my_status):'—'}</td><td class="r">${x.my_status==='PASSED'?'':`<button class="btn sm gold" data-a="poEnroll" data-k="${x.code}">Jelentkezés és vizsga</button>`}</td></tr>`)))}
+     <div class="hint" style="margin:0 16px 12px">Virtuális vizsga: a kérdéssor a szerveren készül és értékelődik; valódi taktikai vagy fegyverhasználati tananyag nincs.</div></div>
+   <div class="panel"><div class="ph">${I('crown','gi')} Előmenetel</div>${me&&!me.__err?`<div class="pb"><div class="row">Rendfokozat<b>${esc(me.rank.name)} (${me.rank.level}. szint)</b></div><div class="row">Jelvényszám<b>${esc(me.badge||'—')}</b></div></div>
+     ${tbl3(['Időszak','>Értékelés','Szöveg'],me.reviews.map(r=>`<tr><td>${esc(r.period)}</td><td class="r">${r.score} / 5</td><td><small>${esc(r.text)}</small></td></tr>`),'Nincs értékelés.')}
+     ${tbl3(['Előléptetés','Állapot','Időpont'],me.promotions.map(p=>`<tr><td>${esc(p.from_rank||'')} → ${esc(p.to_rank)}</td><td>${esc(p.status)}</td><td class="nw">${dt(p.created_at)}</td></tr>`),'Nincs előléptetési kérelem.')}
+     ${me.discipline.length?tbl3(['Fegyelmi','Szankció','Állapot'],me.discipline.map(x=>`<tr><td><small>${esc(x.description)}</small></td><td>${esc(x.sanction)}</td><td>${esc(x.status)}</td></tr>`)):''}`:loading()}
+     <div class="pb" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" data-a="poReview">Értékelés írása</button><button class="btn sm" data-a="poPromo">Előléptetés kezdeményezése</button><button class="btn sm" data-a="poAssign">Egységbe sorolás</button><button class="btn sm" data-a="poDisc">Fegyelmi</button></div>
+     <div class="hint" style="margin:0 16px 12px">Előléptetés: a feltételek teljesülése és négy szem elve (a kezdeményező nem hagyhatja jóvá). Önmagáról senki nem dönthet.</div></div></div>`; }
+A.poEnroll = el => poP(`trainings/${el.dataset.k}/enroll`).then(e=>poP(`trainings/records/${e.record}/exam`).then(q=>{
+  modal(`Vizsga – ${el.dataset.k}`, q.questions.map((x,i)=>`<label class="fl">${i+1}. ${esc(x.q)}</label><select class="sel" name="a${i}">${x.options.map((o,j)=>`<option value="${j}">${esc(o)}</option>`).join('')}</select>`).join(''),
+    [{t:'Mégse',fn:()=>true},{t:'Beadás',cls:'gold',fn:()=>{ const f=mForm(); poP(`trainings/records/${e.record}/submit`,{answers:q.questions.map((_,i)=>Number(f['a'+i]))}).then(r=>{ toast(r.passed?`Sikeres vizsga (${r.score}%).`:`Sikertelen vizsga (${r.score}%).`, r.passed?'ok':'bad'); poRe('trn','me'); }).catch(poErr); return true; }}],{icon:'star',wide:true}); })).catch(poErr);
+A.poReview = () => form3('Teljesítményértékelés', charIn('t','Rendőr')+fI('p','Időszak (pl. 2026-11)','')+fS('s','Értékelés',[['5','5'],['4','4'],['3','3'],['2','2'],['1','1']],'4')+fI('x','Szöveges értékelés',''),'Mentés', async f=>{ await poP('reviews',{target:f.t.trim().toUpperCase(), period:f.p, score:Number(f.s), text:f.x}); return 'Értékelés rögzítve.'; },'star');
+A.poPromo = () => form3('Előléptetés kezdeményezése', charIn('t','Rendőr')+fI('r','Cél rendfokozat kódja (pl. ZASZLOS)','')+fI('x','Indoklás',''),'Kezdeményezés', async f=>{ const r=await poP('promotions',{target:f.t.trim().toUpperCase(), toRank:f.r.trim().toUpperCase(), reason:f.x}); return `Kérelem: ${r.id} – egy másik jogosult vezető hagyja jóvá.`; },'crown');
+A.poAssign = () => form3('Egységbe sorolás', charIn('t','Rendőr')+fI('u','Egység kódja (pl. KOZL, NYOM)','')+fI('p','Beosztás','BEOSZTOTT'),'Besorolás', async f=>{ await poP(`units/${encodeURIComponent(f.u.trim().toUpperCase())}/assign`,{target:f.t.trim().toUpperCase(), position:f.p}); return 'Besorolva.'; },'users');
+A.poDisc = () => form3('Fegyelmi eljárás', charIn('t','Rendőr')+fS('k','Vétség',[['SZOLGALATI_MULASZTAS','Szolgálati mulasztás'],['VISSZAELES','Visszaélés'],['MAGATARTAS','Magatartás'],['EGYEB','Egyéb']],'SZOLGALATI_MULASZTAS')+fS('s','Szankció',[['FIGYELMEZTETES','Figyelmeztetés'],['MEGROVAS','Megrovás'],['FELFUGGESZTES','Felfüggesztés']],'FIGYELMEZTETES')+fI('d','Felfüggesztés napjai (csak felfüggesztésnél)','','inputmode="numeric"')+fI('x','Leírás',''),'Kiadás',
+  async f=>{ await poP('discipline',{target:f.t.trim().toUpperCase(), kind:f.k, sanction:f.s, suspendDays:f.d?Number(f.d):undefined, description:f.x}); return 'Fegyelmi rögzítve.'; },'alert');
+
+/* ---- Különleges műveletek ---- */
+function poSpecial(){ const x=poNeed('tek','/police/special');
+  return `<div style="margin-bottom:10px"><button class="btn gold" data-a="poTekNew">${I('plus')}Művelet megnyitása</button></div>` + poBox(x,d=>`<div class="panel">${tbl3(['Azonosító','Típus','Megnevezés','Műveletvezető','Fázis',''],d.items.map(s=>`<tr><td>${s.public_id}</td><td>${esc(s.kind)}</td><td><b>${esc(s.title)}</b></td><td>${esc(s.commander)}</td><td><span class="tag ${s.phase==='LEZARVA'?'':'o'}">${esc(s.phase)}</span></td><td class="r"><button class="btn sm" data-a="poTek" data-id="${s.public_id}">Napló</button></td></tr>`),'Nincs művelet.')}
+   <div class="hint" style="margin:0 16px 12px">Fiktív RP-események (túszhelyzet, tárgyalás). Valódi taktikai vagy fegyveres útmutató nincs. A fázist csak a műveletvezető lépteti, visszafelé nem.</div></div>`); }
+A.poTekNew = () => form3('Különleges művelet', fS('k','Típus',[['TUSZHELYZET','Túszhelyzet (fiktív)'],['BARRIKAD','Elbarikádozott személy'],['KIEMELT_ELFOGAS','Kiemelt elfogás'],['EGYEB','Egyéb']],'TUSZHELYZET')+fI('t','Megnevezés',''),'Megnyitás', async f=>{ const r=await poP('special',{kind:f.k, title:f.t}); poRe('tek'); return `Művelet: ${r.id}`; },'shieldstar');
+A.poTek = el => api(`/police/special/${el.dataset.id}?${poQ()}`).then(d=>modal(`${d.incident.title} – ${el.dataset.id}`, tbl3(['Időpont','Típus','Fázis','Bejegyzés'],d.log.map(x=>`<tr><td class="nw">${dt(x.created_at)}</td><td>${esc(x.kind)}</td><td>${esc(x.phase||'')}</td><td><small>${esc(x.text)}</small></td></tr>`)),
+  d.incident.phase==='LEZARVA'?[{t:'Bezárás',fn:()=>true}]:[{t:'Bejegyzés',fn:()=>{ form3('Napló', fS('k','Típus',[['TARGYALAS','Tárgyalás'],['FAZIS','Fázisváltás'],['PARANCS','Parancs'],['MEGJEGYZES','Megjegyzés']],'TARGYALAS')+fS('p','Új fázis (fázisváltásnál)',[['','—'],['KORULZARAS','Körülzárás'],['TARGYALAS','Tárgyalás'],['BEAVATKOZAS','Beavatkozás'],['RENDEZES','Rendezés']],'')+fI('t','Szöveg',''),'Rögzítés', async f=>{ await poP(`special/${el.dataset.id}/log`,{kind:f.k, phase:f.p||undefined, text:f.t}); return 'Rögzítve.'; }); return true; }},
+    {t:'Lezárás jelentéssel',cls:'gold',fn:()=>{ form3('Műveleti jelentés', `<label class="fl">Jelentés (min. 20 karakter)</label><textarea class="inp" name="r" rows="5"></textarea>`,'Lezárás', async f=>{ await poP(`special/${el.dataset.id}/close`,{report:f.r}); poRe('tek'); return 'Művelet lezárva.'; }); return true; }}],{icon:'shieldstar',wide:true})).catch(poErr);
+
+/* ---- Belső ellenőrzés ---- */
+function poIA(){ const x=poNeed('ia','/police/ia/cases');
+  return poBox(x,d=>`<div class="panel">${tbl3(['Azonosító','Forrás','Érintett rendőr','Leírás','Vizsgáló','Állapot',''],d.items.map(c=>`<tr><td>${c.public_id}</td><td>${esc(c.source)}</td><td><b>${esc(c.officer_name)}</b> <small>${c.officer}</small></td><td><small>${esc(c.description)}</small></td><td>${esc(c.investigator||'—')}</td><td>${esc(c.status)}</td><td class="r">${c.status==='NYITOTT'?`<button class="btn sm" data-a="poIaTake" data-id="${c.public_id}">Átvétel</button>`:''}${!c.closed_at?` <button class="btn sm" data-a="poIaAct" data-id="${c.public_id}">Tevékenység</button> <button class="btn sm gold" data-a="poIaFind" data-id="${c.public_id}">Megállapítás</button>`:''}</td></tr>`),'Nincs ügy.')}
+   <div class="hint" style="margin:0 16px 12px">A belső ellenőrzés a rendőri visszaéléseket vizsgálja. A saját ügyét senki nem vizsgálhatja. Az OOC adminjog nem ad IC hozzáférést – a tulajdonosi vészkioldás is automatikusan ügyet nyit.</div></div>`); }
+A.poIaTake = el => poP(`ia/cases/${el.dataset.id}/take`).then(()=>{ toast('Átvetted.'); poRe('ia'); }).catch(poErr);
+A.poIaAct = el => api(`/police/ia/cases/${el.dataset.id}/activity?${poQ()}`).then(d=>modal(`Szolgálati tevékenység – ${el.dataset.id}`, `<div class="sec-t">Intézkedések</div>${tbl3(['Azonosító','Állapot','Jogalap','Időpont'],d.actions.map(a=>`<tr><td>${a.public_id}</td><td>${esc(PO_STATE[a.state]||a.state)}</td><td><small>${esc(a.legal_basis)}</small></td><td class="nw">${dt(a.created_at)}</td></tr>`))}
+  <div class="sec-t">Lekérdezések</div>${tbl3(['Időpont','Lekérdezés','Keresett'],(d.queries||[]).map(q=>`<tr><td class="nw">${dt(q.created_at)}</td><td>${esc(q.kind)}</td><td><small>${esc(q.query||'')}</small></td></tr>`))}`,[{t:'Bezárás',fn:()=>true}],{icon:'shieldc',wide:true})).catch(poErr);
+A.poIaFind = el => form3('Megállapítás', fS('s','Eredmény',[['ALAPTALAN','Alaptalan'],['MEGALAPOZOTT','Megalapozott'],['NEM_BIZONYITHATO','Nem bizonyítható']],'ALAPTALAN')+fI('f','Indoklás',''),'Rögzítés', async f=>{ await poP(`ia/cases/${el.dataset.id}/finding`,{status:f.s, finding:f.f}); poRe('ia'); return 'Megállapítás rögzítve; a panaszos értesül.'; },'shieldc');
+
+window.addEventListener('hashchange', () => { if(cur()==='mdt'){ PO.d={}; render(); } });
+
+/* ---------------- OWNER: Rendőrség konfiguráció ---------------- */
+async function polAdmLoad(d){ d.pol=await api('/owner/police/overview'); }
+function polAdmBody(d){ const o=d.pol; if(!o) return loading(); const s=o.stats||{};
+  return `<div class="grid g4">${stat('users','Állomány',s.staff,`${s.on_duty} szolgálatban`)+stat('shield','Intézkedések (7 nap)',s.actions_7d,`${s.to_prison_7d} bv. intézetbe`)+stat('coins','Bírságok (7 nap)',s.fines_7d,`${s.stops_7d} ellenőrzés`)+stat('file','Új ügyek (7 nap)',s.cases_7d,'')}</div>
+  <div class="hint" style="margin:12px 0">Minden módosítás indoklást kér és auditnaplóba kerül. A tulajdonosi (OOC) jog konfigurációra szól – IC rendőri adatokhoz nem ad hozzáférést.</div>
+  <div class="panel mt"><div class="ph">${I('building','gi')} Szervezeti egységek és létszám <button class="btn sm" style="margin-left:auto" data-a="polUnitNew">${I('plus')}Új egység</button></div>${tbl3(['Kód','Megnevezés','Típus','>Létszám','Egységjogok','Aktív',''],o.units.map(u=>`<tr><td>${u.code}</td><td><b>${esc(u.name)}</b><br><small>${esc(u.district||'')}</small></td><td>${esc(PO_UKIND[u.kind]||u.kind)}</td><td class="r">${u.members} / ${u.max_members||'∞'}</td><td><small>${(u.permissions||[]).map(esc).join(', ')}</small></td><td>${u.active?'<span class="tag g">igen</span>':'<span class="tag">nem</span>'}</td><td class="r"><button class="btn sm" data-a="polUnit" data-k="${u.code}" data-m="${u.max_members||''}" data-p="${esc((u.permissions||[]).join(','))}" data-ac="${u.active?1:0}">Szerkesztés</button></td></tr>`))}</div>
+  <div class="panel mt"><div class="ph">${I('crown','gi')} Rendfokozatok, fizetés, jogosultságok, előléptetési feltételek</div>${tbl3(['Kód','Név','>Szint','>Órabér','>Fő','Jogok','Feltételek',''],o.ranks.map(r=>`<tr><td>${r.code}</td><td><b>${esc(r.name)}</b></td><td class="r">${r.level}</td><td class="r">${money(N(r.salary_hourly))}</td><td class="r">${r.members}</td><td><small>${(r.permissions||[]).length} jog</small></td><td><small>${(r.required_trainings||[]).join(', ')||'—'}${r.min_days_in_rank!=null?` · ${r.min_days_in_rank} nap`:''}${r.min_avg_review!=null?` · ≥${r.min_avg_review}`:''}</small></td><td class="r"><button class="btn sm" data-a="polRank" data-k="${r.code}" data-s="${r.salary_hourly}" data-p="${esc((r.permissions||[]).join(','))}" data-t="${esc((r.required_trainings||[]).join(','))}" data-d="${r.min_days_in_rank??''}" data-r="${r.min_avg_review??''}">Szerkesztés</button></td></tr>`))}</div>
+  <div class="grid g2 mt"><div class="panel"><div class="ph">${I('star','gi')} Képzések</div>${tbl3(['Kód','Név','>Kérdés','>Küszöb','>Érvényesség',''],o.trainings.map(t=>`<tr><td>${t.code}</td><td>${esc(t.name)}</td><td class="r">${t.questions}</td><td class="r">${t.pass_pct}%</td><td class="r">${t.validity_days?t.validity_days+' nap':'—'}</td><td class="r"><button class="btn sm" data-a="polTrn" data-k="${t.code}" data-q="${t.questions}" data-p="${t.pass_pct}" data-v="${t.validity_days||''}" data-ac="${t.active?1:0}">Szerkesztés</button></td></tr>`))}</div>
+    <div class="panel"><div class="ph">${I('bell','gi')} Riasztási szabályok</div>${tbl3(['Kategória','Aktív','>Prioritás','>Késleltetés','Részletesség',''],o.alertRules.map(a=>`<tr><td>${esc(a.category)}</td><td>${a.enabled?'<span class="tag g">igen</span>':'<span class="tag r">nem</span>'}</td><td class="r">P${a.priority}</td><td class="r">${a.extra_delay_s} mp</td><td><small>${esc(a.detail_level)}</small></td><td class="r"><button class="btn sm" data-a="polAlert" data-k="${esc(a.category)}" data-e="${a.enabled?1:0}" data-p="${a.priority}" data-d="${a.extra_delay_s}" data-l="${a.detail_level}">Szerkesztés</button></td></tr>`))}
+      <div class="hint" style="margin:0 16px 12px">A riasztás egyik részletességi szinten sem tartalmazza az elkövető személyazonosságát.</div></div></div>
+  <div class="panel mt"><div class="ph">${I('key','gi')} Felszerelés és eszközkatalógus (magyar stílusú, fiktív)</div>${tbl3(['NEMESIS-azonosító','Név','Kategória','Jogosultság','>Készlet / kint','Licenc','Integráció',''],o.assets.map(a=>`<tr><td style="font-family:monospace">${a.code}</td><td><b>${esc(a.name_hu)}</b></td><td>${esc(a.category)}</td><td><small>${esc(a.required_perm||'—')}${a.required_training?` · ${esc(a.required_training)}`:''}</small></td><td class="r">${a.stock??'∞'} / ${a.out}</td><td><small>${esc(a.license_status)}</small></td><td><small>${esc(a.integration_status)}</small></td><td class="r"><button class="btn sm" data-a="polAsset" data-k="${a.code}" data-s="${a.stock??''}" data-ac="${a.active?1:0}">Szerkesztés</button></td></tr>`))}
+    <div class="hint" style="margin:0 16px 12px">Valódi modellek és textúrák később, licenc után. A GTA VI modellazonosítók nincsenek kitalálva – az integráció a játékadapterhez kötött.</div></div>
+  <div class="panel mt"><div class="ph">${I('car','gi')} Szolgálati járművek</div>${tbl3(['Rendszám','Modell','Állapot'],o.vehicles.map(v=>`<tr><td><b>${esc(v.plate)}</b></td><td>${esc(v.model_code)}</td><td>${gst(v.status)}</td></tr>`),'Nincs intézményi jármű.')}</div>
+  <div class="panel mt"><div class="pb" style="display:flex;gap:8px;flex-wrap:wrap;padding-top:14px"><button class="btn" data-a="polCam">${I('eye')}Térfigyelő kamera telepítése</button><button class="btn" data-a="polVerify">${I('check')}Bizonyíték-integritás ellenőrzése</button><button class="btn" data-a="polForce">${I('unlock')}Beragadt intézkedés vészkioldása</button></div>
+    <div class="hint" style="margin:0 16px 12px">A vészkioldás OOC technikai beavatkozás: indoklást kér, auditált, és automatikusan belső ellenőrzési ügyet nyit.</div></div>`; }
+const polWhy = () => fI('reason','Indoklás (kötelező)','');
+const polDo = async (method, path, body) => { await api(`/owner/police/${path}`,{method, body}); ADM.data.pol=null; admLoad(); return 'Mentve.'; };
+const splitL = s => String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+A.polUnit = el => { const k=el.dataset; form3(`Egység – ${k.k}`, fI('m','Létszámkorlát (üres: nincs)',k.m,'inputmode="numeric"')+fI('p','Egységjogok (vesszővel)',k.p)+fS('ac','Aktív',[['1','igen'],['0','nem']],k.ac)+polWhy(),'Mentés',
+  f=>polDo('PATCH',`units/${k.k}`,{maxMembers:f.m?Number(f.m):null, permissions:splitL(f.p), active:f.ac==='1', reason:f.reason}),'building'); };
+A.polUnitNew = () => form3('Új szervezeti egység', fI('c','Kód (pl. XI-KER)','')+fI('n','Megnevezés','')+fS('k','Típus',Object.entries(PO_UKIND),'KAPITANYSAG')+fI('d','Kerület / illetékesség','')+polWhy(),'Létrehozás',
+  f=>polDo('POST',`units/${encodeURIComponent(f.c.trim().toUpperCase())}`,{name:f.n, kind:f.k, district:f.d||undefined, reason:f.reason}),'building');
+A.polRank = el => { const k=el.dataset; form3(`Rendfokozat – ${k.k}`, fI('s','Órabér (NFt)',k.s,'inputmode="numeric"')+fI('p','Jogosultságok (vesszővel)',k.p)+fI('t','Előléptetéshez szükséges képzések (vesszővel)',k.t)+fI('d','Minimális napok az előző rangban',k.d,'inputmode="numeric"')+fI('r','Minimális átlagértékelés (1–5)',k.r)+polWhy(),'Mentés',
+  f=>polDo('PATCH',`ranks/${k.k}`,{salaryHourly:Number(f.s), permissions:splitL(f.p), requirements:{trainings:splitL(f.t), minDays:f.d===''?undefined:Number(f.d), minReview:f.r===''?undefined:Number(f.r)}, reason:f.reason}),'crown'); };
+A.polTrn = el => { const k=el.dataset; form3(`Képzés – ${k.k}`, fI('q','Kérdések száma',k.q,'inputmode="numeric"')+fI('p','Sikeresség küszöbe (%)',k.p,'inputmode="numeric"')+fI('v','Érvényesség (nap, üres: korlátlan)',k.v,'inputmode="numeric"')+fS('ac','Aktív',[['1','igen'],['0','nem']],k.ac)+polWhy(),'Mentés',
+  f=>polDo('PATCH',`trainings/${k.k}`,{questions:Number(f.q), passPct:Number(f.p), validityDays:f.v?Number(f.v):null, active:f.ac==='1', reason:f.reason}),'star'); };
+A.polAlert = el => { const k=el.dataset; form3(`Riasztási szabály – ${k.k}`, fS('e','Aktív',[['1','igen'],['0','nem']],k.e)+fS('p','Prioritás',[['1','P1'],['2','P2'],['3','P3']],k.p)+fI('d','Többletkésleltetés (mp)',k.d,'inputmode="numeric"')+fS('l','Részletesség',[['HELYSZIN','Csak helyszín'],['HELYSZIN_ES_TIPUS','Helyszín és típus']],k.l)+polWhy(),'Mentés',
+  f=>polDo('PATCH',`alert-rules/${encodeURIComponent(k.k)}`,{enabled:f.e==='1', priority:Number(f.p), extraDelayS:Number(f.d), detailLevel:f.l, reason:f.reason}),'bell'); };
+A.polAsset = el => { const k=el.dataset; form3(`Eszköz – ${k.k}`, fI('s','Készlet (üres: korlátlan)',k.s,'inputmode="numeric"')+fS('ac','Aktív',[['1','igen'],['0','nem']],k.ac)+polWhy(),'Mentés',
+  f=>polDo('PATCH',`assets/${k.k}`,{stock:f.s===''?null:Number(f.s), active:f.ac==='1', reason:f.reason}),'key'); };
+A.polCam = () => form3('Térfigyelő kamera', fI('c','Kód (pl. KAM-002)','')+fI('n','Megnevezés / helyszín','')+fI('r','Megőrzési idő (nap)','7','inputmode="numeric"')+polWhy(),'Telepítés',
+  f=>polDo('POST','cameras',{code:f.c.trim().toUpperCase(), name:f.n, retentionDays:Number(f.r), reason:f.reason}),'eye');
+A.polVerify = () => api('/owner/police/evidence/verify').then(r=>modal('Bizonyíték-integritás', r.ok?`<div class="row">${I('check')}A hash-lánc ép<b>${r.checked||''} bejegyzés</b></div>`:`<div class="row" style="color:#ff8a8f">${I('alert')}Sérült láncszemek<b>${r.broken.length}</b></div>${tbl3(['Bejegyzés','Bizonyíték'],r.broken.map(b=>`<tr><td>${b.id}</td><td>${esc(b.evidence||b.evidence_id||'')}</td></tr>`))}`,[{t:'Bezárás',fn:()=>true}],{icon:'shieldc'})).catch(poErr);
+A.polForce = () => form3('Intézkedés vészkioldása (OOC)', fI('a','Intézkedés azonosítója (ERI-…)','')+fI('reason','Indoklás (min. 15 karakter)',''),'Kioldás', async f=>{ const r=await api(`/owner/police/actions/${encodeURIComponent(f.a.trim().toUpperCase())}/force-release`,{method:'POST',body:{reason:f.reason}}); return `Kioldva – belső ellenőrzési ügy: ${r.ia}`; },'unlock');
 
 })();
 </script>

@@ -20,6 +20,8 @@ const NEXT: Record<string, string[]> = {
 };
 const CLOSED = ['SZABADON_ENGEDVE', 'BV_BE_SZALLITVA', 'LEZARVA'];
 
+/** azok a lépések, amelyek fizikai részét (bilincselés, mozgatás/előállítás) csak a hiteles játékadapter véglegesítheti */
+export const PHYSICAL_STATES = ['BILINCSBEN', 'ELOALLITVA'];
 @Injectable()
 export class CustodyService {
   constructor(private p: PoliceCore, private police: PoliceService) {}
@@ -106,7 +108,7 @@ export class CustodyService {
         await t.updateTable('police_actions').set({ cuffed: true }).where('id', '=', a.id).execute();
       }
       await this.move(t, a, to, o, d.reason.trim(), to === 'BILINCSBEN' ? { note: 'Szerveroldali állapot; a fizikai bilincselés és mozgáskorlátozás hiteles játékadapterrel véglegesíthető.' } : {});
-      return { ok: true, state: to, physicalPending: to === 'BILINCSBEN' };
+      return { ok: true, state: to, physicalPending: PHYSICAL_STATES.includes(to) };
     });
   }
   /** motozás: a tárgylista megtekintése – másolat / mozgás nélkül */
@@ -181,7 +183,7 @@ export class CustodyService {
       await this.p.bioIds(t, s.id);
       for (const kind of ['UJJLENYOMAT', 'DNS']) await t.insertInto('police_bio_records').values({ character_id: s.id, kind, action_id: a.id, recorded_by_character_id: o.c.id }).onConflict((oc: any) => oc.columns(['character_id', 'kind']).doNothing()).execute();
       await this.move(t, a, 'ELOALLITVA', o, d.reason || 'Előállítás', { arrest: (ar as any).publicId, samples: ['UJJLENYOMAT', 'DNS'] });
-      return { ok: true, arrest: (ar as any).publicId };
+      return { ok: true, arrest: (ar as any).publicId, physicalPending: true };
     });
   }
   /** őrizet: szerveroldali maximális idővel – lejártakor automatikusan megszűnik (jogosulatlan fogvatartás ellen) */
@@ -299,7 +301,7 @@ export class CustodyService {
     const o = await this.p.officer(u, cid, 'police.custody');
     const a = await this.load(this.db, id, false); if (a.institution_id !== o.m.institution_id) throw notFound('ACTION_NOT_FOUND', 'Nincs ilyen intézkedés.');
     return { action: { ...a, id: undefined, stateHu: STATE_HU[a.state] },
-      events: (await sql<any>`SELECT e.from_state, e.to_state, e.reason, e.data, e.physical_verified, e.created_at, c.last_name || ' ' || c.first_name AS actor FROM police_action_events e LEFT JOIN characters c ON c.id = e.actor_character_id WHERE e.action_id = ${a.id} ORDER BY e.id`.execute(this.db)).rows,
+      events: (await sql<any>`SELECT e.from_state, e.to_state, e.reason, e.data, e.physical_verified, e.created_at, c.last_name || ' ' || c.first_name AS actor FROM police_action_events e LEFT JOIN characters c ON c.id = e.actor_character_id WHERE e.action_id = ${a.id} ORDER BY e.id`.execute(this.db)).rows.map((e: any) => ({ ...e, physicalRequired: PHYSICAL_STATES.includes(e.to_state) })),
       seizures: await this.db.selectFrom('police_seizures').select(['public_id', 'item_code', 'quantity', 'status', 'reason', 'created_at']).where('action_id', '=', a.id).execute(),
       interrogations: await this.db.selectFrom('police_interrogations').select(['public_id', 'lawyer_present', 'waived_lawyer', 'summary', 'created_at']).where('action_id', '=', a.id).execute() };
   }
