@@ -25,6 +25,20 @@ export interface ModuleManifest {
   configSchema?: Record<string, ConfigField>;
   /** mit kezel a modul (dokumentációs és audit célra) */
   description?: string;
+  /** CORE 7.1: a modul nyilvános (architektúra-szintű) neve, pl. "nemesis-crime" */
+  publicName?: string;
+  /** CORE 7.1: eseményinterfész – a modul által kibocsátott és figyelt belső események */
+  events?: { emits: string[]; consumes: string[] };
+  /** CORE 7.1: a modul által használt jogosultságok (OOC szerep-jogok és IC rangjogok) */
+  permissions?: string[];
+  /** CORE 7.1: játékadapter-interfész – Game Bridge eseménytípusok és állapot (a fizikai műveletek hiteles adapterre várnak) */
+  gameAdapter?: { events: string[]; status: 'NONE' | 'MOCK_ONLY' | 'VERIFIED'; note?: string };
+  /** CORE 7.1: a magyar fejlesztői dokumentáció útvonala */
+  docs?: string;
+  /** CORE 7.1: a modult szabályozó tulajdonosi beállítások kulcsai (Gazdasági szabályozás) */
+  settings?: string[];
+  /** CORE 7.1: a modult lefedő automatikus tesztek (fájl › leírás) */
+  tests?: string[];
 }
 
 /** Egy NEMESIS modul: manifest + regisztráció a kapott kontextusban. */

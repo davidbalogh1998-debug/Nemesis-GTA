@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
+import { randomUUID } from 'crypto';
 import { UwCore } from './uw.core';
 import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
@@ -61,6 +62,7 @@ export class CrimeService {
       if (!def) throw notFound('CRIME_NOT_FOUND', 'Nincs ilyen esemény.');
       this.c.assert(def.module_status === 'ACTIVE', 'MODULE_DISABLED', `A(z) ${def.module_id} modul nincs bekapcsolva.`, 'conflict');
       await this.c.k.lock(t, `crime-char:${ch.id}`);
+      await this.c.assertNotNewbie(t, ch.id);
       await this.assertFree(t, ch.id);
       await this.assertCooldown(t, 'CHARACTER', ch.id, def.code);
       const p = def.prerequisites || {};
@@ -84,6 +86,7 @@ export class CrimeService {
         loc = await this.c.location(t, d.location!);
         this.c.assert(p.locationTypes.includes(loc.type), 'BAD_LOCATION', `Ez az esemény csak ilyen helyszínen indítható: ${p.locationTypes.join(', ')}.`);
         this.c.assert(loc.status === 'ACTIVE', 'LOCATION_CLOSED', 'A helyszín zárva van.', 'conflict');
+        this.c.assert(!(loc.metadata && (loc.metadata as any).crimeDisabled), 'LOCATION_DISABLED', 'Ezen a helyszínen a tulajdonos letiltotta a bűnözési eseményeket.', 'forbidden');
         this.c.assert(!(await this.c.inProtectedZone(t, Number(loc.x), Number(loc.y))), 'PROTECTED_ZONE', 'Ez egy védett RP-zóna: itt bűnözési esemény nem indítható.', 'forbidden');
         if (loc.type === 'TERRITORY') { const tr = await t.selectFrom('territories').select(['kind']).where('location_id', '=', loc.id).executeTakeFirst(); this.c.assert(tr && tr.kind === 'NORMAL', 'NEUTRAL_TERRITORY', 'Semleges vagy védett területen nem lehet befolyást szerezni.', 'forbidden'); }
         await this.assertCooldown(t, 'LOCATION', loc.id, def.code);
@@ -93,6 +96,7 @@ export class CrimeService {
           const pr = await t.selectFrom('properties').select(['id', 'owner_character_id']).where('location_id', '=', loc.id).executeTakeFirst();
           this.c.assert(pr, 'NO_PROPERTY', 'Ezen a helyszínen nincs ingatlan.');
           this.c.assert(pr.owner_character_id !== ch.id && !(await t.selectFrom('property_keys').select('id').where('property_id', '=', pr.id).where('character_id', '=', ch.id).where('revoked_at', 'is', null).executeTakeFirst()), 'OWN_PROPERTY', 'Saját vagy általad használt ingatlanba nem lehet „betörni”.', 'forbidden');
+          await this.c.assertVictimAllowed(t, ch.id, pr.owner_character_id);
         }
       }
       // célpont (jármű)
@@ -104,6 +108,7 @@ export class CrimeService {
         const vs = await t.selectFrom('vehicle_crime_status').select(['status']).where('vehicle_id', '=', v.id).executeTakeFirst();
         if (def.code === 'AUTOLOPAS') {
           this.c.assert(v.owner_character_id !== ch.id, 'OWN_VEHICLE', 'A saját járművedet nem lophatod el.', 'forbidden');
+          await this.c.assertVictimAllowed(t, ch.id, v.owner_character_id);
           this.c.assert(v.status === 'ACTIVE' && !(vs && ['STOLEN', 'CHOPPED'].includes(vs.status)), 'VEHICLE_UNAVAILABLE', 'Ez a jármű most nem célpont.', 'conflict');
         } else {
           this.c.assert(vs && vs.status === 'STOLEN' && v.holder_character_id === ch.id, 'NOT_HOLDER', 'Ehhez nálad lévő lopott jármű kell.', 'forbidden');
@@ -154,7 +159,12 @@ export class CrimeService {
       await this.c.k.lock(t, `crime-char:${ch.id}`);
       const { r, def } = await this.runFor(t, d.run);
       this.c.assert(r.state === 'PLANNING', 'NOT_PLANNING', 'Ehhez az eseményhez már nem lehet csatlakozni.', 'conflict');
+      await this.c.k.requireModule(def.module_id, 'ez az esemény');
+      await this.c.assertNotNewbie(t, ch.id);
       await this.assertFree(t, ch.id); await this.assertCooldown(t, 'CHARACTER', ch.id, def.code);
+      // ugyanannak a felhasználónak két karaktere nem lehet egy eseményben (alt-farmolás ellen)
+      const same = await t.selectFrom('crime_run_participants as p').innerJoin('characters as c', 'c.id', 'p.character_id').select('p.id').where('p.run_id', '=', r.id).where('p.status', '=', 'JOINED').where('c.user_id', '=', u.id).where('c.id', '<>', ch.id).executeTakeFirst();
+      this.c.assert(!same, 'SAME_USER', 'Ugyanannak a felhasználónak csak egy karaktere vehet részt egy eseményben.', 'forbidden');
       if (r.group_id) this.c.assert((await this.c.membership(t, ch.id)).some((m: any) => m.group_id === r.group_id), 'GROUP_ONLY', 'Csak a szervező csoport tagjai csatlakozhatnak.', 'forbidden');
       const ps = await this.parts(t, r.id);
       this.c.assert(ps.length < def.max_participants, 'RUN_FULL', 'Az esemény betelt.', 'conflict');
@@ -185,6 +195,7 @@ export class CrimeService {
       const { r, def } = await this.runFor(t, d.run);
       this.c.assert(r.leader_character_id === ch.id, 'LEADER_ONLY', 'Csak a szervező indíthatja.', 'forbidden');
       this.c.assert(r.state === 'PLANNING', 'NOT_PLANNING', 'Az esemény már elindult vagy lezárult.', 'conflict');
+      await this.c.k.requireModule(def.module_id, 'ez az esemény');
       const ps = await this.parts(t, r.id);
       this.c.assert(ps.length >= def.min_participants, 'NOT_ENOUGH', `Legalább ${def.min_participants} résztvevő kell.`, 'conflict');
       for (const rd of def.roles || []) this.c.assert(ps.filter((p: any) => p.role_code === rd.code).length >= rd.min, 'ROLE_MISSING', `Hiányzó szerep: ${rd.name}.`, 'conflict');
@@ -205,7 +216,12 @@ export class CrimeService {
       return { ok: true, state: 'ACTIVE', deadlineAt: new Date(now.getTime() + def.time_limit_s * 1000) };
     });
   }
-  private cooldown(t: any, scope: string, ref: string, def: string, s: number) {
+  private async cooldown(t: any, scope: string, ref: string, def: string, s: number) {
+    // CORE 7.1: ismételt visszaélés ellen – ugyanazon a játéknapon minden ismétlés hosszabb várakozást kap
+    if (scope === 'CHARACTER') {
+      const n = Number((await sql<any>`SELECT count(*)::int n FROM crime_run_participants p JOIN crime_runs r ON r.id = p.run_id WHERE p.character_id = ${ref} AND r.def_code = ${def} AND r.started_at >= now() - interval '24 hours' AND r.state <> 'PLANNING'`.execute(t)).rows[0].n);
+      s = Math.round(s * (1 + Math.max(0, n - 1) * (await this.c.int('crime_repeat_cooldown_pct')) / 100));
+    }
     const until = new Date(Date.now() + s * 1000);
     return t.insertInto('crime_cooldowns').values({ scope, ref, def_code: def, until }).onConflict((oc: any) => oc.columns(['scope', 'ref', 'def_code']).doUpdateSet({ until })).execute();
   }
@@ -364,19 +380,32 @@ export class CrimeService {
     if (success) {
       // pénz: szerveroldali véletlen a definíció tartományában, a napi NPC-kifizetési kereten belül, TISZTÁZATLAN készpénzként
       if (rw.cashMax) {
-        let cash = BigInt(this.c.randInt(r.seed, 'cash', Number(rw.cashMin || 0), Number(rw.cashMax)));
-        cash = await this.c.payoutRoom(t, cash);
+        // CORE 7.1: kockázat–jutalom egyensúly: rendőri létszám szerinti szorzó + ugyanazon a napon ismételt típus csökkenő jutalma
+        const base = BigInt(this.c.randInt(r.seed, 'cash', Number(rw.cashMin || 0), Number(rw.cashMax)));
+        const polPct = await this.c.policeMultiplierPct(t);
+        const reps = Number((await sql<any>`SELECT count(*)::int n FROM crime_runs WHERE leader_character_id = ${r.leader_character_id} AND def_code = ${def.code} AND state = 'SUCCEEDED' AND finished_at >= now() - interval '24 hours'`.execute(t)).rows[0].n);
+        const repPct = Math.max(await this.c.int('crime_repeat_floor_pct'), 100 - reps * (await this.c.int('crime_repeat_decay_pct')));
+        let cash = (base * BigInt(polPct) * BigInt(repPct)) / 10000n;
+        cash = await this.c.globalRoom(t, cash);                 // napi + heti globális keret (atomi)
         if (cash > 0n) {
-          const lines: any[] = []; let rest = cash;
+          const lines: any[] = []; let paid = 0n;
           let groupCut = 0n;
-          if (r.group_id) { groupCut = cash / 5n; rest -= groupCut; lines.push({ accountId: (await this.c.groupAccount(t, r.group_id, 'DIRTY_CASH')).id, amount: groupCut }); }
-          const each = rest / BigInt(ps.length); let rem = rest - each * BigInt(ps.length);
-          for (const p of ps) { const a = await this.c.dirtyAccount(t, p.character_id); lines.push({ accountId: a.id, amount: each + rem }); rem = 0n; }
-          lines.push({ accountId: (await this.c.treasury(t)).id, amount: -cash });
-          const e = await this.c.post(t, { idempotencyKey: `crime-pay:${r.id}`, type: 'CRIME_PAYOUT', reason: `Fiktív bűnözési esemény bevétele – ${def.name} (${r.public_id})`, actorUserId: null, actorCharacterId: r.leader_character_id, metadata: { run: r.public_id, def: def.code, groupCut: groupCut.toString() }, lines });
-          await t.updateTable('crime_runs').set({ payout_entry_id: e.id }).where('id', '=', r.id).execute();
-          outcome.cash = cash.toString(); outcome.groupCut = groupCut.toString();
+          if (r.group_id) { groupCut = cash / 5n; lines.push({ accountId: (await this.c.groupAccount(t, r.group_id, 'DIRTY_CASH')).id, amount: groupCut }); paid += groupCut; }
+          const rest = cash - groupCut, each = rest / BigInt(ps.length); let rem = rest - each * BigInt(ps.length);
+          const shares: { charId: string; amt: bigint }[] = [];
+          for (const p of ps) { const want = each + rem; rem = 0n; const got = await this.c.charRoom(t, p.character_id, want); if (got > 0n) { lines.push({ accountId: (await this.c.dirtyAccount(t, p.character_id)).id, amount: got }); shares.push({ charId: p.character_id, amt: got }); paid += got; } }
+          if (paid > 0n) {
+            const entryId = randomUUID();
+            lines.push({ accountId: (await this.c.treasury(t)).id, amount: -paid });
+            for (const sh of shares) await this.c.emit(t, { source: 'CRIME_PAYOUT', module: def.module_id, charId: sh.charId, groupId: r.group_id, amount: sh.amt, ref: `run:${r.public_id}`, entryId });
+            if (groupCut > 0n) await this.c.emit(t, { source: 'CRIME_PAYOUT', module: def.module_id, groupId: r.group_id, amount: groupCut, ref: `run:${r.public_id}:group`, entryId });
+            const e = await this.c.post(t, { id: entryId, idempotencyKey: `crime-pay:${r.id}`, type: 'CRIME_PAYOUT', reason: `Fiktív bűnözési esemény bevétele – ${def.name} (${r.public_id})`, actorUserId: null, actorCharacterId: r.leader_character_id,
+              metadata: { run: r.public_id, def: def.code, groupCut: groupCut.toString(), policePct: polPct, repeatPct: repPct }, lines });
+            await t.updateTable('crime_runs').set({ payout_entry_id: e.id }).where('id', '=', r.id).execute();
+          }
+          outcome.cash = paid.toString(); outcome.groupCut = groupCut.toString();
         }
+        outcome.multipliers = { policePct: polPct, repeatPct: repPct };
       }
       // zsákmány: szerveroldali esély és mennyiség; a vezető tárolójába (ha nem fér el: a csoport raktárába, ha van)
       for (const [i, it] of (rw.items || []).entries()) {
@@ -390,14 +419,16 @@ export class CrimeService {
           await this.c.k.inventory.put(t, gc.id, it.code, qty); placed = 'GROUP';
         }
         await this.c.k.itemEvent(t, { key: `crime-loot:${r.id}:${i}`, kind: 'LOOT', code: it.code, qty, charId: r.leader_character_id });
+        await this.c.emit(t, { source: 'CRIME_LOOT', module: def.module_id, charId: r.leader_character_id, groupId: r.group_id, item: it.code, qty, ref: `run:${r.public_id}:loot${i}` });
         outcome.items.push({ code: it.code, qty, placed });
       }
       const hook = this.onSuccess.get(def.code) || this.onSuccess.get(def.category);
       if (hook) outcome.extra = await hook(t, r, def, ps);
     }
     // hírnév, tapasztalat, csoportfejlődés (bizalmas)
+    const repOn = await this.c.k.moduleActive('crime.reputation');
     for (const p of ps) {
-      await this.c.repAdjust(t, p.character_id, success ? Number(rw.rep || 1) : 1, `run:${r.id}:${success ? 'ok' : 'fail'}`, def.module_id);
+      if (repOn) await this.c.repAdjust(t, p.character_id, success ? Number(rw.rep || 1) : 1, `run:${r.id}:${success ? 'ok' : 'fail'}`, def.module_id);
       await this.c.experience(t, p.character_id, def.category, success, success ? 10 * def.difficulty : 2 * def.difficulty);
       await t.updateTable('crime_group_members').set({ trust: sql`LEAST(100, GREATEST(0, trust + ${success ? 2 : -1}))` }).where('character_id', '=', p.character_id).where('status', '=', 'ACTIVE').execute();
       if (def.cooldown_s > 0) await this.cooldown(t, 'CHARACTER', p.character_id, def.code, def.cooldown_s);
@@ -405,7 +436,7 @@ export class CrimeService {
     if (r.group_id) { await this.c.groupXp(t, r.group_id, success ? Number(rw.groupXp || 10) : 2); await this.c.groupRep(t, r.group_id, success ? Math.ceil(def.difficulty * 2) : 0, `${def.name} (${success ? 'siker' : 'kudarc'})`, `run:${r.id}`); }
     if (r.target_ref && def.cooldown_s > 0) await this.cooldown(t, 'TARGET', r.target_ref, def.code, def.location_cooldown_s || def.cooldown_s);
     // bizonyítékok: a tett nyomot hagy – sikertelen eseménynél is
-    outcome.evidence = await this.evidence(t, r, def, ps);
+    outcome.evidence = (await this.c.k.moduleActive('crime.evidence')) ? await this.evidence(t, r, def, ps) : 0;
     // tulajdonosi értesítés betörésnél (a tettesről semmilyen adat nélkül)
     if (def.category === 'BURGLARY' && r.location_id) {
       const pr = await t.selectFrom('properties').select(['owner_character_id', 'public_id']).where('location_id', '=', r.location_id).executeTakeFirst();
@@ -472,10 +503,40 @@ export class CrimeService {
     for (const s of stale) await this.c.tx(async (t) => {
       const { r, def } = await this.runFor(t, s.public_id);
       if (r.state === 'PLANNING') { await t.updateTable('crime_runs').set({ state: 'EXPIRED', finished_at: new Date() }).where('id', '=', r.id).execute(); out.expired++; return; }
-      if (r.state === 'ACTIVE') { await this.finalize(t, r, def, false, 'Lejárt az időkorlát.', 'EXPIRED'); out.expired++; }
+      if (r.state === 'ACTIVE') {
+        // CORE 7.1: ha a modult időközben kikapcsolták, a futás jutalom nélkül, a felhasznált felszerelés visszaadásával zárul (nincs adatvesztés)
+        if (!(await this.c.k.moduleActive(def.module_id))) { await this.finalize(t, r, def, false, 'A modult kikapcsolták – a felszerelés visszajár.', 'ABORTED'); await this.refundConsumed(t, r); out.expired++; return; }
+        await this.finalize(t, r, def, false, 'Lejárt az időkorlát.', 'EXPIRED'); out.expired++;
+      }
     });
     out.evidenceExpired = Number((await this.db.updateTable('crime_evidence').set({ status: 'EXPIRED' }).where('status', '=', 'UNCOLLECTED').where('retention_until', '<', new Date()).executeTakeFirst()).numUpdatedRows);
     return out;
+  }
+
+  /** a futás indításakor felhasznált (fogyó) felszerelés visszaadása – idempotens */
+  async refundConsumed(t: any, r: any) {
+    const used = (await sql<any>`SELECT item_code, sum(quantity)::int q FROM item_events WHERE idempotency_key LIKE ${`crime-use:${r.id}:%`} AND kind = 'CRIME_USE' GROUP BY item_code`.execute(t)).rows;
+    let n = 0;
+    for (const u of used) {
+      const key = `crime-refund:${r.id}:${u.item_code}`;
+      if (await this.c.k.seenKey(t, key)) continue;
+      await this.c.k.give(t, r.leader_character_id, u.item_code, u.q);
+      await this.c.k.itemEvent(t, { key, kind: 'GIVE', code: u.item_code, qty: u.q, charId: r.leader_character_id }); n++;
+    }
+    return n;
+  }
+  /** tulajdonos: hibás / megszakadt / beragadt futás lezárása indoklással (jutalom nélkül; opcionálisan a felszerelés visszaadásával) */
+  async ownerResolve(u: AuthUser, ref: string, d: { action: 'ABORT' | 'ABORT_REFUND'; reason: string }) {
+    if (!d.reason || d.reason.trim().length < 10) throw bad('REASON_REQUIRED', 'Indoklás kötelező (min. 10 karakter).');
+    return this.c.tx(async (t) => {
+      const { r, def } = await this.runFor(t, ref);
+      if (!['PLANNING', 'ACTIVE'].includes(r.state)) throw conflict('CLOSED', 'A futás már lezárult.');
+      if (r.state === 'PLANNING') await t.updateTable('crime_runs').set({ state: 'ABORTED', finished_at: new Date(), outcome: JSON.stringify({ success: false, note: 'Tulajdonosi lezárás tervezés közben' }) }).where('id', '=', r.id).execute();
+      else await this.finalize(t, r, def, false, `Tulajdonosi lezárás: ${d.reason.trim().slice(0, 200)}`, 'ABORTED');
+      const refunded = d.action === 'ABORT_REFUND' ? await this.refundConsumed(t, r) : 0;
+      await this.c.log('crime.run.owner_resolve', u.id, 'crime_run', r.public_id, { action: d.action, reason: d.reason.trim(), refunded }, t);
+      return { ok: true, state: 'ABORTED', refundedItems: refunded };
+    });
   }
 
   // ---------- nézetek ----------

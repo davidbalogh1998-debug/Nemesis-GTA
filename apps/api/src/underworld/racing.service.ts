@@ -33,6 +33,7 @@ export class RacingService {
   }
   async create(u: AuthUser, d: { characterId: string; name: string; legal: boolean; category: string; checkpoints: [number, number][]; laps?: number; entryFee: string; houseCutBps?: number; prizeSplit?: number[]; maxEntrants?: number; startsAt: string }) {
     const ch = await this.c.myChar(u, d.characterId);
+    await this.c.k.requireModule('crime.racing', 'versenyszervezés');
     this.c.assert(Array.isArray(d.checkpoints) && d.checkpoints.length >= 2 && d.checkpoints.length <= 50 && d.checkpoints.every((p) => Array.isArray(p) && p.length === 2 && p.every((v) => typeof v === 'number' && v >= 0 && v <= 1100)), 'BAD_ROUTE', 'Az útvonal 2–50 ellenőrzőpont a térkép koordinátarendszerében (0–1100).');
     this.c.assert(/^\d{1,10}$/.test(String(d.entryFee)), 'BAD_FEE', 'A nevezési díj nemnegatív egész NFt.');
     const split = d.prizeSplit || [6000, 3000, 1000];
@@ -55,6 +56,7 @@ export class RacingService {
   private async race(t: any, ref: string) { const r = await t.selectFrom('races').selectAll().where('public_id', '=', String(ref).toUpperCase()).forUpdate().executeTakeFirst(); if (!r) throw notFound('RACE_NOT_FOUND', 'Nincs ilyen verseny.'); return r; }
   async enter(u: AuthUser, d: { characterId: string; race: string; plate: string; idempotencyKey: string }) {
     const ch = await this.c.myChar(u, d.characterId);
+    await this.c.k.requireModule('crime.racing', 'nevezés');
     return this.c.tx(async (t) => {
       const r = await this.race(t, d.race);
       this.c.assert(r.status === 'OPEN', 'NOT_OPEN', 'Erre a versenyre már nem lehet nevezni.', 'conflict');
@@ -91,6 +93,7 @@ export class RacingService {
   }
   async start(u: AuthUser, d: { characterId: string; race: string }) {
     const ch = await this.c.myChar(u, d.characterId);
+    await this.c.k.requireModule('crime.racing', 'rajt');   // visszalépés, lezárás, lefújás kikapcsolt modulnál is (visszatérítés)
     return this.c.tx(async (t) => {
       const r = await this.race(t, d.race);
       this.c.assert(r.organizer_character_id === ch.id, 'ORGANIZER_ONLY', 'Csak a szervező indíthatja.', 'forbidden');

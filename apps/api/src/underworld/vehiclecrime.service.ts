@@ -98,6 +98,7 @@ export class VehicleCrimeService {
       const e = await this.c.post(t, { idempotencyKey: `veh-claim:${v.id}:${s.stolen_run_id || s.reported_stolen_at}`, type: 'INSURANCE_CLAIM', reason: `Biztosítási kártérítés – ${v.plate}`, actorUserId: u.id, actorCharacterId: ch.id, metadata: { plate: v.plate, status: s.status },
         lines: [{ accountId: (await this.c.treasury(t)).id, amount: -amount }, { accountId: (await this.c.k.account(t, ch.id, 'CHECKING')).id, amount }] });
       await t.updateTable('vehicle_crime_status').set({ insurance_claim_entry_id: e.id, updated_at: new Date() }).where('vehicle_id', '=', v.id).execute();
+      await this.c.emit(t, { source: 'INSURANCE_CLAIM', module: 'crime.vehicle', charId: ch.id, amount, ref: `veh-claim:${v.id}`, entryId: e.id, counted: false });   // legális kártérítés: naplózott, de nem bűnözési keret
       await t.insertInto('vehicle_crime_events').values({ vehicle_id: v.id, kind: 'INSURANCE_PAID', actor_character_id: ch.id, data: JSON.stringify({ amount: amount.toString() }) }).execute();
       return { ok: true, paid: amount.toString() };
     });

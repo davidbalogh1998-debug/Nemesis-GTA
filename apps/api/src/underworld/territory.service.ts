@@ -75,6 +75,7 @@ export class TerritoryService {
 
   /** időszakos jutalom (ciklusonként egyszer, idempotensen) + befolyáscsökkenés */
   async cycle(now = new Date()) {
+    if (!(await this.c.k.moduleActive('crime.territory'))) return { cycle: null, rewards: 0, decayed: 0, skipped: 'MODULE_DISABLED' };
     const h = await this.c.int('territory_reward_cycle_h');
     const cycle = `C${Math.floor(now.getTime() / (h * 3600e3))}`;
     const decay = await this.c.int('territory_decay_per_cycle');
@@ -89,6 +90,7 @@ export class TerritoryService {
           const e = await this.c.post(t, { idempotencyKey: `terr-reward:${tr.id}:${cycle}`, type: 'TERRITORY_REWARD', reason: `Területi jutalom (fiktív) – ${tr.name}`, actorUserId: null, actorCharacterId: null, metadata: { cycle },
             lines: [{ accountId: (await this.c.treasury(t)).id, amount: -amt }, { accountId: (await this.c.groupAccount(t, tr.controller_group_id, 'DIRTY_CASH')).id, amount: amt }] });
           await t.updateTable('territory_reward_cycles').set({ entry_id: e.id }).where('territory_id', '=', tr.id).where('cycle', '=', cycle).execute();
+          await this.c.emit(t, { source: 'TERRITORY_REWARD', module: 'crime.territory', groupId: tr.controller_group_id, amount: amt, ref: `terr-reward:${tr.id}:${cycle}`, entryId: e.id });
           await this.c.groupHistory(t, tr.controller_group_id, 'TERRITORY_REWARD', `Területi jutalom: ${amt} NFt (${tr.name})`, null);
           out.rewards++;
         }

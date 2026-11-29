@@ -14,6 +14,15 @@ import { bad, conflict, forbidden, notFound } from '../common/errors';
 export class PrisonService {
   constructor(private k: StateCore) {}
   private get db() { return this.k.db; }
+  /** CORE 7.1: horgok (a Prison Life modul regisztrálja) – ugyanabban a tranzakcióban futnak, ezért a tárgyak megőrzése / visszaadása atomi.
+   *  A horgok a modul kikapcsolásától függetlenül futnak: a kikapcsolás nem okozhat tárgyvesztést vagy bent ragadást. */
+  readonly hooks: { afterAdmit: ((t: any, inmate: any, fresh: boolean) => Promise<void>)[]; beforeRelease: ((t: any, inmate: any, status: string) => Promise<void>)[] } = { afterAdmit: [], beforeRelease: [] };
+  /** a büntetés célideje és a jóváírások összege (7.1: fegyelmi meghosszabbítás és jó magaviselet / rehabilitáció) */
+  static target(i: any) { return i.sentence_minutes + (i.discipline_minutes || 0); }
+  static credits(i: any) { return (i.work_credit_minutes || 0) + (i.good_conduct_minutes || 0) + (i.rehab_credit_minutes || 0); }
+  timeEvent(t: any, inmateId: string, kind: string, minutes: number, note: string | null, actor: string | null = null) {
+    return t.insertInto('prison_time_events').values({ inmate_id: inmateId, kind, minutes, note, actor_character_id: actor }).execute();
+  }
 
   async admit(t: any, o: { charId: string; verdictId?: string | null; arrestId?: string | null; minutes: number; paroleAfter?: number | null }) {
     const prison = await this.k.instByType('PRISON', t);
@@ -21,12 +30,17 @@ export class PrisonService {
       // már fogvatartott: a büntetés hozzáadódik (halmazati)
       const cur = await t.selectFrom('inmates').selectAll().where('character_id', '=', o.charId).where('status', '=', 'IN_CUSTODY').forUpdate().executeTakeFirst();
       await t.updateTable('inmates').set({ sentence_minutes: cur.sentence_minutes + o.minutes }).where('id', '=', cur.id).execute();
+      await this.timeEvent(t, cur.id, 'ADDED_SENTENCE', o.minutes, o.verdictId ? 'Újabb jogerős ítélet (halmazati)' : 'Újabb büntetés');
+      for (const h of this.hooks.afterAdmit) await h(t, cur, false);
       return { id: cur.id, publicId: cur.public_id };
     }
     const mode = (await this.k.int('prison_time_mode')) === 1 ? 'ONLINE' : 'REAL';
     const pid = await this.k.nextId(t, 'FOG');
     const r = await t.insertInto('inmates').values({ public_id: pid, character_id: o.charId, prison_institution_id: prison.id, verdict_id: o.verdictId || null, arrest_id: o.arrestId || null,
       sentence_minutes: o.minutes, parole_after_minutes: o.paroleAfter ?? null, time_mode: mode }).returning('id').executeTakeFirstOrThrow();
+    await this.timeEvent(t, r.id, 'ADMIT', o.minutes, 'Befogadás');
+    const row = await t.selectFrom('inmates').selectAll().where('id', '=', r.id).executeTakeFirstOrThrow();
+    for (const h of this.hooks.afterAdmit) await h(t, row, true);
     return { id: r.id, publicId: pid };
   }
   /** Egy fogvatartott idejének frissítése (szerveroldali). Visszaadja, szabadult-e. */
@@ -42,12 +56,23 @@ export class PrisonService {
     }
     const nextTick = new Date(last + Math.max(0, Math.floor((now - last) / 60000)) * 60000);
     const served = i.served_minutes + add;
-    await t.updateTable('inmates').set({ served_minutes: served, last_tick_at: nextTick }).where('id', '=', i.id).execute();
-    if (served + i.work_credit_minutes >= i.sentence_minutes) { await this.releaseTx(t, i, 'RELEASED', 'A büntetés letöltve.'); return { released: true }; }
-    return { released: false, served, remaining: i.sentence_minutes - served - i.work_credit_minutes };
+    // CORE 7.1: jó magaviselet – csak fegyelmi esemény nélküli, elég magas magatartás-pontú időszak számít (a tulajdonos szabályozza)
+    let eligible = i.conduct_eligible_minutes || 0, gc = i.good_conduct_minutes || 0;
+    if (add > 0 && i.conduct != null) {
+      const minC = await this.k.int('prison_good_conduct_min_conduct'), pct = await this.k.int('prison_good_conduct_pct');
+      const recent = await t.selectFrom('prison_discipline').select('id').where('inmate_id', '=', i.id).where('status', '=', 'ACTIVE').where('created_at', '>', new Date(now - 24 * 3600e3)).executeTakeFirst();
+      if (i.conduct >= minC && !recent) { eligible += add; gc = Math.max(gc, Math.floor((eligible * pct) / 100)); }
+    }
+    await t.updateTable('inmates').set({ served_minutes: served, last_tick_at: nextTick, ...(i.conduct != null ? { conduct_eligible_minutes: eligible, good_conduct_minutes: gc } : {}) } as any).where('id', '=', i.id).execute();
+    const cur = { ...i, served_minutes: served, conduct_eligible_minutes: eligible, good_conduct_minutes: gc };
+    if (served + PrisonService.credits(cur) >= PrisonService.target(cur)) { await this.releaseTx(t, cur, 'RELEASED', 'A büntetés letöltve.'); return { released: true }; }
+    return { released: false, served, remaining: PrisonService.target(cur) - served - PrisonService.credits(cur) };
   }
-  private async releaseTx(t: any, i: any, status: 'RELEASED' | 'PAROLED', note: string) {
-    await t.updateTable('inmates').set({ status, released_at: new Date(), release_note: note }).where('id', '=', i.id).execute();
+  async releaseTx(t: any, i: any, status: 'RELEASED' | 'PAROLED', note: string) {
+    for (const h of this.hooks.beforeRelease) await h(t, i, status);
+    const remaining = Math.max(0, PrisonService.target(i) - i.served_minutes - PrisonService.credits(i));
+    await t.updateTable('inmates').set({ status, released_at: new Date(), release_note: note, ...(status === 'PAROLED' ? { parole_until: new Date(Date.now() + remaining * 60000) } : {}) } as any).where('id', '=', i.id).execute();
+    await this.timeEvent(t, i.id, status === 'PAROLED' ? 'PAROLE' : 'RELEASE', remaining, `${note} (letöltve: ${i.served_minutes}, munka: ${i.work_credit_minutes || 0}, magaviselet: ${i.good_conduct_minutes || 0}, program: ${i.rehab_credit_minutes || 0}, fegyelmi +${i.discipline_minutes || 0} perc)`);
     await t.updateTable('enforcements').set({ status: 'COMPLETED', note, updated_at: new Date() }).where('inmate_id', '=', i.id).where('status', 'in', ['PENDING', 'IN_PROGRESS']).execute();
   }
   /** Ütemezett feldolgozás: minden fogvatartott idejének frissítése (idempotens: a last_tick_at miatt nem számol duplán). */
@@ -90,6 +115,7 @@ export class PrisonService {
       const credit = Math.floor((d.minutes * (await this.k.int('prison_work_credit_pct'))) / 100);
       await t.insertInto('prison_work').values({ inmate_id: i.id, task: d.task.slice(0, 200), minutes: d.minutes, credit_minutes: credit, supervisor_character_id: byChar, source }).execute();
       await t.updateTable('inmates').set({ work_credit_minutes: i.work_credit_minutes + credit }).where('id', '=', i.id).execute();
+      await this.timeEvent(t, i.id, 'WORK', credit, `Felügyelt munka: ${d.task.slice(0, 80)} (${d.minutes} perc)`, byChar);
       const r = await this.tickOne(t, i.id);
       return { ok: true, credit, released: r.released };
     });
@@ -103,7 +129,7 @@ export class PrisonService {
       const cur = await t.selectFrom('inmates').selectAll().where('id', '=', i.id).executeTakeFirst();
       if (cur.status !== 'IN_CUSTODY') return { ok: true, released: true };
       if (cur.parole_after_minutes == null) throw bad('NO_PAROLE', 'Az ítélet nem tette lehetővé a feltételes szabadlábra helyezést.');
-      if (cur.served_minutes + cur.work_credit_minutes < cur.parole_after_minutes) throw conflict('TOO_EARLY', `Feltételes szabadlábra helyezés ${cur.parole_after_minutes} perc után lehetséges (jelenleg: ${cur.served_minutes + cur.work_credit_minutes}).`);
+      if (cur.served_minutes + PrisonService.credits(cur) < cur.parole_after_minutes + (cur.discipline_minutes || 0)) throw conflict('TOO_EARLY', `Feltételes szabadlábra helyezés ${cur.parole_after_minutes + (cur.discipline_minutes || 0)} perc után lehetséges (jelenleg: ${cur.served_minutes + PrisonService.credits(cur)}).`);
       await this.releaseTx(t, cur, 'PAROLED', `Feltételes szabadlábra helyezés: ${d.note}`.slice(0, 300));
       await this.k.audit.log('gov.prison.parole', { actor: u.id, targetType: 'inmate', targetId: cur.public_id, data: { note: d.note, byCharacter: c.id } }, t);
       return { ok: true, paroled: true };

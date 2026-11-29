@@ -101,6 +101,10 @@ beforeAll(async () => {
   const l = await http.post('/api/auth/login').set('x-nemesis-client', 'native').send({ login: 'owner70', password: o.password }).expect(200);
   owner = { token: l.body.accessToken, id: (await http.get('/api/auth/me').set(auth(l.body.accessToken))).body.id };
   await http.post('/api/admin/economy/mint').set(auth(owner.token)).send({ amount: '100000000000', reason: 'Kezdő pénzkínálat', idempotencyKey: 'mint-initial-070' }).expect(200);
+  // 7.1 környezeti beállítás: a tesztkarakterek másodpercekkel korábban jönnek létre, ezért a kezdővédelem, a rendőri létszám szerinti szorzó és az ismétlési
+  // jutalomcsökkenés itt semleges értékű – ezeket a szabályokat a core71.e2e.spec.ts külön teszteli
+  for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['crime_police_base_pct', 100], ['crime_repeat_decay_pct', 0], ['crime_repeat_cooldown_pct', 0]] as [string, number][])
+    await http.patch(`/api/admin/settings/${k}`).set(auth(owner.token)).send({ value: v, reason: '7.0 tesztkörnyezet (7.1)' }).expect(200);
   [A, B, C, D, E, COP, COP2] = [await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer(), await makePlayer()];
   LIVE = await makePlayer(false);
   const rank = String((await pg.query(`SELECT r.id FROM institution_ranks r JOIN institutions i ON i.id=r.institution_id WHERE i.code='RENDORSEG' AND r.code='JARORI'`)).rows[0].id);
@@ -121,8 +125,10 @@ afterAll(async () => { await pg.end(); if (app) await app.close(); });
 
 describe('SDK és modulok', () => {
   it('a 12 crime.* modul a Gameplay Module SDK-n keresztül regisztrált és aktív; a game.crime esernyőmodul megvalósított; kikapcsolt modul eseménye nem indítható', async () => {
-    const m = (await pg.query(`SELECT id, status, version FROM sdk_modules WHERE id LIKE 'crime.%' ORDER BY id`)).rows;
-    expect(m).toHaveLength(12); expect(m.every((x: any) => x.status === 'ACTIVE' && x.version === '7.0.0-dev')).toBe(true);
+    // 7.1: a 18. pont szerint a bandák / szervezetek és a rablás / betörés külön modul lett (14 crime.* modul) – a 7.0-s 12 modul változatlanul megvan és aktív
+    const orig = ['crime.core', 'crime.groups', 'crime.territory', 'crime.robbery', 'crime.heist', 'crime.vehicle', 'crime.blackmarket', 'crime.contraband', 'crime.economy', 'crime.racing', 'crime.evidence', 'crime.reputation'];
+    const m = (await pg.query(`SELECT id, status, version FROM sdk_modules WHERE id = ANY($1::text[]) ORDER BY id`, [orig])).rows;
+    expect(m).toHaveLength(12); expect(m.every((x: any) => x.status === 'ACTIVE' && /^7\./.test(x.version))).toBe(true);
     expect((await pg.query(`SELECT status FROM sdk_modules WHERE id='game.crime'`)).rows[0].status).toBe('ACTIVE');
     expect((await pg.query(`SELECT count(*)::int n FROM interaction_defs WHERE code IN ('BUNOZES_LEPES','HELYSZINELES','LABORVIZSGALAT')`)).rows[0].n).toBe(3);
     // a heist modul kikapcsolása: a függő esemény nem indítható, a lista zároltként mutatja

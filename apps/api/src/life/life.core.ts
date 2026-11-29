@@ -27,6 +27,14 @@ export class LifeCore {
   get db() { return this.dbs.db as any; }
   tx<R>(fn: (t: any) => Promise<R>): Promise<R> { return this.dbs.tx(fn as any) as Promise<R>; }
   int(k: string) { return this.settings.int(k); }
+  /** CORE 7.1: SDK-modul állapota (rövid, folyamaton belüli gyorsítótárral; a tulajdonosi átkapcsolás törli) */
+  readonly modCache = new Map<string, { a: boolean; exp: number }>();
+  async moduleActive(id: string) {
+    const h = this.modCache.get(id); if (h && h.exp > Date.now()) return h.a;
+    const r = await this.db.selectFrom('sdk_modules').select('status').where('id', '=', id).executeTakeFirst();
+    const a = r?.status === 'ACTIVE'; this.modCache.set(id, { a, exp: Date.now() + 2000 }); return a;
+  }
+  async requireModule(id: string, what: string) { if (!(await this.moduleActive(id))) throw conflict('MODULE_DISABLED', `A(z) ${id} modul ki van kapcsolva – ${what} jelenleg nem érhető el.`); }
   async nextId(prefix: string, t?: any, pad = 6) { return (await sql<{ id: string }>`SELECT life_next_id(${prefix}, ${pad}) AS id`.execute(t || this.db)).rows[0].id; }
   async lock(t: any, key: string) { await sql`SELECT pg_advisory_xact_lock(hashtext(${key}))`.execute(t); }
 

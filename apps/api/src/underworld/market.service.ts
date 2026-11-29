@@ -36,6 +36,7 @@ export class MarketService {
   }
   async list(u: AuthUser, cid: string) {
     const ch = await this.c.myChar(u, cid);
+    await this.c.k.requireModule('crime.blackmarket', 'a feketepiac');
     const { ms, rep } = await this.access(this.db, ch.id);
     await this.restock();
     const sens = await this.c.int('blackmarket_price_sensitivity');
@@ -60,6 +61,7 @@ export class MarketService {
     this.c.assert(Number.isInteger(d.quantity) && d.quantity >= 1 && d.quantity <= 100, 'BAD_QTY', '1–100 darab.');
     this.c.assert(d.side === 'BUY' || d.side === 'SELL', 'BAD_SIDE', 'BUY vagy SELL.');
     const key = `bm:${ch.id}:${d.idempotencyKey}`;
+    await this.c.k.requireModule('crime.blackmarket', 'a feketepiac');
     const sens = await this.c.int('blackmarket_price_sensitivity');
     return this.c.tx(async (t) => {
       await this.c.k.lock(t, key);
@@ -96,8 +98,8 @@ export class MarketService {
         const inst = d.instanceId ? await t.selectFrom('item_instances').selectAll().where('id', '=', d.instanceId).forUpdate().executeTakeFirst() : null;
         const cont = await this.c.k.charContainer(t, ch.id);
         this.c.assert(inst && inst.container_id === cont.id && inst.item_code === i.item_code && inst.quantity >= d.quantity, 'ITEM_NOT_FOUND', 'Nincs nálad ennyi ebből az áruból.');
-        total = await this.c.payoutRoom(t, (unit * BigInt(i.buyback_pct) / 100n) * BigInt(d.quantity));
-        this.c.assert(total > 0n, 'MARKET_CLOSED', 'A piac ma már nem vásárol (napi keret).', 'conflict');
+        total = (unit * BigInt(i.buyback_pct) / 100n) * BigInt(d.quantity);
+        this.c.assert(total > 0n, 'NOT_BUYING', 'Ezt az árut a piac nem vásárolja.', 'conflict');
         await this.c.k.consumeQty(t, inst, d.quantity);
         await this.c.k.itemEvent(t, { key, kind: 'BM_SALE', code: i.item_code, instanceId: inst.id, from: cont.id, qty: d.quantity, userId: u.id, charId: ch.id, entryId });
         lines = [{ accountId: tre.id, amount: -total }, { accountId: (await this.c.dirtyAccount(t, ch.id)).id, amount: total }];
@@ -111,6 +113,12 @@ export class MarketService {
       await t.insertInto('blackmarket_trades').values({ public_id: pid, character_id: ch.id, group_id: grp?.group_id || null, item_code: i.item_code, side: d.side, quantity: d.quantity, unit_price: unit.toString(), total: total.toString(), entry_id: entryId, risk_event: risk, idempotency_key: key }).execute();
       await this.c.repAdjust(t, ch.id, 1, `bm:${pid}`, 'crime.blackmarket');
       if (grp) await this.c.groupHistory(t, grp.group_id, 'BLACKMARKET', `Feketepiaci ${d.side === 'BUY' ? 'vásárlás' : 'eladás'}: ${d.quantity} × ${i.item_code}`, ch.id);
+      // CORE 7.1: a felvásárlás NPC-kibocsátás – globális és karakterenkénti keret (atomi), auditált kibocsátási napló
+      if (d.side === 'SELL') {
+        const g = await this.c.globalRoom(t, total), cr = g < total ? 0n : await this.c.charRoom(t, ch.id, total);
+        this.c.assert(cr >= total, 'MARKET_CLOSED', 'A piac ma már nem vásárol (napi / heti keret).', 'conflict');
+        await this.c.emit(t, { source: 'MARKET_BUYBACK', module: 'crime.blackmarket', charId: ch.id, amount: total, ref: key, entryId });
+      }
       // atomi készletmozgás (sorzár csak innen a COMMIT-ig)
       const dq = d.quantity / Math.max(1, i.max_stock) * 10;
       const upd = d.side === 'BUY'
@@ -142,6 +150,7 @@ export class MarketService {
   }
   async createLab(u: AuthUser, d: { characterId: string; group: string; property: string }) {
     const ch = await this.c.myChar(u, d.characterId);
+    await this.c.k.requireModule('crime.contraband', 'a műhely');
     return this.c.tx(async (t) => {
       const m = await this.c.requireGroupPerm(t, ch.id, d.group, 'LAB');
       const p = await t.selectFrom('properties').select(['id', 'public_id']).where('public_id', '=', String(d.property).toUpperCase()).executeTakeFirst();
@@ -165,6 +174,7 @@ export class MarketService {
   async labStock(u: AuthUser, d: { characterId: string; lab: string; instanceId: string; quantity: number; direction: 'IN' | 'OUT'; idempotencyKey: string }) {
     const ch = await this.c.myChar(u, d.characterId);
     const key = `lab-stock:${ch.id}:${d.idempotencyKey}`;
+    if (d.direction === 'IN') await this.c.k.requireModule('crime.contraband', 'a műhely feltöltése');   // kivenni kikapcsolt modulnál is lehet (nincs beragadt tárgy)
     return this.c.tx(async (t) => {
       await this.c.k.lock(t, key); if (await this.c.k.seenKey(t, key)) return { ok: true, replayed: true };
       const { l } = await this.labFor(t, ch.id, d.lab, 'INVENTORY');
@@ -183,6 +193,7 @@ export class MarketService {
   async startBatch(u: AuthUser, d: { characterId: string; lab: string; recipe: string; idempotencyKey: string }) {
     const ch = await this.c.myChar(u, d.characterId);
     const key = `lab-batch:${ch.id}:${d.idempotencyKey}`;
+    await this.c.k.requireModule('crime.contraband', 'új ciklus indítása');
     return this.c.tx(async (t) => {
       await this.c.k.lock(t, key);
       const prev = await t.selectFrom('contraband_batches').select(['id', 'ready_at']).where('idempotency_key', '=', key).executeTakeFirst();
@@ -218,6 +229,7 @@ export class MarketService {
       await this.c.k.inventory.checkCapacity(t, l.container_id, BigInt(it.weight_g) * BigInt(rc.output_qty));
       const put = await this.c.k.inventory.put(t, l.container_id, rc.output_item, rc.output_qty);
       await this.c.k.itemEvent(t, { key: `lab-out:${b.id}`, kind: 'LAB_OUT', code: rc.output_item, toInstanceId: put.ids[0], to: l.container_id, qty: rc.output_qty, userId: u.id, charId: ch.id });
+      await this.c.emit(t, { source: 'LAB_OUTPUT', module: 'crime.contraband', charId: ch.id, groupId: l.group_id, item: rc.output_item, qty: rc.output_qty, ref: `lab-out:${b.id}` });
       await t.updateTable('contraband_batches').set({ status: 'COLLECTED' }).where('id', '=', b.id).execute();
       await this.c.repAdjust(t, ch.id, 1, `lab:${b.id}`, 'crime.contraband');
       return { ok: true, item: rc.output_item, quantity: rc.output_qty };
@@ -225,6 +237,7 @@ export class MarketService {
   }
   /** razzia: magas „feltűnés” esetén ütemezett esély; a futó ciklusok és a műhely készlete lefoglalva, nyom keletkezik */
   async raidTick() {
+    if (!(await this.c.k.moduleActive('crime.contraband'))) return { raided: 0, skipped: 'MODULE_DISABLED' };
     const labs = await this.db.selectFrom('contraband_labs').select(['id', 'heat']).where('status', '=', 'ACTIVE').where('heat', '>=', 60).execute();
     let raided = 0;
     for (const l of labs) {
@@ -261,6 +274,7 @@ export class MarketService {
   async launderStart(u: AuthUser, d: { characterId: string; amount: string; group?: string; idempotencyKey: string }) {
     const ch = await this.c.myChar(u, d.characterId); const amt = BigInt(d.amount);
     this.c.assert(amt > 0n, 'BAD_AMOUNT', 'Pozitív összeg kell.');
+    await this.c.k.requireModule('crime.economy', 'a tisztázás');   // a már elindított tisztázások kikapcsolt modulnál is lezárulnak
     const key = `launder:${ch.id}:${d.idempotencyKey}`;
     return this.c.tx(async (t) => {
       await this.c.k.lock(t, key);

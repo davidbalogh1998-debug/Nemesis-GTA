@@ -10,6 +10,8 @@ import { bad, conflict, notFound } from '../../common/errors';
 import { ModuleContext, ModuleManifest, NemesisModule, resolveOrder, satisfies, validateConfig } from './sdk';
 
 type Mod = NemesisModule & { allowedItems?: string[] };
+/** CORE 7.1: a manifest leíró adatai (események, jogosultságok, játékadapter, dokumentáció) – a tulajdonosi nézethez és az ellenőrzéshez */
+const meta = (m: any) => { const o: any = {}; for (const k of ['description', 'events', 'permissions', 'gameAdapter', 'docs', 'publicName', 'settings', 'tests']) if (m[k] !== undefined) o[k] = m[k]; return o; };
 
 /**
  * A NEMESIS modul-nyilvántartás: verzió, függőségek, konfiguráció, állapot (sdk_modules), és a modulok kontextusa.
@@ -109,9 +111,9 @@ export class ModuleRegistry {
     const byId = new Map(rows.map((r: any) => [r.id, r]));
     for (const m of mods) {
       const r: any = byId.get(m.manifest.id);
-      if (!r) await this.db.insertInto('sdk_modules').values({ id: m.manifest.id, name: m.manifest.name, version: m.manifest.version, dependencies: JSON.stringify(m.manifest.dependencies || {}), config_schema: JSON.stringify(m.manifest.configSchema || {}), status: 'ACTIVE' }).execute();
-      else if (r.version !== m.manifest.version || JSON.stringify(r.config_schema) !== JSON.stringify(m.manifest.configSchema || {}) || JSON.stringify(r.dependencies) !== JSON.stringify(m.manifest.dependencies || {}))
-        await this.db.updateTable('sdk_modules').set({ version: m.manifest.version, name: m.manifest.name, dependencies: JSON.stringify(m.manifest.dependencies || {}), config_schema: JSON.stringify(m.manifest.configSchema || {}), updated_at: new Date() }).where('id', '=', m.manifest.id).execute();
+      if (!r) await this.db.insertInto('sdk_modules').values({ id: m.manifest.id, name: m.manifest.name, version: m.manifest.version, dependencies: JSON.stringify(m.manifest.dependencies || {}), config_schema: JSON.stringify(m.manifest.configSchema || {}), meta: JSON.stringify(meta(m.manifest)), status: 'ACTIVE' }).execute();
+      else if (r.version !== m.manifest.version || JSON.stringify(r.config_schema) !== JSON.stringify(m.manifest.configSchema || {}) || JSON.stringify(r.dependencies) !== JSON.stringify(m.manifest.dependencies || {}) || JSON.stringify(r.meta || {}) !== JSON.stringify(meta(m.manifest)))
+        await this.db.updateTable('sdk_modules').set({ version: m.manifest.version, name: m.manifest.name, dependencies: JSON.stringify(m.manifest.dependencies || {}), config_schema: JSON.stringify(m.manifest.configSchema || {}), meta: JSON.stringify(meta(m.manifest)), updated_at: new Date() } as any).where('id', '=', m.manifest.id).execute();
     }
     const all = await this.db.selectFrom('sdk_modules').selectAll().execute();
     const { order, errors } = resolveOrder(all.map((r: any) => ({ id: r.id, version: r.version, dependencies: r.dependencies, status: r.status })));
@@ -149,7 +151,7 @@ export class ModuleRegistry {
     const r = await this.db.selectFrom('sdk_modules').selectAll().orderBy('status').orderBy('id').execute();
     const all = r.map((x: any) => ({ id: x.id, version: x.version, dependencies: x.dependencies, status: x.status }));
     const { errors } = resolveOrder(all);
-    return { items: r.map((x: any) => ({ id: x.id, name: x.name, version: x.version, status: x.status, builtin: x.builtin, dependencies: x.dependencies, configSchema: x.config_schema, config: x.config, loaded: this.loaded.has(x.id),
+    return { items: r.map((x: any) => ({ id: x.id, name: x.name, version: x.version, status: x.status, meta: x.meta || {}, builtin: x.builtin, dependencies: x.dependencies, configSchema: x.config_schema, config: x.config, loaded: this.loaded.has(x.id),
       dependents: r.filter((y: any) => Object.keys(y.dependencies || {}).includes(x.id)).map((y: any) => y.id) })), warnings: errors };
   }
   async setConfig(u: AuthUser, id: string, d: { config: Record<string, any>; reason: string }) {
@@ -183,6 +185,7 @@ export class ModuleRegistry {
       await t.insertInto('sdk_module_history').values({ module_id: id, change: 'STATUS', old_value: JSON.stringify(r.status), new_value: JSON.stringify(d.status), reason: d.reason.trim(), actor_user_id: u.id }).execute();
       await this.k.log('sdk.module.status', u.id, 'module', id, { from: r.status, to: d.status, reason: d.reason }, t);
     });
+    this.k.modCache.clear();
     return { ok: true, status: d.status, note: 'A kikapcsolt modul interakciói azonnal elérhetetlenné válnak.' };
   }
   async history(id: string) {

@@ -31,12 +31,16 @@ const KIND_HU = { GANG: 'banda', ORG: 'bűnszervezet' } as const;
 @Injectable()
 export class GroupsService {
   constructor(private c: UwCore) {}
+  /** CORE 7.1: banda → crime.groups, bűnszervezet → crime.organizations. Kikapcsolt modulnál nincs új tevékenység,
+   *  de kilépés, kivét, raktárból kivétel és feloszlatás továbbra is lehetséges (a vagyon nem ragad be). */
+  private gate(kind: string, what: string) { return this.c.k.requireModule(kind === 'ORG' ? 'crime.organizations' : 'crime.groups', what); }
   private get db() { return this.c.db; }
 
   // ---------- alapítás ----------
   async found(u: AuthUser, d: { characterId: string; kind: 'GANG' | 'ORG'; name: string; tag: string; color?: string; motto?: string; idempotencyKey: string }) {
     const ch = await this.c.myChar(u, d.characterId);
     const kind = d.kind === 'ORG' ? 'ORG' : 'GANG';
+    await this.gate(kind, 'az alapítás');
     const name = this.c.k.cx.validText(d.name, 40, 'A név').trim(), tag = String(d.tag || '').trim().toUpperCase();
     this.c.assert(name.length >= 3, 'BAD_NAME', 'A név 3–40 karakter.');
     this.c.assert(/^[A-ZÁÉÍÓÖŐÚÜŰ0-9]{2,5}$/.test(tag), 'BAD_TAG', 'A rövidítés 2–5 nagybetű vagy szám.');
@@ -129,6 +133,7 @@ export class GroupsService {
     const ch = await this.c.myChar(u, d.characterId);
     return this.c.tx(async (t) => {
       const m = await this.c.requireGroupPerm(t, ch.id, d.group, 'INVITE');
+      await this.gate(m.kind, 'a meghívás');
       const target = await this.c.k.activeChar(d.target, t);
       this.c.assert(target.id !== ch.id, 'SELF', 'Saját magadat nem hívhatod meg.');
       this.c.assert(!(await this.c.membership(t, target.id, m.kind)).length, 'TARGET_IN_GROUP', `A karakter már egy másik ${KIND_HU[m.kind as 'GANG']} tagja.`, 'conflict');
@@ -263,6 +268,7 @@ export class GroupsService {
     this.c.assert(amt > 0n, 'BAD_AMOUNT', 'Pozitív összeg kell.');
     return this.c.tx(async (t) => {
       const m = await this.c.requireGroupPerm(t, ch.id, d.group);
+      await this.gate(m.kind, 'a befizetés');
       const from = d.from === 'DIRTY_CASH' ? await this.c.dirtyAccount(t, ch.id) : await this.c.k.account(t, ch.id, d.from === 'CASH' ? 'CASH' : 'CHECKING');
       const to = await this.c.groupAccount(t, m.group_id, d.from === 'DIRTY_CASH' ? 'DIRTY_CASH' : 'GROUP_FUND');
       const e = await this.c.post(t, { idempotencyKey: `grp-dep:${ch.id}:${d.idempotencyKey}`, type: 'GROUP_DEPOSIT', reason: `Befizetés a csoportkasszába`, actorUserId: u.id, actorCharacterId: ch.id, metadata: { group: m.public_id },
@@ -341,6 +347,7 @@ export class GroupsService {
     this.c.assert(['ALLIANCE', 'RIVALRY', 'TRUCE'].includes(d.kind), 'BAD_KIND', 'Ismeretlen kapcsolat.');
     return this.c.tx(async (t) => {
       const m = await this.c.requireGroupPerm(t, ch.id, d.group, 'DIPLOMACY');
+      await this.gate(m.kind, 'a kapcsolatfelvétel');
       const o = await t.selectFrom('crime_groups').select(['id', 'name']).where((eb: any) => eb.or([eb('public_id', '=', String(d.other).toUpperCase()), eb('tag', '=', String(d.other).toUpperCase())])).where('status', '=', 'ACTIVE').executeTakeFirst();
       if (!o || o.id === m.group_id) throw notFound('GROUP_NOT_FOUND', 'Nincs ilyen (másik) csoport.');
       const [a, b] = m.group_id < o.id ? [m.group_id, o.id] : [o.id, m.group_id];
@@ -369,6 +376,7 @@ export class GroupsService {
     const ch = await this.c.myChar(u, d.characterId);
     return this.c.tx(async (t) => {
       const m = await this.c.requireGroupPerm(t, ch.id, d.group, 'TREASURY');
+      await this.c.k.requireModule('crime.organizations', 'a kapcsolati háló');
       this.c.assert(m.kind === 'ORG', 'ORG_ONLY', 'NPC-kapcsolati háló csak bűnszervezetnek van.', 'forbidden');
       const n = await t.selectFrom('crime_npc_contacts').selectAll().where('code', '=', String(d.contact).toUpperCase()).where('active', '=', true).executeTakeFirst();
       if (!n) throw notFound('CONTACT_NOT_FOUND', 'Nincs ilyen kapcsolat.');

@@ -143,6 +143,28 @@ export const SETTINGS: Record<string, Def> = {
   territory_control_min:    { group: 'Alvilág – területek', label: 'Irányításhoz szükséges befolyás', kind: 'int', min: 1, max: 10000, def: () => 100 },
   territory_decay_per_cycle:{ group: 'Alvilág – területek', label: 'Befolyás csökkenése ciklusonként', kind: 'int', min: 0, max: 100, def: () => 10, help: '%' },
   race_house_cut_max_bps:   { group: 'Alvilág – versenyek', label: 'Szervezői jutalék felső határa', kind: 'int', min: 0, max: 5000, def: () => 2000, help: 'bázispont' },
+  // ---- CORE 7.1: gazdasági egyensúly ----
+  crime_weekly_payout_cap:  { group: 'Alvilág – gazdasági egyensúly', label: 'Heti összes NPC-kibocsátás felső korlátja', kind: 'int', min: 0, max: 50_000_000_000, unit: 'NFt', def: () => 200_000_000, help: 'Az utolsó 7 játéknap minden bűnözési kibocsátása (jutalom, felvásárlás, területi jutalom) együtt.' },
+  crime_char_daily_cap:     { group: 'Alvilág – gazdasági egyensúly', label: 'Karakterenkénti napi illegális kibocsátás', kind: 'int', min: 0, max: 1_000_000_000, unit: 'NFt', def: () => 400_000, help: 'Egy karakter egy játéknapon ennél több NPC-forrású illegális bevételt nem kaphat.' },
+  crime_char_weekly_cap:    { group: 'Alvilág – gazdasági egyensúly', label: 'Karakterenkénti heti illegális kibocsátás', kind: 'int', min: 0, max: 5_000_000_000, unit: 'NFt', def: () => 1_800_000, help: 'Az utolsó 7 játéknap.' },
+  crime_newbie_min_age_h:   { group: 'Alvilág – gazdasági egyensúly', label: 'Kezdővédelem: karakter minimális kora bűnözéshez', kind: 'int', min: 0, max: 720, unit: 'óra', def: () => 24, help: 'Ennél fiatalabb karakter nem tervezhet / nem csatlakozhat bűnözési eseményhez (alt-farmolás ellen is).' },
+  crime_victim_protect_h:   { group: 'Alvilág – gazdasági egyensúly', label: 'Kezdővédelem: áldozatként védett időszak', kind: 'int', min: 0, max: 720, unit: 'óra', def: () => 72, help: 'Ennél fiatalabb karakter ingatlana és járműve nem lehet célpont.' },
+  crime_repeat_decay_pct:   { group: 'Alvilág – gazdasági egyensúly', label: 'Ismétlési jutalomcsökkenés', kind: 'int', min: 0, max: 90, unit: '%', def: () => 20, help: 'Ugyanaz a típus ugyanazon a játéknapon: minden ismétlés ennyivel kevesebb jutalmat ad.' },
+  crime_repeat_floor_pct:   { group: 'Alvilág – gazdasági egyensúly', label: 'Ismétlési jutalom alsó határa', kind: 'int', min: 0, max: 100, unit: '%', def: () => 30, help: '' },
+  crime_repeat_cooldown_pct:{ group: 'Alvilág – gazdasági egyensúly', label: 'Ismétlési várakozás-növekedés', kind: 'int', min: 0, max: 500, unit: '%', def: () => 50, help: 'Ugyanaz a típus ugyanazon a napon: minden ismétlés ennyivel hosszabb várakozást kap.' },
+  crime_police_base_pct:    { group: 'Alvilág – gazdasági egyensúly', label: 'Jutalom szolgálatban lévő rendőr nélkül', kind: 'int', min: 0, max: 100, unit: '%', def: () => 60, help: 'Kevés rendőr = kisebb kockázat = kisebb jutalom.' },
+  crime_police_step_pct:    { group: 'Alvilág – gazdasági egyensúly', label: 'Jutalomnövekedés szolgálatban lévő rendőrönként', kind: 'int', min: 0, max: 100, unit: '%', def: () => 10, help: 'A szorzó legfeljebb 100%.' },
+  // ---- CORE 7.1: börtönélet ----
+  prison_good_conduct_pct:  { group: 'Büntetés-végrehajtás', label: 'Jó magaviselet jóváírása', kind: 'int', min: 0, max: 50, unit: '%', def: () => 10, help: 'Fegyelmi esemény nélkül letöltött idő ennyi %-a jóváírásként (a tulajdonos szabályozza).' },
+  prison_good_conduct_min_conduct: { group: 'Büntetés-végrehajtás', label: 'Jó magaviselet: minimális magatartás-pont', kind: 'int', min: 0, max: 100, def: () => 60, help: '' },
+  prison_work_daily_max_min:{ group: 'Büntetés-végrehajtás', label: 'Napi börtönmunka felső határa', kind: 'int', min: 0, max: 720, unit: 'perc', def: () => 240, help: 'Ennél több munka egy játéknapon nem számít be (farmolás ellen).' },
+  prison_work_requires_presence: { group: 'Büntetés-végrehajtás', label: 'Munkához játékbeli jelenlét szükséges', kind: 'int', min: 0, max: 1, def: () => 0, help: '1 = a műszak kezdésekor és lezárásakor a karakternek a játékban kell lennie (Game Bridge jelenlét).' },
+  prison_routine_enforced:  { group: 'Büntetés-végrehajtás', label: 'Napi rutin kötelező', kind: 'int', min: 0, max: 1, def: () => 1, help: '1 = a tevékenységek csak a napi rutin megfelelő idősávjában végezhetők.' },
+  prison_discipline_max_add_min: { group: 'Büntetés-végrehajtás', label: 'Fegyelmi meghosszabbítás felső határa eseményenként', kind: 'int', min: 0, max: 1440, unit: 'perc', def: () => 120, help: '' },
+  prison_commissary_daily_cap: { group: 'Büntetés-végrehajtás', label: 'Börtönbolt napi költési kerete', kind: 'int', min: 0, max: 1_000_000, unit: 'NFt', def: () => 5000, help: '' },
+  prison_training_daily_max:{ group: 'Büntetés-végrehajtás', label: 'Napi edzések száma', kind: 'int', min: 0, max: 10, def: () => 2, help: '' },
+  reintegration_days:       { group: 'Büntetés-végrehajtás', label: 'Visszailleszkedési program hossza', kind: 'int', min: 0, max: 60, unit: 'nap', def: () => 7, help: '0 = nincs automatikus program.' },
+  criminal_record_expunge_days: { group: 'Büntetés-végrehajtás', label: 'Mentesítés: várakozási idő az utolsó ítélettől', kind: 'int', min: 1, max: 3650, unit: 'nap', def: () => 30, help: 'Sikeres visszailleszkedési programmal a fele.' },
   suspicious_transfer_threshold: { group: 'Kereskedelmi szabályok', label: 'Gyanús tranzakció küszöb', kind: 'int', min: 1, max: 1e15, unit: 'NFt', def: () => 50_000_000 },
 };
 

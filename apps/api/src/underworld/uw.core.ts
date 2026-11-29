@@ -82,12 +82,60 @@ export class UwCore {
   treasury(t: any) { return this.k.treasury(t); }
   post(t: any, e: any) { return this.k.ledger.post(e, t); }
 
-  /** Napi kifizetési keret (NPC-gazdaságból): a mai CRIME_PAYOUT tételek összege + a kért összeg ≤ keret */
-  async payoutRoom(t: any, want: bigint) {
-    const cap = BigInt(await this.int('crime_daily_payout_cap'));
-    const used = BigInt((await sql<any>`SELECT COALESCE(sum(p.amount),0)::text s FROM journal_entries e JOIN postings p ON p.entry_id = e.id JOIN ledger_accounts a ON a.id = p.account_id
-      WHERE e.type = 'CRIME_PAYOUT' AND a.kind = 'TREASURY' AND e.created_at >= date_trunc('day', now())`.execute(t)).rows[0].s) * -1n;
-    const room = cap - used; return room <= 0n ? 0n : want > room ? room : want;
+  // ---------- CORE 7.1: auditált kibocsátás és keretek ----------
+  /** játéknap (Europe/Budapest) – a napi / heti keretek alapja */
+  gameDay() { return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Budapest', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+  /**
+   * Globális kibocsátási keret: a mai nap számlálósorát zárolja (atomi, párhuzamosan sem lépheti túl), és visszaadja, mennyi adható ki
+   * a kért összegből a napi és a heti (utolsó 7 játéknap) kereten belül. A tényleges kiadást az emit() rögzíti.
+   */
+  async globalRoom(t: any, want: bigint) {
+    if (want <= 0n) return 0n;
+    const day = this.gameDay();
+    await sql`INSERT INTO uw_emission_days(day, total) VALUES (${day}, 0) ON CONFLICT (day) DO NOTHING`.execute(t);
+    const row = (await sql<any>`SELECT total::text FROM uw_emission_days WHERE day = ${day} FOR UPDATE`.execute(t)).rows[0];
+    const week = BigInt((await sql<any>`SELECT COALESCE(sum(total),0)::text s FROM uw_emission_days WHERE day > (${day}::date - 7)`.execute(t)).rows[0].s);
+    const dayRoom = BigInt(await this.int('crime_daily_payout_cap')) - BigInt(row.total), weekRoom = BigInt(await this.int('crime_weekly_payout_cap')) - week;
+    const room = dayRoom < weekRoom ? dayRoom : weekRoom;
+    return room <= 0n ? 0n : want > room ? room : want;
+  }
+  /** karakterenkénti napi / heti keret (illegális NPC-forrású bevétel) – a karakterre zárolva */
+  async charRoom(t: any, charId: string, want: bigint) {
+    if (want <= 0n) return 0n;
+    await this.k.lock(t, `uw-char-emit:${charId}`);
+    const day = this.gameDay();
+    const r = (await sql<any>`SELECT COALESCE(sum(amount) FILTER (WHERE day = ${day}),0)::text d, COALESCE(sum(amount),0)::text w FROM uw_emissions
+      WHERE character_id = ${charId} AND day > (${day}::date - 7) AND source IN ('CRIME_PAYOUT','MARKET_BUYBACK','TERRITORY_REWARD')`.execute(t)).rows[0];
+    const dRoom = BigInt(await this.int('crime_char_daily_cap')) - BigInt(r.d), wRoom = BigInt(await this.int('crime_char_weekly_cap')) - BigInt(r.w);
+    const room = dRoom < wRoom ? dRoom : wRoom;
+    return room <= 0n ? 0n : want > room ? room : want;
+  }
+  /** kibocsátás rögzítése (append-only napló + napi számláló) – minden jutalom dokumentált könyvelési forrással */
+  async emit(t: any, o: { source: string; module: string; charId?: string | null; groupId?: string | null; amount?: bigint; item?: string | null; qty?: number; ref: string; entryId?: string | null; counted?: boolean }) {
+    const amt = o.amount || 0n;
+    await t.insertInto('uw_emissions').values({ day: this.gameDay(), source: o.source, module_id: o.module, character_id: o.charId || null, group_id: o.groupId || null, amount: amt.toString(),
+      item_code: o.item || null, item_qty: o.qty || 0, ref: o.ref, entry_id: o.entryId || null } as any).execute();
+    if (amt > 0n && o.counted !== false) await sql`UPDATE uw_emission_days SET total = total + ${amt.toString()}::bigint WHERE day = ${this.gameDay()}`.execute(t);
+  }
+  /** 7.0 kompatibilis: globális keret (a 7.1-ben a napi ÉS heti keret, minden bűnözési forrásra – nem csak a CRIME_PAYOUT-ra) */
+  payoutRoom(t: any, want: bigint) { return this.globalRoom(t, want); }
+  /** a jutalom szorzója a szolgálatban lévő rendőrök száma szerint (kevés rendőr = kisebb kockázat = kisebb jutalom) */
+  async policeMultiplierPct(t: any) {
+    const base = await this.int('crime_police_base_pct'), step = await this.int('crime_police_step_pct');
+    return Math.min(100, base + step * (await this.policeOnDuty(t)));
+  }
+  /** kezdővédelem és alt-farmolás elleni ellenőrzés */
+  async assertNotNewbie(t: any, charId: string) {
+    const h = await this.int('crime_newbie_min_age_h'); if (!h) return;
+    const c = await t.selectFrom('characters').select(['created_at']).where('id', '=', charId).executeTakeFirstOrThrow();
+    if (Date.now() - new Date(c.created_at).getTime() < h * 3600e3) throw forbidden('NEWBIE_PROTECTION', `Kezdővédelem: a karakter ${h} órás koráig nem vehet részt bűnözési eseményben.`);
+  }
+  async assertVictimAllowed(t: any, actorCharId: string, victimCharId: string | null) {
+    if (!victimCharId) return;
+    const [a, v] = await Promise.all([t.selectFrom('characters').select(['user_id']).where('id', '=', actorCharId).executeTakeFirstOrThrow(), t.selectFrom('characters').select(['user_id', 'created_at']).where('id', '=', victimCharId).executeTakeFirstOrThrow()]);
+    if (a.user_id === v.user_id) throw forbidden('OWN_ALT', 'Saját másik karaktered nem lehet célpont (alt-visszaélés ellen).');
+    const h = await this.int('crime_victim_protect_h');
+    if (h && Date.now() - new Date(v.created_at).getTime() < h * 3600e3) throw forbidden('VICTIM_PROTECTED', 'Ez a célpont kezdővédelem alatt áll.');
   }
 
   // ---------- csoportok ----------

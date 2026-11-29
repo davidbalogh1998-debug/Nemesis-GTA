@@ -34,7 +34,7 @@ export class CitizenService {
       if (!e) miss.push(`sikeres ${p.drivingTest} kategóriás forgalmi vizsga`);
     }
     if (p.noActiveWarrant && (await t.selectFrom('warrants').select('id').where('subject_character_id', '=', charId).where('status', '=', 'ACTIVE').executeTakeFirst())) miss.push('nem lehet ellene aktív elfogatóparancs');
-    if (p.cleanRecord && (await t.selectFrom('criminal_records').select('id').where('character_id', '=', charId).where('kind', '=', 'CONVICTION').executeTakeFirst())) miss.push('büntetlen előélet');
+    if (p.cleanRecord && (await t.selectFrom('criminal_records').select('id').where('character_id', '=', charId).where('kind', '=', 'CONVICTION').where('expunged_at' as any, 'is', null).executeTakeFirst())) miss.push('büntetlen előélet');
     if (dt.license_type?.startsWith('JOGOSITVANY') && (await t.selectFrom('character_licenses').select('status').where('character_id', '=', charId).where('type', '=', dt.license_type).where('status', '=', 'REVOKED').executeTakeFirst()))
       miss.push('a vezetői engedély bevonás alatt áll');
     if (p.ownVehicle || dt.per_vehicle) {
