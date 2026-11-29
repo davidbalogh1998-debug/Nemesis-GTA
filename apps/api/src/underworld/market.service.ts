@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
+import { randomUUID } from 'crypto';
 import { UwCore } from './uw.core';
 import { CrimeService } from './crime.service';
 import { AuthUser } from '../common/auth.decorators';
@@ -49,9 +50,15 @@ export class MarketService {
       demand = demand * power(0.9, extract(epoch FROM (now() - restocked_at)) / 3600.0), restocked_at = now()
       WHERE active AND now() - restocked_at > interval '5 minutes'`.execute(this.db);
   }
+  /**
+   * Adásvétel. CORE 7.0 terhelési javítás: a zárolások a tranzakció VÉGÉN, a lehető legrövidebb ideig – előbb minden olvasás és
+   * ellenőrzés, majd az áru sorának atomi készletcsökkentése (sorzár), végül a főkönyvi tétel (globális sorrendi zár) előre generált
+   * azonosítóval (a tárgyesemény erre hivatkozik; a FK-k halasztottak). Az egységár a tranzakció eleji állapotból számolódik.
+   */
   async trade(u: AuthUser, d: { characterId: string; item: string; quantity: number; side: 'BUY' | 'SELL'; payFrom?: 'DIRTY_CASH' | 'CASH' | 'GROUP'; group?: string; instanceId?: string; idempotencyKey: string }) {
     const ch = await this.c.myChar(u, d.characterId);
     this.c.assert(Number.isInteger(d.quantity) && d.quantity >= 1 && d.quantity <= 100, 'BAD_QTY', '1–100 darab.');
+    this.c.assert(d.side === 'BUY' || d.side === 'SELL', 'BAD_SIDE', 'BUY vagy SELL.');
     const key = `bm:${ch.id}:${d.idempotencyKey}`;
     const sens = await this.c.int('blackmarket_price_sensitivity');
     return this.c.tx(async (t) => {
@@ -59,7 +66,7 @@ export class MarketService {
       const prev = await t.selectFrom('blackmarket_trades').select(['public_id', 'total']).where('idempotency_key', '=', key).executeTakeFirst();
       if (prev) return { ok: true, replayed: true, id: prev.public_id, total: prev.total };
       const { ms, rep } = await this.access(t, ch.id);
-      const i = await t.selectFrom('blackmarket_items').selectAll().where('item_code', '=', String(d.item).toUpperCase()).where('active', '=', true).forUpdate().executeTakeFirst();
+      const i = await t.selectFrom('blackmarket_items').selectAll().where('item_code', '=', String(d.item).toUpperCase()).where('active', '=', true).executeTakeFirst();
       if (!i) throw notFound('ITEM_NOT_FOUND', 'Ilyen áru nincs a piacon.');
       i._sens = sens;
       this.c.assert(rep >= i.min_rep, 'REPUTATION', 'Ehhez az áruhoz nagyobb alvilági ismertség kell.', 'forbidden');
@@ -69,10 +76,9 @@ export class MarketService {
         this.c.assert(grp, 'GROUP_ONLY', 'Ezzel az áruval csak csoport kereskedhet.', 'forbidden');
         this.c.assert((grp.permissions || []).includes('TREASURY') || (grp.permissions || []).includes('MANAGE'), 'GROUP_PERMISSION', 'Szervezeti kereskedéshez kasszajog kell.', 'forbidden');
       }
-      const unit = this.price(i), pid = await this.c.nextId('FPI', t);
+      const unit = this.price(i), pid = await this.c.nextId('FPI', t), entryId = randomUUID();
       const tre = await this.c.treasury(t);
-      let total: bigint, entry: any, risk: string | null = null;
-      const seed = this.c.newSeed();
+      let total: bigint, lines: any[], reason: string, risk: string | null = null;
       if (d.side === 'BUY') {
         this.c.assert(i.stock >= d.quantity, 'OUT_OF_STOCK', `Csak ${i.stock} darab érhető el.`, 'conflict');
         total = unit * BigInt(d.quantity);
@@ -81,11 +87,10 @@ export class MarketService {
         const target = grp ? await t.selectFrom('containers').select(['id']).where('kind', '=', 'CRIME_GROUP').where('ref_id', '=', grp.group_id).executeTakeFirstOrThrow() : await this.c.k.charContainer(t, ch.id);
         const it = await t.selectFrom('item_catalog').select(['weight_g']).where('code', '=', i.item_code).executeTakeFirstOrThrow();
         await this.c.k.inventory.checkCapacity(t, target.id, BigInt(it.weight_g) * BigInt(d.quantity));
-        entry = await this.c.post(t, { idempotencyKey: key, type: 'ILLEGAL_PURCHASE', reason: `Feketepiaci vásárlás (fiktív) – ${d.quantity} × ${i.item_code}`, actorUserId: u.id, actorCharacterId: ch.id, metadata: { trade: pid, group: grp?.public_id || null },
-          lines: [{ accountId: from.id, amount: -total }, { accountId: tre.id, amount: total }] });
         const put = await this.c.k.inventory.put(t, target.id, i.item_code, d.quantity);
-        await this.c.k.itemEvent(t, { key, kind: 'BM_PURCHASE', code: i.item_code, toInstanceId: put.ids[0], to: target.id, qty: d.quantity, userId: u.id, charId: ch.id, entryId: entry.id });
-        await t.updateTable('blackmarket_items').set({ stock: i.stock - d.quantity, demand: sql`demand + ${d.quantity / Math.max(1, i.max_stock) * 10}` }).where('item_code', '=', i.item_code).execute();
+        await this.c.k.itemEvent(t, { key, kind: 'BM_PURCHASE', code: i.item_code, toInstanceId: put.ids[0], to: target.id, qty: d.quantity, userId: u.id, charId: ch.id, entryId });
+        lines = [{ accountId: from.id, amount: -total }, { accountId: tre.id, amount: total }];
+        reason = `Feketepiaci vásárlás (fiktív) – ${d.quantity} × ${i.item_code}`;
       } else {
         this.c.assert(i.buyback_pct > 0, 'NOT_BUYING', 'Ezt az árut a piac nem vásárolja.', 'conflict');
         const inst = d.instanceId ? await t.selectFrom('item_instances').selectAll().where('id', '=', d.instanceId).forUpdate().executeTakeFirst() : null;
@@ -94,19 +99,26 @@ export class MarketService {
         total = await this.c.payoutRoom(t, (unit * BigInt(i.buyback_pct) / 100n) * BigInt(d.quantity));
         this.c.assert(total > 0n, 'MARKET_CLOSED', 'A piac ma már nem vásárol (napi keret).', 'conflict');
         await this.c.k.consumeQty(t, inst, d.quantity);
-        await this.c.k.itemEvent(t, { key, kind: 'BM_SALE', code: i.item_code, instanceId: inst.id, from: cont.id, qty: d.quantity, userId: u.id, charId: ch.id });
-        entry = await this.c.post(t, { idempotencyKey: key, type: 'ILLEGAL_SALE', reason: `Feketepiaci eladás (fiktív) – ${d.quantity} × ${i.item_code}`, actorUserId: u.id, actorCharacterId: ch.id, metadata: { trade: pid },
-          lines: [{ accountId: tre.id, amount: -total }, { accountId: (await this.c.dirtyAccount(t, ch.id)).id, amount: total }] });
-        await t.updateTable('blackmarket_items').set({ stock: Math.min(i.max_stock, i.stock + d.quantity), demand: sql`GREATEST(0, demand - ${d.quantity / Math.max(1, i.max_stock) * 10})` }).where('item_code', '=', i.item_code).execute();
+        await this.c.k.itemEvent(t, { key, kind: 'BM_SALE', code: i.item_code, instanceId: inst.id, from: cont.id, qty: d.quantity, userId: u.id, charId: ch.id, entryId });
+        lines = [{ accountId: tre.id, amount: -total }, { accountId: (await this.c.dirtyAccount(t, ch.id)).id, amount: total }];
+        reason = `Feketepiaci eladás (fiktív) – ${d.quantity} × ${i.item_code}`;
       }
       // játékbeli kockázati esemény: névtelen bejelentés a rendőrségnek (személyes adat nélkül)
-      if (this.c.chance(seed, 'risk', i.risk_pct)) {
+      if (this.c.chance(this.c.newSeed(), 'risk', i.risk_pct)) {
         risk = 'NEVTELEN_BEJELENTES';
         await this.c.dispatch.create(t, { service: 'POLICE', description: 'Névtelen bejelentés: gyanús feketepiaci adásvétel a városban', x: 550, y: 550, source: 'CRIME_ENGINE', priority: 4 });
       }
-      await t.insertInto('blackmarket_trades').values({ public_id: pid, character_id: ch.id, group_id: grp?.group_id || null, item_code: i.item_code, side: d.side, quantity: d.quantity, unit_price: unit.toString(), total: total.toString(), entry_id: entry.id, risk_event: risk, idempotency_key: key }).execute();
+      await t.insertInto('blackmarket_trades').values({ public_id: pid, character_id: ch.id, group_id: grp?.group_id || null, item_code: i.item_code, side: d.side, quantity: d.quantity, unit_price: unit.toString(), total: total.toString(), entry_id: entryId, risk_event: risk, idempotency_key: key }).execute();
       await this.c.repAdjust(t, ch.id, 1, `bm:${pid}`, 'crime.blackmarket');
       if (grp) await this.c.groupHistory(t, grp.group_id, 'BLACKMARKET', `Feketepiaci ${d.side === 'BUY' ? 'vásárlás' : 'eladás'}: ${d.quantity} × ${i.item_code}`, ch.id);
+      // atomi készletmozgás (sorzár csak innen a COMMIT-ig)
+      const dq = d.quantity / Math.max(1, i.max_stock) * 10;
+      const upd = d.side === 'BUY'
+        ? await sql<any>`UPDATE blackmarket_items SET stock = stock - ${d.quantity}, demand = demand + ${dq} WHERE item_code = ${i.item_code} AND stock >= ${d.quantity} RETURNING stock`.execute(t)
+        : await sql<any>`UPDATE blackmarket_items SET stock = LEAST(max_stock, stock + ${d.quantity}), demand = GREATEST(0, demand - ${dq}) WHERE item_code = ${i.item_code} RETURNING stock`.execute(t);
+      if (!upd.rows.length) throw conflict('OUT_OF_STOCK', 'Időközben elfogyott.');
+      // főkönyvi tétel utoljára (a globális sorrendi zár a lehető legrövidebb ideig)
+      await this.c.post(t, { id: entryId, idempotencyKey: key, type: d.side === 'BUY' ? 'ILLEGAL_PURCHASE' : 'ILLEGAL_SALE', reason, actorUserId: u.id, actorCharacterId: ch.id, metadata: { trade: pid, group: grp?.public_id || null }, lines });
       return { ok: true, replayed: false, id: pid, unitPrice: unit.toString(), total: total.toString(), riskEvent: risk };
     });
   }

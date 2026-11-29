@@ -1,0 +1,5 @@
+CORE 6.1 – főkönyvi mikrobenchmark: ledger_post() közvetlenül (BEGIN; ledger_post; COMMIT), N párhuzamos klienssel, 10 mp/fokozat, 2 vCPU, dev PostgreSQL 16. Mérve: 2026-11-29 11:15. Szkript: scripts/bench/ledger-bench.js
+párhuzamosság   1:   831 könyvelés/s   p50 1.1 ms  p95 1.7 ms  p99 2.9 ms
+párhuzamosság   4:   841 könyvelés/s   p50 4.5 ms  p95 6.2 ms  p99 8.2 ms
+párhuzamosság  16:   864 könyvelés/s   p50 18.1 ms  p95 22.2 ms  p99 27.9 ms
+párhuzamosság  50:   706 könyvelés/s   p50 68.8 ms  p95 91.8 ms  p99 115.4 ms

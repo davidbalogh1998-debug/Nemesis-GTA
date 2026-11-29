@@ -208,7 +208,6 @@ export class GroupsService {
   }
   async transferLead(u: AuthUser, d: { characterId: string; group: string; target: string }) {
     const ch = await this.c.myChar(u, d.characterId);
-    this.c.assert(String(d.reason || '').trim().length >= 10, 'REASON_REQUIRED', 'A megszüntetés indoklása kötelező (min. 10 karakter).');
     return this.c.tx(async (t) => {
       const m = await this.c.requireGroupPerm(t, ch.id, d.group, 'MANAGE');
       this.c.assert(m.role_level === 100, 'LEADER_ONLY', 'Csak a vezető adhatja át a vezetést.', 'forbidden');

@@ -25,7 +25,7 @@ const BASE = process.env.API_URL || 'http://localhost:3000';
 const API = BASE + '/api';
 const WS_URL = process.env.WS_URL || BASE.replace(/^http/, 'ws') + '/api/ws';
 const N = +(process.argv[2] || 300), SEC = +(process.argv[3] || 60);
-const EXPECTED = new Set(['COOLDOWN', 'BUSY', 'RATE_LIMIT', 'TOO_EARLY', 'INSUFFICIENT_FUNDS', 'TOO_TIRED', 'NOT_EDIBLE', 'SPOILED', 'CAPACITY']);
+const EXPECTED = new Set(['OUT_OF_STOCK', 'COOLDOWN', 'BUSY', 'RATE_LIMIT', 'TOO_EARLY', 'INSUFFICIENT_FUNDS', 'TOO_TIRED', 'NOT_EDIBLE', 'SPOILED', 'CAPACITY']);
 const pct = (a: number[], p: number) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor((p / 100) * s.length))] : 0; };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const fmt = (a: number[]) => a.length ? `n=${String(a.length).padStart(6)}  p50=${pct(a, 50).toFixed(0).padStart(4)}  p95=${pct(a, 95).toFixed(0).padStart(5)}  p99=${pct(a, 99).toFixed(0).padStart(5)}  max=${a.reduce((m, x) => (x > m ? x : m), 0).toFixed(0)} ms` : 'n=0';
@@ -59,8 +59,8 @@ function procs() {
 }
 const totalCpu = () => { const s = readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number); return { idle: s[3] + s[4], total: s.reduce((a, b) => a + b, 0) }; };
 
-type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life';
-type Usr = { name: string; token: string; cid: string; uuid?: string; grp: Grp; number?: string; ws?: WebSocket; wsReady?: boolean };
+type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life' | 'alvilag';
+type Usr = { name: string; token: string; cid: string; uuid?: string; grp: Grp; number?: string; group?: string; ws?: WebSocket; wsReady?: boolean };
 
 async function setup(pool: Pool) {
   const hash = await argon2.hash('LoadTest12345', { type: argon2.argon2id });
@@ -69,7 +69,7 @@ async function setup(pool: Pool) {
   await pool.query(`INSERT INTO users(email, username, password_hash, role, email_verified_at, birth_year, is_test)
     SELECT n || '@load.test', n, $1, 'PLAYER', now(), 1995, true FROM unnest($2::text[]) n`, [hash, names]);
   const o = must(await j('POST', '/auth/login', undefined, { login: process.env.OWNER_LOGIN, password: process.env.OWNER_PASSWORD }), 'owner login');
-  const grpOf = (i: number): Grp => { const x = i % 20; return x < 6 ? 'kozosseg' : x < 12 ? 'gazdasag' : x < 15 ? 'allam' : 'life'; };
+  const grpOf = (i: number): Grp => { const x = i % 20; return x < 3 ? 'alvilag' : x < 6 ? 'kozosseg' : x < 12 ? 'gazdasag' : x < 15 ? 'allam' : 'life'; };
   const users: Usr[] = [];
   for (let i = 0; i < names.length; i += 20) {
     users.push(...(await Promise.all(names.slice(i, i + 20).map(async (n, k) => {
@@ -90,6 +90,17 @@ async function setup(pool: Pool) {
       const ph = must(await j('GET', `/life/phone?characterId=${u.cid}`, u.token), 'telefon lista');
       must(await j('POST', '/life/phone/sim/insert', u.token, { characterId: u.cid, phoneId: ph.phones[0].id, simInstanceId: s.simInstanceId }), 'sim be');
       u.number = s.number;
+    }));
+  }
+  // CORE 7.0 ALVILÁG-felhasználók: banda alapítása (díj a főkönyvön) + készpénzfelvétel; a feketepiaci készlet a terheléshez megemelve (auditált tulajdonosi módosítás)
+  must(await j('PATCH', '/uw/owner/market/MASZK', o.accessToken, { stock: 100000, maxStock: 100000, reason: 'Vegyes terheléses teszt: készlet' }), 'piac');
+  const uw = users.filter((u) => u.grp === 'alvilag');
+  for (let i = 0; i < uw.length; i += 10) {
+    await Promise.all(uw.slice(i, i + 10).map(async (u, k) => {
+      const tag = `T${(i + k).toString(36).toUpperCase()}${run.slice(-2).toUpperCase().replace(/[^A-Z0-9]/g, 'X')}`.slice(0, 5);
+      const g = must(await j('POST', '/uw/groups', u.token, { characterId: u.cid, kind: 'GANG', name: `Terhelés ${run} ${i + k}`, tag, idempotencyKey: randomUUID() }), 'banda');
+      u.group = g.id;
+      must(await j('POST', `/economy/${u.cid}/move`, u.token, { op: 'CASH_WITHDRAW', amount: '100000', idempotencyKey: randomUUID() }), 'készpénz');
     }));
   }
   return { users, owner: o.accessToken };
@@ -113,7 +124,7 @@ function connectWs(u: Usr) {
 
 async function run(users: Usr[], sec: number) {
   const lat: Record<string, number[]> = {}; const add = (k: string, ms: number) => (lat[k] = lat[k] || []).push(ms);
-  const byGrp: Record<Grp, number[]> = { kozosseg: [], gazdasag: [], allam: [], life: [] };
+  const byGrp: Record<Grp, number[]> = { kozosseg: [], gazdasag: [], allam: [], life: [], alvilag: [] };
   let ok = 0, expected = 0, errors = 0; const errSamples: Record<string, number> = {};
   const record = (u: Usr, k: string, r: any) => {
     add(k, r.ms); byGrp[u.grp].push(r.ms);
@@ -127,7 +138,14 @@ async function run(users: Usr[], sec: number) {
     await sleep(Math.random() * 1000);
     while (Date.now() < end) {
       const x = Math.random();
-      if (u.grp === 'kozosseg') {
+      if (u.grp === 'alvilag') {
+        if (x < 0.25) record(u, 'uw.crimes', await j('GET', `/uw/crimes?characterId=${u.cid}`, u.token));
+        else if (x < 0.45) record(u, 'uw.market', await j('GET', `/uw/market?characterId=${u.cid}`, u.token));
+        else if (x < 0.60) record(u, 'uw.groups', await j('GET', `/uw/groups?characterId=${u.cid}`, u.token));
+        else if (x < 0.75) { const k = randomUUID(); const r = await j('POST', '/uw/market/trade', u.token, { characterId: u.cid, item: 'MASZK', quantity: 1, side: 'BUY', payFrom: 'CASH', idempotencyKey: k }); record(u, 'uw.trade', r); if (r.status === 200) audit.keys.add(`bm:${u.uuid}:${k}`); }
+        else if (x < 0.88) { const k = randomUUID(); const r = await j('POST', '/uw/groups/deposit', u.token, { characterId: u.cid, group: u.group, amount: String(1 + Math.floor(Math.random() * 20)), from: 'CHECKING', idempotencyKey: k }); record(u, 'uw.deposit', r); if (r.status === 200) audit.keys.add(`grp-dep:${u.uuid}:${k}`); }
+        else record(u, 'uw.reputation', await j('GET', `/uw/reputation?characterId=${u.cid}`, u.token));
+      } else if (u.grp === 'kozosseg') {
         if (x < 0.4) record(u, 'connect.bootstrap', await j('GET', '/connect/bootstrap', u.token));
         else if (x < 0.75) record(u, 'connect.feed', await j('GET', '/connect/feed', u.token));
         else record(u, 'connect.notifications', await j('GET', '/connect/notifications', u.token));
@@ -176,7 +194,7 @@ async function run(users: Usr[], sec: number) {
 
 async function main() {
   const pool = new Pool({ connectionString: process.env.DATABASE_URL, max: 4 });
-  console.log(`NEMESIS CORE 6.0 – vegyes terheléses teszt: ${N} egyidejű felhasználó, ${SEC} mp, API: ${BASE}`);
+  console.log(`NEMESIS CORE 7.0 – vegyes terheléses teszt: ${N} egyidejű felhasználó, ${SEC} mp, API: ${BASE}`);
   const t0 = Date.now(); const { users } = await setup(pool);
   console.log(`  előkészítés: ${((Date.now() - t0) / 1000).toFixed(1)} mp (fiókok, karakterek, kezdőtőke, ${users.filter((u) => u.grp === 'life').length} telefon + SIM)`);
   for (let i = 0; i < users.length; i += 50) await Promise.all(users.slice(i, i + 50).map(connectWs));
@@ -189,7 +207,7 @@ async function main() {
   const r = await run(users, SEC);
   clearInterval(timer); await sleep(1500);
   const all = Object.values(r.lat).flat(); const total = r.ok + r.expected + r.errors;
-  const FIN = new Set(['eco.transfer', 'life.buy']); // pénzmozgással járó (főkönyvi tételt író) kérések
+  const FIN = new Set(['eco.transfer', 'life.buy', 'uw.trade', 'uw.deposit']); // pénzmozgással járó (főkönyvi tételt író) kérések
   const fin = Object.entries(r.lat).filter(([k]) => FIN.has(k)).flatMap(([, v]) => v), nonfin = Object.entries(r.lat).filter(([k]) => !FIN.has(k)).flatMap(([, v]) => v);
   console.log(`\n  Kérések: ${total} (${(total / SEC).toFixed(1)} kérés/s) – sikeres ${r.ok}, várt üzleti elutasítás ${r.expected}, HIBA ${r.errors} (hibaarány ${(100 * r.errors / Math.max(1, total)).toFixed(3)}%)`);
   console.log(`  Összesen        ${fmt(all)}`);

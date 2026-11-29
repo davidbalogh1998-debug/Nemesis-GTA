@@ -1,4 +1,4 @@
-// CORE 5.1/6.0 – böngészőkompatibilitási füstpróba WebKitGTK motorral (a Safari WebKit-motorja; NEM maga a Safari).
+// CORE 5.1/6.0/7.0 – böngészőkompatibilitási füstpróba WebKitGTK motorral (a Safari WebKit-motorja; NEM maga a Safari).
 // Futtatás: xvfb-run -a node webkit-smoke.js   (WebKitWebDriver + MiniBrowser kell; BASE=http://localhost:8080/)
 const { spawn } = require('child_process');
 const BASE = process.env.BASE || 'http://localhost:8080/', PORT = 4455;
@@ -19,7 +19,7 @@ const results = []; const step = (n, ok, note) => { results.push({ n, ok, note }
     await js(`document.querySelector('#lu').value='vevo1'; document.querySelector('#lp').value='Jelszo12345'; document.querySelector('[data-a="liveLogin"]').click();`);
     await wait(3500); if (await js("return !!document.querySelector('[data-a=\"pickChar\"]')")) { await js("document.querySelector('[data-a=\"pickChar\"]').click()"); await wait(3000); }
     step('Bejelentkezés és karakterválasztás', await js("return document.querySelector('#nav') && document.querySelector('#nav').innerText.includes('Életvitel')"), '');
-    for (const [h, sel, n] of [['#elet', '.panel', 'Életvitel'], ['#egeszseg', '.panel', 'Egészségem'], ['#kepessegek', '.bar', 'Képességek'], ['#oktatas', '[data-a]', 'Oktatás'], ['#otthon', '.panel', 'Otthonom'], ['#ruhatar', '.panel', 'Ruhatár'], ['#kapcsolatok', '.panel', 'IC kapcsolatok'], ['#hirnev', '.stat', 'Hírnév'], ['#telefon', '.panel', 'Telefon'], ['#connect', '#cxDot', 'Connect'], ['#bank', '.panel', 'NFt Bank'], ['#ugyfelkapu', '.panel', 'Ügyfélkapu']]) {
+    for (const [h, sel, n] of [['#alvilag', '.panel', 'Alvilág (7.0)'], ['#nyomok', '.panel', 'Bűnügyi nyomok (7.0)'], ['#elet', '.panel', 'Életvitel'], ['#egeszseg', '.panel', 'Egészségem'], ['#kepessegek', '.bar', 'Képességek'], ['#oktatas', '[data-a]', 'Oktatás'], ['#otthon', '.panel', 'Otthonom'], ['#ruhatar', '.panel', 'Ruhatár'], ['#kapcsolatok', '.panel', 'IC kapcsolatok'], ['#hirnev', '.stat', 'Hírnév'], ['#telefon', '.panel', 'Telefon'], ['#connect', '#cxDot', 'Connect'], ['#bank', '.panel', 'NFt Bank'], ['#ugyfelkapu', '.panel', 'Ügyfélkapu']]) {
       await js(`location.hash='${h}'`); await wait(1800);
       const ok = await js(`return !!document.querySelector('#view ${sel}') && !document.querySelector('#view').innerText.includes('Betöltés…')`);
       step(`Oldal: ${n}`, ok, '');

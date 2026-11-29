@@ -1,5 +1,5 @@
 {
- "at": "2026-11-28T22:46:17.765Z",
+ "at": "2026-11-29T10:16:44.657Z",
  "results": [
   {
    "n": "Oldal betöltése",
@@ -13,6 +13,16 @@
   },
   {
    "n": "Bejelentkezés és karakterválasztás",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Alvilág (7.0)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Bűnügyi nyomok (7.0)",
    "ok": true,
    "note": ""
   },

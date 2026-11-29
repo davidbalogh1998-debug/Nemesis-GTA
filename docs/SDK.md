@@ -1,4 +1,4 @@
-# NEMESIS Gameplay Module SDK (6.0.0-dev) – fejlesztői dokumentáció
+# NEMESIS Gameplay Module SDK (6.0.0-dev → 7.0.0-dev) – fejlesztői dokumentáció
 
 A CORE 6.0 minden életviteli funkciója modulként fut, és ugyanígy épülnek majd a CORE 7.0+ játékmodulok (bűnözés, rendőrség, járművek,
 üzemanyag, HUD, NPC, világesemények…). A modul **nem fér hozzá közvetlenül az adatbázishoz és a főkönyvhöz**: egy korlátozott,
@@ -103,3 +103,25 @@ hiba; a konfiguráció csak sémának megfelelően menthető; a főkönyv-ellen�
 - A modulok ugyanabban a Node-folyamatban futnak (nincs folyamatszintű homokozó): a korlátozás API-szintű. Harmadik féltől származó,
   nem ellenőrzött modul betöltése **nem támogatott** – csak a NEMESIS-csapat által átnézett modul kerülhet a kódbázisba.
 - Futásidejű (újraindítás nélküli) modulbetöltés nincs; új modul kódváltozás + újraindítás.
+
+## 8. CORE 7.0 kiegészítések
+
+**Visszafelé kompatibilis bővítés:** az `InteractionHandler` új, opcionális mezője:
+
+```ts
+duration?: (run: InteractionRunCtx) => Promise<number | null | undefined>;   // ms; 1 mp – 10 perc közé szorítva
+```
+Ha a kezelő megadja, a futás időtartama ebből jön (pl. bűnözési lépésenként eltérő); ha `null`/hiányzik, marad az `interaction_defs`
+időtartama. Meglévő 6.0-modulokon semmi nem változik.
+
+**A 7.0 modulok mint példák** (`apps/api/src/underworld/uw.module.ts`): a 12 `crime.*` modul ugyanígy, `reg.load([...])`-dal
+regisztrál, függőségekkel (`crime.core` → `core.sdk`, `life.interactions`; a többi → `crime.core` / `crime.groups`). Interakciókezelők:
+`BUNOZES_LEPES` (validate + duration + complete), `HELYSZINELES`, `LABORVIZSGALAT`.
+
+**Fontos különbség:** a `crime.*` modulok a CORE belső szolgáltatásai (a NEMESIS-csapat kódja), ezért közvetlenül a CORE-szolgáltatásokat
+használják (főkönyv, inventory, diszpécser) – a `ModuleContext` korlátai a **külső / harmadik féltől származó** modulokra vonatkoznak.
+Ettől függetlenül a 7.0 is betartja a CORE szabályait: minden pénzmozgás kiegyensúlyozott, idempotens főkönyvi tétel; minden tárgymozgás
+inventory-esemény; nincs párhuzamos gazdaság.
+
+**Kikapcsolás:** egy `crime.*` modul kikapcsolása (tulajdonos, indoklással) a hozzá tartozó bűncselekmény-típusokat zárolja
+(`MODULE_DISABLED`); függő modul nem maradhat aktív kikapcsolt függőséggel.

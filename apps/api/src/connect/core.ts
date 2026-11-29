@@ -96,9 +96,13 @@ export class ConnectCore {
       LEFT JOIN business_members bm ON bm.business_id = b.id AND bm.character_id = c.id AND (bm.share_bps > 0 OR bm.is_manager)
       LEFT JOIN employment_contracts e ON e.business_id = b.id AND e.character_id = c.id AND e.status = 'ACTIVE'
       WHERE b.status = 'ACTIVE' AND (bm.character_id IS NOT NULL OR e.id IS NOT NULL) ORDER BY b.public_id, bm.is_manager DESC NULLS LAST`.execute(this.db)).rows;
-    return { inst: new Map(inst.map((r: any) => [r.code, r])), biz: new Map(biz.map((r: any) => [r.public_id, r])) };
+    // CORE 7.0: banda / bűnszervezet tagságok (a belső csatornákhoz) – szintén egy lekérdezés, legmagasabb rang elöl
+    const crime = (await sql<any>`SELECT DISTINCT ON (g.public_id) g.public_id, gm.character_id, r.permissions FROM crime_groups g JOIN crime_group_members gm ON gm.group_id = g.id AND gm.status = 'ACTIVE'
+      JOIN crime_group_roles r ON r.id = gm.role_id JOIN characters c ON c.id = gm.character_id
+      WHERE g.status = 'ACTIVE' AND c.user_id = ${u.id} AND c.status = 'ACTIVE' ORDER BY g.public_id, r.level DESC`.execute(this.db)).rows;
+    return { inst: new Map(inst.map((r: any) => [r.code, r])), biz: new Map(biz.map((r: any) => [r.public_id, r])), crime: new Map(crime.map((r: any) => [r.public_id, r])) };
   }
-  async access(u: AuthUser, ch: any, opts: { fresh?: boolean; pre?: { inst: Map<string, any>; biz: Map<string, any> } } = {}): Promise<Access> {
+  async access(u: AuthUser, ch: any, opts: { fresh?: boolean; pre?: { inst: Map<string, any>; biz: Map<string, any>; crime?: Map<string, any> } } = {}): Promise<Access> {
     const key = `${u.id}:${ch.id}`;
     const hit = this.cache.get(key);
     if (!opts.fresh && hit && hit.exp > Date.now()) return hit.a;
@@ -107,7 +111,7 @@ export class ConnectCore {
     if (this.cache.size > 50000) this.cache.clear();
     return a;
   }
-  private async computeAccess(u: AuthUser, ch: any, pre?: { inst: Map<string, any>; biz: Map<string, any> }): Promise<Access> {
+  private async computeAccess(u: AuthUser, ch: any, pre?: { inst: Map<string, any>; biz: Map<string, any>; crime?: Map<string, any> }): Promise<Access> {
     const no = (reason: string): Access => ({ read: false, write: false, reason });
     if (!this.can(u, 'connect.use')) return no('NO_PERMISSION');
     const mgr = this.can(u, 'connect.manage');
@@ -143,7 +147,7 @@ export class ConnectCore {
       if (ch.write_perm) write = manage;
     } else if (ch.owner_type === 'CRIME_GROUP') {
       // CORE 7.0: banda / bűnszervezet belső csatornája – csak aktív tag; a tagság nem nyilvános, a csatorna létezése sem látszik másnak
-      const m = (await sql<any>`SELECT gm.character_id, r.permissions FROM crime_groups g JOIN crime_group_members gm ON gm.group_id = g.id AND gm.status = 'ACTIVE'
+      const m = pre?.crime ? pre.crime.get(ch.owner_ref) : (await sql<any>`SELECT gm.character_id, r.permissions FROM crime_groups g JOIN crime_group_members gm ON gm.group_id = g.id AND gm.status = 'ACTIVE'
         JOIN crime_group_roles r ON r.id = gm.role_id JOIN characters c ON c.id = gm.character_id
         WHERE g.public_id = ${ch.owner_ref} AND g.status = 'ACTIVE' AND c.user_id = ${u.id} AND c.status = 'ACTIVE' ORDER BY r.level DESC LIMIT 1`.execute(this.db)).rows[0];
       if (!m) return no('NOT_MEMBER');

@@ -176,6 +176,12 @@ describe('Bandák és szervezetek', () => {
     const rs = await Promise.all([...Array(6)].map(() => post(A, 'groups/withdraw', { group: GA, amount: '30000', kind: 'GROUP_FUND', idempotencyKey: key() })));
     expect(rs.filter((r) => r.status === 200).length).toBe(3);
     expect(await bal(gid, 'GROUP_FUND', 'CRIME_GROUP')).toBe(10000n);
+    // vezetőváltás oda-vissza: csak a vezető adhatja át; a régi vezető a második rangra kerül
+    expect((await post(B, 'groups/lead', { group: GA, target: A.cid })).status).toBe(403);
+    ok(await post(A, 'groups/lead', { group: GA, target: B.cid }));
+    expect(ok(await get(B, 'groups')).body.items.find((g: any) => g.id === GA).me.level).toBe(100);
+    ok(await post(B, 'groups/lead', { group: GA, target: A.cid }));
+    expect(ok(await get(A, 'groups')).body.items.find((g: any) => g.id === GA).me.level).toBe(100);
   });
 });
 
