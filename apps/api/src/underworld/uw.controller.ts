@@ -9,6 +9,8 @@ import { MarketService } from './market.service';
 import { RacingService } from './racing.service';
 import { EvidenceService } from './evidence.service';
 import { UwOwnerService } from './uw.owner.service';
+import { UwEconomyService } from './uw.economy.service';
+import { ModuleRegistry } from '../life/sdk/registry.service';
 
 const U = 'crime.use';
 const cid = (q: any) => { const c = String(q?.characterId || ''); if (!c) throw bad('CHARACTER_REQUIRED', 'Add meg a karaktert.'); return c; };
@@ -101,7 +103,21 @@ export class UwController {
 /** Tulajdonosi / adminisztrátori kezelés (/api/uw/owner/…): katalógusok, csoportok, területek, audit – mindig indoklással. */
 @Controller('uw/owner')
 export class UwOwnerController {
-  constructor(private own: UwOwnerService, private groups: GroupsService, private terr: TerritoryService, private market: MarketService, private crime: CrimeService, private ev: EvidenceService) {}
+  constructor(private own: UwOwnerService, private groups: GroupsService, private terr: TerritoryService, private market: MarketService, private crime: CrimeService, private ev: EvidenceService,
+    private eco: UwEconomyService, private reg: ModuleRegistry) {}
+  // CORE 7.1 – modulok, statisztika, események, helyszínek, küldetéstípusok, gazdasági jelentések
+  @Get('modules') @RequirePerms('crime.manage') async modules() { return { items: (await this.reg.list()).items.filter((m: any) => /^(crime|prison)\./.test(m.id) || m.id === 'game.crime') }; }
+  @Get('stats') @RequirePerms('crime.manage') stats(@Query('days') days?: string) { return this.eco.stats(Number(days) || 30); }
+  @Get('runs') @RequirePerms('crime.manage') runs(@Query('state') state?: string) { return this.eco.runs(state); }
+  @Post('runs/:id/resolve') @HttpCode(200) @RequirePerms('crime.manage') resolve(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: any) { return this.crime.ownerResolve(u, id, d); }
+  @Get('locations') @RequirePerms('crime.manage') locs() { return this.eco.locations(); }
+  @Patch('locations/:id') @RequirePerms('crime.manage') loc(@CurrentUser() u: AuthUser, @Param('id') id: string, @Body() d: any) { return this.eco.setLocation(u, id, d); }
+  @Post('defs/:code/clone') @HttpCode(200) @RequirePerms('crime.manage') clone(@CurrentUser() u: AuthUser, @Param('code') c: string, @Body() d: any) { return this.eco.cloneDef(u, c, d); }
+  @Get('economy/emissions') @RequirePerms('crime.manage') em(@Query('days') days?: string) { return this.eco.emissions(Number(days) || 30); }
+  @Get('economy/compare') @RequirePerms('crime.manage') cmp(@Query('days') days?: string) { return this.eco.compare(Number(days) || 30); }
+  @Get('economy/inflation') @RequirePerms('crime.manage') infl(@Query('days') days?: string) { return this.eco.inflation(Number(days) || 30); }
+  @Post('economy/snapshot') @HttpCode(200) @RequirePerms('crime.manage') snap() { return this.eco.snapshot(); }
+  @Post('economy/abuse') @HttpCode(200) @RequirePerms('crime.audit') abuse(@CurrentUser() u: AuthUser, @Body() d: any) { return this.eco.abuse(u, d.reason); }
   @Get('overview') @RequirePerms('crime.manage') ov() { return this.own.overview(); }
   @Get('catalog') @RequirePerms('crime.manage') cat() { return this.own.catalog(); }
   @Patch('defs/:code') @RequirePerms('crime.manage') def(@CurrentUser() u: AuthUser, @Param('code') c: string, @Body() d: any) { return this.own.updateDef(u, c, d); }

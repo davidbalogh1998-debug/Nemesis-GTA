@@ -144,7 +144,8 @@ async function run(users: Usr[], sec: number) {
         else if (x < 0.60) record(u, 'uw.groups', await j('GET', `/uw/groups?characterId=${u.cid}`, u.token));
         else if (x < 0.75) { const k = randomUUID(); const r = await j('POST', '/uw/market/trade', u.token, { characterId: u.cid, item: 'MASZK', quantity: 1, side: 'BUY', payFrom: 'CASH', idempotencyKey: k }); record(u, 'uw.trade', r); if (r.status === 200) audit.keys.add(`bm:${u.uuid}:${k}`); }
         else if (x < 0.88) { const k = randomUUID(); const r = await j('POST', '/uw/groups/deposit', u.token, { characterId: u.cid, group: u.group, amount: String(1 + Math.floor(Math.random() * 20)), from: 'CHECKING', idempotencyKey: k }); record(u, 'uw.deposit', r); if (r.status === 200) audit.keys.add(`grp-dep:${u.uuid}:${k}`); }
-        else record(u, 'uw.reputation', await j('GET', `/uw/reputation?characterId=${u.cid}`, u.token));
+        else if (x < 0.94) record(u, 'uw.reputation', await j('GET', `/uw/reputation?characterId=${u.cid}`, u.token));
+        else record(u, 'prison.me', await j('GET', `/prison-life/me?characterId=${u.cid}`, u.token)); // CORE 7.1
       } else if (u.grp === 'kozosseg') {
         if (x < 0.4) record(u, 'connect.bootstrap', await j('GET', '/connect/bootstrap', u.token));
         else if (x < 0.75) record(u, 'connect.feed', await j('GET', '/connect/feed', u.token));

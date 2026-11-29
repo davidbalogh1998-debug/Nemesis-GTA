@@ -1,0 +1,10 @@
+=== probe70 (API_WORKERS=2, WS_WORKERS=0, 90 mp)
+  WebSocket: 300/300 kapcsolat hitelesítve
+  Kérések: 27704 (307.8 kérés/s) – sikeres 27704, várt üzleti elutasítás 0, HIBA 0 (hibaarány 0.000%)
+  Összesen        n= 27704  p50= 194  p95=  822  p99= 2142  max=20273 ms
+  PÉNZÜGYI        n=  4349  p50= 557  p95= 2337  p99= 6089  max=20273 ms   (átutalás, vásárlás – főkönyvi tétel)
+  NEM PÉNZÜGYI    n= 23355  p50= 163  p95=  602  p99= 1004  max=3283 ms
+  SMS: 389 elküldve, 389 kézbesítve WS-en (100.0%), kézbesítés n=   389  p50= 604  p95= 1013  p99= 2524  max=3176 ms
+  CPU (100% = 1 mag): API átlag 76% / csúcs 81%, PostgreSQL átlag 98% / csúcs 102%; gép összesen átlag 99% (2 mag)
+  Terhelésgenerátor (ugyanezen a gépen) CPU: 19% (1 mag = 100%)
+  Főkönyv-ellenőrzés: {"ok":true,"entriesChecked":366071,"totalBalance":"0","balanceMismatches":[],"unbalancedEntries":[],"brokenHashChain":[]}; negatív készlet: 0

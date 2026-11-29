@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T10:16:44.657Z",
+ "at": "2026-11-29T14:28:14.905Z",
  "results": [
   {
    "n": "Oldal betöltése",
@@ -23,6 +23,11 @@
   },
   {
    "n": "Oldal: Bűnügyi nyomok (7.0)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Börtönélet (7.1)",
    "ok": true,
    "note": ""
   },

@@ -149,9 +149,9 @@ export class PrisonLifeService {
           if (await this.k.int('prison_work_requires_presence')) await this.requirePresence(ctx.characterId);
         }
         if (act === 'PROGRAM') {
-          const e = await this.db.selectFrom('prison_program_enrollments').selectAll().where('inmate_id', '=', i.id).where('program_code', '=', String(ctx.target?.program || '').toUpperCase()).where('status', '=', 'ACTIVE').executeTakeFirst();
+          const e = await this.db.selectFrom('prison_program_enrollments').select(['id', sql<boolean>`last_session_day = ${this.clock().day}::date`.as('today')]).where('inmate_id', '=', i.id).where('program_code', '=', String(ctx.target?.program || '').toUpperCase()).where('status', '=', 'ACTIVE').executeTakeFirst();
           if (!e) throw conflict('NOT_ENROLLED', 'Előbb jelentkezz a programra.');
-          if (e.last_session_day && String(e.last_session_day).slice(0, 10) === this.clock().day) throw conflict('DAILY_LIMIT', 'Ebből a programból ma már volt foglalkozásod.');
+          if (e.today) throw conflict('DAILY_LIMIT', 'Ebből a programból ma már volt foglalkozásod.');
         }
       },
       complete: async (ctx: any) => this.k.tx(async (t) => {
@@ -209,9 +209,9 @@ export class PrisonLifeService {
   }
   private async programSession(t: any, i: any, code: string, ref: string) {
     const p = await t.selectFrom('prison_programs').selectAll().where('code', '=', code).executeTakeFirstOrThrow();
-    const e = await t.selectFrom('prison_program_enrollments').selectAll().where('inmate_id', '=', i.id).where('program_code', '=', code).where('status', '=', 'ACTIVE').forUpdate().executeTakeFirst();
+    const e = await t.selectFrom('prison_program_enrollments').selectAll().select(sql<boolean>`last_session_day = ${this.clock().day}::date`.as('today')).where('inmate_id', '=', i.id).where('program_code', '=', code).where('status', '=', 'ACTIVE').forUpdate().executeTakeFirst();
     if (!e) throw conflict('NOT_ENROLLED', 'Nincs aktív jelentkezésed erre a programra.');
-    if (e.last_session_day && String(e.last_session_day).slice(0, 10) === this.clock().day) throw conflict('DAILY_LIMIT', 'Ebből a programból ma már volt foglalkozásod.');
+    if (e.today) throw conflict('DAILY_LIMIT', 'Ebből a programból ma már volt foglalkozásod.');
     await this.logAct(t, i.id, 'PROGRAM', ref, { program: code });
     const done = e.sessions_done + 1, finished = done >= p.sessions_required;
     await t.updateTable('prison_program_enrollments').set({ sessions_done: done, last_session_day: this.clock().day, ...(finished ? { status: 'COMPLETED', completed_at: new Date() } : {}) } as any).where('id', '=', e.id).execute();

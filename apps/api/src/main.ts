@@ -26,7 +26,7 @@ export async function createApp() {
   app.useGlobalFilters(new DbErrorFilter(app.getHttpAdapter()));
   (app.getHttpAdapter().getInstance() as any).set('trust proxy', 1);
   if (config.swagger) {
-    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('7.0.0-dev').addBearerAuth().build());
+    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('7.1.0-dev').addBearerAuth().build());
     SwaggerModule.setup('api/docs', app, doc);
   }
   app.enableShutdownHooks();

@@ -1,0 +1,100 @@
+{
+ "at": "2026-11-29T14:28:14.905Z",
+ "results": [
+  {
+   "n": "Oldal betöltése",
+   "ok": true,
+   "note": "Mozilla/5.0 (X11; Ubuntu; Linux x86_64) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/60.5 Safari/605.1.15"
+  },
+  {
+   "n": "Szükséges böngésző-API-k",
+   "ok": true,
+   "note": "{\"notif\":true,\"push\":false,\"crypto\":true,\"idb\":true,\"intl\":\"1 234 567\",\"ws\":true,\"sw\":true}"
+  },
+  {
+   "n": "Bejelentkezés és karakterválasztás",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Alvilág (7.0)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Bűnügyi nyomok (7.0)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Börtönélet (7.1)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Életvitel",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Egészségem",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Képességek",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Oktatás",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Otthonom",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Ruhatár",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: IC kapcsolatok",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Hírnév",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Telefon",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Connect",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: NFt Bank",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Oldal: Ügyfélkapu",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "n": "Valós idejű kapcsolat (WebSocket)",
+   "ok": true,
+   "note": ""
+  }
+ ]
+}

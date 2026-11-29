@@ -52,6 +52,11 @@ export class UwOwnerService {
     if (!r) throw notFound('DEF_NOT_FOUND', 'Nincs ilyen bűncselekmény-típus.');
     const set: any = { updated_at: new Date() };
     if (d.active !== undefined) set.active = !!d.active;
+    if (d.name !== undefined) { if (String(d.name).trim().length < 3) throw bad('BAD_NAME', 'Név: min. 3 karakter.'); set.name = String(d.name).trim().slice(0, 80); }
+    if (d.description !== undefined) set.description = String(d.description).trim().slice(0, 500);
+    if (d.minParticipants !== undefined) set.min_participants = intIn(d.minParticipants, 1, 12, 'Min. létszám');
+    if (d.maxParticipants !== undefined) set.max_participants = intIn(d.maxParticipants, 1, 12, 'Max. létszám');
+    if ((set.min_participants ?? r.min_participants) > (set.max_participants ?? r.max_participants)) throw bad('BAD_VALUE', 'A min. létszám nem lehet nagyobb a maximálisnál.');
     if (d.difficulty !== undefined) set.difficulty = intIn(d.difficulty, 1, 5, 'Nehézség');
     if (d.risk !== undefined) set.risk = intIn(d.risk, 1, 5, 'Kockázat');
     if (d.cooldownS !== undefined) set.cooldown_s = intIn(d.cooldownS, 0, 7 * 86400, 'Újrapróbálási idő');

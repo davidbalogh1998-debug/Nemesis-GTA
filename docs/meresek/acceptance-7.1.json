@@ -1,0 +1,92 @@
+{
+  "at": "2026-11-29T13:50:47.179Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Börtönélet oldal: hátralévő idő, büntetés, jóváírás, magaviselet, napirend",
+      "ok": true,
+      "note": "FOG-000002"
+    },
+    {
+      "n": 2,
+      "name": "Öt fül (napirend, munka, bolt, kapcsolattartás, nyilvántartás)",
+      "ok": true,
+      "note": "5/5"
+    },
+    {
+      "n": 3,
+      "name": "Munkakör választása (Konyha)",
+      "ok": true
+    },
+    {
+      "n": 4,
+      "name": "Munkaműszak: indítás a felületről, szerveroldali beszámítás és bér a BV költségvetéséből",
+      "ok": true,
+      "note": "15 perc, 300 NFt"
+    },
+    {
+      "n": 5,
+      "name": "Börtönbolt: a napirenden kívül elutasítva (Délutáni munka, udvari edzés), egyébként vásárlás a főkönyvön",
+      "ok": true,
+      "note": "blokk: DELUTAN"
+    },
+    {
+      "n": 6,
+      "name": "Privilegizált ügyvédi kapcsolattartás",
+      "ok": true
+    },
+    {
+      "n": 7,
+      "name": "Őri nyilvántartás: fegyelmi rögzítése; az ügyvédi levelezés nem látszik",
+      "ok": true,
+      "note": "+15 perc"
+    },
+    {
+      "n": 8,
+      "name": "Fegyelmi megsemmisítése indoklással",
+      "ok": true
+    },
+    {
+      "n": 9,
+      "name": "Tulajdonosi Alvilág: Modulok, Statisztika, Gazdasági egyensúly, Helyszínek, Börtönélet fül",
+      "ok": true,
+      "note": "5/5"
+    },
+    {
+      "n": 10,
+      "name": "Modul ki- és bekapcsolása a felületről, indoklással",
+      "ok": true
+    },
+    {
+      "n": 11,
+      "name": "Börtön-katalógus szerkesztése indoklással (auditnapló)",
+      "ok": true
+    },
+    {
+      "n": 12,
+      "name": "Gazdasági egyensúly: nincs fedezetlen (főkönyvi tétel nélküli) kibocsátás",
+      "ok": true,
+      "note": "0"
+    },
+    {
+      "n": 13,
+      "name": "Szabadulás a szabályok szerint; visszailleszkedési program látszik",
+      "ok": true,
+      "note": "RELEASED"
+    },
+    {
+      "n": 14,
+      "name": "Mobil nézet (390 px): nincs vízszintes túlcsordulás",
+      "ok": true,
+      "note": "0px"
+    },
+    {
+      "n": 15,
+      "name": "Főkönyv: hash-lánc ép, összeg 0",
+      "ok": true
+    }
+  ],
+  "pageErrors": [
+    "console: Failed to load resource: the server responded with a status of 409 (Conflict) @ http://localhost:8080/api/prison-life/shop/buy"
+  ]
+}

@@ -17,6 +17,7 @@ import { MarketService } from './market.service';
 import { RacingService } from './racing.service';
 import { EvidenceService } from './evidence.service';
 import { UwOwnerService } from './uw.owner.service';
+import { UwEconomyService } from './uw.economy.service';
 import { UwController, UwOwnerController } from './uw.controller';
 
 /** CORE 7.0 – NEMESIS UNDERWORLD: Game Bridge v1 bővítések (csak Mock Adapter / jövőbeli hiteles adapter). */
@@ -26,11 +27,11 @@ const V = '7.0.0-dev';
 @Module({
   imports: [LifeModule, StateModule, BizModule],
   controllers: [UwController, UwOwnerController],
-  providers: [UwCore, GroupsService, CrimeService, VehicleCrimeService, TerritoryService, MarketService, RacingService, EvidenceService, UwOwnerService],
+  providers: [UwCore, GroupsService, CrimeService, VehicleCrimeService, TerritoryService, MarketService, RacingService, EvidenceService, UwOwnerService, UwEconomyService],
 })
 export class UnderworldModule implements OnModuleInit {
   constructor(private reg: ModuleRegistry, private crime: CrimeService, private veh: VehicleCrimeService, private terr: TerritoryService, private market: MarketService,
-    private race: RacingService, private ev: EvidenceService, private c: UwCore, private bridge: BridgeService, private time: TimeService) {}
+    private race: RacingService, private ev: EvidenceService, private c: UwCore, private bridge: BridgeService, private time: TimeService, private eco: UwEconomyService) {}
 
   async onModuleInit() {
     const V71 = '7.1.0-dev';
@@ -94,10 +95,13 @@ export class UnderworldModule implements OnModuleInit {
     // ütemezett feladatok (idempotens kulcsokkal)
     this.time.handlers.CRIME_TICK = async () => ({ crime: await this.crime.tick(), laundering: await this.market.launderTick(), raids: await this.market.raidTick(), restock: (await this.market.restock(), true) });
     this.time.handlers.TERRITORY_CYCLE = async () => this.terr.cycle();
+    this.time.handlers.ECONOMY_SNAPSHOT = async (p: any) => this.eco.snapshot(p?.day);
     this.time.planners.push(async (now) => {
       const slot = Math.floor(now.getTime() / 60000);
       const h = Math.max(1, await this.c.int('territory_reward_cycle_h')), cyc = Math.floor(now.getTime() / (h * 3600e3));
-      return [{ kind: 'CRIME_TICK', run_at: now, payload: { slot }, idem_key: `crime:tick:${slot}` }, { kind: 'TERRITORY_CYCLE', run_at: now, payload: { cyc }, idem_key: `territory:cycle:${h}:${cyc}` }];
+      const day = this.c.gameDay();
+      return [{ kind: 'CRIME_TICK', run_at: now, payload: { slot }, idem_key: `crime:tick:${slot}` }, { kind: 'TERRITORY_CYCLE', run_at: now, payload: { cyc }, idem_key: `territory:cycle:${h}:${cyc}` },
+        { kind: 'ECONOMY_SNAPSHOT', run_at: now, payload: { day, slot: Math.floor(slot / 60) }, idem_key: `economy:snapshot:${day}:${Math.floor(slot / 60)}` }];
     });
   }
 }

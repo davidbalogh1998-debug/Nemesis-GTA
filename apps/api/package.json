@@ -1,6 +1,6 @@
 {
   "name": "@nemesis/api",
-  "version": "7.0.0-dev",
+  "version": "7.1.0-dev",
   "private": true,
   "description": "NEMESIS RP – Core Engine (fiókok, karakterek, NFt gazdaság)",
   "scripts": {
