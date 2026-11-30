@@ -106,16 +106,24 @@ export class FivemService {
     return usr;
   }
   private async characters(userId: string) {
-    return (await sql<any>`SELECT c.public_id AS id, c.first_name, c.last_name, c.status, s.pos FROM characters c LEFT JOIN fivem_char_state s ON s.character_id = c.id
-      WHERE c.user_id = ${userId} AND c.status = 'ACTIVE' ORDER BY c.created_at`.execute(this.db)).rows.map((r: any) => ({ id: r.id, name: `${r.last_name} ${r.first_name}`, hasPosition: !!r.pos }));
+    return (await sql<any>`SELECT c.public_id AS id, c.first_name, c.last_name, c.status, c.gender, s.pos FROM characters c LEFT JOIN fivem_char_state s ON s.character_id = c.id
+      WHERE c.user_id = ${userId} AND c.status = 'ACTIVE' ORDER BY c.created_at`.execute(this.db)).rows.map((r: any) => ({ id: r.id, name: `${r.last_name} ${r.first_name}`, gender: r.gender, hasPosition: !!r.pos }));
   }
   /** csatlakozás: ha az azonosító nincs párosítva → PAIR_REQUIRED; egyébként whitelist, tiltás és párhuzamos munkamenet ellenőrzése */
-  async connect(client: any, d: { identifier: string; src: number; name?: string }) {
+  async connect(client: any, d: { identifier: string; src: number; name?: string; probe?: boolean }) {
     const ih = hashId(String(d.identifier || ''));
     if (!/^license2?:[0-9a-f]{20,64}$/i.test(String(d.identifier || ''))) throw bad('BAD_IDENTIFIER', 'Érvénytelen FiveM license-azonosító.');
     const link = await this.db.selectFrom('fivem_links').select(['user_id']).where('identifier_hash', '=', ih).where('revoked_at', 'is', null).executeTakeFirst();
     if (!link) return { status: 'PAIR_REQUIRED', message: 'A FiveM-fiókod még nincs NEMESIS-fiókhoz kötve. A weboldalon (Fiók → FiveM-párosítás) kérj kódot.' };
+    if (d.probe) return this.probe(link.user_id);   // csatlakozási előellenőrzés (playerConnecting): munkamenetet nem nyit
     return this.openSession(client, link.user_id, Number(d.src));
+  }
+  private async probe(userId: string) {
+    const usr = await this.userGate(userId);
+    const timeout = await this.settings.int('fivem_session_timeout_s');
+    const cur = await this.db.selectFrom('fivem_sessions').select(['id', 'last_seen_at']).where('user_id', '=', userId).where('status', '<>', 'ENDED').executeTakeFirst();
+    if (cur && Date.now() - new Date(cur.last_seen_at).getTime() < timeout * 1000) throw conflict('SESSION_ACTIVE', 'Ezzel a NEMESIS-fiókkal már van aktív játékmenet. Egyszerre csak egy engedélyezett.');
+    return { status: 'LINKED', account: usr.username };
   }
   private async openSession(client: any, userId: string, src: number) {
     const usr = await this.userGate(userId);
@@ -140,7 +148,7 @@ export class FivemService {
     });
   }
   /** párosítás: rövid élettartamú, egyszer használatos kód + a szerver által kiolvasott license-azonosító */
-  async pair(client: any, d: { identifier: string; code: string; src: number }) {
+  async pair(client: any, d: { identifier: string; code: string; src: number; open?: boolean }) {
     const ident = String(d.identifier || '');
     if (!/^license2?:[0-9a-f]{20,64}$/i.test(ident)) throw bad('BAD_IDENTIFIER', 'Érvénytelen FiveM license-azonosító.');
     const ih = hashId(ident);
@@ -161,6 +169,7 @@ export class FivemService {
     });
     await this.db.insertInto('fivem_pair_attempts').values({ identifier_hash: ih, ok: !!userId }).execute();
     if (!userId) throw forbidden('PAIR_INVALID', 'A kód hibás, lejárt vagy már felhasználták.');
+    if (d.open === false) { const u = await this.userGate(userId); return { status: 'PAIRED', account: u.username }; }
     return this.openSession(client, userId, Number(d.src));
   }
   private async session(client: any, id: string, needChar = true) {
@@ -178,7 +187,7 @@ export class FivemService {
   /** karakterválasztás → spawnpont (utolsó mentett pozíció vagy az érkezési pont) + teljes állapot */
   async select(client: any, d: { sessionId: string; characterId: string }) {
     const { s, u } = await this.session(client, d.sessionId, false);
-    const ch = await this.db.selectFrom('characters').select(['id', 'public_id', 'first_name', 'last_name', 'status']).where('user_id', '=', s.user_id)
+    const ch = await this.db.selectFrom('characters').select(['id', 'public_id', 'first_name', 'last_name', 'status', 'gender']).where('user_id', '=', s.user_id)
       .where((eb: any) => eb.or([eb('public_id', '=', String(d.characterId || '').toUpperCase()), eb(sql`id::text`, '=', String(d.characterId || ''))])).executeTakeFirst();
     if (!ch) throw forbidden('NOT_YOUR_CHARACTER', 'Ez nem a te karaktered.');
     if (ch.status !== 'ACTIVE') throw forbidden('CHARACTER_INACTIVE', 'A karakter nem aktív.');
@@ -190,7 +199,7 @@ export class FivemService {
     await this.db.updateTable('fivem_sessions').set({ character_id: ch.id, status: 'PLAYING', spawned_at: new Date(), pos: JSON.stringify(spawn), pos_at: new Date(), last_seen_at: new Date() }).where('id', '=', s.id).execute();
     await this.vitals.onPresence(ch.id).catch(() => null);
     const state = await this.stateOf(u, ch.public_id);
-    return { ok: true, character: { id: ch.public_id, name: `${ch.last_name} ${ch.first_name}` }, spawn, state };
+    return { ok: true, character: { id: ch.public_id, name: `${ch.last_name} ${ch.first_name}`, gender: ch.gender }, spawn, state };
   }
   /** teljes HUD-/telefon-állapot a meglévő szolgáltatásokból (valódi egyenlegek) */
   private async stateOf(u: AuthUser, cid: string) {
@@ -199,7 +208,7 @@ export class FivemService {
     return ser({ money: { cash: acc('CASH'), bank: acc('CHECKING'), savings: acc('SAVINGS'), total: sum.total }, vitals: vit, inventory: (inv as any).items?.filter((i: any) => true).slice(0, 60) || [] });
   }
   /** szívverés: szerveroldali pozíció (hihetőség-ellenőrzéssel), műszakaktivitás, üzemanyag-csökkenés; a HUD friss adatai */
-  async heartbeat(client: any, d: { sessionId: string; pos: Pos; vehicle?: { id?: string; fuelPct?: number } }) {
+  async heartbeat(client: any, d: { sessionId: string; pos: Pos; vehicle?: { id?: string } }) {
     const { s, u } = await this.session(client, d.sessionId);
     let accepted = true;
     if (isPos(d.pos)) accepted = await this.plausible(s, d.pos, 'HEARTBEAT');
@@ -208,15 +217,22 @@ export class FivemService {
       await sql`INSERT INTO fivem_char_state(character_id, pos, updated_at) VALUES (${s.character_id}, ${JSON.stringify(d.pos)}::jsonb, now())
         ON CONFLICT (character_id) DO UPDATE SET pos = EXCLUDED.pos, updated_at = now()`.execute(this.db);
     } else await this.db.updateTable('fivem_sessions').set({ last_seen_at: new Date() }).where('id', '=', s.id).execute();
-    // üzemanyag: a szerver csak csökkenést fogad el (tankolni csak fizetve, a fuel.buy művelettel lehet)
-    if (d.vehicle?.id && Number.isFinite(Number(d.vehicle.fuelPct))) {
-      const f = Math.max(0, Math.min(100, Number(d.vehicle.fuelPct)));
-      await sql`UPDATE fivem_vehicle_state SET fuel_pct = LEAST(fuel_pct, ${f}), updated_at = now() WHERE vehicle_id::text = ${String(d.vehicle.id)} AND spawned_session = ${s.id}`.execute(this.db);
+    // üzemanyag: a fogyasztást a SZERVER számolja a hihetőnek elfogadott, szerveroldali pozíciók közti távolságból (a kliens nem adhatja meg);
+    // növelni csak fizetve (fuel.buy) lehet
+    if (accepted && d.vehicle?.id && isPos(d.pos) && isPos(s.pos)) {
+      const v = await this.db.selectFrom('fivem_vehicle_state as f').innerJoin('vehicles as v', 'v.id', 'f.vehicle_id').select(['f.vehicle_id', 'f.fuel_pct', 'v.model_code'])
+        .where(sql`f.vehicle_id::text`, '=', String(d.vehicle.id)).where('f.spawned_session', '=', s.id).executeTakeFirst();
+      const m = v && VEHICLE_MAP[v.model_code];
+      if (m) {
+        const km = dist2d(s.pos, d.pos) / 1000, usedPct = (km * m.lPer100 / 100) / m.tankL * 100;
+        if (usedPct > 0) await sql`UPDATE fivem_vehicle_state SET fuel_pct = GREATEST(0, fuel_pct - ${Math.round(usedPct * 100) / 100}), updated_at = now() WHERE vehicle_id = ${v.vehicle_id}`.execute(this.db);
+      }
     }
     // műszak-aktivitás percenként (a Job Engine percvödrös, idempotens – bért csak az igazolt aktív perc ad)
     const last = this.lastActivity.get(s.id) || 0;
     if (Date.now() - last >= 60000) { this.lastActivity.set(s.id, Date.now()); await this.wf.activity(s.character_id, { minutes: 1, activity: 'FIVEM' }, 'GAME_BRIDGE').catch(() => null); }
-    return { ok: true, positionAccepted: accepted, state: await this.stateOf(u, s.cid) };
+    const fuel = d.vehicle?.id ? await this.db.selectFrom('fivem_vehicle_state').select(['fuel_pct']).where(sql`vehicle_id::text`, '=', String(d.vehicle.id)).where('spawned_session', '=', s.id).executeTakeFirst() : null;
+    return { ok: true, positionAccepted: accepted, vehicleFuelPct: fuel ? Number(fuel.fuel_pct) : null, state: await this.stateOf(u, s.cid) };
   }
   /** a szerver által kiolvasott pozíció hihető-e az előzőhöz képest (teleport / sebességcsalás ellen) */
   private async plausible(s: any, pos: Pos, ctx: string) {
@@ -339,6 +355,7 @@ export class FivemService {
       case 'crime.guess': return this.crime.guess(u, { characterId: cid, run: String(p.run || ''), guess: Array.isArray(p.guess) ? p.guess.map((x: any) => Number(x)) : [] });
       case 'crime.submit': return this.crime.submit(u, { characterId: cid, run: String(p.run || ''), interactionId: String(p.interactionId || ''), answer: p.answer });
       case 'crime.mine': return this.crime.mine(u, cid);
+      case 'crime.view': { const id = String(p.run || '').toUpperCase(); const part = await this.db.selectFrom('crime_run_participants as p').innerJoin('crime_runs as r', 'r.id', 'p.run_id').select('p.id').where('r.public_id', '=', id).where('p.character_id', '=', s.character_id).executeTakeFirst(); if (!part) throw forbidden('NOT_PARTICIPANT', 'Nem vagy résztvevője ennek az eseménynek.'); return { run: id, ...(await this.runView(id)) }; }
       // ---- rendőrség (alap) ----
       case 'police.duty': {
         this.near(d.pos, ['POLICE', 'POLICE_VEH']);
@@ -404,7 +421,7 @@ export class FivemService {
       const L = Math.round(liters * 10) / 10;
       const price = BigInt(Math.ceil(L * (await this.settings.int('fivem_fuel_price_l'))));
       const acc = await this.assets.account(t, s.character_id, p.payFrom === 'CASH' ? 'CASH' : 'CHECKING'); const tre = await this.assets.sys('TREASURY', t);
-      const pct = Math.min(100, Number(vs.fuel_pct) + (L / map.tankL) * 100);
+      const pct = L >= room - 0.05 ? 100 : Math.min(100, Number(vs.fuel_pct) + (L / map.tankL) * 100);
       const meta = { vehicleId: v.id, plate: v.plate, liters: L, fuelPct: Math.round(pct * 100) / 100, paid: price.toString(), station: st.code };
       await this.ledger.post({ idempotencyKey: key, type: 'PURCHASE', reason: `Tankolás (FiveM-teszt) – ${L} l, ${v.plate}, ${st.label}`, actorUserId: u.id, actorCharacterId: s.character_id, metadata: meta,
         lines: [{ accountId: acc.id, amount: -price }, { accountId: tre.id, amount: price }] }, t);

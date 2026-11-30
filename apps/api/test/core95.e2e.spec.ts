@@ -133,7 +133,11 @@ describe('Fiókpárosítás és munkamenet', () => {
     expect(good.code).toMatch(/^[A-Z0-9]{4}-[A-Z0-9]{4}$/);
     expect(code(await fx('pair', { identifier: id, code: good.code, src: 3 }))).toBe('PAIR_LOCKED');   // 5 hibás próbálkozás után zárolva
     const id2 = ident();
-    const r = ok(await fx('pair', { identifier: id2, code: good.code, src: 3 })).body;
+    // a csatlakozási előellenőrzés (probe) és a kártyás párosítás (open:false) nem nyit munkamenetet
+    const pr = ok(await fx('pair', { identifier: id2, code: good.code, src: 3, open: false })).body; expect(pr.status).toBe('PAIRED');
+    expect(ok(await fx('connect', { identifier: id2, probe: true })).body.status).toBe('LINKED');
+    expect((await pg.query(`SELECT count(*)::int n FROM fivem_sessions WHERE user_id=$1`, [DRV.userId])).rows[0].n).toBe(0);
+    const r = ok(await fx('connect', { identifier: id2, src: 3 })).body;
     expect(r.status).toBe('OK'); expect(r.characters.map((c: any) => c.id)).toContain(DRV.cid);
     expect(code(await fx('pair', { identifier: ident(), code: good.code, src: 4 }))).toBe('PAIR_INVALID');   // egyszer használatos
     // lejárt kód
@@ -152,6 +156,7 @@ describe('Fiókpárosítás és munkamenet', () => {
     const a = await pairAndPlay(OTHER, 10);
     expect(a.sel.spawn.x).toBeCloseTo(point('SPAWN_LEGIO').x, 1);
     expect(code(await fx('connect', { identifier: a.id, src: 11 }))).toBe('SESSION_ACTIVE');
+    expect(code(await fx('connect', { identifier: a.id, probe: true }))).toBe('SESSION_ACTIVE');
     expect(code(await fx('select', { sessionId: a.sid, characterId: DRV.cid }))).toBe('NOT_YOUR_CHARACTER');
     // valódi egyenleg a HUD-ban (a főkönyvből)
     expect(BigInt(a.sel.state.money.cash)).toBe(await bal(OTHER, 'CASH'));
@@ -202,12 +207,12 @@ describe('Bank, bolt, jármű, tankolás (főkönyvön, idempotensen)', () => {
     // idegen jármű nem vehető ki
     const O2 = await pairAndPlay(ROB, 21); await age(O2.sid);
     expect((await act(O2.sid, 'vehicle.spawn', { vehicleId: buy.vehicleId }, at('AUTOHAZ'))).error).toContain('NOT_YOUR_VEHICLE');
-    // szívverés: a kliens nem növelheti az üzemanyagot
-    await age(S.sid);
+    // szívverés: a kliens nem adhat meg üzemanyagszintet; a fogyasztást a szerver a megtett (hihető) távolságból számolja
+    await age(S.sid, 1200);
     ok(await fx('heartbeat', { sessionId: S.sid, pos: at('KUT_GROVE'), vehicle: { id: buy.vehicleId, fuelPct: 100 } }));
-    expect(Number((await pg.query(`SELECT fuel_pct FROM fivem_vehicle_state WHERE vehicle_id=$1`, [buy.vehicleId])).rows[0].fuel_pct)).toBe(35);
-    ok(await fx('heartbeat', { sessionId: S.sid, pos: at('KUT_GROVE'), vehicle: { id: buy.vehicleId, fuelPct: 30 } }));
-    expect(Number((await pg.query(`SELECT fuel_pct FROM fivem_vehicle_state WHERE vehicle_id=$1`, [buy.vehicleId])).rows[0].fuel_pct)).toBe(30);
+    const f0 = Number((await pg.query(`SELECT fuel_pct FROM fivem_vehicle_state WHERE vehicle_id=$1`, [buy.vehicleId])).rows[0].fuel_pct);
+    expect(f0).toBeLessThan(35); expect(f0).toBeGreaterThan(25);   // ~0,9 km × 6 l/100 km egy 40 l-es tankból
+    await pg.query(`UPDATE fivem_vehicle_state SET fuel_pct = 30 WHERE vehicle_id=$1`, [buy.vehicleId]);
     // tankolás: a jármű a kútnál; 28 l (40 l-es tank 30%-ról 100%-ra) × 620 NFt
     expect((await act(S.sid, 'fuel.buy', { vehicleId: buy.vehicleId, vpos: { x: 500, y: 500, z: 30 } }, at('KUT_GROVE'))).error).toContain('VEHICLE_NOT_AT_PUMP');
     const c1 = await bal(MGR, 'CHECKING'), fid = `fuel-${randomUUID()}`;

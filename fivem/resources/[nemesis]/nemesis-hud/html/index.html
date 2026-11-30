@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><title>NEMESIS HUD</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<!-- HUD (bal alsó sarok): valódi egyenlegek és életjelek a NEMESIS API-ból -->
+<div id="hud" class="hidden">
+  <div class="money">
+    <div class="m"><span class="lbl">Készpénz</span><b id="cash">–</b></div>
+    <div class="m"><span class="lbl">Bankszámla</span><b id="bank">–</b></div>
+  </div>
+  <div class="vitals">
+    <div class="v" data-k="health" title="Egészség"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" cx="18" cy="18" r="15.5"/></svg><i>♥</i></div>
+    <div class="v" data-k="hunger" title="Éhség"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" cx="18" cy="18" r="15.5"/></svg><i>🍴</i></div>
+    <div class="v" data-k="thirst" title="Szomjúság"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" cx="18" cy="18" r="15.5"/></svg><i>💧</i></div>
+    <div class="v" data-k="energy" title="Energia"><svg viewBox="0 0 36 36"><circle class="bg" cx="18" cy="18" r="15.5"/><circle class="fg" cx="18" cy="18" r="15.5"/></svg><i>⚡</i></div>
+  </div>
+  <div class="who" id="who"></div>
+</div>
+<!-- sebességmérő + üzemanyag (jobb alsó sarok) -->
+<div id="speedo" class="hidden">
+  <div class="spd"><b id="kmh">0</b><span>km/h</span></div>
+  <div class="fuel"><span>Üzemanyag</span><div class="bar"><i id="fuel"></i></div><em id="fuelv">–</em></div>
+  <div class="plate" id="plate"></div>
+</div>
+<div id="prompt" class="hidden"><kbd>E</kbd><span id="prompttxt"></span></div>
+<div id="notes"></div>
+
+<!-- karakterválasztó -->
+<div id="chars" class="screen hidden">
+  <div class="cs-card">
+    <div class="brand">NEMESIS</div><div class="cs-sub">Válassz karaktert</div>
+    <div id="charlist" class="charlist"></div>
+    <div class="cs-foot">Új karaktert a NEMESIS weboldalán hozhatsz létre. · Fiók: <b id="acct"></b></div>
+  </div>
+</div>
+
+<!-- menü (bolt, autóház, munkák, interakció) -->
+<div id="menu" class="panel hidden"><div class="ph"><b id="menutitle"></b><button class="x" data-close="menu">✕</button></div><div id="menuitems" class="list"></div></div>
+
+<!-- beviteli ablak -->
+<div id="dialog" class="panel dlg hidden"><div class="ph"><b id="dlgtitle"></b><button class="x" data-close="dialog">✕</button></div><form id="dlgform"></form></div>
+
+<!-- tárgylista -->
+<div id="inv" class="panel inv hidden"><div class="ph"><b>Táska</b><button class="x" data-close="inv">✕</button></div><div id="invitems" class="grid"></div></div>
+
+<!-- fejtörő (fiktív videojátékos kódfejtés) -->
+<div id="puzzle" class="panel dlg hidden">
+  <div class="ph"><b>Kódfejtés</b><button class="x" data-close="puzzle">✕</button></div>
+  <p class="muted">Fiktív játékelem. Találd ki a kódot (számjegyek 0–5). ● = jó szám jó helyen, ○ = jó szám rossz helyen.</p>
+  <div id="pzrows" class="pzrows"></div>
+  <div class="pzin" id="pzin"></div>
+  <div class="row"><button class="btn" id="pzsend">Tipp</button><button class="btn gold" id="pzsubmit" disabled>Kassza nyitása</button></div>
+  <div class="muted" id="pztimer"></div>
+</div>
+
+<!-- telefon -->
+<div id="phone" class="hidden">
+  <div class="ph-frame">
+    <div class="ph-status"><span id="phclock">12:00</span><span>NEMESIS ▪ 5G</span></div>
+    <div class="ph-screen" id="phscreen"></div>
+    <div class="ph-home" id="phhome"></div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body></html>

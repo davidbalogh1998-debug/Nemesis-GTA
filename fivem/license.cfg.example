@@ -1,0 +1,3 @@
+# Másold license.cfg néven, és írd be a SAJÁT kulcsodat (https://keymaster.fivem.net → New server).
+# Ezt a fájlt soha ne oszd meg, ne töltsd fel git-be.
+sv_licenseKey "IDE_JON_A_SAJAT_KULCSOD"

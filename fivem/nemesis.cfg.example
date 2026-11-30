@@ -1,0 +1,13 @@
+# Másold nemesis.cfg néven. Ezek SZERVEROLDALI convarok ("set", nem "setr"): a játékosok kliense nem látja őket.
+# Ezt a fájlt soha ne oszd meg, ne töltsd fel git-be.
+
+# A NEMESIS API címe (a FiveM-TESZTADATBÁZISRA kapcsolt példány! lásd: docs/FIVEM_TELEPITES_HU.md)
+set nemesis_api_url "http://127.0.0.1:3000/api"
+
+# A tulajdonosi felületen létrehozott FIVEM_DEV bridge-kliens azonosítója és titka
+# (Tulajdonos → Gazdaság → Game Bridge → Új kliens, mód: FIVEM_DEV) – a titkot csak egyszer mutatja meg.
+set nemesis_bridge_key "nbk_IDE"
+set nemesis_bridge_secret "nbs_IDE"
+
+# 1 = részletes fejlesztői napló a szerverkonzolon (titkot soha nem ír ki)
+set nemesis_debug 1

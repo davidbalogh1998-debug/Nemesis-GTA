@@ -1,0 +1,10 @@
+fx_version 'cerulean'
+game 'gta5'
+lua54 'yes'
+name 'nemesis-character'
+description 'NEMESIS RP – karakterválasztás, spawn, kilépés/újracsatlakozás (a NEMESIS karakterrendszeréből, párhuzamos rendszer nélkül)'
+version '9.5.0-dev'
+dependency 'nemesis-bridge'
+dependency 'nemesis-hud'
+dependency 'spawnmanager'
+client_scripts { 'client.lua' }

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="utf-8"><title>NEMESIS RP</title>
+<style>
+:root{--gold:#d8ad56;--gold2:#f2d184;--text:#ecedf0;--muted:#a3a8b4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;background:#06080c;color:var(--text);font-family:"Inter","Segoe UI",system-ui,Arial,sans-serif;overflow:hidden}
+.bg{position:fixed;inset:0;background:radial-gradient(1200px 700px at 70% 20%,rgba(216,173,86,.14),transparent 60%),radial-gradient(900px 600px at 10% 90%,rgba(77,141,255,.08),transparent 60%),linear-gradient(180deg,#07090d,#030406)}
+.grid{position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(circle at 50% 40%,#000,transparent 75%)}
+.wrap{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 9vw}
+.brand{font-weight:800;letter-spacing:.42em;font-size:clamp(42px,6vw,92px);background:linear-gradient(180deg,var(--gold2),var(--gold) 55%,#8c6a26);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin-top:10px;letter-spacing:.32em;font-size:14px;color:var(--muted);text-transform:uppercase}
+.tag{display:inline-block;margin-top:26px;padding:7px 12px;border:1px solid rgba(216,173,86,.4);border-radius:8px;font-size:12.5px;color:var(--gold2);background:rgba(216,173,86,.07)}
+.tip{margin-top:34px;max-width:620px;font-size:16px;line-height:1.55;color:#d9dbe1;min-height:52px;transition:opacity .5s}
+.bar{position:fixed;left:9vw;right:9vw;bottom:9vh;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#a9812f,var(--gold2));box-shadow:0 0 18px rgba(242,209,132,.6);transition:width .4s}
+.st{position:fixed;left:9vw;bottom:calc(9vh + 16px);font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+.foot{position:fixed;right:9vw;bottom:calc(9vh + 16px);font-size:12px;color:#6f7482}
+</style></head>
+<body><div class="bg"></div><div class="grid"></div>
+<div class="wrap">
+  <div class="brand">NEMESIS</div>
+  <div class="sub">Magyar szerepjáték · FiveM fejlesztői előnézet</div>
+  <div><span class="tag">CORE 9.5 PREVIEW · tesztszerver · virtuális NFt</span></div>
+  <div class="tip" id="tip"></div>
+</div>
+<div class="st" id="st">Betöltés…</div><div class="bar"><i id="p"></i></div>
+<div class="foot">A végcél a GTA VI – ez a FiveM-szerver csak fejlesztői teszt.</div>
+<script>
+const tips=['Az NFt kizárólag virtuális játékpénz – valódi pénzre nem váltható.','A pénzed, a járműved és a tárgyaid ugyanazok, mint a NEMESIS weboldalán: egy főkönyv, egy igazság.','Munkát a weben vállalhatsz: taxis- vagy fuvarozócégnél. A telephelyen az [E] gombbal kezded a műszakot.','A telefont az F1 gombbal nyitod meg; a táskádat az I gombbal.','A fiktív bűnügyi esemény videojátékos fejtörő – a rendőrség valós időben reagálhat.','Kilépéskor a pozíciód mentésre kerül: ugyanott folytatod.'];
+let i=0;const t=document.getElementById('tip');function nx(){t.style.opacity=0;setTimeout(()=>{t.textContent=tips[i++%tips.length];t.style.opacity=1},500)}nx();setInterval(nx,6000);
+const lbl={INIT_CORE:'Alaprendszer',INIT_BEFORE_MAP_LOADED:'Térkép előkészítése',MAP:'Térkép',INIT_AFTER_MAP_LOADED:'Világ felépítése',INIT_SESSION:'Munkamenet'};
+window.addEventListener('message',e=>{const d=e.data||{};if(d.eventName==='loadProgress'){document.getElementById('p').style.width=Math.round((d.loadFraction||0)*100)+'%'}
+ if(d.eventName==='startInitFunctionOrder'||d.eventName==='startDataFileEntries'){document.getElementById('st').textContent=(lbl[d.type]||'Betöltés')+'…'}});
+</script></body></html>
