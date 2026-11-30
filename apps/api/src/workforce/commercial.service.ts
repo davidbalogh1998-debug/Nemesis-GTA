@@ -133,6 +133,15 @@ export class CommercialService {
       const waiter = d.waiter ? await this.servingWorker(t, d.waiter, 'PINCER', b.id, ch.id) : null;
       const gross = BigInt(m.price) * BigInt(d.quantity);
       const acc = await this.fund(t, ch.id, gross, d.payMethod === 'CARD' ? 'CHECKING' : 'CASH');
+      if (d.payMethod === 'CARD') {   // ugyanaz a kártyaszabály, mint a bolti vásárlásnál: aktív kártya + napi limit
+        const card = await t.selectFrom('bank_cards').selectAll().where('character_id', '=', ch.id).where('status', '=', 'ACTIVE').executeTakeFirst();
+        if (!card) throw forbidden('NO_CARD', 'Nincs aktív bankkártyád – igényelj egyet a Bank oldalon.');
+        const dd = new Date().toISOString().slice(0, 10);
+        await t.insertInto('bank_card_usage').values({ card_id: card.id, day: dd, spent: '0' }).onConflict((oc: any) => oc.columns(['card_id', 'day']).doNothing()).execute();
+        const use = await t.selectFrom('bank_card_usage').select('spent').where('card_id', '=', card.id).where('day', '=', dd).forUpdate().executeTakeFirstOrThrow();
+        if (BigInt(use.spent) + gross > BigInt(card.daily_limit)) throw bad('CARD_LIMIT', `A napi kártyalimit (${card.daily_limit} NFt) túllépve.`);
+        await t.updateTable('bank_card_usage').set({ spent: (BigInt(use.spent) + gross).toString() }).where('card_id', '=', card.id).where('day', '=', dd).execute();
+      }
       await this.c.b.takeStock(t, m.site_id, r.output_item, BigInt(d.quantity), { reason: 'RETAIL_SALE', ref: ['rest', b.public_id] });
       const out = await this.c.k.give(t, ch.id, r.output_item, d.quantity, 90, { produced_at: new Date().toISOString(), restaurant: b.public_id });
       await this.c.k.itemEvent(t, { key: `${key}:out`, kind: 'RESTAURANT_SALE', code: r.output_item, toInstanceId: out.ids[0], to: out.container, qty: d.quantity, userId: u.id, charId: ch.id });

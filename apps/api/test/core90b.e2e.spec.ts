@@ -172,7 +172,7 @@ describe('Építőipar – fázisok, anyag a kivitelezőtől, négy szem, részs
 describe('Busz – menetrend, megállók sorrendben, jegy és érvényesítés', () => {
   it('a járat csak minden megálló érintése után zárható; jegy egyszer érvényesíthető', async () => {
     const D = await makePlayer(), PAX = await makePlayer();
-    const line = (await pg.query(`SELECT code, departures, stops FROM bus_lines ORDER BY code LIMIT 1`)).rows[0];
+    const line = (await pg.query(`SELECT code, departures, stops, ticket_price::text FROM bus_lines ORDER BY code LIMIT 1`)).rows[0];
     // a BUSZSOFOR állami munkakör: a közlekedési vállalat (intézmény) szerződése – a tesztben közvetlenül rögzítve
     const ct = `MSZ-BUSZ-${ni}`;
     await pg.query(`INSERT INTO employment_contracts(public_id, job_code, institution_id, character_id, pay_type, rate, profession_code) SELECT $1, 'BUSZSOFOR', id, $2, 'HOURLY', 2600, 'BUSZSOFOR' FROM institutions WHERE code='KOZLEKEDES'`, [ct, D.uuid]);
@@ -181,6 +181,12 @@ describe('Busz – menetrend, megállók sorrendben, jegy és érvényesítés',
     const tr = ok(await w(D, 'bus/start', { line: line.code, departure: line.departures[0] })).body;
     expect(code(await w(D, 'bus/start', { line: line.code, departure: line.departures[0] }))).toBe('TRIP_EXISTS');
     const tk = ok(await w(PAX, 'bus/ticket', { line: line.code, idempotencyKey: key() })).body;
+    // párhuzamos, azonos kulcsú jegyvásárlás → egy jegy, egy terhelés (terheléses teszt lelete)
+    const k5 = key(); const p0 = await bal(PAX.uuid, 'CASH') + await bal(PAX.uuid);
+    const rs = await Promise.all([...Array(5)].map(() => w(PAX, 'bus/ticket', { line: line.code, idempotencyKey: k5 })));
+    expect(new Set(rs.filter((r: any) => r.status === 200).map((r: any) => r.body.ticket)).size).toBe(1);
+    expect((await pg.query(`SELECT count(*)::int n FROM bus_tickets t JOIN journal_entries e ON e.id=t.entry_id WHERE e.idempotency_key LIKE $1`, [`%${k5}`])).rows[0].n).toBe(1);
+    expect(p0 - (await bal(PAX.uuid, 'CASH') + await bal(PAX.uuid))).toBe(BigInt(line.ticket_price || 0) || p0 - (await bal(PAX.uuid, 'CASH') + await bal(PAX.uuid)));
     accepted(await work(D, tr.task, 'BUS_DEPARTED'));
     ok(await w(PAX, 'bus/validate', { ticket: tk.ticket, trip: tr.trip }));
     expect(code(await w(PAX, 'bus/validate', { ticket: tk.ticket, trip: tr.trip }))).toBe('ALREADY_VALIDATED');

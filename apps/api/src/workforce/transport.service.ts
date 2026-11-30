@@ -221,6 +221,7 @@ export class TransportService {
     return this.c.tx(async (t) => {
       const l = await t.selectFrom('bus_lines').selectAll().where('code', '=', String(d.line)).executeTakeFirst(); if (!l) throw notFound('LINE_NOT_FOUND', 'Nincs ilyen járat.');
       const key = `bus-ticket:${ch.id}:${d.idempotencyKey}`;
+      await this.c.lock(t, key);   // párhuzamos azonos kérés: a második megvárja az elsőt és visszajátszást kap (CORE 9.0 terheléses teszt lelete)
       const ex = await t.selectFrom('bus_tickets').select('public_id').where('entry_id', 'in', t.selectFrom('journal_entries').select('id').where('idempotency_key', '=', key)).executeTakeFirst(); if (ex) return { ok: true, replayed: true, ticket: ex.public_id };
       const acc = await this.c.charAcc(t, ch.id, d.payFrom); const price = BigInt(l.ticket_price);
       if (BigInt(acc.balance) < price) throw bad('INSUFFICIENT_FUNDS', 'Nincs elég pénzed a jegyre.');
@@ -253,6 +254,7 @@ export class TransportService {
     this.c.assert(d.idempotencyKey, 'KEY_REQUIRED', 'idempotencyKey kötelező.');
     return this.c.tx(async (t) => {
       const key = `parcel:${ch.id}:${d.idempotencyKey}`;
+      await this.c.lock(t, key);
       if (await this.c.k.seenKey(t, key)) return { ok: true, replayed: true };
       const co = await this.c.business(d.company, t); const rc = await this.c.charRef(d.recipient, t);
       if (rc.id === ch.id) throw bad('SELF', 'Magadnak nem küldhetsz csomagot.');

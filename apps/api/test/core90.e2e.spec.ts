@@ -230,8 +230,8 @@ describe('Étterem – valódi alapanyagból főzés, LIFE-ban elfogyasztható �
   it('vendég rendel: fizet (ÁFA-val), valódi ételt kap, a pincér jutalékot; saját munkahelyén nem vendég; idempotens', async () => {
     await onShift(WAITER, cWaiter);
     const k = key(); const gBefore = await items(GUEST, 'GULYAS'); const tax0 = await sysBal('TAX_REVENUE');
-    const r = ok(await w(GUEST, `restaurant/${FOOD.b}/order`, { recipe: 'GULYASFOZES', quantity: 1, waiter: WAITER.cid, idempotencyKey: k, payMethod: 'CARD' })).body;
-    const rep = ok(await w(GUEST, `restaurant/${FOOD.b}/order`, { recipe: 'GULYASFOZES', quantity: 1, waiter: WAITER.cid, idempotencyKey: k, payMethod: 'CARD' })).body;
+    const r = ok(await w(GUEST, `restaurant/${FOOD.b}/order`, { recipe: 'GULYASFOZES', quantity: 1, waiter: WAITER.cid, idempotencyKey: k, payMethod: 'CASH' })).body;
+    const rep = ok(await w(GUEST, `restaurant/${FOOD.b}/order`, { recipe: 'GULYASFOZES', quantity: 1, waiter: WAITER.cid, idempotencyKey: k, payMethod: 'CASH' })).body;
     expect(rep.replayed).toBe(true);
     expect(await items(GUEST, 'GULYAS')).toBe(gBefore + 1);
     expect(await sysBal('TAX_REVENUE')).toBeGreaterThan(tax0);

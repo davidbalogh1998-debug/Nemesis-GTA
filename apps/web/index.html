@@ -467,7 +467,7 @@ body.noanim *{animation:none!important;transition:none!important}
   <aside class="side" id="side">
     <a class="logo" href="#fooldal"><img id="logoImg" alt="NEMESIS – Budapest RP"></a>
     <nav class="nav" id="nav"></nav>
-    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v8.0.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
+    <div class="side-foot"><img id="parlImg" alt=""><div class="ver"><div>NEMESIS v9.0.0-dev</div><div><span class="dot"></span>Rendszer online</div></div></div>
   </aside>
   <div class="main">
     <header class="top">
@@ -5674,7 +5674,7 @@ PAGES_LIVE.cegem = () => {
   const c=LIVE.char&&LIVE.char.id; if(WF.cid!==c){ WF.cid=c; WF.d={}; WF.biz=null; }
   const head = hero('Cégvezérlő','Business 2.0: dolgozók, megrendelések, ajánlatok, készlet, járművek, pénzügyek és teljesítmény – a meglévő vállalkozásodra épül.',
     `<button class="btn" data-a="wfRefresh">${I('refresh')}Frissítés</button>`);
-  const mine=wfNeed('mybiz','/businesses/mine'); if(mine===undefined) return head+loading(); if(mine.__err) return head+wfErr(mine);
+  const mine=wfNeed('mybiz','/businesses'); if(mine===undefined) return head+loading(); if(mine.__err) return head+wfErr(mine);
   const list=(mine.items||[]).filter(b=>b.status==='ACTIVE'); if(!list.length) return head+`<div class="panel"><div class="pb">Nincs vezetett vállalkozásod – alapíts egyet a Vállalkozások oldalon.</div></div>`;
   if(!WF.biz||!list.find(b=>b.publicId===WF.biz)) WF.biz=list[0].publicId;
   const sel=`<div class="panel"><div class="pb" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">${list.map(b=>`<button class="btn ${b.publicId===WF.biz?'gold':''}" data-a="wfBiz" data-k="${b.publicId}">${I('building')}${esc(b.name)}</button>`).join('')}</div></div>`;
@@ -5739,8 +5739,8 @@ A.wfPODec = el => form3('B2B rendelés visszaigazolása', fI('s','Kiszállító 
 A.wfPORecv = el => confirmBox('Vezetői bevételezés','Csak ha nincs raktáros: a bevételezés jutalék nélkül, naplózva történik.', ()=>wfDo(wfP(`purchase-orders/${el.dataset.k}/receive`,{}),'Bevételezve.').then(wfBRe));
 A.wfNpc = el => form3('NPC-megrendelés elvállalása', (el.dataset.kind==='RETAIL'?fI('i','Bolti tárgykód (a polcárad szerint)',''):'')+`<div class="hint">A megfelelő szakmai munkafolyamat jön létre; a kifizetés az igazolt teljesítés után a letétből történik.</div>`, 'Elvállalom',
   async f=>{ const r=await wfP(`demand/${el.dataset.k}/accept`,{business:WF.biz,item:f.i||undefined}); wfBRe(); return `Elvállalva: ${r.order}.`; }, 'target');
-A.wfQuote = () => form3('Árajánlat', fI('c','Ügyfél (NB-… vagy VLL-…)','')+fS('b','Ügyfél típusa',[['0','Magánszemély'],['1','Vállalkozás']],'0')+fI('s','Tárgy','')+fI('t1','1. tétel','')+fI('a1','1. tétel nettó ára','')+fI('t2','2. tétel (opcionális)','')+fI('a2','2. tétel ára',''), 'Küldés',
-  async f=>{ const lines=[[f.t1,f.a1],[f.t2,f.a2]].filter(x=>x[0]&&x[1]).map(([text,amount])=>({text,amount})); const r=await wfB('quotes',{customer:f.c,customerIsBusiness:f.b==='1',subject:f.s,lines}); wfBRe(); return `Ajánlat elküldve: ${r.quote} (${money(N(r.total))} + ÁFA).`; }, 'file', true);
+A.wfQuote = () => form3('Árajánlat', fI('qc','Ügyfél (NB-… vagy VLL-…)','')+fS('qb','Ügyfél típusa',[['0','Magánszemély'],['1','Vállalkozás']],'0')+fI('qs','Tárgy','')+fI('qt1','1. tétel','')+fI('qa1','1. tétel nettó ára','')+fI('qt2','2. tétel (opcionális)','')+fI('qa2','2. tétel ára',''), 'Küldés',
+  async f=>{ const lines=[[f.qt1,f.qa1],[f.qt2,f.qa2]].filter(x=>x[0]&&x[1]).map(([text,amount])=>({text,amount})); const r=await wfB('quotes',{customer:f.qc,customerIsBusiness:f.qb==='1',subject:f.qs,lines}); wfBRe(); return `Ajánlat elküldve: ${r.quote} (${money(N(r.total))} + ÁFA).`; }, 'file', true);
 A.wfFleet = () => form3('Céges jármű vásárlása', fI('m','Típuskód (pl. PANNON_CITY)',''), 'Vásárlás', async f=>{ const r=await wfB('fleet',{modelCode:f.m.trim().toUpperCase(),idempotencyKey:newKey()}); wfBRe(); return `Céges jármű: ${r.plate}.`; }, 'car');
 A.wfAsset = () => form3('Gép / eszköz beszerzése', fS('k','Fajta',[['MACHINE','Gép'],['TOOL','Szerszám'],['EQUIPMENT','Berendezés']],'MACHINE')+fI('n','Megnevezés','')+fI('v','Érték (NFt)',''), 'Beszerzés',
   async f=>{ await wfB('assets',{kind:f.k,name:f.n,value:f.v,idempotencyKey:newKey()}); wfBRe(); return 'Eszköz nyilvántartásba véve.'; }, 'hammer');

@@ -1,0 +1,107 @@
+{
+  "at": "2026-11-30T11:28:55.772Z",
+  "results": [
+    {
+      "n": 1,
+      "name": "Munkahelyem: aktív szerződés munkáltatóval, szakmával, foglalkoztatási feltételekkel",
+      "ok": true,
+      "note": "MSZ-000002"
+    },
+    {
+      "n": 2,
+      "name": "Műszak kezdése a webről: „Jelenlétre vár” – bér csak adapter-igazolt jelenléttől",
+      "ok": true
+    },
+    {
+      "n": 3,
+      "name": "Mock adapter WORK_PRESENCE (teszt-fiók) → a műszak aktív",
+      "ok": true,
+      "note": "ACCEPTED"
+    },
+    {
+      "n": 4,
+      "name": "Taxi rendelése a telefonos rendelési fülről; azonnali összerendelés az elérhető sofőrrel",
+      "ok": true,
+      "note": "TX-000008 ASSIGNED"
+    },
+    {
+      "n": 5,
+      "name": "Feladat részletei: állapotgép, eseménynapló; a következő (fizikai) lépés csak adapterrel",
+      "ok": true,
+      "note": "FEL-000008"
+    },
+    {
+      "n": 6,
+      "name": "Adapter-igazolt felvétel és leadás → viteldíj (700 + 4,2 km + 12 perc) a cégnek; az utas listáján látszik",
+      "ok": true,
+      "note": "PAID 3580"
+    },
+    {
+      "n": 7,
+      "name": "Cégvezérlő: dolgozók, műszakban lévők, igazolt feladatok, hírnév, készlet, NPC-megrendelések",
+      "ok": true
+    },
+    {
+      "n": 8,
+      "name": "Vezetői szerepkör kiosztása (SALES) a felületről",
+      "ok": true
+    },
+    {
+      "n": 9,
+      "name": "Árajánlat: munkatársnak tiltott (SELF_DEAL); külső ügyfélnek elküldve (az elfogadás és számlázás e2e tesztben)",
+      "ok": true,
+      "note": "NB-20931 SENT"
+    },
+    {
+      "n": 10,
+      "name": "Pénzügy: egyenleg, működési bevétel/kiadás, eredmény, tételtípusok a főkönyvből (SERVICE_FEE)",
+      "ok": true
+    },
+    {
+      "n": 11,
+      "name": "Megrendelések: beszerzések és NPC-keresleti börze (letétes, nem teremt pénzt)",
+      "ok": true
+    },
+    {
+      "n": 12,
+      "name": "Műszak vége a felületről: lezárva, csak az igazolt aktív percek számolnak",
+      "ok": true,
+      "note": "ENDED"
+    },
+    {
+      "n": 13,
+      "name": "Hírportál fül (IC magyar hírportál, szerkesztői jóváhagyással)",
+      "ok": true
+    },
+    {
+      "n": 14,
+      "name": "Owner: Munkaerő fül (36 szakma); napi korlát módosítása indoklással, naplózva",
+      "ok": true,
+      "note": "cap=35, audit=2"
+    },
+    {
+      "n": 15,
+      "name": "Owner: NPC-keret feltöltése a kincstárból (átvezetés, nem kibocsátás)",
+      "ok": true,
+      "note": "250000"
+    },
+    {
+      "n": 16,
+      "name": "Mobil nézet (390 px): nincs vízszintes túlcsordulás",
+      "ok": true,
+      "note": "0px"
+    },
+    {
+      "n": 17,
+      "name": "Főkönyv: hash-lánc ép, összeg 0",
+      "ok": true
+    },
+    {
+      "n": 18,
+      "name": "Nincs JavaScript-hiba a böngészőben",
+      "ok": true,
+      "note": ""
+    }
+  ],
+  "pageErrors": []
+}
