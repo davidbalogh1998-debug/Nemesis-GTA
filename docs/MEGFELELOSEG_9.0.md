@@ -34,8 +34,9 @@
 | 10 | A munkahelyek a térképen (tulajdonosi felület) | Részben | A munkahely a meglévő térképi helyszín és telephely (térképszerkesztő); külön munkahelytérkép-nézet nincs |
 | 11 | A 249 teszt + szakmánkénti funkcionális, biztonsági, jogosultsági tesztek; a felsorolt visszaélések | Teljesítve | `TESZTJELENTES_9.0.md` |
 | 11 | 14 lépéses elfogadási folyamat | Teljesítve | core90 utolsó teszt, újraindítással |
-| 11 | 30 napos szimuláció ≥300 karakterrel | Teljesítve | `GAZDASAGI_SZIMULACIO_9.0.md` (315 karakter) |
-| 11 | 10 perces, 300 felhasználós terhelés; célok | lásd `TELJESITMENY_9.0.md` | a pontos eredmény ott |
+| 11 | 30 napos szimuláció ≥300 karakterrel (civil, üzleti, állami, bűnözői; kibocsátás, infláció, készletek) | Teljesítve | `GAZDASAGI_SZIMULACIO_9.0.md` (315 karakter); fedezetlen kibocsátás 0; egyensúlyi jelzés: darabbéres szakmák alulfizetettek |
+| 11 | 10 perces, 300 felhasználós terhelés: nem pénzügyi p95 < 300 ms, pénzügyi p95 < 1000 ms | **Nem teljesült** | nem pénzügyi p95 478 ms, pénzügyi p95 1166 ms (2 vCPU, minden komponens egy gépen) – `TELJESITMENY_9.0.md` |
+| 11 | 0 elveszett tranzakció, 0 duplikáció, hibátlan főkönyv | Teljesítve | 0 / 23 353; 716 / 716 kettős kérés ugyanarra a tételre; 548 614 tétel ellenőrizve. Az első futás egy jegyduplikációt talált, ezt javítottuk. |
 | 12 | ZIP, 8.1 jelentés, dokumentáció, modul-dokumentáció, migráció, tesztjelentés, szimuláció, teljesítmény, biztonság, megfelelőség, ismert hibák, adapterlista, FiveM terv | Teljesítve | `docs/` |
 | 12 | Docker, LiveKit, ClamAV, push, böngészőkompatibilitás, célgépes terhelés, külső audit | Nyitott feltétel | `ISMERT_HIBAK_9.0.md` A-pontok |
 | 12 | A CORE 10.0 és a FiveM adapter fejlesztése nem kezdődött el | Teljesítve | csak terv: `FIVEM_MEGVALOSITHATOSAG.md` |

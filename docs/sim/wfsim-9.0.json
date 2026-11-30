@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T11:42:18.405Z",
+  "generatedAt": "2026-11-30T12:25:52.404Z",
   "days": 30,
   "population": {
     "TAXI": 40,
@@ -37,13 +37,13 @@
       "ok": 0,
       "arrests": 0,
       "tasks": 2400,
-      "net": "3335114",
+      "net": "3335964",
       "byType": {
         "GRANT": "12000000",
-        "PAYROLL": "3335114",
-        "STARTER_GRANT": "12000000"
+        "STARTER_GRANT": "12000000",
+        "PAYROLL": "3335964"
       },
-      "netPerCharPerDay": 2779,
+      "netPerCharPerDay": 2780,
       "virtualHourly": 463
     },
     "BANYA": {
@@ -56,8 +56,8 @@
       "tasks": 402,
       "net": "2269512",
       "byType": {
-        "STARTER_GRANT": "12000000",
         "GRANT": "12000000",
+        "STARTER_GRANT": "12000000",
         "PAYROLL": "2269512"
       },
       "netPerCharPerDay": 1891,
@@ -73,9 +73,9 @@
       "tasks": 120,
       "net": "4788000",
       "byType": {
-        "PAYROLL": "4788000",
+        "STARTER_GRANT": "6000000",
         "GRANT": "6000000",
-        "STARTER_GRANT": "6000000"
+        "PAYROLL": "4788000"
       },
       "netPerCharPerDay": 7980,
       "virtualHourly": 1330
@@ -88,53 +88,57 @@
       "ok": 0,
       "arrests": 0,
       "tasks": 0,
-      "net": "16843684",
+      "net": "16976934",
       "byType": {
         "STATE_SALARY": "21067200",
         "STARTER_GRANT": "18000000",
         "GRANT": "18000000",
-        "SERVICE_FEE": "-4223516"
+        "SERVICE_FEE": "-4090266"
       },
-      "netPerCharPerDay": 9358,
-      "virtualHourly": 1170
+      "netPerCharPerDay": 9432,
+      "virtualHourly": 1179
     },
     "CRIME": {
       "characters": 30,
-      "hours": 1318.5,
-      "jailHours": 250.5,
-      "runs": 1424,
-      "ok": 1150,
-      "arrests": 141,
+      "hours": 1566.3,
+      "jailHours": 281.5,
+      "runs": 1713,
+      "ok": 1366,
+      "arrests": 156,
       "tasks": 0,
-      "net": "-8817134",
+      "net": "-9837313",
       "byType": {
+        "ILLEGAL_PURCHASE": "-1383966",
+        "FINE": "-13725000",
+        "LAUNDERING": "-1464857",
+        "CRIME_PAYOUT": "7236510",
+        "FEE": "-500000",
         "GRANT": "9000000",
-        "LAUNDERING": "-1199116",
-        "CRIME_PAYOUT": "6030425",
-        "ILLEGAL_PURCHASE": "-1223443",
-        "FEE": "-250000",
-        "STARTER_GRANT": "9000000",
-        "FINE": "-12175000"
+        "STARTER_GRANT": "9000000"
       },
-      "netPerCharPerDay": -9797,
-      "virtualHourly": -6687
+      "netPerCharPerDay": -10930,
+      "virtualHourly": -6281
     },
     "MIXED": {
       "characters": 20,
-      "hours": 2400,
-      "jailHours": 0,
-      "runs": 0,
-      "ok": 0,
-      "arrests": 0,
+      "hours": 2898,
+      "jailHours": 111,
+      "runs": 516,
+      "ok": 408,
+      "arrests": 65,
       "tasks": 0,
-      "net": "3511200",
+      "net": "-730388",
       "byType": {
+        "ILLEGAL_PURCHASE": "-800094",
+        "FINE": "-6625000",
+        "LAUNDERING": "-810959",
+        "CRIME_PAYOUT": "3994465",
         "STARTER_GRANT": "6000000",
-        "GRANT": "6000000",
-        "STATE_SALARY": "3511200"
+        "STATE_SALARY": "3511200",
+        "GRANT": "6000000"
       },
-      "netPerCharPerDay": 5852,
-      "virtualHourly": 1463
+      "netPerCharPerDay": -1217,
+      "virtualHourly": -252
     },
     "UGYFEL": {
       "characters": 90,
@@ -144,13 +148,13 @@
       "ok": 0,
       "arrests": 0,
       "tasks": 0,
-      "net": "-6806841",
+      "net": "-6948965",
       "byType": {
-        "STARTER_GRANT": "27000000",
-        "SERVICE_FEE": "-6806841",
-        "GRANT": "27000000"
+        "SERVICE_FEE": "-6948965",
+        "GRANT": "27000000",
+        "STARTER_GRANT": "27000000"
       },
-      "netPerCharPerDay": -2521,
+      "netPerCharPerDay": -2574,
       "virtualHourly": null
     }
   },
@@ -158,30 +162,30 @@
     {
       "name": "Szim Taxi 0",
       "start": "3000000",
-      "end": "4323956",
-      "result": "1323956",
-      "perDay": 44132
+      "end": "4329448",
+      "result": "1329448",
+      "perDay": 44315
     },
     {
       "name": "Szim Taxi 1",
       "start": "3000000",
-      "end": "4356432",
-      "result": "1356432",
-      "perDay": 45214
+      "end": "4373659",
+      "result": "1373659",
+      "perDay": 45789
     },
     {
       "name": "Szim Taxi 2",
       "start": "3000000",
-      "end": "4340927",
-      "result": "1340927",
-      "perDay": 44698
+      "end": "4329954",
+      "result": "1329954",
+      "perDay": 44332
     },
     {
       "name": "Szim Taxi 3",
       "start": "3000000",
-      "end": "4344479",
-      "result": "1344479",
-      "perDay": 44816
+      "end": "4340129",
+      "result": "1340129",
+      "perDay": 44671
     },
     {
       "name": "Szim Nyersanyag 0",
@@ -221,16 +225,16 @@
     {
       "name": "Szim Útkezelő 0",
       "start": "3000000",
-      "end": "1643935",
-      "result": "-1356065",
-      "perDay": -45202
+      "end": "1728724",
+      "result": "-1271276",
+      "perDay": -42376
     },
     {
       "name": "Szim Útkezelő 1",
       "start": "3000000",
-      "end": "1547313",
-      "result": "-1452687",
-      "perDay": -48423
+      "end": "1788251",
+      "result": "-1211749",
+      "perDay": -40392
     }
   ],
   "daily": [
@@ -239,12 +243,12 @@
       "vday": "2026-11-30",
       "snapshot": {
         "day": "2026-11-30",
-        "money_players": "591646221",
+        "money_players": "591171221",
         "money_businesses": "33000000",
         "money_groups": "0",
         "dirty_money": "0",
         "emitted": "625700000",
-        "sunk": "1053779",
+        "sunk": "1528779",
         "shop_price_index": "1.0000",
         "bm_price_index": "1.3929",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
@@ -257,28 +261,28 @@
       "extracted": 38,
       "depleted": 2,
       "roadTasks": 4,
-      "crimeOk": 41,
+      "crimeOk": 59,
       "crimeRuns": 76,
-      "arrests": 5,
+      "arrests": 7,
       "npc": {
         "generated": 4,
-        "reserved": "180000",
+        "reserved": "264700",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-01",
-        "money_players": "591989955",
-        "money_businesses": "32620649",
+        "money_players": "591339955",
+        "money_businesses": "32687344",
         "money_groups": "0",
-        "dirty_money": "276625",
+        "dirty_money": "431535",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2958",
+        "bm_price_index": "1.3142",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "29820000",
+        "balance": "29735300",
         "escrow": "0"
       },
       "nodes": [
@@ -325,7 +329,7 @@
           "q": 2400
         }
       ],
-      "emitted": "276625"
+      "emitted": "431535"
     },
     {
       "day": 2,
@@ -334,28 +338,28 @@
       "extracted": 35,
       "depleted": 5,
       "roadTasks": 4,
-      "crimeOk": 39,
-      "crimeRuns": 77,
-      "arrests": 7,
+      "crimeOk": 55,
+      "crimeRuns": 79,
+      "arrests": 6,
       "npc": {
         "generated": 4,
-        "reserved": "196735",
+        "reserved": "210685",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-02",
-        "money_players": "592348871",
-        "money_businesses": "32259710",
+        "money_players": "591832737",
+        "money_businesses": "32336296",
         "money_groups": "0",
-        "dirty_money": "294417",
+        "dirty_money": "508711",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2872",
+        "bm_price_index": "1.3037",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "29623265",
+        "balance": "29524615",
         "escrow": "0"
       },
       "nodes": [
@@ -402,7 +406,7 @@
           "q": 4800
         }
       ],
-      "emitted": "276625"
+      "emitted": "442600"
     },
     {
       "day": 3,
@@ -411,28 +415,28 @@
       "extracted": 23,
       "depleted": 17,
       "roadTasks": 4,
-      "crimeOk": 39,
-      "crimeRuns": 79,
-      "arrests": 2,
+      "crimeOk": 61,
+      "crimeRuns": 78,
+      "arrests": 4,
       "npc": {
         "generated": 4,
-        "reserved": "189675",
+        "reserved": "254070",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-03",
-        "money_players": "593232778",
-        "money_businesses": "31914414",
+        "money_players": "592583133",
+        "money_businesses": "32052073",
         "money_groups": "0",
-        "dirty_money": "314959",
+        "dirty_money": "564128",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2873",
+        "bm_price_index": "1.2905",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "29433590",
+        "balance": "29270545",
         "escrow": "0"
       },
       "nodes": [
@@ -479,7 +483,7 @@
           "q": 5400
         }
       ],
-      "emitted": "265560"
+      "emitted": "464730"
     },
     {
       "day": 4,
@@ -488,28 +492,28 @@
       "extracted": 20,
       "depleted": 20,
       "roadTasks": 4,
-      "crimeOk": 39,
+      "crimeOk": 60,
       "crimeRuns": 78,
       "arrests": 4,
       "npc": {
         "generated": 4,
-        "reserved": "238500",
+        "reserved": "221355",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-04",
-        "money_players": "593932853",
-        "money_businesses": "31637155",
+        "money_players": "593467468",
+        "money_businesses": "31748143",
         "money_groups": "0",
-        "dirty_money": "297351",
+        "dirty_money": "581850",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2863",
+        "bm_price_index": "1.2867",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "29195090",
+        "balance": "29049190",
         "escrow": "0"
       },
       "nodes": [
@@ -556,7 +560,7 @@
           "q": 5700
         }
       ],
-      "emitted": "276625"
+      "emitted": "486860"
     },
     {
       "day": 5,
@@ -565,20 +569,20 @@
       "extracted": 21,
       "depleted": 19,
       "roadTasks": 4,
-      "crimeOk": 38,
-      "crimeRuns": 79,
-      "arrests": 3,
+      "crimeOk": 55,
+      "crimeRuns": 75,
+      "arrests": 10,
       "npc": {
         "generated": 4,
-        "reserved": "254880",
+        "reserved": "226980",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-05",
-        "money_players": "594744411",
-        "money_businesses": "31363140",
+        "money_players": "593791521",
+        "money_businesses": "31450229",
         "money_groups": "0",
-        "dirty_money": "296238",
+        "dirty_money": "588010",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
@@ -586,7 +590,7 @@
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "28940210",
+        "balance": "28822210",
         "escrow": "0"
       },
       "nodes": [
@@ -633,7 +637,7 @@
           "q": 6000
         }
       ],
-      "emitted": "243430"
+      "emitted": "464730"
     },
     {
       "day": 6,
@@ -642,28 +646,28 @@
       "extracted": 13,
       "depleted": 27,
       "roadTasks": 4,
-      "crimeOk": 39,
+      "crimeOk": 56,
       "crimeRuns": 77,
-      "arrests": 6,
+      "arrests": 9,
       "npc": {
         "generated": 4,
-        "reserved": "219375",
+        "reserved": "215815",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-06",
-        "money_players": "594938805",
-        "money_businesses": "31220319",
+        "money_players": "593855158",
+        "money_businesses": "31312358",
         "money_groups": "0",
-        "dirty_money": "288159",
+        "dirty_money": "530939",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2864",
+        "bm_price_index": "1.2879",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "28720835",
+        "balance": "28606395",
         "escrow": "0"
       },
       "nodes": [
@@ -710,7 +714,7 @@
           "q": 6300
         }
       ],
-      "emitted": "44260"
+      "emitted": "188105"
     },
     {
       "day": 7,
@@ -719,28 +723,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 38,
-      "crimeRuns": 76,
-      "arrests": 8,
+      "crimeOk": 57,
+      "crimeRuns": 74,
+      "arrests": 12,
       "npc": {
         "generated": 4,
-        "reserved": "205510",
+        "reserved": "245560",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-07",
-        "money_players": "595048351",
-        "money_businesses": "31123743",
+        "money_players": "593574026",
+        "money_businesses": "31256698",
         "money_groups": "0",
-        "dirty_money": "247132",
+        "dirty_money": "477047",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2871",
+        "bm_price_index": "1.2878",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "28515325",
+        "balance": "28360835",
         "escrow": "0"
       },
       "nodes": [
@@ -787,7 +791,7 @@
           "q": 6600
         }
       ],
-      "emitted": "0"
+      "emitted": "110650"
     },
     {
       "day": 8,
@@ -796,28 +800,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 41,
+      "crimeOk": 59,
       "crimeRuns": 78,
-      "arrests": 4,
+      "arrests": 5,
       "npc": {
         "generated": 4,
-        "reserved": "245245",
+        "reserved": "267300",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-08",
-        "money_players": "595566736",
-        "money_businesses": "31060853",
+        "money_players": "594050663",
+        "money_businesses": "31189548",
         "money_groups": "0",
-        "dirty_money": "335188",
+        "dirty_money": "628729",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2875",
+        "bm_price_index": "1.2882",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "28270080",
+        "balance": "28093535",
         "escrow": "0"
       },
       "nodes": [
@@ -864,7 +868,7 @@
           "q": 6900
         }
       ],
-      "emitted": "265560"
+      "emitted": "442600"
     },
     {
       "day": 9,
@@ -873,28 +877,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 44,
-      "crimeRuns": 79,
-      "arrests": 2,
+      "crimeOk": 62,
+      "crimeRuns": 78,
+      "arrests": 8,
       "npc": {
         "generated": 4,
-        "reserved": "271305",
+        "reserved": "280575",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-09",
-        "money_players": "596320906",
-        "money_businesses": "31010969",
+        "money_players": "594183285",
+        "money_businesses": "31169904",
         "money_groups": "0",
-        "dirty_money": "310144",
+        "dirty_money": "616419",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2867",
+        "bm_price_index": "1.2872",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "27998775",
+        "balance": "27812960",
         "escrow": "0"
       },
       "nodes": [
@@ -941,7 +945,7 @@
           "q": 7200
         }
       ],
-      "emitted": "276625"
+      "emitted": "442600"
     },
     {
       "day": 10,
@@ -950,28 +954,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 43,
+      "crimeOk": 57,
       "crimeRuns": 78,
       "arrests": 5,
       "npc": {
         "generated": 4,
-        "reserved": "186030",
+        "reserved": "254115",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-10",
-        "money_players": "596771365",
-        "money_businesses": "30902923",
+        "money_players": "594699741",
+        "money_businesses": "31113054",
         "money_groups": "0",
-        "dirty_money": "303092",
+        "dirty_money": "612016",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2862",
+        "bm_price_index": "1.2875",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "27812745",
+        "balance": "27558845",
         "escrow": "0"
       },
       "nodes": [
@@ -1018,7 +1022,7 @@
           "q": 7500
         }
       ],
-      "emitted": "265560"
+      "emitted": "464730"
     },
     {
       "day": 11,
@@ -1027,28 +1031,28 @@
       "extracted": 12,
       "depleted": 28,
       "roadTasks": 4,
-      "crimeOk": 39,
-      "crimeRuns": 76,
-      "arrests": 13,
+      "crimeOk": 53,
+      "crimeRuns": 77,
+      "arrests": 10,
       "npc": {
         "generated": 4,
-        "reserved": "254700",
+        "reserved": "256095",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-11",
-        "money_players": "596139999",
-        "money_businesses": "30855051",
+        "money_players": "595026334",
+        "money_businesses": "31050187",
         "money_groups": "0",
-        "dirty_money": "314115",
+        "dirty_money": "590167",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2868",
+        "bm_price_index": "1.2869",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "27558045",
+        "balance": "27302750",
         "escrow": "0"
       },
       "nodes": [
@@ -1095,7 +1099,7 @@
           "q": 7800
         }
       ],
-      "emitted": "276625"
+      "emitted": "398340"
     },
     {
       "day": 12,
@@ -1104,28 +1108,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 36,
-      "crimeRuns": 76,
-      "arrests": 6,
+      "crimeOk": 56,
+      "crimeRuns": 77,
+      "arrests": 8,
       "npc": {
         "generated": 4,
-        "reserved": "241245",
+        "reserved": "202050",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-12",
-        "money_players": "596262220",
-        "money_businesses": "30799418",
+        "money_players": "595226355",
+        "money_businesses": "30972460",
         "money_groups": "0",
-        "dirty_money": "316770",
+        "dirty_money": "615815",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2886",
+        "bm_price_index": "1.2879",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "27316800",
+        "balance": "27100700",
         "escrow": "0"
       },
       "nodes": [
@@ -1172,7 +1176,7 @@
           "q": 8100
         }
       ],
-      "emitted": "232365"
+      "emitted": "442600"
     },
     {
       "day": 13,
@@ -1181,28 +1185,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 42,
-      "crimeRuns": 78,
-      "arrests": 4,
+      "crimeOk": 62,
+      "crimeRuns": 79,
+      "arrests": 6,
       "npc": {
         "generated": 4,
-        "reserved": "206505",
+        "reserved": "234085",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-13",
-        "money_players": "596698097",
-        "money_businesses": "30697935",
+        "money_players": "595575837",
+        "money_businesses": "30896698",
         "money_groups": "0",
-        "dirty_money": "311514",
+        "dirty_money": "589265",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2872",
+        "bm_price_index": "1.2874",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "27110295",
+        "balance": "26866615",
         "escrow": "0"
       },
       "nodes": [
@@ -1249,7 +1253,7 @@
           "q": 8400
         }
       ],
-      "emitted": "66390"
+      "emitted": "243430"
     },
     {
       "day": 14,
@@ -1258,28 +1262,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 36,
-      "crimeRuns": 74,
-      "arrests": 7,
+      "crimeOk": 56,
+      "crimeRuns": 76,
+      "arrests": 11,
       "npc": {
         "generated": 4,
-        "reserved": "211770",
+        "reserved": "204155",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-14",
-        "money_players": "597011374",
-        "money_businesses": "30601345",
+        "money_players": "595461727",
+        "money_businesses": "30800864",
         "money_groups": "0",
-        "dirty_money": "285158",
+        "dirty_money": "554547",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2867",
+        "bm_price_index": "1.2873",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "26898525",
+        "balance": "26662460",
         "escrow": "0"
       },
       "nodes": [
@@ -1326,7 +1330,7 @@
           "q": 8700
         }
       ],
-      "emitted": "0"
+      "emitted": "188105"
     },
     {
       "day": 15,
@@ -1335,28 +1339,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 40,
+      "crimeOk": 63,
       "crimeRuns": 76,
-      "arrests": 10,
+      "arrests": 9,
       "npc": {
         "generated": 4,
-        "reserved": "202135",
+        "reserved": "248220",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-15",
-        "money_players": "596939528",
-        "money_businesses": "30512102",
+        "money_players": "595731199",
+        "money_businesses": "30742256",
         "money_groups": "0",
-        "dirty_money": "331992",
+        "dirty_money": "607728",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2873",
+        "bm_price_index": "1.2880",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "26696390",
+        "balance": "26414240",
         "escrow": "0"
       },
       "nodes": [
@@ -1403,7 +1407,7 @@
           "q": 9000
         }
       ],
-      "emitted": "265560"
+      "emitted": "442600"
     },
     {
       "day": 16,
@@ -1412,28 +1416,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 33,
-      "crimeRuns": 78,
-      "arrests": 3,
+      "crimeOk": 66,
+      "crimeRuns": 76,
+      "arrests": 7,
       "npc": {
         "generated": 4,
-        "reserved": "228910",
+        "reserved": "163020",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-16",
-        "money_players": "597640787",
-        "money_businesses": "30440183",
+        "money_players": "596066717",
+        "money_businesses": "30611707",
         "money_groups": "0",
-        "dirty_money": "331482",
+        "dirty_money": "620451",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2880",
+        "bm_price_index": "1.2878",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "26467480",
+        "balance": "26251220",
         "escrow": "0"
       },
       "nodes": [
@@ -1480,7 +1484,7 @@
           "q": 9300
         }
       ],
-      "emitted": "243430"
+      "emitted": "486860"
     },
     {
       "day": 17,
@@ -1489,28 +1493,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 34,
-      "crimeRuns": 77,
-      "arrests": 4,
+      "crimeOk": 61,
+      "crimeRuns": 78,
+      "arrests": 10,
       "npc": {
         "generated": 4,
-        "reserved": "199210",
+        "reserved": "242865",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-17",
-        "money_players": "598505408",
-        "money_businesses": "30341958",
+        "money_players": "595998246",
+        "money_businesses": "30548054",
         "money_groups": "0",
-        "dirty_money": "330503",
+        "dirty_money": "599136",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2865",
+        "bm_price_index": "1.2876",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "26268270",
+        "balance": "26008355",
         "escrow": "0"
       },
       "nodes": [
@@ -1557,7 +1561,7 @@
           "q": 9600
         }
       ],
-      "emitted": "265560"
+      "emitted": "409405"
     },
     {
       "day": 18,
@@ -1566,28 +1570,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 38,
-      "crimeRuns": 77,
-      "arrests": 5,
+      "crimeOk": 59,
+      "crimeRuns": 79,
+      "arrests": 8,
       "npc": {
         "generated": 4,
-        "reserved": "233595",
+        "reserved": "248175",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-18",
-        "money_players": "599151975",
-        "money_businesses": "30290749",
+        "money_players": "596311243",
+        "money_businesses": "30502283",
         "money_groups": "0",
-        "dirty_money": "319466",
+        "dirty_money": "611382",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2866",
+        "bm_price_index": "1.2878",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "26034675",
+        "balance": "25760180",
         "escrow": "0"
       },
       "nodes": [
@@ -1634,7 +1638,7 @@
           "q": 9900
         }
       ],
-      "emitted": "254495"
+      "emitted": "398340"
     },
     {
       "day": 19,
@@ -1643,28 +1647,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 36,
+      "crimeOk": 62,
       "crimeRuns": 78,
-      "arrests": 3,
+      "arrests": 9,
       "npc": {
         "generated": 4,
-        "reserved": "213435",
+        "reserved": "262935",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-19",
-        "money_players": "599747674",
-        "money_businesses": "30327508",
+        "money_players": "596593739",
+        "money_businesses": "30577025",
         "money_groups": "0",
-        "dirty_money": "311480",
+        "dirty_money": "610198",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2869",
+        "bm_price_index": "1.2878",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "25821240",
+        "balance": "25497245",
         "escrow": "0"
       },
       "nodes": [
@@ -1711,7 +1715,7 @@
           "q": 10200
         }
       ],
-      "emitted": "243430"
+      "emitted": "464730"
     },
     {
       "day": 20,
@@ -1720,28 +1724,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 32,
+      "crimeOk": 60,
       "crimeRuns": 77,
-      "arrests": 4,
+      "arrests": 8,
       "npc": {
         "generated": 4,
-        "reserved": "257310",
+        "reserved": "220900",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-20",
-        "money_players": "600564896",
-        "money_businesses": "30382062",
+        "money_players": "596750340",
+        "money_businesses": "30615880",
         "money_groups": "0",
-        "dirty_money": "300592",
+        "dirty_money": "579690",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2864",
+        "bm_price_index": "1.2878",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "25563930",
+        "balance": "25276345",
         "escrow": "0"
       },
       "nodes": [
@@ -1788,7 +1792,7 @@
           "q": 10500
         }
       ],
-      "emitted": "99585"
+      "emitted": "232365"
     },
     {
       "day": 21,
@@ -1797,28 +1801,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 37,
-      "crimeRuns": 79,
-      "arrests": 2,
+      "crimeOk": 53,
+      "crimeRuns": 77,
+      "arrests": 5,
       "npc": {
         "generated": 4,
-        "reserved": "270360",
+        "reserved": "203400",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-21",
-        "money_players": "601167481",
-        "money_businesses": "30457123",
+        "money_players": "597101127",
+        "money_businesses": "30652861",
         "money_groups": "0",
-        "dirty_money": "274481",
+        "dirty_money": "546499",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2866",
+        "bm_price_index": "1.2876",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "25293570",
+        "balance": "25072945",
         "escrow": "0"
       },
       "nodes": [
@@ -1865,7 +1869,7 @@
           "q": 10800
         }
       ],
-      "emitted": "11065"
+      "emitted": "154910"
     },
     {
       "day": 22,
@@ -1874,28 +1878,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 39,
-      "crimeRuns": 78,
-      "arrests": 3,
+      "crimeOk": 60,
+      "crimeRuns": 75,
+      "arrests": 11,
       "npc": {
         "generated": 4,
-        "reserved": "264915",
+        "reserved": "272385",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-22",
-        "money_players": "601916736",
-        "money_businesses": "30523284",
+        "money_players": "596966471",
+        "money_businesses": "30737182",
         "money_groups": "0",
-        "dirty_money": "309937",
+        "dirty_money": "642768",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2862",
+        "bm_price_index": "1.2869",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "25028655",
+        "balance": "24800560",
         "escrow": "0"
       },
       "nodes": [
@@ -1942,7 +1946,7 @@
           "q": 11100
         }
       ],
-      "emitted": "254495"
+      "emitted": "442600"
     },
     {
       "day": 23,
@@ -1951,28 +1955,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 41,
-      "crimeRuns": 78,
-      "arrests": 3,
+      "crimeOk": 65,
+      "crimeRuns": 77,
+      "arrests": 5,
       "npc": {
         "generated": 4,
-        "reserved": "229050",
+        "reserved": "273285",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-23",
-        "money_players": "602489207",
-        "money_businesses": "30575306",
+        "money_players": "597652659",
+        "money_businesses": "30812394",
         "money_groups": "0",
-        "dirty_money": "307562",
+        "dirty_money": "605574",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2864",
+        "bm_price_index": "1.2882",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "24799605",
+        "balance": "24527275",
         "escrow": "0"
       },
       "nodes": [
@@ -2019,7 +2023,7 @@
           "q": 11400
         }
       ],
-      "emitted": "243430"
+      "emitted": "475795"
     },
     {
       "day": 24,
@@ -2028,28 +2032,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 35,
-      "crimeRuns": 76,
-      "arrests": 7,
+      "crimeOk": 59,
+      "crimeRuns": 79,
+      "arrests": 5,
       "npc": {
         "generated": 4,
-        "reserved": "223915",
+        "reserved": "256005",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-24",
-        "money_players": "603192460",
-        "money_businesses": "30630457",
+        "money_players": "598444011",
+        "money_businesses": "30898780",
         "money_groups": "0",
-        "dirty_money": "310538",
+        "dirty_money": "589001",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2864",
+        "bm_price_index": "1.2870",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "24575690",
+        "balance": "24271270",
         "escrow": "0"
       },
       "nodes": [
@@ -2096,7 +2100,7 @@
           "q": 11700
         }
       ],
-      "emitted": "254495"
+      "emitted": "409405"
     },
     {
       "day": 25,
@@ -2105,28 +2109,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 38,
-      "crimeRuns": 77,
-      "arrests": 4,
+      "crimeOk": 62,
+      "crimeRuns": 79,
+      "arrests": 3,
       "npc": {
         "generated": 4,
-        "reserved": "221220",
+        "reserved": "253935",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-25",
-        "money_players": "603920570",
-        "money_businesses": "30661471",
+        "money_players": "599285477",
+        "money_businesses": "30964124",
         "money_groups": "0",
-        "dirty_money": "316607",
+        "dirty_money": "590597",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2873",
+        "bm_price_index": "1.2869",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "24354470",
+        "balance": "24017335",
         "escrow": "0"
       },
       "nodes": [
@@ -2173,7 +2177,7 @@
           "q": 12000
         }
       ],
-      "emitted": "232365"
+      "emitted": "409405"
     },
     {
       "day": 26,
@@ -2182,28 +2186,28 @@
       "extracted": 12,
       "depleted": 28,
       "roadTasks": 4,
-      "crimeOk": 39,
-      "crimeRuns": 80,
-      "arrests": 6,
+      "crimeOk": 57,
+      "crimeRuns": 79,
+      "arrests": 4,
       "npc": {
         "generated": 4,
-        "reserved": "246015",
+        "reserved": "250870",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-26",
-        "money_players": "604405823",
-        "money_businesses": "30734154",
+        "money_players": "599891720",
+        "money_businesses": "31026772",
         "money_groups": "0",
-        "dirty_money": "309038",
+        "dirty_money": "592602",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2867",
+        "bm_price_index": "1.2865",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "24108455",
+        "balance": "23766465",
         "escrow": "0"
       },
       "nodes": [
@@ -2250,7 +2254,7 @@
           "q": 12300
         }
       ],
-      "emitted": "243430"
+      "emitted": "420470"
     },
     {
       "day": 27,
@@ -2259,28 +2263,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 40,
-      "crimeRuns": 79,
-      "arrests": 4,
+      "crimeOk": 60,
+      "crimeRuns": 76,
+      "arrests": 9,
       "npc": {
         "generated": 4,
-        "reserved": "251370",
+        "reserved": "223600",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-27",
-        "money_players": "604943565",
-        "money_businesses": "30810209",
+        "money_players": "600088496",
+        "money_businesses": "31080136",
         "money_groups": "0",
-        "dirty_money": "312208",
+        "dirty_money": "599442",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2871",
+        "bm_price_index": "1.2866",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "23857085",
+        "balance": "23542865",
         "escrow": "0"
       },
       "nodes": [
@@ -2327,7 +2331,7 @@
           "q": 12600
         }
       ],
-      "emitted": "121715"
+      "emitted": "254495"
     },
     {
       "day": 28,
@@ -2336,28 +2340,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 37,
-      "crimeRuns": 78,
-      "arrests": 3,
+      "crimeOk": 59,
+      "crimeRuns": 77,
+      "arrests": 11,
       "npc": {
         "generated": 4,
-        "reserved": "205425",
+        "reserved": "217845",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-28",
-        "money_players": "605340474",
-        "money_businesses": "30842657",
+        "money_players": "600070543",
+        "money_businesses": "31119399",
         "money_groups": "0",
-        "dirty_money": "296659",
+        "dirty_money": "556441",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2867",
+        "bm_price_index": "1.2877",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "23651660",
+        "balance": "23325020",
         "escrow": "0"
       },
       "nodes": [
@@ -2404,7 +2408,7 @@
           "q": 12900
         }
       ],
-      "emitted": "33195"
+      "emitted": "188105"
     },
     {
       "day": 29,
@@ -2413,28 +2417,28 @@
       "extracted": 11,
       "depleted": 29,
       "roadTasks": 4,
-      "crimeOk": 42,
-      "crimeRuns": 80,
-      "arrests": 3,
+      "crimeOk": 60,
+      "crimeRuns": 76,
+      "arrests": 5,
       "npc": {
         "generated": 4,
-        "reserved": "213295",
+        "reserved": "220365",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-29",
-        "money_players": "606102427",
-        "money_businesses": "30876692",
+        "money_players": "600701903",
+        "money_businesses": "31139251",
         "money_groups": "0",
-        "dirty_money": "327330",
+        "dirty_money": "622848",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2864",
+        "bm_price_index": "1.2882",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "23438365",
+        "balance": "23104655",
         "escrow": "0"
       },
       "nodes": [
@@ -2481,7 +2485,7 @@
           "q": 13200
         }
       ],
-      "emitted": "254495"
+      "emitted": "387275"
     },
     {
       "day": 30,
@@ -2490,28 +2494,28 @@
       "extracted": 10,
       "depleted": 30,
       "roadTasks": 4,
-      "crimeOk": 35,
-      "crimeRuns": 79,
-      "arrests": 1,
+      "crimeOk": 60,
+      "crimeRuns": 78,
+      "arrests": 7,
       "npc": {
         "generated": 4,
-        "reserved": "203890",
+        "reserved": "283860",
         "budget": "5000000"
       },
       "snapshot": {
         "day": "2026-12-30",
-        "money_players": "606973232",
-        "money_businesses": "30912978",
+        "money_players": "601386464",
+        "money_businesses": "31246101",
         "money_groups": "0",
-        "dirty_money": "300303",
+        "dirty_money": "617280",
         "emitted": "0",
         "sunk": "0",
         "shop_price_index": "1.0000",
-        "bm_price_index": "1.2864",
+        "bm_price_index": "1.2870",
         "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
       },
       "demand": {
-        "balance": "23234475",
+        "balance": "22820795",
         "escrow": "0"
       },
       "nodes": [
@@ -2558,7 +2562,7 @@
           "q": 13500
         }
       ],
-      "emitted": "243430"
+      "emitted": "442600"
     }
   ],
   "demand": [
@@ -2567,7 +2571,7 @@
       "total": 120,
       "fulfilled": 120,
       "lost": 0,
-      "paid": "6765525"
+      "paid": "7179205"
     }
   ],
   "emissions": {
@@ -2576,9 +2580,9 @@
       {
         "module_id": "crime.robbery",
         "source": "CRIME_PAYOUT",
-        "amount": "6030425",
+        "amount": "11230975",
         "items": 0,
-        "n": 545
+        "n": 1015
       }
     ]
   },
