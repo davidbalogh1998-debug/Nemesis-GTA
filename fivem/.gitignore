@@ -1,7 +1,7 @@
-server/
-server.cfg
-license.cfg
-nemesis.cfg
-logs/
-cache/
-txData/
+/server/
+/server.cfg
+/license.cfg
+/nemesis.cfg
+/logs/
+/cache/
+/txData/
