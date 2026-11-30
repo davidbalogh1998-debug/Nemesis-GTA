@@ -16,7 +16,7 @@ export class LogisticsService {
   constructor(private k: BizCore, private biz: BusinessService) {}
   private get db() { return this.k.db; }
 
-  private async lockShip(t: T, id: string) {
+  async lockShip(t: T, id: string) {
     const s = await t.selectFrom('shipments').selectAll().where((eb) => eb.or([eb(sql`id::text`, '=', id), eb('public_id', '=', id.toUpperCase())])).forUpdate().executeTakeFirst();
     if (!s) throw notFound('SHIPMENT_NOT_FOUND', 'Nincs ilyen szállítmány.');
     return s;
@@ -126,26 +126,35 @@ export class LogisticsService {
         if (v.owner_character_id !== c.id && !owners.includes(v.owner_character_id)) throw forbidden('NOT_YOUR_VEHICLE', 'A jármű nem a fuvarozóé.');
         if (BigInt(v.trunk_capacity_g) < BigInt(s.weight_g)) throw bad('VEHICLE_CAPACITY', `A jármű rakodási kapacitása (${Number(v.trunk_capacity_g) / 1000} kg) kevés a ${Number(s.weight_g) / 1000} kg rakományhoz.`);
       }
-      for (const i of s.items as any[]) await this.k.takeStock(t, s.from_site_id, i.item, BigInt(i.qty), { reason: 'SHIPMENT_OUT', ref: ['shipment', s.public_id], actor: u.id });
-      await t.updateTable('shipments').set({ status: 'IN_TRANSIT', picked_up_at: new Date(), vehicle_id: d.vehicleId || null, driver_character_id: c.id }).where('id', '=', s.id).execute();
-      await this.ev(t, s.id, 'IN_TRANSIT', 'Felrakodva', u.id, source);
-      return { ok: true };
+      return this.pickupTx(t, s, c.id, d.vehicleId || null, u.id, source);
     });
+  }
+  /** CORE 9.0: a felrakodás magja (a Job Engine kamionos feladata ugyanezt hívja, a saját tranzakciójában) */
+  async pickupTx(t: T, s: any, driverId: string, vehicleId: string | null, actor: string | null, source: string) {
+    if (s.status !== 'ACCEPTED') throw conflict('BAD_STATE', 'A szállítmány nem felrakodható állapotú.');
+    for (const i of s.items as any[]) await this.k.takeStock(t, s.from_site_id, i.item, BigInt(i.qty), { reason: 'SHIPMENT_OUT', ref: ['shipment', s.public_id], actor });
+    await t.updateTable('shipments').set({ status: 'IN_TRANSIT', picked_up_at: new Date(), vehicle_id: vehicleId, driver_character_id: driverId, load_state: 'LOADED' } as any).where('id', '=', s.id).execute();
+    await this.ev(t, s.id, 'IN_TRANSIT', 'Felrakodva', actor, source);
+    return { ok: true };
   }
   /** Lerakodás a célállomáson; a sérült / elveszett mennyiség rögzítése (mock adapter vagy fuvarozó). */
   async deliver(u: AuthUser | null, id: string, d: { characterId?: string; damagePct?: number }, source = 'WEB') {
     return this.k.dbs.tx(async (t) => {
       const s = await this.lockShip(t, id);
       if (u) { const c = await this.k.myChar(u, d.characterId!, t); if (s.driver_character_id !== c.id) await this.k.member(s.carrier_business_id, c.id, false, t); }
-      if (s.status !== 'IN_TRANSIT') throw conflict('BAD_STATE', 'A szállítmány nincs úton.');
-      const minMin = await this.k.settings.int('shipment_delivery_min');
-      if (minMin > 0 && Date.now() - new Date(s.picked_up_at).getTime() < minMin * 60000) throw conflict('TOO_EARLY', `A szállítás legalább ${minMin} percig tart.`);
-      const dmg = Math.max(0, Math.min(100, Math.round(d.damagePct || 0)));
-      const delivered = (s.items as any[]).map((i) => ({ ...i, qty: Math.floor((i.qty * (100 - dmg)) / 100), lost: i.qty - Math.floor((i.qty * (100 - dmg)) / 100) }));
-      await t.updateTable('shipments').set({ status: 'DELIVERED', delivered_at: new Date(), damage_pct: dmg, delivered_items: JSON.stringify(delivered) }).where('id', '=', s.id).execute();
-      await this.ev(t, s.id, 'DELIVERED', dmg ? `Lerakodva, sérülés: ${dmg}%` : 'Lerakodva', u?.id || null, source);
-      return { ok: true, damagePct: dmg };
+      return this.deliverTx(t, s, d.damagePct || 0, u?.id || null, source);
     });
+  }
+  /** CORE 9.0: a lerakodás magja (rakománysérülés virtuális állapota) */
+  async deliverTx(t: T, s: any, damagePct: number, actor: string | null, source: string) {
+    if (s.status !== 'IN_TRANSIT') throw conflict('BAD_STATE', 'A szállítmány nincs úton.');
+    const minMin = await this.k.settings.int('shipment_delivery_min');
+    if (minMin > 0 && Date.now() - new Date(s.picked_up_at).getTime() < minMin * 60000) throw conflict('TOO_EARLY', `A szállítás legalább ${minMin} percig tart.`);
+    const dmg = Math.max(0, Math.min(100, Math.round(damagePct || 0)));
+    const delivered = (s.items as any[]).map((i) => ({ ...i, qty: Math.floor((i.qty * (100 - dmg)) / 100), lost: i.qty - Math.floor((i.qty * (100 - dmg)) / 100) }));
+    await t.updateTable('shipments').set({ status: 'DELIVERED', delivered_at: new Date(), damage_pct: dmg, delivered_items: JSON.stringify(delivered), load_state: 'UNLOADED', cargo_condition: 100 - dmg } as any).where('id', '=', s.id).execute();
+    await this.ev(t, s.id, 'DELIVERED', dmg ? `Lerakodva, sérülés: ${dmg}%` : 'Lerakodva', actor, source);
+    return { ok: true, damagePct: dmg };
   }
   /**
    * Áruátvétel a címzettnél: készlet jóváírása, áruérték kifizetése (áfával, a ténylegesen átvett mennyiség arányában),

@@ -58,6 +58,9 @@ export class PostingDto {
   @IsOptional() @IsString() @Length(3, 64) characterId?: string; @IsOptional() @IsString() @Length(3, 64) businessId?: string;
   @IsString() @Length(2, 30) jobCode: string; @IsOptional() @IsString() @Length(3, 100) title?: string; @IsOptional() @IsString() @Length(0, 2000) description?: string;
   @IsOptional() @Matches(AMOUNT) rate?: string; @IsOptional() @IsInt() @Min(1) @Max(100) slots?: number; @IsOptional() @IsString() @Length(3, 64) locationId?: string; @IsOptional() @IsString() @Length(0, 80) workHours?: string;
+  // CORE 9.0 WORKFORCE – foglalkoztatási feltételek
+  @IsOptional() @IsIn(['FULL', 'PART', 'CASUAL']) employmentType?: 'FULL' | 'PART' | 'CASUAL'; @IsOptional() @IsInt() @Min(1) @Max(48) weeklyHours?: number; @IsOptional() @IsInt() @Min(0) @Max(90) trialDays?: number;
+  @IsOptional() @IsInt() @Min(0) @Max(3000) commissionBps?: number; @IsOptional() @IsString() @Length(2, 30) profession?: string;
 }
 export class ApplyDto extends Char { @IsOptional() @IsString() @Length(0, 1000) message?: string; }
 export class EndContractDto extends Char { @IsOptional() @IsString() @Length(0, 300) reason?: string; }

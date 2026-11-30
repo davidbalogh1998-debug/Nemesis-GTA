@@ -5,7 +5,9 @@ import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
 import { can } from '../common/roles';
 
-const EDU_LICENSES = ['GEPKEZELO', 'TARGONCA', 'MENTOS_KEPESITES', 'ORVOSI_ENGEDELY', 'RENDOR_VIZSGA', 'AUTOSZERELO_KEPESITES', 'SZAKACS', 'VENDEGLATO'];
+export const EDU_LICENSES = ['GEPKEZELO', 'TARGONCA', 'MENTOS_KEPESITES', 'ORVOSI_ENGEDELY', 'RENDOR_VIZSGA', 'AUTOSZERELO_KEPESITES', 'SZAKACS', 'VENDEGLATO',
+  // CORE 9.0 szakmai képzések
+  'JOGOSITVANY_C', 'EPITOIPARI_KEPESITES', 'VILLANYSZERELO_KEPESITES', 'HALASZJEGY', 'VAGYONOR_IGAZOLVANY', 'INGATLAN_KEPESITES', 'BIZTOSITASI_KEPESITES', 'KONYVELOI_KEPESITES'];
 const EDU = ['Általános iskola', 'Szakmunkásképző', 'Érettségi', 'Főiskola', 'Egyetem'];
 
 /**
@@ -15,6 +17,8 @@ const EDU = ['Általános iskola', 'Szakmunkásképző', 'Érettségi', 'Főisko
  */
 @Injectable()
 export class JobsService {
+  /** CORE 9.0: a Job Engine kiegészítései (igazolt feladatok, prémium, fizetett szabadság) – körkörös függőség nélkül */
+  static extras: { collect?: (t: any, contractIds: string[]) => Promise<any[]>; markPaid?: (t: any, items: any[], contractId: string, payslipId: string) => Promise<void> } = {};
   constructor(private k: BizCore) {}
   private get db() { return this.k.db; }
 
@@ -32,7 +36,8 @@ export class JobsService {
   }
 
   /** Álláshirdetés: cég ügyvezetője (céges munkakör) vagy személyzet (állami munkakör). */
-  async createPosting(u: AuthUser, d: { characterId?: string; businessId?: string; jobCode: string; title?: string; description?: string; rate?: string; slots?: number; locationId?: string; workHours?: string }) {
+  async createPosting(u: AuthUser, d: { characterId?: string; businessId?: string; jobCode: string; title?: string; description?: string; rate?: string; slots?: number; locationId?: string; workHours?: string;
+    employmentType?: 'FULL' | 'PART' | 'CASUAL'; weeklyHours?: number; trialDays?: number; commissionBps?: number; profession?: string }) {
     const j = await this.db.selectFrom('job_types').selectAll().where('code', '=', d.jobCode).where('active', '=', true).executeTakeFirst();
     if (!j) throw notFound('JOB_NOT_FOUND', 'Nincs ilyen munkakör.');
     let businessId: string | null = null;
@@ -46,12 +51,22 @@ export class JobsService {
     const rate = d.rate ? BigInt(d.rate) : BigInt(j.default_rate);
     const minWage = await this.k.settings.big('min_wage_hourly');
     if (j.pay_type === 'HOURLY' && rate < minWage) throw bad('BELOW_MIN_WAGE', `Az órabér nem lehet kevesebb a minimálbérnél (${minWage} NFt/óra).`);
+    // CORE 9.0: munkaviszony-feltételek a hirdetésben (teljes / rész / alkalmi, próbaidő, jutalék, szakma)
+    const et = d.employmentType || 'FULL'; if (!['FULL', 'PART', 'CASUAL'].includes(et)) throw bad('BAD_TYPE', 'Munkaviszony: FULL / PART / CASUAL.');
+    if (d.weeklyHours !== undefined) { const lim = et === 'CASUAL' ? await this.k.settings.int('wf_casual_max_hours') : et === 'PART' ? await this.k.settings.int('wf_part_time_max_hours') : 60;
+      if (!(Number.isInteger(d.weeklyHours) && d.weeklyHours >= 1 && d.weeklyHours <= lim)) throw bad('BAD_HOURS', `Heti óraszám 1–${lim}.`); }
+    if (d.trialDays !== undefined && !(d.trialDays >= 0 && d.trialDays <= 90)) throw bad('BAD_TRIAL', 'Próbaidő 0–90 nap.');
+    if (d.commissionBps !== undefined && !(d.commissionBps >= 0 && d.commissionBps <= 5000)) throw bad('BAD_COMMISSION', 'Jutalék 0–5000 bp.');
+    let prof: string | null = null;
+    if (d.profession) { const p = await (this.db as any).selectFrom('wf_professions').select(['code', 'job_code']).where('code', '=', d.profession.toUpperCase()).executeTakeFirst(); if (!p || p.job_code !== j.code) throw bad('PROFESSION_MISMATCH', 'A szakma nem ehhez a munkakörhöz tartozik.'); prof = p.code; }
+    else prof = (await (this.db as any).selectFrom('wf_professions').select('code').where('job_code', '=', j.code).executeTakeFirst())?.code || null;
     let locationId: string | null = null;
     if (d.locationId) { const l = await this.db.selectFrom('map_locations').select('id').where('public_id', '=', d.locationId.toUpperCase()).executeTakeFirst(); if (!l) throw notFound('LOCATION_NOT_FOUND', 'Nincs ilyen helyszín.'); locationId = l.id; }
     return this.k.dbs.tx(async (t) => {
       const publicId = await this.k.seqId(t, 'job_posting_seq', 'ALL');
       await t.insertInto('job_postings').values({ public_id: publicId, job_code: j.code, business_id: businessId, location_id: locationId, title: (d.title || j.name).slice(0, 120), description: (d.description || '').slice(0, 2000),
-        pay_type: j.pay_type, rate: rate.toString(), work_hours: d.workHours || j.work_hours, slots: d.slots || 1, created_by: u.id }).execute();
+        pay_type: j.pay_type, rate: rate.toString(), work_hours: d.workHours || j.work_hours, slots: d.slots || 1, created_by: u.id,
+        employment_type: et, weekly_hours: d.weeklyHours ?? null, trial_days: d.trialDays ?? 0, commission_bps: d.commissionBps ?? 0, profession_code: prof } as any).execute();
       return { ok: true, publicId };
     });
   }
@@ -112,7 +127,10 @@ export class JobsService {
       const active = await t.selectFrom('employment_contracts').select((eb) => eb.fn.countAll<string>().as('n')).where('character_id', '=', a.character_id).where('status', '=', 'ACTIVE').executeTakeFirstOrThrow();
       if (+active.n >= 2) throw conflict('TOO_MANY_JOBS', 'A jelentkezőnek már két aktív munkaviszonya van.');
       const cid = await this.k.seqId(t, 'contract_seq', 'MSZ');
-      const ct = await t.insertInto('employment_contracts').values({ public_id: cid, posting_id: p.id, job_code: p.job_code, business_id: p.business_id, character_id: a.character_id, pay_type: p.pay_type, rate: p.rate })
+      const pp: any = p;
+      const ct = await t.insertInto('employment_contracts').values({ public_id: cid, posting_id: p.id, job_code: p.job_code, business_id: p.business_id, character_id: a.character_id, pay_type: p.pay_type, rate: p.rate,
+        employment_type: pp.employment_type || 'FULL', weekly_hours: pp.weekly_hours ?? null, commission_bps: pp.commission_bps || 0, profession_code: pp.profession_code || null,
+        trial_until: pp.trial_days ? new Date(Date.now() + pp.trial_days * 86400000) : null } as any)
         .returning('id').executeTakeFirstOrThrow();
       await t.updateTable('job_applications').set({ status: 'ACCEPTED', decided_at: new Date() }).where('id', '=', a.id).execute();
       const jn = (await t.selectFrom('job_types').select('name').where('code', '=', p.job_code).executeTakeFirstOrThrow()).name;
@@ -208,18 +226,27 @@ export class JobsService {
       const prev = await t.selectFrom('payroll_runs').select(['public_id', 'net', 'payslip_count']).where('idempotency_key', '=', key).executeTakeFirst();
       if (prev) return { ok: true, replayed: true, payroll: prev.public_id };
       let q = t.selectFrom('work_shifts as s').innerJoin('employment_contracts as e', 'e.id', 's.contract_id')
-        .select(['s.id', 's.minutes', 's.units', 'e.id as contract_id', 'e.character_id', 'e.pay_type', 'e.rate'])
+        .select(['s.id', 's.minutes', 's.units', 'e.id as contract_id', 'e.character_id', 'e.pay_type', 'e.rate', 's.requested_via', 's.active_minutes', 's.status'])
         .where('s.ended_at', 'is not', null).where('s.payslip_id', 'is', null).forUpdate();
       q = employer.businessId ? q.where('e.business_id', '=', employer.businessId)
         : employer.institutionId ? q.where('e.institution_id' as any, '=', employer.institutionId) : q.where('e.business_id', 'is', null).where('e.institution_id' as any, 'is', null);
-      const rows = await q.execute();
-      if (!rows.length) return { ok: true, replayed: false, payroll: null, paid: 0 };
+      // CORE 9.0: a webről kért műszak csak az adapter-igazolt aktív perceket fizeti (AFK ellen); érvénytelen (jelenlét nélküli) műszak 0
+      const rows = (await q.execute()).map((r: any) => ({ ...r, minutes: r.requested_via ? (r.status === 'VOID' ? 0 : Number(r.active_minutes || 0)) : r.minutes }));
+      let cq = t.selectFrom('employment_contracts').select(['id', 'character_id']);
+      cq = employer.businessId ? cq.where('business_id', '=', employer.businessId) : employer.institutionId ? cq.where('institution_id' as any, '=', employer.institutionId) : cq.where('business_id', 'is', null).where('institution_id' as any, 'is', null);
+      const ctRows = await cq.execute(); const ctChar = new Map<string, string>(ctRows.map((c: any) => [c.id, c.character_id]));
+      const extras = JobsService.extras.collect ? await JobsService.extras.collect(t, ctRows.map((c: any) => c.id)) : [];
+      if (!rows.length && !extras.length) return { ok: true, replayed: false, payroll: null, paid: 0 };
       const itB = await this.k.bps('income_tax_bps'), eeB = await this.k.bps('employee_contrib_bps'), erB = await this.k.bps('employer_contrib_bps');
       const by = new Map<string, any>();
       for (const r of rows) {
         const g = r.pay_type === 'HOURLY' ? (BigInt(r.rate) * BigInt(r.minutes || 0)) / 60n : BigInt(r.rate) * BigInt(r.units || 0);
         const x = by.get(r.contract_id) || { contract: r.contract_id, character: r.character_id, minutes: 0, units: 0, gross: 0n, shifts: [] as string[] };
         x.minutes += r.minutes || 0; x.units += r.units || 0; x.gross += g; x.shifts.push(r.id); by.set(r.contract_id, x);
+      }
+      for (const e of extras) {
+        const x = by.get(e.contract) || { contract: e.contract, character: ctChar.get(e.contract), minutes: 0, units: 0, gross: 0n, shifts: [] as string[] };
+        x.units += e.units || 0; x.gross += e.gross; by.set(e.contract, x);
       }
       const slips = [...by.values()].filter((x) => x.gross > 0n);
       let G = 0n, IT = 0n, EE = 0n, ER = 0n, NET = 0n;
@@ -246,7 +273,8 @@ export class JobsService {
       for (const s of [...by.values()]) {
         const ps = await t.insertInto('payslips').values({ payroll_id: pr.id, contract_id: s.contract, character_id: s.character, minutes: s.minutes, units: s.units, gross: s.gross.toString(), income_tax: (s.it || 0n).toString(),
           employee_contrib: (s.ee || 0n).toString(), employer_contrib: (s.er || 0n).toString(), net: (s.net || 0n).toString() }).returning('id').executeTakeFirstOrThrow();
-        await t.updateTable('work_shifts').set({ payslip_id: ps.id }).where('id', 'in', s.shifts).execute();
+        if (s.shifts.length) await t.updateTable('work_shifts').set({ payslip_id: ps.id }).where('id', 'in', s.shifts).execute();
+        if (JobsService.extras.markPaid) await JobsService.extras.markPaid(t, extras, s.contract, ps.id);
       }
       return { ok: true, replayed: false, payroll: publicId, gross: G.toString(), net: NET.toString(), taxes: (IT + EE + ER).toString(), employees: slips.length, entryId };
     });
