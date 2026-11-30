@@ -38,7 +38,7 @@ export class CommandService {
     if (!s) throw notFound('NOT_FOUND', 'Nincs ilyen különleges művelet.'); if (s.closed_at) throw conflict('CLOSED', 'A művelet lezárult.'); return s;
   }
   async incidentLog(u: AuthUser, id: string, d: { characterId: string; kind: string; text: string; phase?: string; unit?: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.special', { unitKinds: ['KULONLEGES'] });
+    const o = await this.p.officer(u, d.characterId, 'police.special', { unitKinds: ['KULONLEGES'], module: 'police.special' });
     this.p.assert(d.text && d.text.trim().length >= 3, 'TEXT_REQUIRED', 'Szöveg kötelező.');
     return this.p.tx(async (t) => {
       const s = await this.incident(t, id);
@@ -60,7 +60,7 @@ export class CommandService {
     });
   }
   async incidentClose(u: AuthUser, id: string, d: { characterId: string; report: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.special.command', { unitKinds: ['KULONLEGES'] });
+    const o = await this.p.officer(u, d.characterId, 'police.special.command', { unitKinds: ['KULONLEGES'], module: 'police.special' });
     this.p.assert(d.report && d.report.trim().length >= 20, 'REPORT_REQUIRED', 'Műveleti jelentés kötelező (min. 20 karakter).');
     return this.p.tx(async (t) => {
       const s = await this.incident(t, id);
@@ -72,7 +72,7 @@ export class CommandService {
     });
   }
   async incidentDetail(u: AuthUser, id: string, cid: string) {
-    await this.p.officer(u, cid, 'police.special', { unitKinds: ['KULONLEGES'] });
+    await this.p.officer(u, cid, 'police.special', { unitKinds: ['KULONLEGES'], module: 'police.special' });
     const s = await this.db.selectFrom('special_incidents').selectAll().where('public_id', '=', String(id).toUpperCase()).executeTakeFirst(); if (!s) throw notFound('NOT_FOUND', 'Nincs ilyen művelet.');
     return { incident: { ...s, id: undefined }, log: (await sql<any>`SELECT l.kind, l.text, l.created_at, c.last_name || ' ' || c.first_name AS actor FROM special_incident_log l JOIN characters c ON c.id = l.actor_character_id WHERE l.incident_id = ${s.id} ORDER BY l.id`.execute(this.db)).rows };
   }
@@ -104,7 +104,7 @@ export class CommandService {
     return x;
   }
   async iaTake(u: AuthUser, id: string, d: { characterId: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.ia', { unitKinds: ['BELSO_ELLENORZES'] });
+    const o = await this.p.officer(u, d.characterId, 'police.ia', { unitKinds: ['BELSO_ELLENORZES'], module: 'police.ia' });
     return this.p.tx(async (t) => {
       const x = await this.iaCase(t, o, id);
       if (x.status !== 'BEJELENTVE') throw conflict('BAD_STATE', 'Az ügy már vizsgálat alatt vagy lezárva.');
@@ -115,7 +115,7 @@ export class CommandService {
   }
   /** a vizsgált rendőr szolgálati tevékenysége: lekérdezési napló, intézkedések, lefoglalások, bírságok (csak belső ellenőrnek, naplózva) */
   async iaActivity(u: AuthUser, id: string, cid: string) {
-    const o = await this.p.officer(u, cid, 'police.ia', { unitKinds: ['BELSO_ELLENORZES'] });
+    const o = await this.p.officer(u, cid, 'police.ia', { unitKinds: ['BELSO_ELLENORZES'], module: 'police.ia' });
     return this.p.tx(async (t) => {
       const x = await this.iaCase(t, o, id);
       if (x.investigator_character_id !== o.c.id) throw forbidden('NOT_INVESTIGATOR', 'Csak az ügy vizsgálója láthatja.');
@@ -131,7 +131,7 @@ export class CommandService {
     });
   }
   async iaFinding(u: AuthUser, id: string, d: { characterId: string; status: 'MEGALAPOZOTT' | 'ALAPTALAN' | 'LEZARVA'; finding: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.ia', { unitKinds: ['BELSO_ELLENORZES'] });
+    const o = await this.p.officer(u, d.characterId, 'police.ia', { unitKinds: ['BELSO_ELLENORZES'], module: 'police.ia' });
     this.p.assert(['MEGALAPOZOTT', 'ALAPTALAN', 'LEZARVA'].includes(d.status), 'BAD_STATUS', 'Megállapítás: MEGALAPOZOTT, ALAPTALAN, LEZARVA.');
     this.p.assert(d.finding && d.finding.trim().length >= 20, 'TEXT_REQUIRED', 'A megállapítás legalább 20 karakter.');
     return this.p.tx(async (t) => {
@@ -168,7 +168,7 @@ export class CommandService {
   }
   /** a rendőr saját korábbi szolgálati eseményei (MDT „Bírságok”, „Lefoglalások”, „Fogvatartottak” lista) */
   async lists(u: AuthUser, cid: string, kind: string) {
-    const o = await this.p.officer(u, cid, 'police.mdt');
+    const o = await this.p.officer(u, cid, 'police.mdt', { module: 'police.mdt' });
     const q = (s: any) => s.execute(this.db).then((r: any) => ({ items: r.rows }));
     if (kind === 'fines') return q(sql`SELECT f.public_id, f.amount::text, f.status, f.reason, f.created_at, c.public_id AS person, c.last_name || ' ' || c.first_name AS name, l.code AS law FROM fines f JOIN characters c ON c.id = f.character_id LEFT JOIN laws l ON l.id = f.law_id WHERE f.institution_id = ${o.m.institution_id} ORDER BY f.created_at DESC LIMIT 200`);
     if (kind === 'seizures') return q(sql`SELECT s.public_id, s.item_code, s.quantity, s.status, s.reason, s.created_at, a.public_id AS action FROM police_seizures s JOIN police_actions a ON a.id = s.action_id WHERE a.institution_id = ${o.m.institution_id} ORDER BY s.id DESC LIMIT 200`);

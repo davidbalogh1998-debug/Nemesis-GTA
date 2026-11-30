@@ -1,0 +1,1360 @@
+{
+  "generatedAt": "2026-11-30T06:17:20.847Z",
+  "days": 30,
+  "params": {
+    "P_FAIL": 0.2,
+    "P_ARREST": 0.04,
+    "CRIME_RUN_MIN": 45,
+    "PRISON_WORK_MIN": 30,
+    "population": {
+      "LEGAL": 8,
+      "CRIME": 8,
+      "MIXED": 6
+    },
+    "legalRate": "GYARI 2200 NFt/óra (bruttó)",
+    "police": 2
+  },
+  "settings": {
+    "crime_newbie_min_age_h": "0",
+    "crime_victim_protect_h": "0",
+    "prison_routine_enforced": "0",
+    "crime_char_cap_factor_pct": "80"
+  },
+  "paths": {
+    "LEGAL": {
+      "characters": 8,
+      "hours": 1920,
+      "jailHours": 0,
+      "prisonWorkHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "net": "2808960",
+      "byType": {
+        "GRANT": "2400000",
+        "STARTER_GRANT": "2400000",
+        "STATE_SALARY": "2808960"
+      },
+      "rebuys": 0,
+      "netPerCharPerDay": 11704,
+      "virtualHourly": 1463
+    },
+    "CRIME": {
+      "characters": 8,
+      "hours": 568,
+      "jailHours": 47.5,
+      "prisonWorkHours": 27,
+      "runs": 694,
+      "ok": 558,
+      "arrests": 27,
+      "net": "-961205",
+      "byType": {
+        "GRANT": "2400000",
+        "FEE": "-250000",
+        "PRISON_WAGE": "16200",
+        "ILLEGAL_PURCHASE": "-223016",
+        "CRIME_PAYOUT": "2172192",
+        "STARTER_GRANT": "2400000",
+        "LAUNDERING": "-476581",
+        "FINE": "-2200000"
+      },
+      "rebuys": 27,
+      "netPerCharPerDay": -4005,
+      "virtualHourly": -1692
+    },
+    "MIXED": {
+      "characters": 6,
+      "hours": 857,
+      "jailHours": 2,
+      "prisonWorkHours": 1,
+      "runs": 180,
+      "ok": 130,
+      "arrests": 1,
+      "net": "1922646",
+      "byType": {
+        "STATE_SALARY": "1053360",
+        "STARTER_GRANT": "1800000",
+        "GRANT": "1800000",
+        "ILLEGAL_PURCHASE": "-62883",
+        "LAUNDERING": "-325451",
+        "CRIME_PAYOUT": "1382020",
+        "PRISON_WAGE": "600",
+        "FINE": "-125000"
+      },
+      "rebuys": 1,
+      "netPerCharPerDay": 10681,
+      "virtualHourly": 2243
+    }
+  },
+  "daily": [
+    {
+      "day": 0,
+      "vday": "2026-11-30",
+      "snapshot": {
+        "day": "2026-11-30",
+        "money_players": "15236398",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "0",
+        "emitted": "15600000",
+        "sunk": "363602",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.3423",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      }
+    },
+    {
+      "day": 1,
+      "vday": "2026-12-01",
+      "crimeRuns": 27,
+      "crimeOk": 23,
+      "crimeCash": "148104",
+      "arrests": 3,
+      "payroll": "128744",
+      "laundered": "0",
+      "payrollRun": "BSZ-000001",
+      "snapshot": {
+        "day": "2026-12-01",
+        "money_players": "15091942",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "148104",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2887",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 2,
+      "vday": "2026-12-02",
+      "crimeRuns": 30,
+      "crimeOk": 26,
+      "crimeCash": "148104",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "86394",
+      "payrollRun": "BSZ-000002",
+      "snapshot": {
+        "day": "2026-12-02",
+        "money_players": "15161085",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "190137",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2866",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 3,
+      "vday": "2026-12-03",
+      "crimeRuns": 28,
+      "crimeOk": 24,
+      "crimeCash": "148104",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "144435",
+      "payrollRun": "BSZ-000003",
+      "snapshot": {
+        "day": "2026-12-03",
+        "money_players": "15248761",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "187732",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2860",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 4,
+      "vday": "2026-12-04",
+      "crimeRuns": 29,
+      "crimeOk": 23,
+      "crimeCash": "160446",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "164906",
+      "payrollRun": "BSZ-000004",
+      "snapshot": {
+        "day": "2026-12-04",
+        "money_players": "15376790",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "177249",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "160446"
+    },
+    {
+      "day": 5,
+      "vday": "2026-12-05",
+      "crimeRuns": 28,
+      "crimeOk": 20,
+      "crimeCash": "135704",
+      "arrests": 2,
+      "payroll": "128744",
+      "laundered": "133385",
+      "payrollRun": "BSZ-000005",
+      "snapshot": {
+        "day": "2026-12-05",
+        "money_players": "15406779",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "173548",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "135704"
+    },
+    {
+      "day": 6,
+      "vday": "2026-12-06",
+      "crimeRuns": 28,
+      "crimeOk": 22,
+      "crimeCash": "49426",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "49368",
+      "payrollRun": "BSZ-000006",
+      "snapshot": {
+        "day": "2026-12-06",
+        "money_players": "15523151",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "161263",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2862",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "49426"
+    },
+    {
+      "day": 7,
+      "vday": "2026-12-07",
+      "crimeRuns": 30,
+      "crimeOk": 28,
+      "crimeCash": "24684",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "26251",
+      "payrollRun": "BSZ-000007",
+      "snapshot": {
+        "day": "2026-12-07",
+        "money_players": "15665546",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "159696",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2860",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "24684"
+    },
+    {
+      "day": 8,
+      "vday": "2026-12-08",
+      "crimeRuns": 30,
+      "crimeOk": 18,
+      "crimeCash": "123420",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "97593",
+      "payrollRun": "BSZ-000008",
+      "snapshot": {
+        "day": "2026-12-08",
+        "money_players": "15867489",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "185523",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "123420"
+    },
+    {
+      "day": 9,
+      "vday": "2026-12-09",
+      "crimeRuns": 28,
+      "crimeOk": 20,
+      "crimeCash": "135762",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "141345",
+      "payrollRun": "BSZ-000009",
+      "snapshot": {
+        "day": "2026-12-09",
+        "money_players": "16002847",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "179940",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "135762"
+    },
+    {
+      "day": 10,
+      "vday": "2026-12-10",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "148104",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "136783",
+      "payrollRun": "BSZ-000010",
+      "snapshot": {
+        "day": "2026-12-10",
+        "money_players": "16234183",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "185261",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 11,
+      "vday": "2026-12-11",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "123420",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "129655",
+      "payrollRun": "BSZ-000011",
+      "snapshot": {
+        "day": "2026-12-11",
+        "money_players": "16460773",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "179026",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "123420"
+    },
+    {
+      "day": 12,
+      "vday": "2026-12-12",
+      "crimeRuns": 29,
+      "crimeOk": 21,
+      "crimeCash": "148046",
+      "arrests": 2,
+      "payroll": "128744",
+      "laundered": "147800",
+      "payrollRun": "BSZ-000012",
+      "snapshot": {
+        "day": "2026-12-12",
+        "money_players": "16526573",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "173270",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148046"
+    },
+    {
+      "day": 13,
+      "vday": "2026-12-13",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "74110",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "62102",
+      "payrollRun": "BSZ-000013",
+      "snapshot": {
+        "day": "2026-12-13",
+        "money_players": "16701896",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "172939",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2862",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "74110"
+    },
+    {
+      "day": 14,
+      "vday": "2026-12-14",
+      "crimeRuns": 29,
+      "crimeOk": 24,
+      "crimeCash": "61710",
+      "arrests": 2,
+      "payroll": "128744",
+      "laundered": "61906",
+      "payrollRun": "BSZ-000014",
+      "snapshot": {
+        "day": "2026-12-14",
+        "money_players": "16803272",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "172743",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "61710"
+    },
+    {
+      "day": 15,
+      "vday": "2026-12-15",
+      "crimeRuns": 29,
+      "crimeOk": 26,
+      "crimeCash": "160446",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "135898",
+      "payrollRun": "BSZ-000015",
+      "snapshot": {
+        "day": "2026-12-15",
+        "money_players": "17034544",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "184982",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2861",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "160446"
+    },
+    {
+      "day": 16,
+      "vday": "2026-12-16",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "123420",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "117622",
+      "payrollRun": "BSZ-000016",
+      "snapshot": {
+        "day": "2026-12-16",
+        "money_players": "17251508",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "184744",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2860",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "123420"
+    },
+    {
+      "day": 17,
+      "vday": "2026-12-17",
+      "crimeRuns": 29,
+      "crimeOk": 24,
+      "crimeCash": "148104",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "151351",
+      "payrollRun": "BSZ-000017",
+      "snapshot": {
+        "day": "2026-12-17",
+        "money_players": "17369371",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "181497",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 18,
+      "vday": "2026-12-18",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "123420",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "115410",
+      "payrollRun": "BSZ-000018",
+      "snapshot": {
+        "day": "2026-12-18",
+        "money_players": "17535276",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "183505",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "123420"
+    },
+    {
+      "day": 19,
+      "vday": "2026-12-19",
+      "crimeRuns": 26,
+      "crimeOk": 21,
+      "crimeCash": "135704",
+      "arrests": 3,
+      "payroll": "128744",
+      "laundered": "128741",
+      "payrollRun": "BSZ-000019",
+      "snapshot": {
+        "day": "2026-12-19",
+        "money_players": "17487380",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "184450",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "135704"
+    },
+    {
+      "day": 20,
+      "vday": "2026-12-20",
+      "crimeRuns": 30,
+      "crimeOk": 26,
+      "crimeCash": "61768",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "62410",
+      "payrollRun": "BSZ-000020",
+      "snapshot": {
+        "day": "2026-12-20",
+        "money_players": "17588534",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "164833",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2864",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "61768"
+    },
+    {
+      "day": 21,
+      "vday": "2026-12-21",
+      "crimeRuns": 28,
+      "crimeOk": 21,
+      "crimeCash": "37026",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "37038",
+      "payrollRun": "BSZ-000021",
+      "snapshot": {
+        "day": "2026-12-21",
+        "money_players": "17695658",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "158765",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2860",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "37026"
+    },
+    {
+      "day": 22,
+      "vday": "2026-12-22",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "172504",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "138069",
+      "payrollRun": "BSZ-000022",
+      "snapshot": {
+        "day": "2026-12-22",
+        "money_players": "17921936",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "193200",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "172504"
+    },
+    {
+      "day": 23,
+      "vday": "2026-12-23",
+      "crimeRuns": 28,
+      "crimeOk": 22,
+      "crimeCash": "148104",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "158378",
+      "payrollRun": "BSZ-000023",
+      "snapshot": {
+        "day": "2026-12-23",
+        "money_players": "18070068",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "182926",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 24,
+      "vday": "2026-12-24",
+      "crimeRuns": 30,
+      "crimeOk": 21,
+      "crimeCash": "160446",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "162426",
+      "payrollRun": "BSZ-000024",
+      "snapshot": {
+        "day": "2026-12-24",
+        "money_players": "18320637",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "174944",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "160446"
+    },
+    {
+      "day": 25,
+      "vday": "2026-12-25",
+      "crimeRuns": 30,
+      "crimeOk": 23,
+      "crimeCash": "135762",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "136837",
+      "payrollRun": "BSZ-000025",
+      "snapshot": {
+        "day": "2026-12-25",
+        "money_players": "18552013",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "173869",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "135762"
+    },
+    {
+      "day": 26,
+      "vday": "2026-12-26",
+      "crimeRuns": 30,
+      "crimeOk": 25,
+      "crimeCash": "135988",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "136288",
+      "payrollRun": "BSZ-000026",
+      "snapshot": {
+        "day": "2026-12-26",
+        "money_players": "18782978",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "173569",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "135988"
+    },
+    {
+      "day": 27,
+      "vday": "2026-12-27",
+      "crimeRuns": 30,
+      "crimeOk": 22,
+      "crimeCash": "24742",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "24706",
+      "payrollRun": "BSZ-000027",
+      "snapshot": {
+        "day": "2026-12-27",
+        "money_players": "18830853",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "173605",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2857",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "24742"
+    },
+    {
+      "day": 28,
+      "vday": "2026-12-28",
+      "crimeRuns": 29,
+      "crimeOk": 25,
+      "crimeCash": "49368",
+      "arrests": 1,
+      "payroll": "128744",
+      "laundered": "49492",
+      "payrollRun": "BSZ-000028",
+      "snapshot": {
+        "day": "2026-12-28",
+        "money_players": "18947318",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "167481",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "49368"
+    },
+    {
+      "day": 29,
+      "vday": "2026-12-29",
+      "crimeRuns": 29,
+      "crimeOk": 20,
+      "crimeCash": "148104",
+      "arrests": 2,
+      "payroll": "128744",
+      "laundered": "135909",
+      "payrollRun": "BSZ-000029",
+      "snapshot": {
+        "day": "2026-12-29",
+        "money_players": "18954196",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "173658",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2859",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "148104"
+    },
+    {
+      "day": 30,
+      "vday": "2026-12-30",
+      "crimeRuns": 30,
+      "crimeOk": 25,
+      "crimeCash": "160162",
+      "arrests": 0,
+      "payroll": "128744",
+      "laundered": "136088",
+      "payrollRun": "BSZ-000030",
+      "snapshot": {
+        "day": "2026-12-30",
+        "money_players": "19185012",
+        "money_businesses": "0",
+        "money_groups": "0",
+        "dirty_money": "185389",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2862",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\"}}"
+      },
+      "bm": [
+        {
+          "item_code": "LOPOTT_EKSZER",
+          "price": "18000",
+          "stock": 0
+        },
+        {
+          "item_code": "MASZK",
+          "price": "6000",
+          "stock": 40
+        },
+        {
+          "item_code": "TECHNIKUSI_KESZLET",
+          "price": "180000",
+          "stock": 6
+        }
+      ],
+      "emitted": "160162"
+    }
+  ],
+  "emissions": {
+    "unbacked": 0,
+    "byModule": [
+      {
+        "module_id": "crime.robbery",
+        "source": "CRIME_PAYOUT",
+        "amount": "3554212",
+        "items": 0,
+        "n": 293
+      },
+      {
+        "module_id": "prison.life",
+        "source": "PRISON_WAGE",
+        "amount": "16800",
+        "items": 0,
+        "n": 56
+      }
+    ]
+  },
+  "ledger": {
+    "ok": true,
+    "sum": "0"
+  }
+}

@@ -129,6 +129,8 @@ beforeAll(async () => {
   owner = { token: l.body.accessToken, id: (await http.get('/api/auth/me').set(auth(l.body.accessToken))).body.id };
   await http.post('/api/admin/economy/mint').set(auth(owner.token)).send({ amount: '100000000000', reason: 'Kezdő pénzkínálat', idempotencyKey: 'mint-initial-072' }).expect(200);
   for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['prison_routine_enforced', 0], ['crime_police_base_pct', 100], ['crime_repeat_decay_pct', 0], ['crime_repeat_cooldown_pct', 0]] as [string, number][]) await setS(k, v);
+  // CORE 8.1: a platform alapértéke 80% lett (gazdasági szimuláció alapján); ez a csomag a CORE 7.2-es 1,5×-es keret mechanizmusát ellenőrzi → kifejezetten beállítva
+  await setS('crime_char_cap_factor_pct', 150);
   [A, B, C, COP, PROS, JUDGE, GUARD, WARDEN, LAWYER, I1] = await Promise.all([...Array(10)].map(() => makePlayer()));
   LIVE = await makePlayer(false);
   await hire(COP, 'RENDORSEG', 'JARORI'); await hire(PROS, 'UGYESZSEG', 'UGYESZ'); await hire(JUDGE, 'BIROSAG', 'BIRO'); await hire(GUARD, 'BV', 'OR'); await hire(WARDEN, 'BV', 'PARANCSNOK');

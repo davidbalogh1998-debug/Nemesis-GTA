@@ -389,6 +389,8 @@ function uwAdmBody(d){
       <div class="row">${I('building')}Referencia órabér (${esc(r.source)})<b>${money(N(r.hourly))}</b></div><div class="row">${I('clock')}Referencia napi bruttó (${r.hours} óra)<b>${money(N(r.grossDaily))}</b></div>
       <div class="row">${I('check')}Referencia napi nettó (SZJA ${r.incomeTaxBps/100}%, járulék ${r.employeeContribBps/100}%)<b>${money(N(r.netDaily))}</b></div>
       <div class="row">${I('lock')}Napi keret${R.mode==='AUTO'?` (${R.factorPct}%)`:''}<b>${money(N(R.daily))}</b></div><div class="row">${I('lock')}Heti keret${R.mode==='AUTO'?` (× ${R.weeklyDays} nap)`:''}<b>${money(N(R.weekly))}</b></div>
+      <div class="row">${I('alert')}Nagy kockázatú események (kockázat ≥ ${R.highRiskMinRisk}) külön heti kerete (${R.highRiskFactorPct}%)<b>${money(N(R.highRiskWeekly||0))}</b></div>
+      ${R.skilled?`<div class="row">${I('star')}Képzett civil munka referenciája (${R.skilled.percentile}. percentilis) – nettó órabér<b>${money(N(R.skilled.netHourly))}</b></div>`:''}
       <div class="hint">Módosítás: Gazdasági szabályozás → „Alvilág – gazdasági egyensúly” (indoklással, előzménnyel). A globális napi / heti keret (${money(N(R.globalDaily))} / ${money(N(R.globalWeekly))}) ettől függetlenül érvényes.</div></div></div>`; })()}
     <div class="grid g2 mt"><div class="panel"><div class="ph">${I('coins','gi')} Legális – illegális órabér (30 nap)</div><div class="pb">
       <div class="row">${I('building')}Legális munka<b>${c.hourly.legalWage!=null?money(c.hourly.legalWage)+' / óra':'—'}</b></div><div class="row">${I('target')}Bűnözés (bruttó)<b>${c.hourly.crimeGross!=null?money(c.hourly.crimeGross)+' / óra':'—'}</b></div>

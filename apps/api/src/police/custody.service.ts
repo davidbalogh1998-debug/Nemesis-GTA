@@ -85,7 +85,7 @@ export class CustodyService {
   }
   /** személyazonosság ellenőrzése: a 4.0 IC-nézet (OOC adat nélkül), naplózva */
   async identify(u: AuthUser, id: string, d: { characterId: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     return this.p.tx(async (t) => {
       const a = await this.load(t, id); this.assertActor(o, a);
       const s = await this.p.subject(a.subject_character_id, t);
@@ -96,7 +96,7 @@ export class CustodyService {
     });
   }
   async transition(u: AuthUser, id: string, d: { characterId: string; to: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     const to = String(d.to).toUpperCase();
     this.p.assert(d.reason && d.reason.trim().length >= 3, 'REASON_REQUIRED', 'Az átmenet indoklása kötelező.');
     if (['ELOALLITVA', 'ORIZETBEN', 'MOTOZVA', 'KIHALLGATVA', 'SZABADON_ENGEDVE', 'BV_BE_SZALLITVA', 'IGAZOLTATVA'].includes(to)) throw bad('USE_ENDPOINT', 'Ehhez az átmenethez a dedikált műveletet használd.');
@@ -113,7 +113,7 @@ export class CustodyService {
   }
   /** motozás: a tárgylista megtekintése – másolat / mozgás nélkül */
   async search(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     return this.p.tx(async (t) => {
       const a = await this.load(t, id); this.assertActor(o, a);
       if (!['ELFOGVA', 'BILINCSBEN', 'MOTOZVA'].includes(a.state)) {
@@ -153,7 +153,7 @@ export class CustodyService {
   }
   /** lefoglalt tárgy visszaadása a tulajdonosnak (pl. szabadon engedéskor) – egyszer */
   async returnSeized(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     return this.p.tx(async (t) => {
       const s = await t.selectFrom('police_seizures as s').innerJoin('police_actions as a', 'a.id', 's.action_id').selectAll('s').select(['a.subject_character_id', 'a.institution_id']).where('s.public_id', '=', String(id).toUpperCase()).forUpdate('s').executeTakeFirst();
       if (!s || s.institution_id !== o.m.institution_id) throw notFound('NOT_FOUND', 'Nincs ilyen lefoglalás.');
@@ -188,7 +188,7 @@ export class CustodyService {
   }
   /** őrizet: szerveroldali maximális idővel – lejártakor automatikusan megszűnik (jogosulatlan fogvatartás ellen) */
   async custody(u: AuthUser, id: string, d: { characterId: string; reason: string; minutes?: number }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     return this.p.tx(async (t) => {
       const a = await this.load(t, id); this.assertActor(o, a);
       const max = await this.p.int('police_custody_max_min');
@@ -203,7 +203,7 @@ export class CustodyService {
     const me = await this.p.k.myChar(u, d.characterId);
     return this.p.tx(async (t) => {
       const a = await this.load(t, id);
-      if (a.subject_character_id !== me.id) { const o = await this.p.officer(u, d.characterId, 'police.custody', {}, t); this.assertActor(o, a); }
+      if (a.subject_character_id !== me.id) { const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' }, t); this.assertActor(o, a); }
       if (CLOSED.includes(a.state)) throw conflict('ACTION_CLOSED', 'Az intézkedés lezárult.');
       const lw = d.lawyer ? await this.p.subject(d.lawyer, t) : null;
       await t.updateTable('police_actions').set({ lawyer_requested_at: a.lawyer_requested_at || new Date(), lawyer_character_id: lw?.id || a.lawyer_character_id }).where('id', '=', a.id).execute();
@@ -234,7 +234,7 @@ export class CustodyService {
   }
   /** szabadon engedés: a 4.0 letartóztatás is lezárul; a lefoglalt tárgyak külön, indoklással adhatók vissza */
   async release(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     this.p.assert(d.reason && d.reason.trim().length >= 3, 'REASON_REQUIRED', 'Indoklás kötelező.');
     return this.p.tx(async (t) => {
       const a = await this.load(t, id); this.assertActor(o, a);
@@ -245,7 +245,7 @@ export class CustodyService {
   }
   /** bírósági átadás: az ügy az ügyészhez kerül (a vádemelés az ügyészi felületen, a rendőrségi ügyhöz kötve) */
   async handover(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.custody');
+    const o = await this.p.officer(u, d.characterId, 'police.custody', { module: 'police.custody' });
     return this.p.tx(async (t) => {
       const a = await this.load(t, id); this.assertActor(o, a);
       if (!a.case_id) throw bad('CASE_REQUIRED', 'Bírósági átadáshoz rendőrségi ügy szükséges.');
@@ -292,13 +292,13 @@ export class CustodyService {
     });
   }
   async list(u: AuthUser, cid: string, open = true) {
-    const o = await this.p.officer(u, cid, 'police.custody');
+    const o = await this.p.officer(u, cid, 'police.custody', { module: 'police.custody' });
     return { items: (await sql<any>`SELECT a.public_id, a.state, a.legal_basis_kind, a.legal_basis, a.cuffed, a.custody_until, a.lawyer_requested_at, a.created_at, a.closed_at, s.public_id AS subject, s.last_name || ' ' || s.first_name AS name,
         off.last_name || ' ' || off.first_name AS officer, pc.public_id AS case FROM police_actions a JOIN characters s ON s.id = a.subject_character_id JOIN characters off ON off.id = a.officer_character_id LEFT JOIN police_cases pc ON pc.id = a.case_id
       WHERE a.institution_id = ${o.m.institution_id} ${open ? sql`AND a.closed_at IS NULL` : sql``} ORDER BY a.id DESC LIMIT 200`.execute(this.db)).rows.map((x: any) => ({ ...x, stateHu: STATE_HU[x.state] })) };
   }
   async detail(u: AuthUser, id: string, cid: string) {
-    const o = await this.p.officer(u, cid, 'police.custody');
+    const o = await this.p.officer(u, cid, 'police.custody', { module: 'police.custody' });
     const a = await this.load(this.db, id, false); if (a.institution_id !== o.m.institution_id) throw notFound('ACTION_NOT_FOUND', 'Nincs ilyen intézkedés.');
     return { action: { ...a, id: undefined, stateHu: STATE_HU[a.state] },
       events: (await sql<any>`SELECT e.from_state, e.to_state, e.reason, e.data, e.physical_verified, e.created_at, c.last_name || ' ' || c.first_name AS actor FROM police_action_events e LEFT JOIN characters c ON c.id = e.actor_character_id WHERE e.action_id = ${a.id} ORDER BY e.id`.execute(this.db)).rows.map((e: any) => ({ ...e, physicalRequired: PHYSICAL_STATES.includes(e.to_state) })),

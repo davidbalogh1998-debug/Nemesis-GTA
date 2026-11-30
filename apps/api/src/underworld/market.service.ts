@@ -308,7 +308,8 @@ export class MarketService {
   /** CORE 7.2: a karakterenkénti keret és a referenciabér számítása (tulajdonosi nézet) */
   async capsView() {
     const c = await this.c.charCaps(); const r = c.reference;
-    return { mode: c.mode, daily: c.daily.toString(), weekly: c.weekly.toString(), factorPct: await this.c.int('crime_char_cap_factor_pct'), weeklyDays: await this.c.int('crime_char_weekly_days'),
+    return { mode: c.mode, daily: c.daily.toString(), weekly: c.weekly.toString(), highRiskWeekly: c.highWeekly.toString(), highRiskMinRisk: await this.c.int('crime_highrisk_min_risk'), highRiskFactorPct: await this.c.int('crime_highrisk_weekly_factor_pct'),
+      skilled: { percentile: r.skilledPercentile, hourly: r.skilledHourly.toString(), netHourly: r.skilledNetHourly.toString() }, factorPct: await this.c.int('crime_char_cap_factor_pct'), weeklyDays: await this.c.int('crime_char_weekly_days'),
       globalDaily: String(await this.c.int('crime_daily_payout_cap')), globalWeekly: String(await this.c.int('crime_weekly_payout_cap')),
       reference: { hourly: r.hourly.toString(), hours: Number(r.hours), incomeTaxBps: Number(r.incomeTaxBps), employeeContribBps: Number(r.employeeContribBps), grossDaily: r.grossDaily.toString(), netDaily: r.netDaily.toString(), source: r.source } };
   }

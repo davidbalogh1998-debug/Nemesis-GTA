@@ -400,20 +400,21 @@ export class CrimeService {
         const repPct = Math.max(await this.c.int('crime_repeat_floor_pct'), 100 - reps * (await this.c.int('crime_repeat_decay_pct')));
         let cash = (base * BigInt(polPct) * BigInt(repPct)) / 10000n;
         cash = await this.c.globalRoom(t, cash);                 // napi + heti globális keret (atomi)
+        const tier: 'ROUTINE' | 'HIGH' = def.risk >= (await this.c.int('crime_highrisk_min_risk')) ? 'HIGH' : 'ROUTINE';   // CORE 8.1
         if (cash > 0n) {
           const lines: any[] = []; let paid = 0n;
           let groupCut = 0n;
           if (r.group_id) { groupCut = cash / 5n; lines.push({ accountId: (await this.c.groupAccount(t, r.group_id, 'DIRTY_CASH')).id, amount: groupCut }); paid += groupCut; }
           const rest = cash - groupCut, each = rest / BigInt(ps.length); let rem = rest - each * BigInt(ps.length);
           const shares: { charId: string; amt: bigint }[] = [];
-          for (const p of ps) { const want = each + rem; rem = 0n; const got = await this.c.charRoom(t, p.character_id, want); if (got > 0n) { lines.push({ accountId: (await this.c.dirtyAccount(t, p.character_id)).id, amount: got }); shares.push({ charId: p.character_id, amt: got }); paid += got; } }
+          for (const p of ps) { const want = each + rem; rem = 0n; const got = await this.c.charRoom(t, p.character_id, want, tier); if (got > 0n) { lines.push({ accountId: (await this.c.dirtyAccount(t, p.character_id)).id, amount: got }); shares.push({ charId: p.character_id, amt: got }); paid += got; } }
           if (paid > 0n) {
             const entryId = randomUUID();
             lines.push({ accountId: (await this.c.treasury(t)).id, amount: -paid });
-            for (const sh of shares) await this.c.emit(t, { source: 'CRIME_PAYOUT', module: def.module_id, charId: sh.charId, groupId: r.group_id, amount: sh.amt, ref: `run:${r.public_id}`, entryId });
-            if (groupCut > 0n) await this.c.emit(t, { source: 'CRIME_PAYOUT', module: def.module_id, groupId: r.group_id, amount: groupCut, ref: `run:${r.public_id}:group`, entryId });
+            for (const sh of shares) await this.c.emit(t, { tier, source: 'CRIME_PAYOUT', module: def.module_id, charId: sh.charId, groupId: r.group_id, amount: sh.amt, ref: `run:${r.public_id}`, entryId });
+            if (groupCut > 0n) await this.c.emit(t, { tier, source: 'CRIME_PAYOUT', module: def.module_id, groupId: r.group_id, amount: groupCut, ref: `run:${r.public_id}:group`, entryId });
             const e = await this.c.post(t, { id: entryId, idempotencyKey: `crime-pay:${r.id}`, type: 'CRIME_PAYOUT', reason: `Fiktív bűnözési esemény bevétele – ${def.name} (${r.public_id})`, actorUserId: null, actorCharacterId: r.leader_character_id,
-              metadata: { run: r.public_id, def: def.code, groupCut: groupCut.toString(), policePct: polPct, repeatPct: repPct }, lines });
+              metadata: { run: r.public_id, def: def.code, groupCut: groupCut.toString(), policePct: polPct, repeatPct: repPct, tier }, lines });
             await t.updateTable('crime_runs').set({ payout_entry_id: e.id }).where('id', '=', r.id).execute();
           }
           outcome.cash = paid.toString(); outcome.groupCut = groupCut.toString();

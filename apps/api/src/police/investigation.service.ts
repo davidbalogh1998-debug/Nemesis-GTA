@@ -34,7 +34,7 @@ export class InvestigationService {
   }
   /** nyomozati idővonal: a 4.0 jegyzetek, bizonyítékok, vallomások + 8.0 események, intézkedések – egy idősorban */
   async timeline(u: AuthUser, ref: string, cid: string) {
-    const o = await this.p.officer(u, cid, 'police.investigate');
+    const o = await this.p.officer(u, cid, 'police.investigate', { module: 'police.investigation' });
     const pc = await this.p.caseByRef(this.db, ref); await this.p.caseAccess(this.db, o, pc, false);
     const rows = (await sql<any>`
       SELECT created_at AS at, kind, text, ref FROM case_timeline WHERE case_id = ${pc.id}
@@ -75,7 +75,7 @@ export class InvestigationService {
   }
   /** bizonyíték-kezelési lánc: a 4.0 bizonyíték minden változása (hash-láncolt auditnapló) */
   async chain(u: AuthUser, ref: string, cid: string) {
-    const o = await this.p.officer(u, cid, 'police.investigate');
+    const o = await this.p.officer(u, cid, 'police.investigate', { module: 'police.investigation' });
     const e = await this.db.selectFrom('evidence as e').innerJoin('police_cases as pc', 'pc.id', 'e.case_id').select(['e.id', 'e.public_id', 'pc.institution_id']).where('e.public_id', '=', String(ref).toUpperCase()).executeTakeFirst();
     if (!e || e.institution_id !== o.m.institution_id) throw notFound('EVIDENCE_NOT_FOUND', 'Nincs ilyen bizonyíték.');
     return { evidence: e.public_id, items: (await sql<any>`SELECT op, old_row->>'status' AS old_status, new_row->>'status' AS new_status, db_user, hash, created_at FROM evidence_audit WHERE evidence_id = ${e.id} ORDER BY id`.execute(this.db)).rows };
@@ -102,7 +102,7 @@ export class InvestigationService {
     });
   }
   async close(u: AuthUser, ref: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.investigate');
+    const o = await this.p.officer(u, d.characterId, 'police.investigate', { module: 'police.investigation' });
     this.p.assert(d.reason && d.reason.trim().length >= 10, 'REASON_REQUIRED', 'A lezárás indoklása kötelező (min. 10 karakter).');
     return this.p.tx(async (t) => {
       const pc = await this.p.caseByRef(t, ref); await this.p.caseAccess(t, o, pc, true);
@@ -121,7 +121,7 @@ export class InvestigationService {
     return { items: (await sql<any>`SELECT c.code, c.name, c.kind, c.district, c.x, c.y, c.retention_days, c.active, l.public_id AS location FROM cctv_cameras c LEFT JOIN map_locations l ON l.id = c.location_id ORDER BY c.code`.execute(this.db)).rows };
   }
   async recordings(u: AuthUser, cid: string, q: { camera?: string; from?: string }) {
-    const o = await this.p.officer(u, cid, 'police.camera');
+    const o = await this.p.officer(u, cid, 'police.camera', { module: 'police.cameras' });
     const cam = q.camera ? await this.db.selectFrom('cctv_cameras').select('id').where('code', '=', String(q.camera).toUpperCase()).executeTakeFirst() : null;
     await this.db.insertInto('camera_access_log').values({ character_id: o.c.id, camera_id: cam?.id || null, action: 'VIEW_RECORDINGS' }).execute();
     return { note: 'Felvétel-esemény (metaadat). A tényleges játékbeli kép csak hiteles játékadapterrel érhető el – hamis élő videó nincs.',
@@ -159,7 +159,7 @@ export class InvestigationService {
   }
   /** felvétel-esemény bizonyítékhoz rendelése: 4.0 esetbizonyíték lesz, a megőrzési idő a törlés alól kikerül */
   async attachRecording(u: AuthUser, id: string, d: { characterId: string; caseId: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.camera');
+    const o = await this.p.officer(u, d.characterId, 'police.camera', { module: 'police.cameras' });
     return this.p.tx(async (t) => {
       const r = await t.selectFrom('camera_recordings').selectAll().where('public_id', '=', String(id).toUpperCase()).forUpdate().executeTakeFirst();
       if (!r) throw notFound('NOT_FOUND', 'Nincs ilyen felvétel-esemény.');

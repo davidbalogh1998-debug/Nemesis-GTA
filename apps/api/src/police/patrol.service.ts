@@ -78,7 +78,7 @@ export class PatrolService {
     });
   }
   async setStatus(u: AuthUser, d: { characterId: string; status: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.mdt');
+    const o = await this.p.officer(u, d.characterId, 'police.mdt', { module: 'police.patrol' });
     const st = String(d.status).toUpperCase(); if (!STATUS.includes(st)) throw bad('BAD_STATUS', `Státusz: ${STATUS.join(', ')}.`);
     return this.p.tx(async (t) => {
       const un = await this.myUnit(t, o.c.id); if (!un) throw conflict('NOT_IN_UNIT', 'Nem vagy egységben.');
@@ -103,7 +103,7 @@ export class PatrolService {
     });
   }
   async answerBackup(u: AuthUser, id: string, d: { characterId: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.mdt');
+    const o = await this.p.officer(u, d.characterId, 'police.mdt', { module: 'police.patrol' });
     return this.p.tx(async (t) => {
       const un = await this.myUnit(t, o.c.id); if (!un) throw conflict('NOT_IN_UNIT', 'Egységként vállalhatod.');
       const r = await t.updateTable('dispatch_backup_requests').set({ status: 'ANSWERED', answered_by_unit_id: un.id, answered_at: new Date() }).where('public_id', '=', String(id).toUpperCase()).where('status', '=', 'OPEN').where('unit_id', '<>', un.id).returning('call_id').executeTakeFirst();
@@ -145,7 +145,7 @@ export class PatrolService {
   }
   /** élő diszpécsertábla: események, egységek (élesben csak hiteles adapter-pozícióval), nyitott erősítéskérések */
   async board(u: AuthUser, cid: string) {
-    const o = await this.p.officer(u, cid, 'dispatch.view');
+    const o = await this.p.officer(u, cid, 'dispatch.view', { module: 'police.patrol' });
     const units = (await sql<any>`SELECT u.public_id, u.callsign, u.unit_kind, u.area, u.status, u.status_changed_at, u.x, u.y, u.position_source, u.position_at, v.plate,
         (SELECT json_agg(c.last_name || ' ' || c.first_name) FROM dispatch_unit_members m JOIN characters c ON c.id = m.character_id WHERE m.unit_id = u.id AND m.left_at IS NULL) AS crew,
         (SELECT dc.public_id FROM dispatch_assignments a JOIN dispatch_calls dc ON dc.id = a.call_id WHERE a.unit_id = u.id AND a.released_at IS NULL LIMIT 1) AS call
@@ -160,6 +160,7 @@ export class PatrolService {
   }
   /** Game Bridge: az egység pozíciója (UNIT_POSITION) – a karakter aktuális egységéé */
   async bridgePosition(charId: string, x: number, y: number, source: 'GAME_BRIDGE' | 'MOCK_ADAPTER') {
+    await this.p.k.requireModule('police.patrol', 'az egységpozíció');   // CORE 8.1: kikapcsolt modulnál a bridge-esemény is elutasul
     if (!(x >= 0 && x <= 1100 && y >= 0 && y <= 1100)) throw bad('BAD_POSITION', 'Érvénytelen koordináta.');
     const un = await this.myUnit(this.db, charId); if (!un) throw conflict('NOT_IN_UNIT', 'A karakter nincs egységben.');
     await this.db.updateTable('dispatch_units').set({ x, y, position_source: source === 'GAME_BRIDGE' ? 'GAME_BRIDGE' : 'SIMULATION', position_at: new Date() }).where('id', '=', un.id).execute();

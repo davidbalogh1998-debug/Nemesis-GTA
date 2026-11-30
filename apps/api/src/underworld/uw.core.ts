@@ -137,34 +137,39 @@ export class UwCore {
     }
     const hours = BigInt(await this.int('economy_reference_hours')), it = BigInt(await this.int('income_tax_bps')), ee = BigInt(await this.int('employee_contrib_bps'));
     const gross = hourly * hours, net = (gross * (10000n - it - ee)) / 10000n;
-    return { hourly, hours, incomeTaxBps: it, employeeContribBps: ee, grossDaily: gross, netDaily: net, source };
+    const pc = await this.int('economy_skilled_percentile');
+    const sk = BigInt((await sql<any>`SELECT COALESCE(percentile_disc(${pc / 100}) WITHIN GROUP (ORDER BY default_rate), 0)::text m FROM job_types WHERE pay_type = 'HOURLY'`.execute(db)).rows[0].m || '0');
+    const skilledNetHourly = (sk * (10000n - it - ee)) / 10000n;
+    return { hourly, hours, incomeTaxBps: it, employeeContribBps: ee, grossDaily: gross, netDaily: net, source, skilledHourly: sk, skilledNetHourly, skilledPercentile: pc };
   }
   /** karakterenkénti illegális NPC-kibocsátási keret: automatikus (referencia nettó bér × szorzó) vagy kézi */
   async charCaps(t?: any) {
     if (await this.int('crime_char_cap_auto')) {
       const ref = await this.referenceWage(t);
       const daily = (ref.netDaily * BigInt(await this.int('crime_char_cap_factor_pct'))) / 100n;
-      return { mode: 'AUTO', daily, weekly: daily * BigInt(await this.int('crime_char_weekly_days')), reference: ref };
+      return { mode: 'AUTO', daily, weekly: daily * BigInt(await this.int('crime_char_weekly_days')), highWeekly: (ref.netDaily * BigInt(await this.int('crime_highrisk_weekly_factor_pct'))) / 100n, reference: ref };
     }
-    return { mode: 'KEZI', daily: BigInt(await this.int('crime_char_daily_cap')), weekly: BigInt(await this.int('crime_char_weekly_cap')), reference: await this.referenceWage(t) };
+    const ref = await this.referenceWage(t);
+    return { mode: 'KEZI', daily: BigInt(await this.int('crime_char_daily_cap')), weekly: BigInt(await this.int('crime_char_weekly_cap')), highWeekly: (ref.netDaily * BigInt(await this.int('crime_highrisk_weekly_factor_pct'))) / 100n, reference: ref };
   }
   /** karakterenkénti napi / heti keret (illegális NPC-forrású bevétel) – a karakterre zárolva */
-  async charRoom(t: any, charId: string, want: bigint) {
+  async charRoom(t: any, charId: string, want: bigint, tier: 'ROUTINE' | 'HIGH' = 'ROUTINE') {
     if (want <= 0n) return 0n;
     await this.k.lock(t, `uw-char-emit:${charId}`);
     const day = this.gameDay();
     const r = (await sql<any>`SELECT COALESCE(sum(amount) FILTER (WHERE day = ${day}),0)::text d, COALESCE(sum(amount),0)::text w FROM uw_emissions
-      WHERE character_id = ${charId} AND day > (${day}::date - 7) AND source IN ('CRIME_PAYOUT','MARKET_BUYBACK','TERRITORY_REWARD')`.execute(t)).rows[0];
+      WHERE character_id = ${charId} AND day > (${day}::date - 7) AND tier = ${tier} AND source IN ('CRIME_PAYOUT','MARKET_BUYBACK','TERRITORY_REWARD')`.execute(t)).rows[0];
     const caps = await this.charCaps(t);
+    if (tier === 'HIGH') { const room = caps.highWeekly - BigInt(r.w); return room <= 0n ? 0n : want > room ? room : want; }   // CORE 8.1: csak heti keret
     const dRoom = caps.daily - BigInt(r.d), wRoom = caps.weekly - BigInt(r.w);
     const room = dRoom < wRoom ? dRoom : wRoom;
     return room <= 0n ? 0n : want > room ? room : want;
   }
   /** kibocsátás rögzítése (append-only napló + napi számláló) – minden jutalom dokumentált könyvelési forrással */
-  async emit(t: any, o: { source: string; module: string; charId?: string | null; groupId?: string | null; amount?: bigint; item?: string | null; qty?: number; ref: string; entryId?: string | null; counted?: boolean }) {
+  async emit(t: any, o: { source: string; module: string; charId?: string | null; groupId?: string | null; amount?: bigint; item?: string | null; qty?: number; ref: string; entryId?: string | null; counted?: boolean; tier?: 'ROUTINE' | 'HIGH' }) {
     const amt = o.amount || 0n;
     await t.insertInto('uw_emissions').values({ day: this.gameDay(), source: o.source, module_id: o.module, character_id: o.charId || null, group_id: o.groupId || null, amount: amt.toString(),
-      item_code: o.item || null, item_qty: o.qty || 0, ref: o.ref, entry_id: o.entryId || null } as any).execute();
+      item_code: o.item || null, item_qty: o.qty || 0, ref: o.ref, entry_id: o.entryId || null, tier: o.tier || 'ROUTINE' } as any).execute();
     if (amt > 0n && o.counted !== false) await sql`UPDATE uw_emission_days SET total = total + ${amt.toString()}::bigint WHERE day = ${this.gameDay()}`.execute(t);
   }
   /** 7.0 kompatibilis: globális keret (a 7.1-ben a napi ÉS heti keret, minden bűnözési forrásra – nem csak a CRIME_PAYOUT-ra) */

@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { LEDGER_METRICS_ON, record } from './ledger-metrics';
 import { sql, Transaction } from 'kysely';
 import { randomUUID } from 'crypto';
 import { DbService } from '../db/db.service';
@@ -72,13 +73,18 @@ export class LedgerService {
     const reason = input.reason.trim();
     const requestHash = sha256(JSON.stringify({ t: input.type, r: reason, l: [...lines].sort((a, b) => (a.accountId < b.accountId ? -1 : 1)).map((l) => [l.accountId, l.amount.toString()]), a: input.actorUserId || null, c: input.actorCharacterId || null }));
     const run = async (t: Transaction<DB>): Promise<PostedEntry> => {
-      const st = input.stock;
+      const st = input.stock; const t0 = LEDGER_METRICS_ON ? performance.now() : 0;
       try {
         const r = await sql<{ r: any }>`SELECT ledger_post(${input.id || randomUUID()}::uuid, ${input.idempotencyKey}, ${requestHash}, ${input.type}, ${reason},
           ${input.actorUserId || null}::uuid, ${input.actorCharacterId || null}::uuid, ${JSON.stringify(input.metadata || {})}::jsonb,
           ${lines.map((l) => l.accountId)}::uuid[], ${lines.map((l) => l.amount.toString())}::bigint[],
           ${st?.siteId || null}::uuid, ${st?.item || null}, ${st ? st.qty.toString() : null}::bigint, ${st?.reason || null}, ${st?.ref?.[0] || null}, ${st?.ref?.[1] || null}, ${st?.actor || null}::uuid) AS r`.execute(t);
         const j = r.rows[0].r;
+        if (LEDGER_METRICS_ON) {
+          const tm = j.timing || {}; record('statementMs', performance.now() - t0, input.type); record('chainWaitMs', +tm.chainWaitMs, input.type); record('rowWaitMs', +tm.rowWaitMs, input.type);
+          record('workMs', +tm.workMs, input.type); if (tm.stockMs != null) record('stockMs', +tm.stockMs);
+          if (trx) { const x: any = trx; if (!x.__lpost) x.__lpost = { at: performance.now(), type: input.type }; } else record('holdAfterMs', 0, input.type);
+        }
         return { id: j.id, seq: j.seq, idempotencyKey: input.idempotencyKey, type: j.type, reason: j.reason, hash: j.hash, createdAt: new Date(j.createdAt), replayed: j.replayed, postings: j.postings };
       } catch (e: any) {
         const [msg, name, accId] = String(e?.message || '').split('|');

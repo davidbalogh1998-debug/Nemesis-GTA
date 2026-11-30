@@ -14,6 +14,8 @@ import { mockAdapterAllowed } from '../config/config';
 
 @Injectable()
 export class TrafficService {
+  /** CORE 9.0: autómentő-megrendelés horog (WorkforceModule állítja be) */
+  static towHook: ((t: any, o: { vehicleId: string; impoundPublicId: string; officerCharId: string }) => Promise<string | null>) | null = null;
   constructor(private p: PoliceCore, private police: PoliceService, private dispatch: DispatchService) {}
   private get db() { return this.p.db; }
   private async qlog(t: any, o: any, u: AuthUser, kind: string, q: string, n: number) { await this.p.k.state.logQuery(t, u, o.c.id, o.m.institution_id, kind, q, n); }
@@ -46,7 +48,7 @@ export class TrafficService {
   }
   /** okmány- / biztosítás- / körözés-ellenőrzés – az eredmény a meglévő okmány-, jogosítvány- és járműnyilvántartásból, naplózva */
   async check(u: AuthUser, id: string, d: { characterId: string; kind: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.traffic');
+    const o = await this.p.officer(u, d.characterId, 'police.traffic', { module: 'police.traffic' });
     const kind = String(d.kind).toUpperCase();
     return this.p.tx(async (t) => {
       const st = await t.selectFrom('traffic_stops').selectAll().where('public_id', '=', String(id).toUpperCase()).forUpdate().executeTakeFirst();
@@ -73,7 +75,7 @@ export class TrafficService {
     });
   }
   async closeStop(u: AuthUser, id: string, d: { characterId: string; outcome: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.traffic');
+    const o = await this.p.officer(u, d.characterId, 'police.traffic', { module: 'police.traffic' });
     const r = await this.db.updateTable('traffic_stops').set({ status: 'CLOSED', outcome: String(d.outcome || 'Intézkedés nélkül').slice(0, 300), closed_at: new Date() })
       .where('public_id', '=', String(id).toUpperCase()).where('officer_character_id', '=', o.c.id).where('status', '=', 'OPEN').returning('id').executeTakeFirst();
     if (!r) throw notFound('STOP_NOT_FOUND', 'Nincs ilyen nyitott saját igazoltatásod.');
@@ -96,7 +98,7 @@ export class TrafficService {
 
   // ---------- traffipax és rendszámfelismerés ----------
   async cameras(u: AuthUser, cid: string) {
-    await this.p.officer(u, cid, 'police.traffic');
+    await this.p.officer(u, cid, 'police.traffic', { module: 'police.traffic' });
     return { items: await this.db.selectFrom('traffic_cameras').selectAll().orderBy('code').execute() };
   }
   async addCamera(u: AuthUser, d: { characterId: string; code: string; kind: 'FIX' | 'MOBIL'; name: string; location?: string; x?: number; y?: number; speedLimit: number }) {
@@ -133,7 +135,7 @@ export class TrafficService {
     return { ok: true, violation: true, id: r?.public_id || null, replayed: !r };
   }
   async speedEvents(u: AuthUser, cid: string) {
-    await this.p.officer(u, cid, 'police.traffic');
+    await this.p.officer(u, cid, 'police.traffic', { module: 'police.traffic' });
     return { items: (await sql<any>`SELECT e.public_id, e.plate, e.speed, e.speed_limit, e.status, e.source, e.occurred_at, c.code AS camera, c.name AS camera_name FROM traffic_speed_events e JOIN traffic_cameras c ON c.id = e.camera_id ORDER BY e.id DESC LIMIT 200`.execute(this.db)).rows };
   }
   /** a sebességmérési esemény feldolgozása: bírság a jármű tulajdonosának (NKRESZ-1, a tartományon belül), vagy elvetés indoklással – egyszer */
@@ -184,13 +186,13 @@ export class TrafficService {
     });
   }
   async wanted(u: AuthUser, cid: string) {
-    await this.p.officer(u, cid, 'police.traffic');
+    await this.p.officer(u, cid, 'police.traffic', { module: 'police.traffic' });
     const rows = (await sql<any>`SELECT v.plate, v.model_code, 'KOROZES' AS kind, b.public_id AS ref, b.description, b.created_at FROM bolos b JOIN vehicles v ON v.id = b.vehicle_id WHERE b.status = 'ACTIVE'
       UNION ALL SELECT v.plate, v.model_code, 'LOPOTT', NULL, 'Lopottként bejelentve', s.updated_at FROM vehicle_crime_status s JOIN vehicles v ON v.id = s.vehicle_id WHERE s.status = 'WANTED' ORDER BY 6 DESC LIMIT 200`.execute(this.db)).rows;
     return { items: rows };
   }
   async anprHits(u: AuthUser, cid: string) {
-    await this.p.officer(u, cid, 'police.traffic');
+    await this.p.officer(u, cid, 'police.traffic', { module: 'police.traffic' });
     return { items: (await sql<any>`SELECT a.plate, a.hit, a.hit_reason, a.source_kind, a.source, a.occurred_at, COALESCE(c.name, cc.name, du.callsign) AS at FROM anpr_events a LEFT JOIN traffic_cameras c ON c.id = a.traffic_camera_id
       LEFT JOIN cctv_cameras cc ON cc.id = a.cctv_camera_id LEFT JOIN dispatch_units du ON du.id = a.unit_id ORDER BY a.id DESC LIMIT 200`.execute(this.db)).rows };
   }
@@ -238,11 +240,14 @@ export class TrafficService {
       await this.p.timeline(t, pc?.id, 'LEFOGLALAS', `Jármű lefoglalva: ${v.plate} (${pid})`, pid, o.c.id);
       await this.p.audit('police.vehicle.impound', u, 'vehicle', v.plate, { impound: pid, legalBasis: d.legalBasis }, t);
       if (v.owner_character_id) await this.p.k.notifyChar(v.owner_character_id, { kind: 'VEHICLE_IMPOUNDED', title: `A(z) ${v.plate} rendszámú járművedet a rendőrség lefoglalta`, body: `Ok: ${d.reason}. Kiadás: Járműveim → lefoglalás.` });
-      return { ok: true, id: pid, tow: (tow as any)?.publicId || null };
+      // CORE 9.0: rendőrségi elszállítás → autómentő-megrendelés (wf.tow), ha a modul aktív – a díjat a rendőrség fizeti a mentőcégnek
+      let towOrder: string | null = null;
+      if (d.tow && TrafficService.towHook) towOrder = await TrafficService.towHook(t, { vehicleId: v.id, impoundPublicId: pid, officerCharId: o.c.id }).catch(() => null);
+      return { ok: true, id: pid, tow: (tow as any)?.publicId || null, towOrder };
     });
   }
   async impounds(u: AuthUser, cid: string) {
-    await this.p.officer(u, cid, 'police.traffic');
+    await this.p.officer(u, cid, 'police.traffic', { module: 'police.traffic' });
     return { items: (await sql<any>`SELECT i.public_id, v.plate, i.reason, i.status, i.hold_until, i.tow_requested, l.name AS lot, i.created_at, i.released_at FROM vehicle_impounds i JOIN vehicles v ON v.id = i.vehicle_id LEFT JOIN map_locations l ON l.id = i.lot_location_id ORDER BY i.id DESC LIMIT 200`.execute(this.db)).rows };
   }
   /** a tulajdonos saját lefoglalt járművei és a kiadás díja */
@@ -259,7 +264,8 @@ export class TrafficService {
   /** szabályozott kiadás: csak a tulajdonosnak, érvényes forgalmival és biztosítással, a visszatartás lejárta után, díjfizetéssel – egyszer */
   async release(u: AuthUser, id: string, d: { characterId: string; payFrom?: 'CASH' | 'CHECKING' }) {
     const c = await this.p.k.myChar(u, d.characterId);
-    await this.p.k.requireModule('police.traffic', 'a járműkiadás');
+    // CORE 8.1: a tulajdonos kiváltása kikapcsolt közlekedési modul mellett is elérhető (díjjal, ugyanazokkal az ellenőrzésekkel) –
+    // különben a jármű a modul kikapcsolásának idejére beragadna a telephelyen (vagyonvesztés)
     return this.p.tx(async (t) => {
       const im = await t.selectFrom('vehicle_impounds').selectAll().where('public_id', '=', String(id).toUpperCase()).forUpdate().executeTakeFirst();
       if (!im) throw notFound('NOT_FOUND', 'Nincs ilyen lefoglalás.');
@@ -279,7 +285,7 @@ export class TrafficService {
   }
   /** visszatartás feloldása (közlekedésrendészeti kiadási jog) */
   async lift(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.impound.release');
+    const o = await this.p.officer(u, d.characterId, 'police.impound.release', { module: 'police.traffic' });
     this.p.assert(d.reason && d.reason.trim().length >= 5, 'REASON_REQUIRED', 'Indoklás kötelező.');
     const r = await this.db.updateTable('vehicle_impounds').set({ hold_until: null }).where('public_id', '=', String(id).toUpperCase()).where('status', '=', 'IMPOUNDED').returning('public_id').executeTakeFirst();
     if (!r) throw notFound('NOT_FOUND', 'Nincs ilyen aktív lefoglalás.');

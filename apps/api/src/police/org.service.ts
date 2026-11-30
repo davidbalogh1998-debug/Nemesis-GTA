@@ -93,7 +93,7 @@ export class PoliceOrgService {
     };
   }
   async units(u: AuthUser, cid: string) {
-    const o = await this.p.officer(u, cid, 'police.mdt');
+    const o = await this.p.officer(u, cid, 'police.mdt', { module: 'police.org' });
     const rows = (await sql<any>`SELECT pu.code, pu.name, pu.kind, pu.district, pu.max_members, p.code AS parent, pu.active,
         (SELECT count(*)::int FROM police_assignments a WHERE a.unit_id = pu.id AND a.status = 'ACTIVE') AS members,
         (SELECT json_agg(json_build_object('name', c.last_name || ' ' || c.first_name, 'position', a.position, 'commander', a.is_commander)) FROM police_assignments a JOIN characters c ON c.id = a.character_id WHERE a.unit_id = pu.id AND a.status = 'ACTIVE') AS roster
@@ -124,7 +124,7 @@ export class PoliceOrgService {
     });
   }
   async endAssignment(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.unit.manage');
+    const o = await this.p.officer(u, d.characterId, 'police.unit.manage', { module: 'police.org' });
     this.p.assert(d.reason && d.reason.trim().length >= 5, 'REASON_REQUIRED', 'Indoklás kötelező.');
     const r = await this.db.updateTable('police_assignments').set({ status: 'ENDED', ended_at: new Date() }).where('id', '=', id as any).where('status', '=', 'ACTIVE').returning('character_id').executeTakeFirst();
     if (!r) throw notFound('NOT_FOUND', 'Nincs ilyen aktív beosztás.');
@@ -138,7 +138,7 @@ export class PoliceOrgService {
       .where((eb: any) => eb.or([eb('expires_at', 'is', null), eb('expires_at', '>', new Date())])).executeTakeFirst());
   }
   async trainings(u: AuthUser, cid: string) {
-    const o = await this.p.officer(u, cid, 'police.mdt');
+    const o = await this.p.officer(u, cid, 'police.mdt', { module: 'police.org' });
     return { items: (await sql<any>`SELECT t.*, (SELECT r.status FROM police_training_records r WHERE r.character_id = ${o.c.id} AND r.training_code = t.code ORDER BY r.id DESC LIMIT 1) AS my_status FROM police_trainings t WHERE t.active ORDER BY t.min_rank_level, t.code`.execute(this.db)).rows };
   }
   private exam(seed: string, kind: string, n: number) {
@@ -163,7 +163,7 @@ export class PoliceOrgService {
     });
   }
   async examStart(u: AuthUser, rid: string, d: { characterId: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.mdt');
+    const o = await this.p.officer(u, d.characterId, 'police.mdt', { module: 'police.org' });
     return this.p.tx(async (t) => {
       const r = await t.selectFrom('police_training_records as r').innerJoin('police_trainings as tr', 'tr.code', 'r.training_code').selectAll('r').select(['tr.kind', 'tr.questions', 'tr.name'])
         .where('r.public_id', '=', String(rid).toUpperCase()).where('r.character_id', '=', o.c.id).forUpdate('r').executeTakeFirst();
@@ -175,7 +175,7 @@ export class PoliceOrgService {
     });
   }
   async examSubmit(u: AuthUser, rid: string, d: { characterId: string; answers: number[] }) {
-    const o = await this.p.officer(u, d.characterId, 'police.mdt');
+    const o = await this.p.officer(u, d.characterId, 'police.mdt', { module: 'police.org' });
     return this.p.tx(async (t) => {
       const r = await t.selectFrom('police_training_records as r').innerJoin('police_trainings as tr', 'tr.code', 'r.training_code').selectAll('r').select(['tr.kind', 'tr.questions', 'tr.pass_pct', 'tr.validity_days'])
         .where('r.public_id', '=', String(rid).toUpperCase()).where('r.character_id', '=', o.c.id).forUpdate('r').executeTakeFirst();
@@ -224,7 +224,7 @@ export class PoliceOrgService {
     });
   }
   async decidePromotion(u: AuthUser, id: string, d: { characterId: string; approve: boolean; note?: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.promote');
+    const o = await this.p.officer(u, d.characterId, 'police.promote', { module: 'police.org' });
     return this.p.tx(async (t) => {
       const pr = await t.selectFrom('police_promotions').selectAll().where('public_id', '=', String(id).toUpperCase()).forUpdate().executeTakeFirst();
       if (!pr || pr.status !== 'PENDING') throw notFound('NOT_FOUND', 'Nincs ilyen függő előléptetés.');
@@ -272,7 +272,7 @@ export class PoliceOrgService {
     });
   }
   async annulDiscipline(u: AuthUser, id: string, d: { characterId: string; reason: string }) {
-    const o = await this.p.officer(u, d.characterId, 'police.discipline');
+    const o = await this.p.officer(u, d.characterId, 'police.discipline', { module: 'police.org' });
     this.p.assert(d.reason && d.reason.trim().length >= 10, 'REASON_REQUIRED', 'Indoklás kötelező (min. 10 karakter).');
     const r = await this.db.updateTable('police_discipline').set({ status: 'ANNULLED', annul_reason: d.reason.trim() }).where('public_id', '=', String(id).toUpperCase()).where('status', '=', 'ACTIVE').where('created_by_character_id', '<>', o.c.id).returning('public_id').executeTakeFirst();
     if (!r) throw notFound('NOT_FOUND', 'Nincs ilyen hatályos fegyelmi, vagy a sajátodat nem semmisítheted meg.');
@@ -282,7 +282,7 @@ export class PoliceOrgService {
 
   // ---------- szolgálati felszerelés ----------
   async assets(u: AuthUser, cid: string) {
-    await this.p.officer(u, cid, 'police.mdt');
+    await this.p.officer(u, cid, 'police.mdt', { module: 'police.equipment' });
     return { items: await this.db.selectFrom('police_assets').selectAll().where('active', '=', true).orderBy('category').orderBy('code').execute() };
   }
   async checkout(u: AuthUser, d: { characterId: string; asset: string; plate?: string }) {

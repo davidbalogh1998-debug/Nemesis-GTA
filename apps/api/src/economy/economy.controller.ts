@@ -2,6 +2,8 @@ import { Body, Controller, Get, HttpCode, Param, Post, Query } from '@nestjs/com
 import { ApiTags } from '@nestjs/swagger';
 import { EconomyService } from './economy.service';
 import { LedgerService } from './ledger.service';
+import { RedisService } from '../db/redis.service';
+import { attachRedis, snapshot } from './ledger-metrics';
 import { FreezeDto, GrantDto, MintDto, MoveDto, TransferDto } from './dto';
 import { AuthUser, CurrentUser, RequirePerms } from '../common/auth.decorators';
 
@@ -23,7 +25,9 @@ export class EconomyController {
 @ApiTags('admin-economy')
 @Controller('admin/economy')
 export class AdminEconomyController {
-  constructor(private eco: EconomyService, private ledger: LedgerService) {}
+  constructor(private eco: EconomyService, private ledger: LedgerService, redis: RedisService) { attachRedis(redis.client); }
+  /** CORE 8.1: főkönyvi zárolási metrikák (LEDGER_METRICS=1 mellett gyűjt) – ?reset=1 a lekérdezés után nulláz */
+  @Get('ledger-metrics') @RequirePerms('economy.read_all') metrics(@Query('reset') r?: string) { return snapshot(r === '1'); }
   @Get('stats') @RequirePerms('economy.read_all') stats() { return this.eco.stats(); }
   @Get('verify') @RequirePerms('economy.verify') verify() { return this.ledger.verify(); }
   @Post('mint') @HttpCode(200) @RequirePerms('economy.mint') mint(@CurrentUser() u: AuthUser, @Body() d: MintDto) { return this.eco.mint(u, BigInt(d.amount), d.reason, d.idempotencyKey); }
