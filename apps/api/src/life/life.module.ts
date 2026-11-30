@@ -35,7 +35,7 @@ export const LIFE_BRIDGE_TYPES = ['DAMAGE', 'INTERACTION_START', 'INTERACTION_CO
   controllers: [LifeController, LifeOwnerController],
   providers: [LifeCore, VitalsService, SkillsService, HousingService, FoodService, Health2Service, EducationService, ClothingService, RelationshipsService, ReputationService, PhoneService,
     InteractionsService, AssetsCatalogService, LifeOwnerService, ModuleRegistry],
-  exports: [LifeCore, VitalsService, SkillsService, ModuleRegistry, InteractionsService, ReputationService],
+  exports: [LifeCore, FoodService, PhoneService, VitalsService, SkillsService, ModuleRegistry, InteractionsService, ReputationService],
 })
 export class LifeModule implements OnModuleInit {
   constructor(private k: LifeCore, private vitals: VitalsService, private skills: SkillsService, private food: FoodService, private health: Health2Service, private housing: HousingService,

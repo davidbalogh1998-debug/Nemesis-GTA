@@ -81,7 +81,7 @@ export class PeriodDto { @Matches(PERIOD, { message: 'Időszak: ÉÉÉÉ-HH.' })
 export class BizStatusDto extends Reason { @IsIn(['ACTIVE', 'SUSPENDED']) status: 'ACTIVE' | 'SUSPENDED'; }
 export class CatalogPatchDto extends Reason { @IsObject() changes: Record<string, any>; }
 export class CatalogCreateDto extends Reason { @IsObject() data: Record<string, any>; }
-export class BridgeClientDto extends Reason { @IsString() @Length(3, 60) name: string; @IsIn(['MOCK', 'LIVE']) mode: 'MOCK' | 'LIVE'; }
+export class BridgeClientDto extends Reason { @IsString() @Length(3, 60) name: string; @IsIn(['MOCK', 'LIVE', 'FIVEM_DEV']) mode: 'MOCK' | 'LIVE' | 'FIVEM_DEV'; }
 
 // ---------- Game Bridge ----------
 export class BridgeEventDto {

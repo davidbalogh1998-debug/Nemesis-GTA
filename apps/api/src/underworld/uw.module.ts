@@ -28,6 +28,7 @@ const V = '7.0.0-dev';
   imports: [LifeModule, StateModule, BizModule],
   controllers: [UwController, UwOwnerController],
   providers: [UwCore, GroupsService, CrimeService, VehicleCrimeService, TerritoryService, MarketService, RacingService, EvidenceService, UwOwnerService, UwEconomyService],
+  exports: [CrimeService],
 })
 export class UnderworldModule implements OnModuleInit {
   constructor(private reg: ModuleRegistry, private crime: CrimeService, private veh: VehicleCrimeService, private terr: TerritoryService, private market: MarketService,

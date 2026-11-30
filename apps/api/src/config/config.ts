@@ -66,6 +66,8 @@ export const config = {
   gameEpoch: Date.parse(env.GAME_TIME_EPOCH || '2026-11-01T00:00:00Z'),
   /** Éles Game Bridge kliensek (GTA VI szerveroldali integráció) – amíg nincs hivatalos RP-platform, kikapcsolva. */
   bridgeLiveEnabled: env.BRIDGE_LIVE === 'on',
+  /** CORE 9.5: FiveM fejlesztői tesztszerver-adapter. Éles környezetben technikailag mindig ki van kapcsolva; csak megjelölt FiveM-tesztadatbázissal működik. */
+  fivemPreview: env.NODE_ENV !== 'production' && env.FIVEM_PREVIEW === 'on',
   schedulerIntervalMs: int('SCHEDULER_INTERVAL_MS', 15000),
   /** Ütemező: SCHEDULER=on|off. Éles környezetben kötelező kifejezetten megadni; fejlesztésben alapból on. */
   schedulerEnabled: env.SCHEDULER ? env.SCHEDULER === 'on' : env.NODE_ENV !== 'production',
@@ -112,4 +114,5 @@ export function assertProductionConfig(c = config) {
 }
 
 /** A szimulált adapter hozzáférhet-e pénzügyi / vagyoni műveletekhez. Éles környezetben SOHA (kódszintű tiltás, nem csak konfiguráció). */
+export function fivemAllowed(c = config) { return !c.isProd && c.env !== 'production' && c.fivemPreview; }
 export function mockAdapterAllowed(c = config) { return !c.isProd && c.env !== 'production' && c.bridgeMockEnabled; }

@@ -8,7 +8,7 @@ import { ProductionService } from './production.service';
 import { RetailService } from './retail.service';
 import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
-import { config, mockAdapterAllowed } from '../config/config';
+import { config, fivemAllowed, mockAdapterAllowed } from '../config/config';
 
 export const BRIDGE_API_VERSION = '1';
 /** CORE 4.0 bővítés: a további eseménytípusokat más modulok regisztrálják (pl. Állam / közszolgálat). */
@@ -34,7 +34,9 @@ export class BridgeService {
   private get db() { return this.k.db; }
 
   // ---------- kliensek (Owner) ----------
-  async createClient(u: AuthUser, d: { name: string; mode: 'MOCK' | 'LIVE'; reason: string }) {
+  async createClient(u: AuthUser, d: { name: string; mode: 'MOCK' | 'LIVE' | 'FIVEM_DEV'; reason: string }) {
+    if (d.mode === 'FIVEM_DEV' && !fivemAllowed()) throw forbidden('FIVEM_DISABLED', 'FiveM fejlesztői kliens csak FIVEM_PREVIEW=on mellett, nem éles környezetben hozható létre.');
+    if (d.mode === 'FIVEM_DEV' && !(await this.db.selectFrom('fivem_dev_db').select('id').executeTakeFirst())) throw forbidden('FIVEM_NOT_DEV_DB', 'Ez nem megjelölt FiveM-tesztadatbázis (scripts/fivem/init-dev-db.sh).');
     if (d.mode === 'MOCK' && !mockAdapterAllowed()) throw forbidden('BRIDGE_MOCK_DISABLED', 'Szimulált adapter éles környezetben nem hozható létre.');
     if (d.mode === 'LIVE' && !config.bridgeLiveEnabled) throw forbidden('BRIDGE_LIVE_DISABLED', 'Éles bridge-kliens csak BRIDGE_LIVE=on mellett hozható létre (jelenleg nincs hivatalos játékszerver-integráció).');
     const keyId = `nbk_${randomBytes(8).toString('hex')}`, secret = `nbs_${randomBytes(32).toString('base64url')}`;
@@ -64,6 +66,7 @@ export class BridgeService {
     if (a.length !== b.length || !timingSafeEqual(a, b)) throw unauthorized('BRIDGE_SIGNATURE', 'Érvénytelen aláírás.');
     if (c.mode === 'MOCK' && !mockAdapterAllowed()) throw forbidden('BRIDGE_MOCK_DISABLED', 'A Mock Game Adapter ebben a környezetben ki van kapcsolva.');
     if (c.mode === 'LIVE' && !config.bridgeLiveEnabled) throw forbidden('BRIDGE_LIVE_DISABLED', 'Éles bridge jelenleg nem engedélyezett.');
+    if (c.mode === 'FIVEM_DEV' && !fivemAllowed()) throw forbidden('FIVEM_DISABLED', 'A FiveM fejlesztői adapter ebben a környezetben ki van kapcsolva.');
     return c;
   }
 
@@ -87,6 +90,8 @@ export class BridgeService {
 
   /** Egy esemény feldolgozása – idempotens (client_id, eventId) szerint. */
   async handle(client: any, ev: { eventId: string; apiVersion: string; type: string; occurredAt: string; payload: any }) {
+    // a FiveM fejlesztői kliens csak a munkamenet-alapú /api/fivem/v1 felületet használhatja (pozíció- és jogosultság-ellenőrzéssel)
+    if (client.mode === 'FIVEM_DEV') throw forbidden('FIVEM_USE_ADAPTER', 'A FiveM-kliens a /api/fivem/v1 végpontokat használja, nem az általános bridge-eseményeket.');
     return this.k.dbs.tx(async (t) => {
       await this.k.keyLock(t, `bridge:${client.id}:${ev.eventId}`);
       const prev = await t.selectFrom('bridge_events').selectAll().where('client_id', '=', client.id).where('event_id', '=', ev.eventId).executeTakeFirst();

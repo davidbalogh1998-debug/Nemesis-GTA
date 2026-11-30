@@ -24,7 +24,7 @@ const V = '8.0.0-dev', T = 'test/core80.e2e.spec.ts';
   imports: [LifeModule, StateModule, BizModule],
   controllers: [PoliceController, PoliceOwnerController],
   providers: [PoliceCore, PoliceOrgService, PatrolService, TrafficService, CustodyService, InvestigationService, CommandService],
-  exports: [PoliceCore, CustodyService],
+  exports: [PoliceCore, CustodyService, TrafficService],
 })
 export class PoliceModule implements OnModuleInit {
   constructor(private reg: ModuleRegistry, private time: TimeService, private bridge: BridgeService, private org: PoliceOrgService, private pat: PatrolService, private tr: TrafficService,

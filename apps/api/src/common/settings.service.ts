@@ -213,6 +213,12 @@ export const SETTINGS: Record<string, Def> = {
   land_lease_days:          { group: 'Munkaerő – termelés', label: 'Földbérlet időszaka', kind: 'int', min: 1, max: 90, unit: 'nap', def: () => 7 },
   insolvency_grace_days:    { group: 'Munkaerő (WORKFORCE)', label: 'Fizetésképtelenségi türelmi idő', kind: 'int', min: 1, max: 60, unit: 'nap', def: () => 7 },
   suspicious_transfer_threshold: { group: 'Kereskedelmi szabályok', label: 'Gyanús tranzakció küszöb', kind: 'int', min: 1, max: 1e15, unit: 'NFt', def: () => 50_000_000 },
+  // CORE 9.5 – FiveM fejlesztői tesztszerver (csak FIVEM_PREVIEW=on és megjelölt tesztadatbázis mellett hat)
+  fivem_fuel_price_l:     { group: 'FiveM teszt', label: 'Tesztüzemanyag literára', kind: 'int', min: 1, max: 100000, unit: 'NFt', def: () => 620, help: 'A kiállított összeg a kincstárba kerül (pénzt nem teremt).' },
+  fivem_pair_ttl_s:       { group: 'FiveM teszt', label: 'Párosítókód élettartama', kind: 'int', min: 60, max: 900, unit: 'mp', def: () => 300 },
+  fivem_session_timeout_s:{ group: 'FiveM teszt', label: 'Munkamenet elévülése szívverés nélkül', kind: 'int', min: 30, max: 900, unit: 'mp', def: () => 90 },
+  fivem_max_speed_ms:     { group: 'FiveM teszt', label: 'Hihető legnagyobb sebesség (pozícióellenőrzés)', kind: 'int', min: 20, max: 200, unit: 'm/s', def: () => 85 },
+  fivem_escape_m:         { group: 'FiveM teszt', label: 'Fiktív esemény – menekülési távolság', kind: 'int', min: 50, max: 2000, unit: 'm', def: () => 150 },
 };
 
 @Injectable()

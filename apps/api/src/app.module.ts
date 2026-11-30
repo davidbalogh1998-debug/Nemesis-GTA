@@ -19,9 +19,10 @@ import { UnderworldModule } from './underworld/uw.module';
 import { PrisonLifeModule } from './prisonlife/prisonlife.module';
 import { PoliceModule } from './police/police.module';
 import { WorkforceModule } from './workforce/wf.module';
+import { FivemModule } from './fivem/fivem.module';
 
 @Module({
-  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule, UnderworldModule, PrisonLifeModule, PoliceModule, WorkforceModule],
+  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule, UnderworldModule, PrisonLifeModule, PoliceModule, WorkforceModule, FivemModule],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })
