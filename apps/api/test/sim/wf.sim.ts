@@ -36,6 +36,11 @@ const { DemandService } = require('../../src/workforce/demand.service');
 const { ResourceService } = require('../../src/workforce/resources.service');
 
 const DAYS = Number(process.env.SIM_DAYS || 30);
+// CORE 9.5: gazdasági profil (scripts/economy/profiles/<név>.json) – beállítások, NPC-profilok, lelőhelyek és ajánlott bérek
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const PROFILE: any = process.env.SIM_PROFILE ? JSON.parse(require('fs').readFileSync(join(__dirname, '..', '..', '..', '..', 'scripts', 'economy', 'profiles', `${process.env.SIM_PROFILE}.json`), 'utf8')) : null;
+const RATES = { taxi: 1400, taxiCommissionBps: 1500, resource: 1800, road: 2000, state: 2200, ...(PROFILE?.simulation?.rates || {}) };
+const NPC_TAXI = !!PROFILE?.simulation?.npcTaxi, NPC_TAXI_PER_SHIFT = Number(PROFILE?.simulation?.npcTaxiPerShift ?? 3);
 const P_FAIL = 0.2, P_ARREST = Number(process.env.SIM_P_ARREST || 0.12), CRIME_RUN_MIN = 45, SHIFT_H = 6;
 const POP = { TAXI: 40, BANYA: 40, UT: 20, ALLAM: 60, CRIME: 30, MIXED: 20, UGYFEL: 90 };
 let seed = 90090; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -148,6 +153,13 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
   await http.post('/api/admin/economy/mint').set(auth(OT)).send({ amount: '100000000000', reason: 'Szimuláció kezdő pénzkínálat', idempotencyKey: 'sim90-mint' }).expect(200);
   for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['prison_routine_enforced', 0], ['edu_requirements_enabled', 0], ['max_businesses_per_character', 10], ['demand_test_only_profiles', 0]] as [string, number][]) await setS(k, v);
   for (const kv of (process.env.SIM_SET || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); await setS(k.trim(), Number(v)); }
+  if (PROFILE) {
+    for (const [k, v] of Object.entries(PROFILE.settings || {})) await setS(k, Number(v));
+    if (NPC_TAXI) await setS('demand_test_only_profiles', 1);   // szimuláció: a NPC-utas profil (élesben tulajdonosi döntés)
+    for (const [code, d] of Object.entries(PROFILE.demandProfiles || {})) ok(await http.patch(`/api/owner/work/demand/profiles/${code}`).set(auth(OT)).send({ ...(d as any), reason: `Profil: ${PROFILE.name}` }));
+    const nodes = (await pg.query(`SELECT code, regen_per_day FROM resource_nodes`)).rows;
+    for (const n of nodes) { const f = (PROFILE.resourceNodes?.[n.code] || PROFILE.resourceNodes?.['*'] || {}).regenFactor; if (f) ok(await http.patch(`/api/owner/work/resources/${n.code}`).set(auth(OT)).send({ regenPerDay: Math.round(n.regen_per_day * f), reason: `Profil: ${PROFILE.name}` })); }
+  }
   const cl = ok(await http.post('/api/owner/economy/bridge/clients').set(auth(OT)).send({ name: 'Szimuláció 9.0 Mock', mode: 'MOCK', reason: 'CORE 9.0 szimuláció' })).body; bridgeKey = cl.keyId; bridgeSecret = cl.secret;
   const shops: string[] = []; for (let i = 0; i < 30; i++) shops.push(await loc(i % 3 ? 'SHOP' : 'FUEL', 'Szimulációs üzlet'));
   const rank = async (inst: string, code: string) => String((await pg.query(`SELECT r.id FROM institution_ranks r JOIN institutions i ON i.id=r.institution_id WHERE i.code=$1 AND r.code=$2`, [inst, code])).rows[0].id);
@@ -166,11 +178,11 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
   const mk = async (path: string, n: number) => { for (let i = 0; i < n; i++) people.push(await makeChar(path)); };
   for (const [k, n] of Object.entries(POP)) await mk(k, n);
   const by = (k: string) => people.filter((p) => p.path === k);
-  for (const [i, p] of by('TAXI').entries()) { p.biz = TAXICO[i % 4]; p.contract = await hire(p.biz, p, 'TAXIS', 'TAXIS', { rate: '1400', commissionBps: 1500 }); }
-  for (const [i, p] of by('BANYA').entries()) { const r = RES[i % RES.length]; p.biz = { ...r.B, node: r.node }; p.contract = await hire(r.B, p, r.prof, r.prof, { rate: '1800' }); }
-  for (const [i, p] of by('UT').entries()) { p.biz = ROADCO[i % 2]; p.contract = await hire(p.biz, p, 'KOZUTKEZELO', 'KOZUTKEZELO', { rate: '2000' }); }
+  for (const [i, p] of by('TAXI').entries()) { p.biz = TAXICO[i % 4]; p.contract = await hire(p.biz, p, 'TAXIS', 'TAXIS', { rate: String(RATES.taxi), commissionBps: RATES.taxiCommissionBps }); }
+  for (const [i, p] of by('BANYA').entries()) { const r = RES[i % RES.length]; p.biz = { ...r.B, node: r.node }; p.contract = await hire(r.B, p, r.prof, r.prof, { rate: String(RATES.resource) }); }
+  for (const [i, p] of by('UT').entries()) { p.biz = ROADCO[i % 2]; p.contract = await hire(p.biz, p, 'KOZUTKEZELO', 'KOZUTKEZELO', { rate: String(RATES.road) }); }
   for (const p of [...by('ALLAM'), ...by('MIXED')]) { p.contract = `MSZ-S90-${p.cid}`;
-    await pg.query(`INSERT INTO employment_contracts(public_id, job_code, character_id, pay_type, rate, institution_id) VALUES ($1,'GYARI',$2,'HOURLY',2200,$3)`, [p.contract, p.uuid, inst.id]); }
+    await pg.query(`INSERT INTO employment_contracts(public_id, job_code, character_id, pay_type, rate, institution_id) VALUES ($1,'GYARI',$2,'HOURLY',$4,$3)`, [p.contract, p.uuid, inst.id, RATES.state]); }
   // munkaeszköz a lelőhelyekhez (valódi tárgy a kezdőkészletben)
   for (const p of by('BANYA')) { const tool = (await pg.query(`SELECT required_tool FROM resource_nodes WHERE code=$1`, [p.biz.node])).rows[0].required_tool;
     if (tool) await core.tx((t: any) => core.k.give(t, p.uuid, tool, 1)).catch(() => null); }
@@ -212,6 +224,14 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
           await bridge('WORK_EVENT', { characterId: drv.cid, task: t.public_id, event: 'TAXI_PICKUP' }); await age(t.public_id);
           const e = await bridge('WORK_EVENT', { characterId: drv.cid, task: t.public_id, event: 'TAXI_DROPOFF', data: { distanceM: 2000 + Math.floor(rnd() * 8000), durationS: 300 + Math.floor(rnd() * 1200) } });
           if (e.status === 'ACCEPTED') { day.rides++; drv.tasks++; }
+        }
+        // CORE 9.5 profil: fedezett NPC-utasok (NPC-keresleti keretből, letétből fizetve) – a cégvezető elfogadja, a műszakban lévő sofőr teljesíti
+        if (NPC_TAXI) for (const o of (await pg.query(`SELECT o.public_id FROM npc_orders o JOIN demand_profiles d ON d.code=o.profile_code WHERE d.kind='TAXI' AND o.status='OPEN' LIMIT $1`, [NPC_TAXI_PER_SHIFT])).rows) {
+          const a = await w(p.biz.owner, `demand/${o.public_id}/accept`, { business: p.biz.b }); if (a.status !== 200 || !a.body.ride) continue;
+          const t = (await pg.query(`SELECT public_id, assignee_character_id FROM wf_tasks WHERE order_ref=$1`, [`TAXI:${a.body.ride}`])).rows[0]; if (!t || t.assignee_character_id !== p.uuid) continue;
+          await bridge('WORK_EVENT', { characterId: p.cid, task: t.public_id, event: 'TAXI_PICKUP' }); await age(t.public_id);
+          const e = await bridge('WORK_EVENT', { characterId: p.cid, task: t.public_id, event: 'TAXI_DROPOFF', data: { distanceM: 3000 + Math.floor(rnd() * 6000), durationS: 400 + Math.floor(rnd() * 900) } });
+          if (e.status === 'ACCEPTED') { day.rides++; day.npcRides = (day.npcRides || 0) + 1; p.tasks++; }
         }
         await shiftOff(p);
       }
@@ -289,7 +309,7 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
     business.push({ name, start: biz0.get(B.id)!.toString(), end: now.toString(), result: (now - biz0.get(B.id)!).toString(), perDay: Math.round(Number(now - biz0.get(B.id)!) / DAYS) }); }
   const verify = ok(await http.get('/api/admin/economy/verify').set(auth(OT))).body;
   const emissions = await eco.emissions(365);
-  const out = { generatedAt: new Date().toISOString(), days: DAYS, population: { ...POP, owners: OWN.length, staff: 4, total }, params: { P_FAIL, P_ARREST, CRIME_RUN_MIN, SHIFT_H, taxiRate: '1400 + 15% jutalék', resourceRate: 1800, roadRate: 2000, stateRate: 2200 },
+  const out = { generatedAt: new Date().toISOString(), days: DAYS, population: { ...POP, owners: OWN.length, staff: 4, total }, profile: PROFILE ? { name: PROFILE.name, title: PROFILE.title } : null, params: { P_FAIL, P_ARREST, CRIME_RUN_MIN, SHIFT_H, rates: RATES, npcTaxi: NPC_TAXI, taxiRate: `${RATES.taxi} + ${RATES.taxiCommissionBps / 100}% jutalék`, resourceRate: RATES.resource, roadRate: RATES.road, stateRate: 2200 },
     settings: Object.fromEntries((await pg.query(`SELECT key, value::text FROM economy_settings WHERE key LIKE 'crime_%' OR key LIKE 'demand_%' OR key LIKE 'wf_%'`)).rows.map((r: any) => [r.key, r.value])),
     paths, business, daily: days,
     demand: (await pg.query(`SELECT p.kind, count(*)::int total, count(*) FILTER (WHERE o.status='FULFILLED')::int fulfilled, count(*) FILTER (WHERE o.status IN ('EXPIRED','CANCELLED'))::int lost, COALESCE(sum(o.paid),0)::text paid FROM npc_orders o JOIN demand_profiles p ON p.code=o.profile_code GROUP BY 1 ORDER BY 1`)).rows,

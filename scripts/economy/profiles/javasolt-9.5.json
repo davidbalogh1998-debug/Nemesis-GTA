@@ -1,0 +1,19 @@
+{
+  "name": "javasolt-9.5",
+  "title": "Javasolt, tesztelhető kiegyensúlyozás (CORE 9.5) – NEM végleges ár",
+  "note": "Cél (az állami 1179 NFt/óra referenciához): belépő 1000–1500, szakmunka 1500–2500, speciális 2000–3500 NFt/óra. Pénzt nem teremt: a magasabb bérekhez a cégek bevétele (fedezett NPC-kereslet, ügyfelek) nő, nem kibocsátás.",
+  "settings": {
+    "crime_char_cap_factor_pct": 110,
+    "demand_tax_recycle_bps": 1500
+  },
+  "demandProfiles": {
+    "NPC_TAXI": { "basePerDay": 60, "priceMin": "2500", "priceMax": "7000" },
+    "NPC_FUVAR": { "basePerDay": 14 }
+  },
+  "resourceNodes": { "*": { "regenFactor": 3 } },
+  "simulation": { "npcTaxi": true, "rates": { "taxi": 1900, "taxiCommissionBps": 1500, "resource": 2600, "road": 2100, "state": 2200 } },
+  "ownerDecisions": [
+    "NPC_TAXI éles bekapcsolása: ma tesztprofil (test_only). Élesben a tulajdonos döntése + javító migráció kell; a fedezet az NPC-keresleti keret.",
+    "A nyersanyagnak nincs NPC-felvásárlója (ISMERT_HIBAK_9.0 B5) – a bányász bérét a cég csak B2B-eladásból fedezheti."
+  ]
+}

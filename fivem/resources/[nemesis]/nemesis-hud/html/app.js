@@ -129,7 +129,7 @@ async function openThread(id) {
   $('phscreen').innerHTML = `<button class="back" data-back>‹ Vissza</button><div class="ph-h">Beszélgetés</div>${ms.map((m) => `<div class="msg ${m.mine || m.from_me ? 'me' : ''}">${esc(m.body)}</div>`).join('')}<button class="btn gold" id="ph-reply" style="width:100%;margin-top:10px">Válasz</button>`;
   $('ph-reply').onclick = () => post('phone:compose', { threadId: id });
 }
-setInterval(() => { const d = new Date(); $('phclock').textContent = d.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' }); }, 5000);
+const clock = () => { $('phclock').textContent = new Date().toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' }); }; clock(); setInterval(clock, 5000);
 // ---------- bezárás ----------
 document.addEventListener('click', (e) => { const c = e.target.closest('[data-close]'); if (c) { show(c.dataset.close, false); post('close', { what: c.dataset.close }); } });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { ['menu', 'dialog', 'inv', 'puzzle', 'phone'].forEach((x) => show(x, false)); post('close', { what: 'all' }); } });

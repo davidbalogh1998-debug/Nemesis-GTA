@@ -25,7 +25,7 @@ export class JobEngine {
   async create(t: any, o: { prof: string; kind: string; businessId?: string | null; institutionId?: string | null; contractId?: string | null; assignee?: string | null; customer?: string | null;
     orderRef?: string | null; payload?: any; units?: number; value?: bigint; deadlineAt?: Date | null; key?: string | null; open?: boolean }) {
     const p = await this.c.prof(o.prof, t); const k = this.c.kindOf(p, o.kind);
-    if (o.key) { const ex = await t.selectFrom('wf_tasks').selectAll().where('idempotency_key', '=', o.key).executeTakeFirst(); if (ex) return ex; }
+    if (o.key) { await this.c.lock(t, `wf-task:${o.key}`); const ex = await t.selectFrom('wf_tasks').selectAll().where('idempotency_key', '=', o.key).executeTakeFirst(); if (ex) return ex; }   // CORE 9.1: zár az ellenőrzés előtt
     const state = o.open || !o.assignee ? 'OPEN' : k.states[0];
     const row = await t.insertInto('wf_tasks').values({ public_id: await this.c.nextId('FEL', t), profession_code: p.code, kind: o.kind, state, business_id: o.businessId || null, institution_id: o.institutionId || null,
       contract_id: o.contractId || null, assignee_character_id: state === 'OPEN' ? null : o.assignee || null, customer_character_id: o.customer || null, order_ref: o.orderRef || null,
@@ -362,6 +362,7 @@ export class JobEngine {
       const cap = (monthly * BigInt(await this.c.int('wf_bonus_max_pct'))) / 100n;
       if (amt > cap) throw bad('BONUS_TOO_HIGH', `A prémium legfeljebb ${cap} NFt lehet (a havi alapbér ${await this.c.int('wf_bonus_max_pct')}%-a).`);
       const key = `wf-bonus:${ct.id}:${d.idempotencyKey}`;
+      await this.c.lock(t, key);   // CORE 9.1: párhuzamos azonos kérés ne fusson unique-hibára
       const ex = await t.selectFrom('wf_bonuses').select('public_id').where('idempotency_key', '=', key).executeTakeFirst(); if (ex) return { ok: true, replayed: true, id: ex.public_id };
       const id = await this.c.nextId('PRE', t);
       await t.insertInto('wf_bonuses').values({ public_id: id, contract_id: ct.id, amount: amt.toString(), reason: d.reason.trim().slice(0, 300), created_by_character_id: m.c.id, idempotency_key: key }).execute();

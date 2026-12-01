@@ -1,0 +1,9 @@
+{
+  "name": "alap-9.0",
+  "title": "CORE 9.0 alapértékek (összehasonlítási alap)",
+  "note": "A 9.0 kiadás beállításai változtatás nélkül. A szimulációban: taxi 463, bányászat 315, közút 1330, állam 1179, bűnözés −6281 NFt/óra.",
+  "settings": {},
+  "demandProfiles": {},
+  "resourceNodes": {},
+  "simulation": { "npcTaxi": false, "rates": { "taxi": 1400, "taxiCommissionBps": 1500, "resource": 1800, "road": 2000, "state": 2200 } }
+}

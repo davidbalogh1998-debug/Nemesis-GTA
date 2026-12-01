@@ -1,0 +1,9 @@
+{
+  "name": "takarekos-9.5",
+  "title": "Takarékos profil – alacsonyabb NPC-kereslet, kisebb pénzforgalom (infláció elleni)",
+  "note": "Ugyanaz a bérszerkezet, mint a javasoltban, de kisebb NPC-keret: a jövedelmek a sávok aljára esnek; a pénzkínálat lassabban nő.",
+  "settings": { "crime_char_cap_factor_pct": 90, "demand_tax_recycle_bps": 800 },
+  "demandProfiles": { "NPC_TAXI": { "basePerDay": 35, "priceMin": "2000", "priceMax": "5500" } },
+  "resourceNodes": { "*": { "regenFactor": 2 } },
+  "simulation": { "npcTaxi": true, "rates": { "taxi": 1700, "taxiCommissionBps": 1200, "resource": 2200, "road": 2000, "state": 2200 } }
+}
