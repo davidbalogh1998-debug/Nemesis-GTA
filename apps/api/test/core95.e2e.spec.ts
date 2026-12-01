@@ -217,11 +217,14 @@ describe('Bank, bolt, jármű, tankolás (főkönyvön, idempotensen)', () => {
     expect((await act(S.sid, 'fuel.buy', { vehicleId: buy.vehicleId, vpos: { x: 500, y: 500, z: 30 } }, at('KUT_GROVE'))).error).toContain('VEHICLE_NOT_AT_PUMP');
     const c1 = await bal(MGR, 'CHECKING'), fid = `fuel-${randomUUID()}`;
     const f = okAct(await act(S.sid, 'fuel.buy', { vehicleId: buy.vehicleId, vpos: at('KUT_GROVE') }, at('KUT_GROVE'), fid));
-    expect(f.liters).toBe(28); expect(f.fuelPct).toBe(100); expect(f.paid).toBe(String(28 * 620));
-    expect(await bal(MGR, 'CHECKING')).toBe(c1 - BigInt(28 * 620));
+    // CORE 10.0: a kút az Energy-motor állami kútja (valódi készlet, dinamikus ár) – az egységár a kútkészlettől függ, ezért a fuel_sales-ből olvassuk
+    const unit = Number((await pg.query(`SELECT unit_price FROM fuel_sales WHERE vehicle_id=$1 ORDER BY at DESC LIMIT 1`, [buy.vehicleId])).rows[0].unit_price);
+    expect(unit).toBeGreaterThanOrEqual(620); expect(unit).toBeLessThanOrEqual(620 * 1.3);
+    expect(f.liters).toBe(28); expect(f.fuelPct).toBe(100); expect(f.paid).toBe(String(Math.ceil(28 * unit)));
+    expect(await bal(MGR, 'CHECKING')).toBe(c1 - BigInt(Math.ceil(28 * unit)));
     expect((await act(S.sid, 'fuel.buy', { vehicleId: buy.vehicleId, vpos: at('KUT_GROVE') }, at('KUT_GROVE'), fid)).replayed).toBe(true);
     expect((await act(S.sid, 'fuel.buy', { vehicleId: buy.vehicleId, vpos: at('KUT_GROVE') }, at('KUT_GROVE'))).error).toContain('TANK_FULL');
-    expect(await bal(MGR, 'CHECKING')).toBe(c1 - BigInt(28 * 620));
+    expect(await bal(MGR, 'CHECKING')).toBe(c1 - BigInt(Math.ceil(28 * unit)));
     await fx('end', { sessionId: O2.sid });
   });
 });

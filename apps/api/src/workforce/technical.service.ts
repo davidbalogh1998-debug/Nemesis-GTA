@@ -7,6 +7,8 @@ import { AuthUser } from '../common/auth.decorators';
 
 const TRADES = ['KOMUVES', 'FESTO', 'BURKOLO', 'VILLANYSZERELO', 'VIZSZERELO', 'ASZTALOS', 'KARBANTARTO'];
 /** virtuális diagnosztika: absztrakt hibakódok a jármű állapotából (valós járműjavítási útmutató nélkül; a részletes járműfizika CORE 10.0) */
+/** CORE 10.0: a Vehicle Engine 2.0 horgai (statikus, körkörös DI nélkül) – alkotóelem-alapú diagnózis és szerelési hatás */
+export const AutoHooks: { diagnose?: (t: any, vehicleId: string, kind: string) => Promise<any>; done?: (t: any, order: any) => Promise<boolean> } = {};
 const DIAG = [
   { max: 40, code: 'NMS-F201', text: 'Fékrendszer kopott (absztrakt)', part: 'AUTOALKATRESZ', qty: 2, labor: 60 },
   { max: 60, code: 'NMS-M310', text: 'Motorhiba-jelzés (absztrakt)', part: 'AUTOALKATRESZ', qty: 1, labor: 45 },
@@ -33,7 +35,7 @@ export class TechnicalService {
   }
 
   // =================== AUTÓSZERELŐ ===================
-  async serviceRequest(u: AuthUser, d: { characterId: string; workshop: string; plate: string; complaint: string; kind?: 'REPAIR' | 'MAINTENANCE' | 'TUNING'; via?: string }) {
+  async serviceRequest(u: AuthUser, d: { characterId: string; workshop: string; plate: string; complaint: string; kind?: string; via?: string; color?: string }) {
     const ch = await this.c.myChar(u, d.characterId); const p = await this.c.prof('AUTOSZERELO'); await this.c.gate(p, 'a szervizrendelés');
     this.c.assert(d.complaint && d.complaint.trim().length >= 5, 'TEXT_REQUIRED', 'Írd le a problémát (min. 5 karakter).');
     return this.c.tx(async (t) => {
@@ -42,12 +44,14 @@ export class TechnicalService {
       const w = await this.c.business(d.workshop, t);
       const open = await t.selectFrom('service_orders').select('public_id').where('vehicle_id', '=', v.id).where('status', 'not in', ['PAID', 'CANCELLED', 'REJECTED']).executeTakeFirst();
       if (open) throw conflict('SERVICE_OPEN', `Ehhez a járműhöz már van nyitott munkalap (${open.public_id}).`);
-      return this.newOrder(t, { workshopId: w.id, customer: ch.id, vehicleId: v.id, complaint: d.complaint, kind: d.kind || 'REPAIR' });
+      const kind = String(d.kind || 'REPAIR').toUpperCase();
+      if (!['REPAIR', 'MAINTENANCE', 'TUNING', 'OLAJCSERE', 'GUMICSERE', 'FEKCSERE', 'MOTORJAVITAS', 'VALTOJAVITAS', 'KAROSSZERIA', 'FESTES', 'MOSAS', 'AKKUCSERE', 'TUNING_MOTOR', 'TUNING_FUTOMU', 'TUNING_OPTIKA', 'FELNI', 'BELSO'].includes(kind)) throw bad('BAD_KIND', 'Ismeretlen szervizmunka.');
+      return this.newOrder(t, { workshopId: w.id, customer: ch.id, vehicleId: v.id, complaint: d.color ? `${d.complaint} [szín: ${String(d.color).slice(0, 30)}]` : d.complaint, kind, color: d.color });
     });
   }
-  async newOrder(t: any, o: { workshopId: string; customer: string | null; vehicleId: string; complaint: string; kind: string; npcOrderId?: string | null }) {
+  async newOrder(t: any, o: { workshopId: string; customer: string | null; vehicleId: string; complaint: string; kind: string; npcOrderId?: string | null; color?: string }) {
     const id = await this.c.nextId('SZM', t);
-    await t.insertInto('service_orders').values({ public_id: id, workshop_business_id: o.workshopId, customer_character_id: o.customer, npc_order_id: o.npcOrderId || null, vehicle_id: o.vehicleId, kind: o.kind, status: 'REQUESTED', complaint: String(o.complaint).slice(0, 500) }).execute();
+    await t.insertInto('service_orders').values({ public_id: id, workshop_business_id: o.workshopId, customer_character_id: o.customer, npc_order_id: o.npcOrderId || null, vehicle_id: o.vehicleId, kind: o.kind, status: 'REQUESTED', complaint: String(o.complaint).slice(0, 500), diagnosis: o.color ? JSON.stringify({ color: String(o.color).slice(0, 30) }) : null }).execute();
     const task = await this.e.create(t, { prof: 'AUTOSZERELO', kind: 'SZERVIZ', businessId: o.workshopId, customer: o.customer, orderRef: `SRV:${id}`, open: true, payload: { kind: o.kind }, key: `srv:${id}` });
     return { ok: true, order: id, task: task.public_id };
   }
@@ -58,7 +62,10 @@ export class TechnicalService {
       const v = await t.selectFrom('vehicles').select(['condition_pct', 'plate']).where('id', '=', o.vehicle_id).executeTakeFirst();
       const dg = DIAG.find((x) => (v?.condition_pct ?? 100) < x.max)!;
       const warranty = await t.selectFrom('service_orders').select('public_id').where('vehicle_id', '=', o.vehicle_id).where('workshop_business_id', '=', o.workshop_business_id).where('status', '=', 'PAID').where('warranty_until', '>=', sql`CURRENT_DATE`).executeTakeFirst();
-      await t.updateTable('service_orders').set({ status: 'DIAGNOSED', mechanic_character_id: task.assignee_character_id, diagnosis: JSON.stringify({ codes: [{ code: dg.code, text: dg.text }], conditionPct: v?.condition_pct, suggested: dg.part ? [{ item: dg.part, qty: dg.qty }] : [], laborMinutes: dg.labor, warrantyOf: warranty?.public_id || null }), updated_at: new Date() }).where('id', '=', o.id).execute();
+      const auto = AutoHooks.diagnose ? await AutoHooks.diagnose(t, o.vehicle_id, o.kind) : null;   // CORE 10.0: alkotóelem-alapú
+      const diag = auto ? { ...auto, laborMinutes: dg.labor, warrantyOf: warranty?.public_id || null, color: (o.diagnosis as any)?.color || null }
+        : { codes: [{ code: dg.code, text: dg.text }], conditionPct: v?.condition_pct, suggested: dg.part ? [{ item: dg.part, qty: dg.qty }] : [], laborMinutes: dg.labor, warrantyOf: warranty?.public_id || null };
+      await t.updateTable('service_orders').set({ status: 'DIAGNOSED', mechanic_character_id: task.assignee_character_id, diagnosis: JSON.stringify(diag), updated_at: new Date() }).where('id', '=', o.id).execute();
     }
     if (to === 'QUOTED' && !data?.__quoted) throw bad('USE_QUOTE', 'Árajánlatot a „Árajánlat küldése” végponttal adj (tételekkel és munkadíjjal).');
     if (to === 'APPROVED' && !data?.__customer) throw forbidden('CUSTOMER_APPROVAL', 'Az árajánlatot csak az ügyfél hagyhatja jóvá.');
@@ -72,7 +79,8 @@ export class TechnicalService {
       await t.updateTable('service_orders').set({ status: 'IN_REPAIR', updated_at: new Date() }).where('id', '=', o.id).execute();
     }
     if (to === 'DONE') {
-      await t.updateTable('vehicles').set({ condition_pct: o.kind === 'TUNING' ? sql`condition_pct` : 100 }).where('id', '=', o.vehicle_id).execute();
+      const handled = AutoHooks.done ? await AutoHooks.done(t, { ...o, mechanic_character_id: o.mechanic_character_id || task.assignee_character_id }) : false;   // CORE 10.0: alkatrész → alkotóelem
+      if (!handled) await t.updateTable('vehicles').set({ condition_pct: o.kind === 'TUNING' ? sql`condition_pct` : 100 }).where('id', '=', o.vehicle_id).execute();
       await t.updateTable('service_orders').set({ status: 'DONE', done_at: new Date(), warranty_until: sql`CURRENT_DATE + ${await this.c.int('wf_warranty_days')}::int`, updated_at: new Date() }).where('id', '=', o.id).execute();
       await this.charge(t, o);
       if (!o.customer_character_id) await this.e.verify(t, { ...task, state: 'DONE' }, 'SERVER');

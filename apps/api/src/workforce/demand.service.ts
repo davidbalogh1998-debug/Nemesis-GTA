@@ -65,18 +65,24 @@ export class DemandService {
       const profiles = await t.selectFrom('demand_profiles').selectAll().where('active', '=', true).execute();
       let reserved = 0n, n = 0;
       for (const p of profiles) {
-        if (p.test_only && !allowTest) continue;
+        const taxiLive = p.kind === 'TAXI' && (await this.c.int('demand_taxi_live')) === 1;   // CORE 9.6: fedezett NPC-taxiutas – csak tulajdonosi bekapcsolás után éles
+        if (p.test_only && !allowTest && !taxiLive) continue;
         const prof = KIND_PROF[p.kind]; if (prof && !(await this.c.k.moduleActive((await this.c.prof(prof, t)).module_id))) continue;
         const providers = Number((await sql<any>`SELECT count(DISTINCT business_id)::int n FROM employment_contracts WHERE status = 'ACTIVE' AND business_id IS NOT NULL AND (profession_code = ${prof} OR job_code = ${prof})`.execute(t)).rows[0].n);
         if (!providers) continue;   // nincs kínálat → nincs (elvesző) kereslet
         const y = (await sql<any>`SELECT count(*)::int g, count(*) FILTER (WHERE status = 'FULFILLED')::int f FROM npc_orders WHERE profile_code = ${p.code} AND day = ${day}::date - 1`.execute(t)).rows[0];
         const fill = y.g ? y.f / y.g : 0.5;
-        const count = Math.max(1, Math.round(p.base_per_day * Math.min(1.5, Math.max(0.25, providers / 2))));
+        let count = Math.max(1, Math.round(p.base_per_day * Math.min(1.5, Math.max(0.25, providers / 2))));
+        let kindBudget = budget;
+        if (p.kind === 'TAXI') {   // CORE 9.6: napi + heti keret, élő játékos elsőbbsége, aktív sofőrszámhoz igazítás
+          const g = await this.taxiGate(t, day); count = Math.min(count, g.maxOrders); kindBudget = reserved + g.budgetLeft < budget ? reserved + g.budgetLeft : budget;
+          if (count <= 0) continue;
+        }
         const lo = Number(p.price_min), hi = Number(p.price_max);
         for (let i = 0; i < count; i++) {
           const base = lo + (hi - lo) * randomInt(0, 1001) / 1000;
           const price = BigInt(Math.round(Math.min(hi, Math.max(lo, base * (1 + p.price_elasticity_pct / 100 * (0.5 - fill))))));
-          if (reserved + price > budget) break;
+          if (reserved + price > budget || reserved + price > kindBudget) break;
           const id = await this.c.nextId('NPC', t);
           const o = await t.insertInto('npc_orders').values({ public_id: id, profile_code: p.code, day, ref: null, budget: price.toString(), paid: '0', status: 'OPEN', expires_at: new Date(Date.now() + ttl * 3600000) }).returning('id').executeTakeFirstOrThrow();
           const e = await this.c.post(t, { idempotencyKey: `demand-reserve:${o.id}`, type: 'DEMAND_RESERVE', reason: `NPC-megrendelés letétbe – ${id} (${p.name})`, metadata: { order: id }, lines: [{ accountId: dem.id, amount: -price }, { accountId: esc.id, amount: price }] });
@@ -87,6 +93,19 @@ export class DemandService {
       await t.insertInto('demand_days').values({ day, budget: budget.toString(), reserved: reserved.toString(), generated: n }).execute();
       return { generated: n, reserved: reserved.toString(), budget: budget.toString() };
     });
+  }
+  /**
+   * CORE 9.6 – NPC-taxi kapu. A megrendelés-szám = min(alapigény, elérhető sofőrök × sofőrönkénti limit) − tegnapi élő játékos-fuvarok
+   * (az élő játékos rendelés elsőbbséget élvez: ahol volt valódi kereslet, ott kevesebb NPC-utas jön). A keret a napi és a heti
+   * taxi-keret maradéka közül a kisebb; minden NPC-utas díja a NPC_DEMAND számláról előre letétbe kerül (fedezetlen pénz nincs).
+   */
+  async taxiGate(t: any, day: string) {
+    const drivers = Number((await sql<any>`SELECT count(DISTINCT character_id)::int n FROM employment_contracts WHERE status = 'ACTIVE' AND (profession_code = 'TAXIS' OR job_code = 'TAXIS')`.execute(t)).rows[0].n);
+    const live = Number((await sql<any>`SELECT count(*)::int n FROM taxi_rides WHERE npc_order_id IS NULL AND customer_character_id IS NOT NULL AND created_at >= ${day}::date - 1 AND created_at < ${day}::date`.execute(t)).rows[0].n);
+    const spent = (await sql<any>`SELECT COALESCE(sum(budget) FILTER (WHERE day = ${day}::date), 0)::text d, COALESCE(sum(budget), 0)::text w FROM npc_orders o JOIN demand_profiles p ON p.code = o.profile_code WHERE p.kind = 'TAXI' AND o.day > ${day}::date - 7 AND o.day <= ${day}::date`.execute(t)).rows[0];
+    const dLeft = BigInt(await this.c.int('demand_taxi_daily_budget')) - BigInt(spent.d), wLeft = BigInt(await this.c.int('demand_taxi_weekly_budget')) - BigInt(spent.w);
+    const left = dLeft < wLeft ? dLeft : wLeft;
+    return { drivers, liveYesterday: live, maxOrders: Math.max(0, drivers * (await this.c.int('demand_taxi_per_driver')) - live), budgetLeft: left > 0n ? left : 0n };
   }
   /** lejárt, el nem vállalt megrendelések: letét vissza */
   async expire() {

@@ -37,9 +37,10 @@ export class MarketService {
       if (+n.n >= maxActive) throw bad('LISTING_LIMIT', `Egyszerre legfeljebb ${maxActive} aktív hirdetésed lehet.`);
       let ref: bigint; let qty = 1; let assetId = d.assetId;
       if (d.assetType === 'VEHICLE') {
-        const v = await t.selectFrom('vehicles as v').innerJoin('vehicle_models as m', 'm.code', 'v.model_code').select(['v.id', 'v.owner_character_id', 'v.status', 'm.price']).where('v.id', '=', d.assetId).forUpdate().executeTakeFirst();
+        const v = await t.selectFrom('vehicles as v').innerJoin('vehicle_models as m', 'm.code', 'v.model_code').select(['v.id', 'v.owner_character_id', 'v.status', 'v.finance_lock', 'm.price']).where('v.id', '=', d.assetId).forUpdate().executeTakeFirst();
         if (!v || v.owner_character_id !== c.id) throw forbidden('NOT_OWNER', 'Csak saját járművet hirdethetsz meg.');
         if (v.status !== 'ACTIVE') throw bad('VEHICLE_INACTIVE', 'Lefoglalt vagy bontott jármű nem hirdethető.');
+        if ((v as any).finance_lock) throw bad('VEHICLE_ENCUMBERED', 'Finanszírozással terhelt jármű nem hirdethető a szerződés lezárásáig.');
         ref = BigInt(v.price);
       } else if (d.assetType === 'PROPERTY' || d.assetType === 'RENTAL') {
         const p = await sql<any>`SELECT id, owner_character_id, list_price FROM properties WHERE id::text=${d.assetId} OR public_id=${d.assetId} FOR UPDATE`.execute(t).then((r) => r.rows[0]);

@@ -4,7 +4,7 @@ import { randomInt } from 'crypto';
 import { DbService } from '../db/db.service';
 import { DB } from '../db/types';
 import { AuthUser } from '../common/auth.decorators';
-import { bad, forbidden, notFound } from '../common/errors';
+import { bad, conflict, forbidden, notFound } from '../common/errors';
 import { EconomyService } from '../economy/economy.service';
 
 export type T = Transaction<DB>;
@@ -100,6 +100,12 @@ export class AssetsCore {
   }
 
   async ownership(t: T, o: { assetType: 'VEHICLE' | 'PROPERTY'; assetId: string; from: string | null; to: string | null; kind: string; price?: bigint; entryId?: string | null; actor?: string | null; note?: string }) {
+    if (o.assetType === 'VEHICLE') {   // CORE 10.0: finanszírozással terhelt jármű nem ruházható át játékosok között; átruházáskor a régi kulcsok érvényüket vesztik
+      const v = await sql<any>`SELECT finance_lock FROM vehicles WHERE id = ${o.assetId}`.execute(t).then((r) => r.rows[0]);
+      if (v?.finance_lock && ['MARKET_SALE', 'GIFT', 'TRADE_IN', 'USED_PURCHASE'].includes(o.kind)) throw conflict('VEHICLE_ENCUMBERED', `A jármű finanszírozással terhelt (${v.finance_lock}) – a szerződés lezárásáig nem ruházható át.`);
+      await sql`UPDATE vehicle_keys SET revoked_at = now(), revoke_reason = ${'Tulajdonosváltás: ' + o.kind} WHERE vehicle_id = ${o.assetId} AND revoked_at IS NULL`.execute(t);
+      if (o.to) await sql`INSERT INTO vehicle_keys(public_id, vehicle_id, holder_character_id, kind) VALUES ('KULCS-' || lpad(nextval('auto_seq')::text, 7, '0'), ${o.assetId}, ${o.to}, 'MESTER')`.execute(t);
+    }
     await t.insertInto('ownership_history').values({ asset_type: o.assetType, asset_id: o.assetId, from_character_id: o.from, to_character_id: o.to, kind: o.kind,
       price: (o.price || 0n).toString(), entry_id: o.entryId || null, actor_user_id: o.actor || null, note: o.note || null }).execute();
   }

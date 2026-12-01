@@ -72,6 +72,7 @@ export interface LeasesT {
 }
 export interface VehicleModelsT { code: string; make: string; model: string; class: string; price: Big; seats: Generated<number>; trunk_capacity_g: ColumnType<string, any, any>; active: Generated<boolean>; created_at: Generated<Date>; }
 export interface VehiclesT {
+  /** CORE 10.0 */ finance_lock?: string | null; locked?: Generated<boolean>; model_year?: number | null; engine_pct?: Generated<number>; gearbox_pct?: Generated<number>; brakes_pct?: Generated<number>; tires_pct?: Generated<number>; battery_pct?: Generated<number>; body_pct?: Generated<number>; fuel_l?: Generated<string>; charge_kwh?: Generated<string>; casco_until?: Date | null; deregistered_at?: Date | null;
   id: Generated<string>; plate: string; vin: string; registration_no: string; model_code: string; owner_character_id: string; garage_property_id: string | null;
   color: Generated<string>; condition_pct: Generated<number>; mileage_km: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;
   insured_until: ColumnType<Date | null, string | null | undefined, string | null>; status: Generated<string>; purchase_price: ColumnType<string, bigint | string | number | undefined, bigint | string | number>;

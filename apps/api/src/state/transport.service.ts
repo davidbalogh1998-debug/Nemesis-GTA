@@ -69,7 +69,7 @@ export class TransportService {
   async inspection(u: AuthUser, vehicleId: string, d: { characterId: string; payFrom?: 'CASH' | 'CHECKING' }) {
     const c = await this.k.myChar(u, d.characterId);
     return this.k.tx(async (t) => {
-      const v = await t.selectFrom('vehicles').select(['id', 'plate', 'owner_character_id', 'condition_pct', 'status']).where('id', '=', vehicleId).forUpdate().executeTakeFirst();
+      const v = await t.selectFrom('vehicles').select(['id', 'plate', 'owner_character_id', 'condition_pct', 'status', 'brakes_pct', 'tires_pct', 'engine_pct', 'body_pct', 'deregistered_at']).where('id', '=', vehicleId).forUpdate().executeTakeFirst();
       if (!v || v.owner_character_id !== c.id) throw notFound('VEHICLE_NOT_FOUND', 'Nincs ilyen járműved.');
       if (v.status !== 'ACTIVE') throw bad('VEHICLE_INACTIVE', 'Lefoglalt jármű nem vizsgáztatható.');
       const inst = await this.k.instByType('TRANSPORT', t);
@@ -77,9 +77,12 @@ export class TransportService {
       const key = `inspection:${v.id}:${new Date().toISOString().slice(0, 10)}`;
       if (fee > 0n) await this.k.post({ idempotencyKey: key, type: 'GOV_FEE', reason: `Műszaki vizsga – ${v.plate}`, actorUserId: u.id, actorCharacterId: c.id,
         lines: [{ accountId: await this.k.payAccount(t, c.id, d.payFrom || 'CHECKING'), amount: -fee }, { accountId: inst.account_id, amount: fee }] }, t);
-      const passed = v.condition_pct >= 40;
+      if (v.deregistered_at) throw bad('VEHICLE_DEREGISTERED', 'Forgalomból kivont jármű nem vizsgáztatható.');
+      // CORE 10.0: alkotóelemenkénti küszöb (fék ≥ 40, gumi ≥ 30, motor ≥ 30, karosszéria ≥ 35) + összállapot ≥ 40
+      const fails = [['fék', v.brakes_pct, 40], ['gumi', v.tires_pct, 30], ['motor', v.engine_pct, 30], ['karosszéria', v.body_pct, 35]].filter(([, x, min]) => x !== undefined && x !== null && Number(x) < Number(min)).map(([n, x]) => `${n} ${x}%`);
+      const passed = v.condition_pct >= 40 && !fails.length;
       if (passed) await t.updateTable('vehicles').set({ inspection_valid_until: new Date(Date.now() + 2 * 365 * 86400000).toISOString().slice(0, 10) }).where('id', '=', v.id).execute();
-      return { ok: true, passed, condition: v.condition_pct, note: passed ? 'Megfelelt – a műszaki vizsga 2 évig érvényes.' : 'Nem felelt meg (állapot 40% alatt) – javíttasd meg a járművet.' };
+      return { ok: true, passed, condition: v.condition_pct, fails, note: passed ? 'Megfelelt – a műszaki vizsga 2 évig érvényes.' : `Nem felelt meg (${fails.length ? fails.join(', ') : 'állapot 40% alatt'}) – javíttasd meg a járművet.` };
     });
   }
   /** Forgalomból kivonás / visszahelyezés: tulajdonos kérésére, vagy hatósági intézkedésként (transport.registry). */

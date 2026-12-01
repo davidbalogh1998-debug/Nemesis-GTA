@@ -21,6 +21,9 @@ import { CrimeService } from '../underworld/crime.service';
 import { CustodyService } from '../police/custody.service';
 import { TrafficService } from '../police/traffic.service';
 import { InstitutionsService } from '../state/institutions.service';
+import { AutoCore } from '../automotive/auto.core';
+import { Vehicle2Service } from '../automotive/vehicle2.service';
+import { EnergyService } from '../automotive/energy.service';
 import { FPoint, VEHICLE_MAP, WORK_VEHICLES, catalog, dist2d, point, pointsOf } from './fivem.catalog';
 
 type Pos = { x: number; y: number; z: number; h?: number };
@@ -46,7 +49,10 @@ export class FivemService {
   private lastActivity = new Map<string, number>();
   constructor(private k: BizCore, private bridge: BridgeService, private settings: SettingsService, private eco: EconomyService, private ledger: LedgerService,
     private assets: AssetsCore, private inv: InventoryService, private veh: VehiclesService, private vitals: VitalsService, private food: FoodService, private phone: PhoneService,
-    private wf: JobEngine, private transport: TransportService, private crime: CrimeService, private custody: CustodyService, private traffic: TrafficService, private inst: InstitutionsService) {}
+    private wf: JobEngine, private transport: TransportService, private crime: CrimeService, private custody: CustodyService, private traffic: TrafficService, private inst: InstitutionsService,
+    private auto: AutoCore, private v2: Vehicle2Service, private energy: EnergyService) {}
+  /** CORE 10.0: a heartbeat-ek közti, szerveroldalon mért távolság törtrésze járművenként (1 km-enként telemetriaként a Vehicle Engine 2.0-ba) */
+  private kmAcc = new Map<string, number>();
   private get db(): any { return this.k.db; }
 
   // =================== VÉDŐKORLÁTOK ===================
@@ -226,6 +232,17 @@ export class FivemService {
       if (m) {
         const km = dist2d(s.pos, d.pos) / 1000, usedPct = (km * m.lPer100 / 100) / m.tankL * 100;
         if (usedPct > 0) await sql`UPDATE fivem_vehicle_state SET fuel_pct = GREATEST(0, fuel_pct - ${Math.round(usedPct * 100) / 100}), updated_at = now() WHERE vehicle_id = ${v.vehicle_id}`.execute(this.db);
+        // CORE 10.0: a szerver által mért km a Vehicle Engine 2.0-ba (km-óra, fogyasztás, kopás) – egész km-enként, idempotens eseményazonosítóval
+        const acc = (this.kmAcc.get(v.vehicle_id) || 0) + km;
+        if (acc >= 1) {
+          const whole = Math.floor(acc); this.kmAcc.set(v.vehicle_id, acc - whole);
+          const cur = await this.db.selectFrom('vehicles').select(['mileage_km']).where('id', '=', v.vehicle_id).executeTakeFirst();
+          const r: any = await this.v2.telemetry(s.character_id, { vehicleId: v.vehicle_id, odometerKm: Number(cur.mileage_km) + whole, eventRef: `fivem:${s.id}:${Date.now()}` }, 'FIVEM_DEV').catch((e: any) => ({ ok: false, err: e?.response?.code }));
+          if (r?.ok && Number.isFinite(r.fuelL)) {
+            const tank = (await this.db.selectFrom('vehicle_models').select(['tank_l']).where('code', '=', v.model_code).executeTakeFirst())?.tank_l;
+            if (Number(tank) > 0) await sql`UPDATE fivem_vehicle_state SET fuel_pct = ${Math.min(100, Math.round((r.fuelL / Number(tank)) * 10000) / 100)}, updated_at = now() WHERE vehicle_id = ${v.vehicle_id}`.execute(this.db);
+          }
+        } else this.kmAcc.set(v.vehicle_id, acc);
       }
     }
     // műszak-aktivitás percenként (a Job Engine percvödrös, idempotens – bért csak az igazolt aktív perc ad)
@@ -385,7 +402,9 @@ export class FivemService {
   private async ownVehicle(s: any, id: string) {
     if (!/^[0-9a-f-]{36}$/i.test(id)) throw bad('BAD_VEHICLE', 'Érvénytelen jármű.');
     const v = await this.db.selectFrom('vehicles').select(['id', 'plate', 'model_code', 'owner_character_id', 'status', 'color']).where('id', '=', id).executeTakeFirst();
-    if (!v || v.owner_character_id !== s.character_id) { await this.flag(s.id, 'NOT_OWNER_VEHICLE', { vehicle: id }); throw forbidden('NOT_YOUR_VEHICLE', 'Ez nem a te járműved.'); }
+    // CORE 10.0: tulajdonos vagy érvényes kulcs (pótkulcs, bérlés, tesztvezetés, flotta) birtokosa
+    const allowed = v && (v.owner_character_id === s.character_id || (await this.k.dbs.tx((t: any) => this.auto.canUse(t, v.id, s.character_id))));
+    if (!allowed) { await this.flag(s.id, 'NOT_OWNER_VEHICLE', { vehicle: id }); throw forbidden('NOT_YOUR_VEHICLE', 'Ez nem a te járműved, és kulcsod sincs hozzá.'); }
     return v;
   }
   private async vehSpawn(s: any, u: AuthUser, d: any) {
@@ -409,6 +428,20 @@ export class FivemService {
     const v = await this.ownVehicle(s, String(p.vehicleId || ''));
     const map = VEHICLE_MAP[v.model_code]; if (!map) throw bad('MODEL_NOT_MAPPED', 'Ismeretlen típus.');
     const key = this.key(client, d);
+    // CORE 10.0: ha a kúthoz tartozik Energy-állomás, a tankolás valódi kútkészletből, dinamikus áron, a Vehicle Engine 2.0 tankjába megy
+    const station = await this.db.selectFrom('fuel_stations').select(['code']).where('fivem_point', '=', st.code).where('active', '=', true).executeTakeFirst().catch(() => null);
+    if (station) {
+      const vs = await this.db.selectFrom('fivem_vehicle_state').select(['spawned_session']).where('vehicle_id', '=', v.id).executeTakeFirst();
+      if (!vs || vs.spawned_session !== s.id) throw conflict('NOT_OUT', 'A jármű nincs nálad kint.');
+      // a szerveroldalon számolt FiveM-tankszint (fivem_vehicle_state) a motorba – a kliens által küldött szint soha nem számít
+      await sql`UPDATE vehicles v SET fuel_l = LEAST(m.tank_l, ROUND((f.fuel_pct / 100.0 * m.tank_l)::numeric, 2)) FROM vehicle_models m, fivem_vehicle_state f
+        WHERE m.code = v.model_code AND f.vehicle_id = v.id AND v.id = ${v.id} AND NOT EXISTS (SELECT 1 FROM fuel_sales WHERE idempotency_key = ${'fuel:FIVEM_DEV:' + key})`.execute(this.db);
+      const r: any = await this.energy.refuel(s.character_id, { station: station.code, vehicleId: v.id, qty: Number(p.liters) || undefined, payFrom: p.payFrom === 'CASH' ? 'CASH' : 'CHECKING', eventRef: key }, 'FIVEM_DEV');
+      const cur = await this.db.selectFrom('vehicles as v').innerJoin('vehicle_models as m', 'm.code', 'v.model_code').select(['v.fuel_l', 'm.tank_l']).where('v.id', '=', v.id).executeTakeFirst();
+      const pct = Number(cur.tank_l) > 0 ? Math.min(100, Math.round((Number(cur.fuel_l) / Number(cur.tank_l)) * 10000) / 100) : 100;
+      await this.db.updateTable('fivem_vehicle_state').set({ fuel_pct: pct, updated_at: new Date() }).where('vehicle_id', '=', v.id).execute();
+      return { ok: true, replayed: r.replayed, vehicleId: v.id, plate: v.plate, liters: r.qty, fuelPct: pct, paid: r.total, station: st.code, energyStation: station.code };
+    }
     return this.k.dbs.tx(async (t: any) => {
       await this.k.keyLock(t, `fivem-fuel:${v.id}`);
       const prev = await t.selectFrom('journal_entries').select(['id', 'metadata']).where('idempotency_key', '=', key).executeTakeFirst();
