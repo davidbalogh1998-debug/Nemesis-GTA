@@ -1,0 +1,1084 @@
+{
+  "generatedAt": "2026-12-01T18:32:50.318Z",
+  "days": 10,
+  "population": {
+    "TAXI": 40,
+    "BANYA": 40,
+    "UT": 20,
+    "ALLAM": 60,
+    "CRIME": 30,
+    "MIXED": 20,
+    "UGYFEL": 90,
+    "owners": 11,
+    "staff": 4,
+    "total": 315
+  },
+  "profile": {
+    "name": "javasolt-9.5",
+    "title": "Javasolt, tesztelhető kiegyensúlyozás (CORE 9.5) – NEM végleges ár"
+  },
+  "params": {
+    "P_FAIL": 0.2,
+    "P_ARREST": 0.06,
+    "CRIME_RUN_MIN": 45,
+    "SHIFT_H": 6,
+    "rates": {
+      "taxi": 1900,
+      "taxiCommissionBps": 1500,
+      "resource": 2600,
+      "road": 2100,
+      "state": 2200
+    },
+    "npcTaxi": true,
+    "taxiRate": "1900 + 15% jutalék",
+    "resourceRate": 2600,
+    "roadRate": 2100,
+    "stateRate": 2200
+  },
+  "settings": {
+    "crime_newbie_min_age_h": "0",
+    "crime_victim_protect_h": "0",
+    "crime_char_cap_factor_pct": "110",
+    "demand_tax_recycle_bps": "1500",
+    "demand_test_only_profiles": "1"
+  },
+  "paths": {
+    "TAXI": {
+      "characters": 40,
+      "hours": 2400,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 1700,
+      "net": "2834452",
+      "byType": {
+        "GRANT": "12000000",
+        "STARTER_GRANT": "12000000",
+        "PAYROLL": "2834452"
+      },
+      "netPerCharPerDay": 7086,
+      "virtualHourly": 1181
+    },
+    "BANYA": {
+      "characters": 40,
+      "hours": 2400,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 309,
+      "net": "2469012",
+      "byType": {
+        "STARTER_GRANT": "12000000",
+        "GRANT": "12000000",
+        "PAYROLL": "2469012"
+      },
+      "netPerCharPerDay": 6173,
+      "virtualHourly": 1029
+    },
+    "UT": {
+      "characters": 20,
+      "hours": 1200,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 40,
+      "net": "1675800",
+      "byType": {
+        "GRANT": "6000000",
+        "STARTER_GRANT": "6000000",
+        "PAYROLL": "1675800"
+      },
+      "netPerCharPerDay": 8379,
+      "virtualHourly": 1397
+    },
+    "ALLAM": {
+      "characters": 60,
+      "hours": 4800,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 0,
+      "net": "5600420",
+      "byType": {
+        "GRANT": "18000000",
+        "SERVICE_FEE": "-1421980",
+        "STATE_SALARY": "7022400",
+        "STARTER_GRANT": "18000000"
+      },
+      "netPerCharPerDay": 9334,
+      "virtualHourly": 1167
+    },
+    "CRIME": {
+      "characters": 30,
+      "hours": 489.3,
+      "jailHours": 47.5,
+      "runs": 589,
+      "ok": 487,
+      "arrests": 28,
+      "tasks": 0,
+      "net": "-1087229",
+      "byType": {
+        "STARTER_GRANT": "9000000",
+        "ILLEGAL_PURCHASE": "-486903",
+        "GRANT": "9000000",
+        "CRIME_PAYOUT": "3539315",
+        "FEE": "-500000",
+        "LAUNDERING": "-739641",
+        "FINE": "-2900000"
+      },
+      "netPerCharPerDay": -3624,
+      "virtualHourly": -2222
+    },
+    "MIXED": {
+      "characters": 20,
+      "hours": 947.5,
+      "jailHours": 26,
+      "runs": 162,
+      "ok": 127,
+      "arrests": 14,
+      "tasks": 0,
+      "net": "951697",
+      "byType": {
+        "GRANT": "6000000",
+        "STARTER_GRANT": "6000000",
+        "LAUNDERING": "-338095",
+        "ILLEGAL_PURCHASE": "-338299",
+        "STATE_SALARY": "1170400",
+        "CRIME_PAYOUT": "1732691",
+        "FINE": "-1275000"
+      },
+      "netPerCharPerDay": 4758,
+      "virtualHourly": 1004
+    },
+    "UGYFEL": {
+      "characters": 90,
+      "hours": 0,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 0,
+      "net": "-2269727",
+      "byType": {
+        "SERVICE_FEE": "-2269727",
+        "GRANT": "27000000",
+        "STARTER_GRANT": "27000000"
+      },
+      "netPerCharPerDay": -2522,
+      "virtualHourly": null
+    }
+  },
+  "business": [
+    {
+      "name": "Szim Taxi 0",
+      "start": "3000000",
+      "end": "3343526",
+      "result": "343526",
+      "perDay": 34353
+    },
+    {
+      "name": "Szim Taxi 1",
+      "start": "3000000",
+      "end": "3351901",
+      "result": "351901",
+      "perDay": 35190
+    },
+    {
+      "name": "Szim Taxi 2",
+      "start": "3000000",
+      "end": "3333648",
+      "result": "333648",
+      "perDay": 33365
+    },
+    {
+      "name": "Szim Taxi 3",
+      "start": "3000000",
+      "end": "3360370",
+      "result": "360370",
+      "perDay": 36037
+    },
+    {
+      "name": "Szim Nyersanyag 0",
+      "start": "3000000",
+      "end": "3480000",
+      "result": "480000",
+      "perDay": 48000
+    },
+    {
+      "name": "Szim Nyersanyag 1",
+      "start": "3000000",
+      "end": "3344000",
+      "result": "344000",
+      "perDay": 34400
+    },
+    {
+      "name": "Szim Nyersanyag 2",
+      "start": "3000000",
+      "end": "2233416",
+      "result": "-766584",
+      "perDay": -76658
+    },
+    {
+      "name": "Szim Nyersanyag 3",
+      "start": "3000000",
+      "end": "4315520",
+      "result": "1315520",
+      "perDay": 131552
+    },
+    {
+      "name": "Szim Nyersanyag 4",
+      "start": "3000000",
+      "end": "3000000",
+      "result": "0",
+      "perDay": 0
+    },
+    {
+      "name": "Szim Útkezelő 0",
+      "start": "3000000",
+      "end": "2425107",
+      "result": "-574893",
+      "perDay": -57489
+    },
+    {
+      "name": "Szim Útkezelő 1",
+      "start": "3000000",
+      "end": "2615725",
+      "result": "-384275",
+      "perDay": -38427
+    }
+  ],
+  "daily": [
+    {
+      "day": 0,
+      "vday": "2026-12-01",
+      "snapshot": {
+        "day": "2026-12-01",
+        "money_players": "591171221",
+        "money_businesses": "33000000",
+        "money_groups": "0",
+        "dirty_money": "0",
+        "emitted": "625700000",
+        "sunk": "1528779",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.3929",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      }
+    },
+    {
+      "day": 1,
+      "vday": "2026-12-02",
+      "rides": 170,
+      "extracted": 38,
+      "depleted": 2,
+      "roadTasks": 4,
+      "crimeOk": 58,
+      "crimeRuns": 80,
+      "arrests": 0,
+      "npc": {
+        "generated": 94,
+        "reserved": "726372",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-02",
+        "money_players": "592368895",
+        "money_businesses": "32575321",
+        "money_groups": "0",
+        "dirty_money": "517310",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.3142",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "29273628",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 4000
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 2600
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 152
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 48
+        },
+        {
+          "item_code": "HAL",
+          "q": 120
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 4000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 1800
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 2400
+        }
+      ],
+      "emitted": "517310"
+    },
+    {
+      "day": 2,
+      "vday": "2026-12-03",
+      "rides": 170,
+      "extracted": 38,
+      "depleted": 2,
+      "roadTasks": 4,
+      "crimeOk": 64,
+      "crimeRuns": 80,
+      "arrests": 2,
+      "npc": {
+        "generated": 94,
+        "reserved": "552457",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-03",
+        "money_players": "593636395",
+        "money_businesses": "32029455",
+        "money_groups": "0",
+        "dirty_money": "650669",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2966",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "28721171",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 1800
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 1100
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 134
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 96
+        },
+        {
+          "item_code": "HAL",
+          "q": 240
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 8000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 3600
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 4800
+        }
+      ],
+      "emitted": "619661"
+    },
+    {
+      "day": 3,
+      "vday": "2026-12-04",
+      "rides": 170,
+      "extracted": 35,
+      "depleted": 5,
+      "roadTasks": 4,
+      "crimeOk": 54,
+      "crimeRuns": 79,
+      "arrests": 2,
+      "npc": {
+        "generated": 94,
+        "reserved": "522981",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-04",
+        "money_players": "595052636",
+        "money_businesses": "31476350",
+        "money_groups": "0",
+        "dirty_money": "683366",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2863",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "28198190",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 100
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 116
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 144
+        },
+        {
+          "item_code": "HAL",
+          "q": 360
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 11500
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 5400
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 6600
+        }
+      ],
+      "emitted": "587754"
+    },
+    {
+      "day": 4,
+      "vday": "2026-12-05",
+      "rides": 170,
+      "extracted": 28,
+      "depleted": 12,
+      "roadTasks": 4,
+      "crimeOk": 62,
+      "crimeRuns": 79,
+      "arrests": 2,
+      "npc": {
+        "generated": 94,
+        "reserved": "553239",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-05",
+        "money_players": "596506236",
+        "money_businesses": "30947991",
+        "money_groups": "0",
+        "dirty_money": "738062",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2864",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "27644951",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 400
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 98
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 192
+        },
+        {
+          "item_code": "HAL",
+          "q": 480
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 13000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 7200
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 7500
+        }
+      ],
+      "emitted": "671276"
+    },
+    {
+      "day": 5,
+      "vday": "2026-12-06",
+      "rides": 170,
+      "extracted": 29,
+      "depleted": 11,
+      "roadTasks": 4,
+      "crimeOk": 66,
+      "crimeRuns": 80,
+      "arrests": 3,
+      "npc": {
+        "generated": 94,
+        "reserved": "565358",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-06",
+        "money_players": "597955932",
+        "money_businesses": "30438629",
+        "money_groups": "0",
+        "dirty_money": "737064",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2862",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "27079593",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 200
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 80
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 240
+        },
+        {
+          "item_code": "HAL",
+          "q": 600
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 15000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 9000
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 8400
+        }
+      ],
+      "emitted": "651390"
+    },
+    {
+      "day": 6,
+      "vday": "2026-12-07",
+      "rides": 170,
+      "extracted": 29,
+      "depleted": 11,
+      "roadTasks": 4,
+      "crimeOk": 66,
+      "crimeRuns": 80,
+      "arrests": 4,
+      "npc": {
+        "generated": 94,
+        "reserved": "547958",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-07",
+        "money_players": "598928970",
+        "money_businesses": "29911970",
+        "money_groups": "0",
+        "dirty_money": "729309",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2864",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "26531635",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 0
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 62
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 288
+        },
+        {
+          "item_code": "HAL",
+          "q": 720
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 17000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 10800
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 9300
+        }
+      ],
+      "emitted": "276547"
+    },
+    {
+      "day": 7,
+      "vday": "2026-12-08",
+      "rides": 170,
+      "extracted": 28,
+      "depleted": 12,
+      "roadTasks": 4,
+      "crimeOk": 65,
+      "crimeRuns": 76,
+      "arrests": 9,
+      "npc": {
+        "generated": 94,
+        "reserved": "541453",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-08",
+        "money_players": "599163810",
+        "money_businesses": "29388476",
+        "money_groups": "0",
+        "dirty_money": "717936",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2866",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "25990182",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 300
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 44
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 336
+        },
+        {
+          "item_code": "HAL",
+          "q": 840
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 18500
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 12600
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 10200
+        }
+      ],
+      "emitted": "170233"
+    },
+    {
+      "day": 8,
+      "vday": "2026-12-09",
+      "rides": 170,
+      "extracted": 29,
+      "depleted": 11,
+      "roadTasks": 4,
+      "crimeOk": 56,
+      "crimeRuns": 79,
+      "arrests": 6,
+      "npc": {
+        "generated": 94,
+        "reserved": "545637",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-09",
+        "money_players": "600116442",
+        "money_businesses": "28873318",
+        "money_groups": "0",
+        "dirty_money": "709929",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2877",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "25444545",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 100
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 26
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 384
+        },
+        {
+          "item_code": "HAL",
+          "q": 960
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 20500
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 14400
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 11100
+        }
+      ],
+      "emitted": "581927"
+    },
+    {
+      "day": 9,
+      "vday": "2026-12-10",
+      "rides": 170,
+      "extracted": 28,
+      "depleted": 12,
+      "roadTasks": 4,
+      "crimeOk": 60,
+      "crimeRuns": 79,
+      "arrests": 8,
+      "npc": {
+        "generated": 94,
+        "reserved": "521483",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-10",
+        "money_players": "600805661",
+        "money_businesses": "28704346",
+        "money_groups": "0",
+        "dirty_money": "710749",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2869",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "24923062",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 400
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 8
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 432
+        },
+        {
+          "item_code": "HAL",
+          "q": 1080
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 22000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 16200
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 12000
+        }
+      ],
+      "emitted": "597787"
+    },
+    {
+      "day": 10,
+      "vday": "2026-12-11",
+      "rides": 170,
+      "extracted": 27,
+      "depleted": 13,
+      "roadTasks": 4,
+      "crimeOk": 63,
+      "crimeRuns": 78,
+      "arrests": 6,
+      "npc": {
+        "generated": 94,
+        "reserved": "512697",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "snapshot": {
+        "day": "2026-12-11",
+        "money_players": "601614601",
+        "money_businesses": "28554813",
+        "money_groups": "0",
+        "dirty_money": "709824",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2877",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\"}}"
+      },
+      "demand": {
+        "balance": "24410365",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_HOMOK",
+          "available": 200
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 200
+        },
+        {
+          "code": "ERDO_BUKK",
+          "available": 2
+        },
+        {
+          "code": "HULL_VIII",
+          "available": 200
+        },
+        {
+          "code": "TO_BALATONI",
+          "available": 280
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "FA_RONK",
+          "q": 468
+        },
+        {
+          "item_code": "HAL",
+          "q": 1200
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 24000
+        },
+        {
+          "item_code": "HULLADEK",
+          "q": 18000
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 12900
+        }
+      ],
+      "emitted": "598121"
+    }
+  ],
+  "demand": [
+    {
+      "kind": "ROADWORK",
+      "total": 40,
+      "fulfilled": 40,
+      "lost": 0,
+      "paid": "2398280"
+    },
+    {
+      "kind": "TAXI",
+      "total": 900,
+      "fulfilled": 900,
+      "lost": 0,
+      "paid": "3191355"
+    }
+  ],
+  "emissions": {
+    "unbacked": 0,
+    "byModule": [
+      {
+        "module_id": "crime.robbery",
+        "source": "CRIME_PAYOUT",
+        "amount": "5272006",
+        "items": 0,
+        "n": 380
+      }
+    ]
+  },
+  "ledger": {
+    "ok": true,
+    "sum": "0"
+  }
+}

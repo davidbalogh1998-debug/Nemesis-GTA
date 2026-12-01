@@ -1,0 +1,67 @@
+NEMESIS FiveM-szerverkód harness – NEM valódi FiveM-teszt (csonkolt natívok, valódi API + HMAC + HTTP)
+
+^2[NEMESIS] Kapcsolat az API-val rendben – katalógus betöltve.^7
+  ✓ A bridge betöltötte a katalógust az API-ból (aláírt info-kérés)
+
+1) Csatlakozás, fiókpárosítás
+  ✓ Hibás párosítókód → a csatlakozás elutasítva (3 próbálkozás után)
+  ✓ Helyes, egyszer használatos kód → csatlakozás engedélyezve
+  ✓ Második játékos párosítva
+
+2) Karakterválasztás, spawn, HUD
+  ✓ Karakterlista érkezett (játékos 1)
+  ✓ Spawn a szerver által megadott ponton (játékos 1)
+  ✓ Karakterlista érkezett (játékos 2)
+  ✓ Spawn a szerver által megadott ponton (játékos 2)
+  ✓ Szívverés: a HUD valódi egyenleget kap (= főkönyv)
+  ✓ Ugyanazzal a fiókkal második csatlakozás → elutasítva (SESSION_ACTIVE)
+
+4) Bank (ATM), RPC, ráta-korlát
+  ✓ ATM nélkül nincs pénzfelvétel (NOT_AT_LOCATION)
+  ✓ ATM-nél felvétel a főkönyvön (+5000 NFt készpénz)
+  ✓ Ugyanaz a kérés újraküldve (azonos nonce) → visszajátszás, nincs második felvétel
+  ✓ Ismeretlen RPC elutasítva
+  ✓ Ráta-korlát: 3 mp-en belül 12 kérés felett RATE_LIMIT
+
+5) Autóvásárlás, kiadás, tankolás
+  ✓ Autóvásárlás az autóháznál (katalógusár, bankszámláról)
+  ✓ Kiadás: szerveroldali jármű a NEMESIS-rendszámmal (GTA-tábla ≤ 8 karakter)
+  ✓ Fogyasztás a szerver által mért távolságból (a kliens nem adja meg)
+  ✓ Tankolás a kútnál: fizetve, tele tank
+  ✓ Ismételt tankolási esemény (azonos nonce) → nincs második terhelés
+  ✓ Jármű leadása a garázsban (entitás törölve, állapot mentve)
+
+6) Taxi: műszak, fuvar, útvonal, kifizetés
+  ✓ Taxis műszak a telephelyen + sárga munkataxi
+  ✓ Fuvarbörze: elérhető NPC-taxifuvar
+  ✓ Fuvar felvéve, az útvonalat a szerver adta
+  ✓ Utasfelvétel a felvételi ponton (szerveroldali pozíció)
+  ✓ Túl gyors leadás elutasítva (TOO_EARLY / TOO_FAST)
+  ✓ Leadás: a szerver igazolta (VERIFIED/ADAPTER), a cég megkapta a fedezett NPC-díjat
+  ✓ Ismételt teljesítés → nincs második kifizetés
+  ✓ Műszak vége: a munkataxi törölve
+
+7) Fiktív esemény és rendőrségi intézkedés két játékossal
+  ✓ Rendőr szolgálatba lép a kapitányságon
+  ✓ A szolgálatban lévő rendőr riasztást kap
+  ✓ Fiktív esemény elindult (ERKEZES)
+  ✓ Helyszínre érkezés igazolva → KASSZA
+  ✓ Kódfejtő fejtörő a szervertől (megoldás nélkül)
+  ✓ Tipp → szerveroldali találat-visszajelzés
+  ✓ Kassza nyitva → MENEKULES
+  ✓ A helyszín közelében a menekülés nem fogadható el
+  ✓ Menekülés a szerver által mért távolságból → az esemény lezárul
+  ✓ Igazoltatás közelről (szerveroldali pozíciók)
+  ✓ Elfogás → a gyanúsított kliense megkapja az állapotot
+  ✓ Jogszabályi sávon kívüli bírság elutasítva (FINE_RANGE)
+  ✓ Virtuális bírság egyszer (azonos nonce kétszer küldve)
+  ✓ Nem rendőr nem igazoltathat
+  ✓ Távoli célszemély nem igazoltatható (TOO_FAR)
+
+8) Kilépés, újracsatlakozás, perzisztencia
+  ✓ Kilépés: a munkamenet lezárva
+  ✓ Újracsatlakozás kód nélkül (párosított fiók)
+  ✓ Az utolsó (szerver által mentett) pozícióban spawnol
+  ✓ Az egyenleg a weben (főkönyv) ugyanaz, mint a játékbeli HUD-adat
+
+Összesen: 48/48 ellenőrzés sikeres (NEM valódi FiveM-teszt).

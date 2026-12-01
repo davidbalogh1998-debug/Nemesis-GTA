@@ -1,0 +1,242 @@
+[
+ {
+  "name": "A bridge betöltötte a katalógust az API-ból (aláírt info-kérés)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Hibás párosítókód → a csatlakozás elutasítva (3 próbálkozás után)",
+  "ok": true,
+  "info": "{'deferred': True, 'card': True, 'done': 'NEMESIS: A kód hibás, lejárt vagy már felhasználták.'}"
+ },
+ {
+  "name": "Helyes, egyszer használatos kód → csatlakozás engedélyezve",
+  "ok": true,
+  "info": "{'deferred': True, 'card': True, 'done': 'OK'}"
+ },
+ {
+  "name": "Második játékos párosítva",
+  "ok": true,
+  "info": "{'deferred': True, 'card': True, 'done': 'OK'}"
+ },
+ {
+  "name": "Karakterlista érkezett (játékos 1)",
+  "ok": true,
+  "info": "[[[{'id': 'NB-10000', 'name': 'Teszt Bence', 'hasPosition': True, 'gender': 'FERFI'}], 'teszt1']]"
+ },
+ {
+  "name": "Spawn a szerver által megadott ponton (játékos 1)",
+  "ok": true,
+  "info": "[('nemesis:catalog', [{'taxiPoints': [{'r': 15, 'x': 297, 'y': -584, 'z': 43.26, 'label': 'Szent Lukács Kórház', 'code': 'T_KORHAZ', 'kind': 'TAXI_POINT', 'street': 'Üllői út 78.'}, {'r': 18, 'x': -10"
+ },
+ {
+  "name": "Karakterlista érkezett (játékos 2)",
+  "ok": true,
+  "info": "[[[{'id': 'NB-10001', 'name': 'Teszt Réka', 'hasPosition': True, 'gender': 'NO'}], 'teszt2']]"
+ },
+ {
+  "name": "Spawn a szerver által megadott ponton (játékos 2)",
+  "ok": true,
+  "info": "[('nemesis:catalog', [{'taxiPoints': [{'r': 15, 'x': 297, 'y': -584, 'z': 43.26, 'label': 'Szent Lukács Kórház', 'code': 'T_KORHAZ', 'kind': 'TAXI_POINT', 'street': 'Üllői út 78.'}, {'r': 18, 'x': -10"
+ },
+ {
+  "name": "Szívverés: a HUD valódi egyenleget kap (= főkönyv)",
+  "ok": true,
+  "info": "[[{'vitals': {'character': 'NB-10000', 'lifeState': 'ALIVE', 'injuries': {}, 'effects': {'canAct': True, 'canSprint': True, 'warnings': {}, 'skillGainPct': 100, 'movementPct': 100, 'workEfficiencyPct'"
+ },
+ {
+  "name": "Ugyanazzal a fiókkal második csatlakozás → elutasítva (SESSION_ACTIVE)",
+  "ok": true,
+  "info": "{'deferred': True, 'done': 'NEMESIS: Ezzel a NEMESIS-fiókkal már van aktív játékmenet. Egyszerre csak egy engedélyezett.'}"
+ },
+ {
+  "name": "ATM nélkül nincs pénzfelvétel (NOT_AT_LOCATION)",
+  "ok": true,
+  "info": "{'status': 'REJECTED', 'replayed': False, 'error': 'NOT_AT_LOCATION: Ehhez a megfelelő helyszínen kell lenned (BANK, ATM).'}"
+ },
+ {
+  "name": "ATM-nél felvétel a főkönyvön (+5000 NFt készpénz)",
+  "ok": true,
+  "info": "{'status': 'OK', 'replayed': False, 'result': {'ok': True, 'entryId': '1fbeb57e-3278-4612-8d90-75b5db8f6b5f', 'replayed': False}} 75000->80000"
+ },
+ {
+  "name": "Ugyanaz a kérés újraküldve (azonos nonce) → visszajátszás, nincs második felvétel",
+  "ok": true,
+  "info": "{'status': 'OK', 'replayed': True, 'result': {'ok': True, 'entryId': '1fbeb57e-3278-4612-8d90-75b5db8f6b5f', 'replayed': False}}"
+ },
+ {
+  "name": "Ismeretlen RPC elutasítva",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Ráta-korlát: 3 mp-en belül 12 kérés felett RATE_LIMIT",
+  "ok": true,
+  "info": "[{'error': 'RATE_LIMIT: túl sok kérés', 'status': 'REJECTED'}, {'error': 'RATE_LIMIT: túl sok kérés', 'status': 'REJECTED'}, {'status': 'OK', 'replayed': False, 'result': {'history': {'next': '71', 'i"
+ },
+ {
+  "name": "Autóvásárlás az autóháznál (katalógusár, bankszámláról)",
+  "ok": true,
+  "info": "{'status': 'OK', 'replayed': False, 'result': {'plate': 'SK KP-920', 'vehicleId': '980202a4-2043-42df-b9b4-ff4264ed9e4b', 'ok': True, 'entryId': '01b36dc9-7bac-4d92-af13-e76864ae3bc6', 'replayed': False}}"
+ },
+ {
+  "name": "Kiadás: szerveroldali jármű a NEMESIS-rendszámmal (GTA-tábla ≤ 8 karakter)",
+  "ok": true,
+  "info": "[[5001, {'plate': 'SK KP-920', 'vehicleId': '980202a4-2043-42df-b9b4-ff4264ed9e4b', 'fuelPct': 35, 'gtaPlate': 'SKKP-920', 'model': 'blista', 'spawn': {'h': 340, 'x': -31.8, 'y': -1090.4, 'z': 26.42}, 'color': 'Fekete'}]] {'model': 'blista', 'coords': [-56.79, -1096.58, 26.42], 'plate': 'SKKP-920', 'driver': 1, 'state': {'nemesisOwnerSrc': 1}}"
+ },
+ {
+  "name": "Fogyasztás a szerver által mért távolságból (a kliens nem adja meg)",
+  "ok": true,
+  "info": "34.89"
+ },
+ {
+  "name": "Tankolás a kútnál: fizetve, tele tank",
+  "ok": true,
+  "info": "[[100]] 7225740->7209620 ['Kiadva: blista (SK KP-920) · üzemanyag 35%', 'Tankolás: 26.0 l · 16120 NFt · szint 100%']"
+ },
+ {
+  "name": "Ismételt tankolási esemény (azonos nonce) → nincs második terhelés",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Jármű leadása a garázsban (entitás törölve, állapot mentve)",
+  "ok": true,
+  "info": "['Tankolás: 26.0 l · 16120 NFt · szint 100%', 'A jármű leadva a garázsban.']"
+ },
+ {
+  "name": "Taxis műszak a telephelyen + sárga munkataxi",
+  "ok": true,
+  "info": "['Műszak elkezdve (taxifuvar). A munkajármű: Sárga Taxi. Fuvarok: telefon → Munka.']"
+ },
+ {
+  "name": "Fuvarbörze: elérhető NPC-taxifuvar",
+  "ok": true,
+  "info": "{'status': 'OK', 'replayed': False, 'result': {'items': [{'task': 'FEL-000006', 'value': '0', 'mine': False, 'info': 'NPC-utas (teszt)', 'kind': 'FUVAR', 'state': 'OPEN'}, {'task': 'FEL-000007', 'value': '0', 'mine': False, 'info': 'NPC-utas (teszt)', 'kind': 'FUVAR', 'state': 'OPEN'}, {'task': 'FEL"
+ },
+ {
+  "name": "Fuvar felvéve, az útvonalat a szerver adta",
+  "ok": true,
+  "info": "{'status': 'OK', 'replayed': False, 'result': {'task': 'FEL-000006', 'route': [{'street': 'Üllői út 78.', 'code': 'T_KORHAZ', 'y': -584, 'z': 43.26, 'label': 'Szent Lukács Kórház', 'x': 297, 'kind': 'TAXI_POINT', 'r': 15}, {'street': 'Rózsák tere 2.', 'code': 'T_TUKOR', 'y': -643, 'z': 56.81, 'label"
+ },
+ {
+  "name": "Utasfelvétel a felvételi ponton (szerveroldali pozíció)",
+  "ok": true,
+  "info": "[['TAXI', 'FEL-000006', {'task': 'FEL-000006', 'message': 'Utas felvéve.', 'state': 'PICKED_UP', 'ok': True, 'verified': False, 'next': {'street': 'Rózsák tere 2.', 'code': 'T_TUKOR', 'y': -643, 'z': 56.81, 'label': 'Tükör park', 'x': 1104, 'kind': 'TAXI_POINT', 'r': 18}}]]['Utas felvéve.']"
+ },
+ {
+  "name": "Túl gyors leadás elutasítva (TOO_EARLY / TOO_FAST)",
+  "ok": true,
+  "info": "['A teljesítés fizikailag nem lehetséges ilyen gyorsan.']"
+ },
+ {
+  "name": "Leadás: a szerver igazolta (VERIFIED/ADAPTER), a cég megkapta a fedezett NPC-díjat",
+  "ok": true,
+  "info": "VERIFIED/ADAPTER 5011064->5013408 ['Fuvar teljesítve – a teljesítést a szerver igazolta.']"
+ },
+ {
+  "name": "Ismételt teljesítés → nincs második kifizetés",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Műszak vége: a munkataxi törölve",
+  "ok": true,
+  "info": "['Műszak lezárva.']"
+ },
+ {
+  "name": "Rendőr szolgálatba lép a kapitányságon",
+  "ok": true,
+  "info": "['Szolgálatban vagy. Parancsok: /igazoltat, /elfog, /birsag, /elenged']"
+ },
+ {
+  "name": "A szolgálatban lévő rendőr riasztást kap",
+  "ok": true,
+  "info": "[('nemesis:catalog', [{'taxiPoints': [{'r': 15, 'x': 297, 'y': -584, 'z': 43.26, 'label': 'Szent Lukács Kórház', 'code': 'T_KORHAZ', 'kind': 'TAXI_POINT', 'street': 'Üllői út 78.'}, {'r': 18, 'x': -10"
+ },
+ {
+  "name": "Fiktív esemény elindult (ERKEZES)",
+  "ok": true,
+  "info": "[['AKC-000005', {'run': 'AKC-000005', 'deadlineAt': '2026-12-01T18:47:43.075Z', 'spot': 'RABLAS_ABC', 'stage': {'index': 0, 'code': 'ERKEZES', 'physical': True, 'name': 'Helyszínre érkezés'}, 'state': 'ACTIVE'}]][]"
+ },
+ {
+  "name": "Helyszínre érkezés igazolva → KASSZA",
+  "ok": true,
+  "info": "[['AKC-000005', {'nextStage': 'KASSZA', 'state': 'ACTIVE', 'ok': True, 'stage': {'index': 1, 'minigame': 'KODFEJTES', 'code': 'KASSZA', 'physical': False, 'name': 'Kassza kinyitása'}, 'deadlineAt': '2026-12-01T18:47:43.075Z', 'passed': True}]][]"
+ },
+ {
+  "name": "Kódfejtő fejtörő a szervertől (megoldás nélkül)",
+  "ok": true,
+  "info": "[['AKC-000005', {'maxAttempts': 6, 'run': 'AKC-000005', 'puzzle': {'symbols': 6, 'maxGuesses': 0, 'length': 4, 'type': 'KODFEJTES', 'hint': 'Találd ki a számsort: a szerver megmondja, hány számjegy va"
+ },
+ {
+  "name": "Tipp → szerveroldali találat-visszajelzés",
+  "ok": true,
+  "info": "[[{'near': 0, 'exact': 1, 'attemptsLeft': 11, 'solved': False, 'guess': [0, 0, 0, 0]}]]"
+ },
+ {
+  "name": "Kassza nyitva → MENEKULES",
+  "ok": true,
+  "info": "[['AKC-000005', {'stage': {'index': 2, 'code': 'MENEKULES', 'physical': True, 'name': 'Elmenekülés'}, 'run': 'AKC-000005', 'deadlineAt': '2026-12-01T18:47:43.075Z', 'state': 'ACTIVE'}]][]"
+ },
+ {
+  "name": "A helyszín közelében a menekülés nem fogadható el",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Menekülés a szerver által mért távolságból → az esemény lezárul",
+  "ok": true,
+  "info": "[]"
+ },
+ {
+  "name": "Igazoltatás közelről (szerveroldali pozíciók)",
+  "ok": true,
+  "info": "['Igazoltatás: Teszt Bence (NB-10000) · okmány: nincs · körözés: 0']"
+ },
+ {
+  "name": "Elfogás → a gyanúsított kliense megkapja az állapotot",
+  "ok": true,
+  "info": "['Elfogva (intézkedés: INT-000005).']"
+ },
+ {
+  "name": "Jogszabályi sávon kívüli bírság elutasítva (FINE_RANGE)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Virtuális bírság egyszer (azonos nonce kétszer küldve)",
+  "ok": true,
+  "info": "1"
+ },
+ {
+  "name": "Nem rendőr nem igazoltathat",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Távoli célszemély nem igazoltatható (TOO_FAR)",
+  "ok": true,
+  "info": ""
+ },
+ {
+  "name": "Kilépés: a munkamenet lezárva",
+  "ok": true,
+  "info": "ENDED"
+ },
+ {
+  "name": "Újracsatlakozás kód nélkül (párosított fiók)",
+  "ok": true,
+  "info": "{'deferred': True, 'done': 'OK'}"
+ },
+ {
+  "name": "Az utolsó (szerver által mentett) pozícióban spawnol",
+  "ok": true,
+  "info": "[[{'ok': True, 'character': {'name': 'Teszt Bence', 'id': 'NB-10000', 'gender': 'FERFI'}, 'spawn': {'h': 0, 'x': 215.5, 'y': -905.5, 'z': 30.7}, 'state': {'vitals': {'character': 'NB-10000', 'lifeStat"
+ },
+ {
+  "name": "Az egyenleg a weben (főkönyv) ugyanaz, mint a játékbeli HUD-adat",
+  "ok": true,
+  "info": "{'bank': '7209620', 'total': '7311750', 'savings': '0', 'cash': '80000'} 80000"
+ }
+]
