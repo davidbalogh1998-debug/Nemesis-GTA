@@ -20,6 +20,7 @@ export class AutoController {
   @Get('stations') @Public() stations() { return this.en.list(); }
   @Get('used') @Public() used() { return this.tr.usedList(); }
   @Get('parking/zones') @Public() zones() { return this.rd.zones(); }
+  @Get('parts') @Public() parts() { return this.v.partsCatalog(); }
   // járműveim, állapot, szervizkönyv
   @Get('vehicles') @RequirePerms(U) mine(@CurrentUser() u: AuthUser, @Query('characterId') cid: string) { return this.v.mine(u, cid); }
   @Get('vehicles/:id') @RequirePerms(U) one(@CurrentUser() u: AuthUser, @Param('id') id: string, @Query('characterId') cid: string) { return this.v.detail(u, cid, id); }

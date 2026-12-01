@@ -33,6 +33,14 @@ export class Vehicle2Service {
   get db() { return this.c.db; }
 
   // ---------- nézetek ----------
+  /** alkatrészkatalógus: szervizmunkák és a hozzájuk kötelező virtuális alkatrészek (a cikktörzs alapáraival) */
+  async partsCatalog() {
+    const codes = [...new Set(Object.values(SERVICE_KINDS).flatMap((k) => k.parts.map((p) => p.item)))];
+    const items = codes.length ? await this.db.selectFrom('item_catalog').select(['code', 'name', 'base_price']).where('code', 'in', codes).execute() : [];
+    const by = new Map(items.map((i: any) => [i.code, i]));
+    return { parts: codes.map((c) => ({ code: c, name: (by.get(c) as any)?.name || c, basePrice: String((by.get(c) as any)?.base_price ?? '0') })),
+      services: Object.entries(SERVICE_KINDS).map(([kind, k]) => ({ kind, name: k.hu, parts: k.parts, restores: k.restore || {}, slot: k.slot || null, oil: !!k.oil })) };
+  }
   shape(v: any, value?: bigint) {
     return {
       id: v.id, plate: v.plate, vin: v.vin, registrationNo: v.registration_no, model: { code: v.model_code, make: v.make, name: v.hu_name || `${v.make} ${v.model}`, class: v.class, category: v.category, fuelType: v.fuel_type, tankL: Number(v.tank_l), batteryKwh: Number(v.battery_kwh) },
