@@ -1,0 +1,92 @@
+[
+  {
+    "n": 1,
+    "name": "Autóközpont menüpont és Járműveim fül",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 2,
+    "name": "Kereskedés – 13 kategória szűrő, fiktív márkák",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 3,
+    "name": "Új autó vásárlása a webes modálból (főkönyv, mesterkulcs)",
+    "ok": true,
+    "note": "AA PS-120"
+  },
+  {
+    "n": 4,
+    "name": "Adapter: tankolás + telemetria elfogadva",
+    "ok": true,
+    "note": "ACCEPTED/ACCEPTED"
+  },
+  {
+    "n": 5,
+    "name": "Állapot és szervizkönyv: kopás, km, baleset látszik",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 6,
+    "name": "Fül: Használtautó",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 7,
+    "name": "Fül: Szerződéseim",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 8,
+    "name": "Fül: Biztosítás",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 9,
+    "name": "Fül: Szervizfoglalás",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 10,
+    "name": "Fül: Alkatrészkatalógus",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 11,
+    "name": "Fül: Parkolási zónák",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 12,
+    "name": "Fül: Járműállomány",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 13,
+    "name": "Telefon: autós appok",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 14,
+    "name": "Tulajdonosi „Autók” fül: katalógus, szerkesztés indoklással",
+    "ok": true,
+    "note": null
+  },
+  {
+    "n": 15,
+    "name": "Nincs JavaScript-hiba",
+    "ok": true,
+    "note": ""
+  }
+]

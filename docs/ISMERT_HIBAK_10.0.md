@@ -20,4 +20,7 @@ Valódi FiveM-kliens · Docker-telepítés · LiveKit · ClamAV · push-szolgál
 | 10 | Bérlés | A visszaadáskor csak motor- és karosszériasérülést számolunk el, a futott km-t nem. | alacsony | km-díj beállítás |
 | 11 | Web | A régi „Járműveim” oldal és az új „Autóközpont” párhuzamosan él (a dizájn változatlanságáért). | alacsony | összevonás a CORE 11.0 UI-munkában |
 | 12 | NPC-taxi | Az élő játékos elsőbbsége a *tegnapi* élő fuvarszámmal csökkenti az NPC-keretet (napi felbontás, nem valós idejű). | alacsony | óránkénti kapu |
-| 13 | Terhelés | Lásd `TELJESITMENY_10.0.md` – az el nem ért célok ott vannak felsorolva. | – | – |
+| 13 | Terhelés | Nem pénzügyi p95 619 ms (cél < 300 ms) a fejlesztői gépen; részletek: `TELJESITMENY_10.0.md`. | közepes | célgépes mérés |
+| 14 | Teljesítmény | `GET /api/auto/stations` kutanként külön készlet-lekérdezés (N+1): p95 669 ms. | alacsony | összevont lekérdezés |
+| 15 | Gazdaság | 30 napos futásban a bányászat 437 NFt/h-ra esik a lelőhelyek kimerülése miatt. | közepes | regeneráció / új lelőhelyek |
+| 16 | Gazdaság | Lebukáskor nincs automatikus elkobzás (a bűnözői bontásban 0). | – | tervezési döntés a 11.0 előtt |
