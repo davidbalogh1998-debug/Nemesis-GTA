@@ -59,9 +59,11 @@ function procs() {
 }
 const totalCpu = () => { const s = readFileSync('/proc/stat', 'utf8').split('\n')[0].trim().split(/\s+/).slice(1).map(Number); return { idle: s[3] + s[4], total: s.reduce((a, b) => a + b, 0) }; };
 
-type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life' | 'alvilag' | 'rendor' | 'munka';
+type Grp = 'kozosseg' | 'gazdasag' | 'allam' | 'life' | 'alvilag' | 'rendor' | 'munka' | 'auto';
 // CORE 9.0: LT_WF=1 → a „gazdaság” csoport egy része (5%) munkavállaló: Munkahelyem, feladatbörze, hírportál, menetrend, buszjegy (főkönyvi TICKET)
 const WF = process.env.LT_WF === '1';
+// CORE 10.0: LT_AUTO=1 → a „gazdaság” csoport további 5%-a az Autóközpontot használja (katalógus, járműveim, kutak, használtpiac, szerződések)
+const AUTO = process.env.LT_AUTO === '1';
 // CORE 8.0: LT_POLICE=1 → a 15% „állam” csoportból 10% rendőr (szolgálatban, MDT 2.0 + intézkedés + bírság); nélküle a profil a 7.1-gyel azonos
 const POLICE = process.env.LT_POLICE === '1';
 type Usr = { name: string; token: string; cid: string; uuid?: string; grp: Grp; number?: string; group?: string; ws?: WebSocket; wsReady?: boolean };
@@ -73,7 +75,7 @@ async function setup(pool: Pool) {
   await pool.query(`INSERT INTO users(email, username, password_hash, role, email_verified_at, birth_year, is_test)
     SELECT n || '@load.test', n, $1, 'PLAYER', now(), 1995, true FROM unnest($2::text[]) n`, [hash, names]);
   const o = must(await j('POST', '/auth/login', undefined, { login: process.env.OWNER_LOGIN, password: process.env.OWNER_PASSWORD }), 'owner login');
-  const grpOf = (i: number): Grp => { const x = i % 20; return x < 3 ? 'alvilag' : x < 6 ? 'kozosseg' : (WF && x === 11) ? 'munka' : x < 12 ? 'gazdasag' : (POLICE && (x === 13 || x === 14)) ? 'rendor' : x < 15 ? 'allam' : 'life'; };
+  const grpOf = (i: number): Grp => { const x = i % 20; return x < 3 ? 'alvilag' : x < 6 ? 'kozosseg' : (WF && x === 11) ? 'munka' : (AUTO && x === 10) ? 'auto' : x < 12 ? 'gazdasag' : (POLICE && (x === 13 || x === 14)) ? 'rendor' : x < 15 ? 'allam' : 'life'; };
   const users: Usr[] = [];
   for (let i = 0; i < names.length; i += 20) {
     users.push(...(await Promise.all(names.slice(i, i + 20).map(async (n, k) => {
@@ -140,7 +142,7 @@ function connectWs(u: Usr) {
 
 async function run(users: Usr[], sec: number) {
   const lat: Record<string, number[]> = {}; const add = (k: string, ms: number) => (lat[k] = lat[k] || []).push(ms);
-  const byGrp: Record<Grp, number[]> = { kozosseg: [], gazdasag: [], allam: [], life: [], alvilag: [], rendor: [], munka: [] };
+  const byGrp: Record<Grp, number[]> = { kozosseg: [], gazdasag: [], allam: [], life: [], alvilag: [], rendor: [], munka: [], auto: [] };
   const civ = users.filter((u) => u.grp === 'allam' || u.grp === 'kozosseg');
   let ok = 0, expected = 0, errors = 0; const errSamples: Record<string, number> = {};
   const record = (u: Usr, k: string, r: any) => {
@@ -199,6 +201,13 @@ async function run(users: Usr[], sec: number) {
           else record(u, 'police.fine', await j('POST', '/police/traffic/fines', u.token, body));
         } else if (x < 0.95) record(u, 'police.me', await j('GET', `/police/me?characterId=${u.cid}`, u.token));
         else record(u, 'police.lists', await j('GET', `/police/lists/fines?characterId=${u.cid}`, u.token));
+      } else if (u.grp === 'auto') {
+        if (x < 0.25) record(u, 'auto.catalog', await j('GET', '/auto/catalog', u.token));
+        else if (x < 0.50) record(u, 'auto.vehicles', await j('GET', `/auto/vehicles?characterId=${u.cid}`, u.token));
+        else if (x < 0.65) record(u, 'auto.stations', await j('GET', '/auto/stations', u.token));
+        else if (x < 0.80) record(u, 'auto.used', await j('GET', '/auto/used', u.token));
+        else if (x < 0.92) record(u, 'auto.contracts', await j('GET', `/auto/contracts?characterId=${u.cid}`, u.token));
+        else record(u, 'auto.keys', await j('GET', `/auto/keys?characterId=${u.cid}`, u.token));
       } else if (u.grp === 'munka') {
         if (x < 0.25) record(u, 'wf.me', await j('GET', `/work/me?characterId=${u.cid}`, u.token));
         else if (x < 0.45) record(u, 'wf.board', await j('GET', `/work/tasks/board?characterId=${u.cid}`, u.token));

@@ -196,6 +196,22 @@ describe('Elfogadási folyamat: használt autó → tankolás → kopás → sze
   }, 120000);
 });
 
+describe('Szerviz: alkatrész nélkül nincs szerelés', () => {
+  it('a kötelező alkatrész nélküli árajánlattal a munka nem zárható le (PARTS_MISSING), a jármű állapota nem változik', async () => {
+    const C = await makePlayer(), M = await makePlayer();
+    const b = ok(await A(C, 'dealer/buy', { modelCode: 'PANNON_START', idempotencyKey: key() })).body;
+    await pg.query(`UPDATE vehicles SET tires_pct = 20 WHERE id=$1`, [b.vehicleId]);
+    const SHOP = await company(O, 'Gumis Bt', ['WAREHOUSE']); const ct = await hire(O, SHOP.b, M, 'AUTOSZERELO');
+    const r = ok(await w(C, 'service', { workshop: SHOP.b, plate: b.plate, complaint: 'Kopott gumi', kind: 'GUMICSERE', via: 'PHONE' })).body;
+    await onShift(M, ct); ok(await w(M, `tasks/${r.task}/claim`));
+    ok(await w(M, `service/tasks/${r.task}/quote`, { parts: [], laborMinutes: 30, laborRate: '6000' }));
+    ok(await w(C, `service/${r.order}/approve`, { approve: true })); ok(await w(M, `tasks/${r.task}/advance`, { to: 'IN_REPAIR' }));
+    await ago(r.task, 40);
+    expect(code(await w(M, `tasks/${r.task}/advance`, { to: 'DONE' }))).toBe('PARTS_MISSING');
+    expect(Number((await veh(b.vehicleId)).tires_pct)).toBe(20);
+  });
+});
+
 describe('Jogosulatlan használat, hamis események, adapter-izoláció', () => {
   it('kulcs nélkül nincs telemetria/tankolás; Mock nem fér élő fiókhoz; FiveM-kód nincs a magban', async () => {
     const Own = await makePlayer(), Thief = await makePlayer(), Live = await makePlayer('5000000', false);
@@ -277,6 +293,9 @@ describe('Biztosítási visszaélés, útdíj, parkolás', () => {
     expect(paid.length).toBe(1); expect(code([x, y].find((r) => r !== paid[0]))).toBe('CLAIM_EXISTS');
     await pg.query(`INSERT INTO vehicle_accidents(public_id, vehicle_id, source, severity, damage, odometer_km) VALUES ('BAL-HAMIS1', $1, 'OWNER', 3, '{"body":50}', 80)`, [b.vehicleId]);
     expect(ok(await A(P1, 'claims', { accident: 'BAL-HAMIS1' })).body.status).toBe('REJECTED');
+    await pg.query(`INSERT INTO vehicle_accidents(public_id, vehicle_id, source, severity, damage, odometer_km, at) VALUES ('BAL-REGI01', $1, 'MOCK_ADAPTER', 3, '{"body":40}', 80, now() - interval '20 days')`, [b.vehicleId]);
+    await pg.query(`UPDATE vehicles SET casco_until = CURRENT_DATE + 30 WHERE id=$1`, [b.vehicleId]);
+    const late = ok(await A(P1, 'claims', { accident: 'BAL-REGI01' })).body; expect(late.status).toBe('REJECTED');
   });
   it('autópálya-matrica nélkül tartozás keletkezik; matricával nem; parkolás díja az önkormányzathoz', async () => {
     const P1 = await makePlayer();

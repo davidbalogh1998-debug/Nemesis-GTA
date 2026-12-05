@@ -21,6 +21,8 @@ async function call(m, u, t, b) { const r = await fetch(API + u, { method: m, he
     for (const n of nodes) { const f = (P.resourceNodes[n.code] || P.resourceNodes['*'] || {}).regenFactor; if (!f) continue;
       const regen = Math.round(n.regen_per_day * f); console.log(`lelőhely ${n.code}: napi újratermelődés ${n.regen_per_day} → ${regen}`); await call('PATCH', `/owner/work/resources/${n.code}`, t, { regenPerDay: regen, reason }); }
   }
+  for (const law of P.laws || []) { console.log(`jogszabály ${law.code}: ${law.title}`); if (!DRY) await call('POST', '/owner/state/laws', t, { ...law, reason }); }
+  for (const [code, d] of Object.entries(P.vehiclePrices || {})) { console.log(`járműtípus ${code}`, d); if (!DRY) await call('PATCH', `/owner/auto/models/${code}`, t, { ...d, reason }); }
   console.log('\nAjánlott bérek (a cégek döntése):', P.simulation && P.simulation.rates);
   for (const d of P.ownerDecisions || []) console.log('Tulajdonosi döntés kell:', d);
 })().catch((e) => { console.error('HIBA:', e.message); process.exit(1); });

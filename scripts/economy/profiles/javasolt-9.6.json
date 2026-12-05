@@ -1,0 +1,93 @@
+{
+  "name": "javasolt-9.6",
+  "title": "CORE 9.6 javasolt tesztprofil – fedezett NPC-taxi, kockázatos de életképes bűnözés, járműár-sávok (NEM végleges ár)",
+  "note": "A 9.5-ös javasolt bérszerkezetre épül. Bűnözés: a veszteség fő oka a bírság (a 9.5-ös 30 napos futásban a bírság a zsákmány ~1,9-szerese volt), mert a bolti lopás a 'Lopás' (NBTK-1, 50–500 ezer) tényállás alá esett, miközben egy sikeres akció ~5 ezer NFt. A profil külön, arányos szabálysértési tényállást vezet be a kisebb értékű bolti lopásra, és mérsékelten emeli a karakterenkénti illegális keretet. A pénzkibocsátás felső korlátjai (napi/heti) változatlanok.",
+  "settings": {
+    "crime_char_cap_factor_pct": 140,
+    "crime_police_base_pct": 75,
+    "demand_tax_recycle_bps": 1500,
+    "demand_taxi_daily_budget": 2000000,
+    "demand_taxi_weekly_budget": 10000000,
+    "demand_taxi_per_driver": 4,
+    "vehicle_insurance_daily": 600
+  },
+  "laws": [
+    {
+      "code": "NBTK-31",
+      "category": "MISDEMEANOR",
+      "title": "Bolti lopás (kisebb érték, szabálysértés)",
+      "description": "Üzletből, nyitvatartási időben elkövetett, kisebb értékre irányuló lopás. Visszaesés vagy nagyobb érték esetén a Lopás (NBTK-1) tényállása alkalmazandó.",
+      "fineMin": "15000",
+      "fineMax": "120000",
+      "jailMin": 15,
+      "jailMax": 90,
+      "licensePoints": 0
+    }
+  ],
+  "demandProfiles": {
+    "NPC_TAXI": {
+      "basePerDay": 60,
+      "priceMin": "2500",
+      "priceMax": "7000"
+    },
+    "NPC_FUVAR": {
+      "basePerDay": 14
+    }
+  },
+  "resourceNodes": {
+    "*": {
+      "regenFactor": 3
+    }
+  },
+  "vehiclePrices": {
+    "PANNON_CITY": {
+      "price": "780000",
+      "priceTier": "BELEPO"
+    },
+    "PANNON_SEDAN": {
+      "price": "1600000",
+      "priceTier": "KOZEP"
+    },
+    "DUNA_KOMBI": {
+      "price": "1900000",
+      "priceTier": "KOZEP"
+    },
+    "TISZA_SUV": {
+      "price": "3600000",
+      "priceTier": "PREMIUM"
+    },
+    "ZEMPLEN_CLASSIC": {
+      "price": "4500000",
+      "priceTier": "PREMIUM"
+    },
+    "HUNNIA_V12": {
+      "price": "48000000",
+      "priceTier": "SZUPER"
+    },
+    "RABA_VAN": {
+      "price": "3400000",
+      "priceTier": "SZOLGALATI"
+    },
+    "RABA_TRUCK": {
+      "priceTier": "SZOLGALATI"
+    }
+  },
+  "simulation": {
+    "npcTaxi": true,
+    "crimeCharge": "NBTK-31",
+    "fineSpread": 0.2,
+    "rates": {
+      "taxi": 1900,
+      "taxiCommissionBps": 1500,
+      "resource": 2600,
+      "road": 2100,
+      "state": 2200
+    }
+  },
+  "ownerDecisions": [
+    "demand_taxi_live: a fedezett NPC-taxiutas élesítése tulajdonosi döntés – a 10.0 kiadásban 0 (KI) marad, amíg a valódi FiveM-, terheléses és biztonsági ellenőrzések nem zárulnak le.",
+    "Az NBTK-31 új tényállás közzététele a jogszabálytárban verziózott, a korábbi ügyeket nem érinti.",
+    "A járműárak módosítása csak a jövőbeli vásárlásokat érinti; a meglévő járművek vételára, értéke és a futó szerződések nem változnak.",
+    "Kötelező gépjármű-biztosítás: a 9.0-s 1500 NFt/nap (≈45 000 NFt/hó) egy 160 ezres régi autónál havonta az érték ~28%-a; a profil 600 NFt/napot javasol, hosszabb távon értékarányos díjat."
+  ]
+}

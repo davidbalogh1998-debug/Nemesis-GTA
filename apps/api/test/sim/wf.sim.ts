@@ -16,8 +16,9 @@ import { randomUUID, createHash, createHmac } from 'crypto';
 import { env, newUser } from '../helpers';
 
 const SIM_DB = process.env.SIM_DB_URL || 'postgresql://postgres@localhost:5432/nemesis_sim90';
+const SIM_DB_NAME = SIM_DB.split('/').pop()!.split('?')[0];
 process.env.TEST_DB_URL = SIM_DB;
-env(); process.env.DATABASE_URL = SIM_DB; process.env.REDIS_URL = 'redis://localhost:6379/7'; process.env.SCHEDULER = 'off';   // a szimuláció maga lépteti az időt (az élő ütemező AFK-zárása a visszadátumozott műszakokat lezárná)
+env(); process.env.DATABASE_URL = SIM_DB; process.env.REDIS_URL = process.env.SIM_REDIS_URL || 'redis://localhost:6379/7'; process.env.SCHEDULER = 'off';   // a szimuláció maga lépteti az időt (az élő ütemező AFK-zárása a visszadátumozott műszakokat lezárná)
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { createApp } = require('../../src/main');
 // eslint-disable-next-line @typescript-eslint/no-var-requires
@@ -40,6 +41,7 @@ const DAYS = Number(process.env.SIM_DAYS || 30);
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const PROFILE: any = process.env.SIM_PROFILE ? JSON.parse(require('fs').readFileSync(join(__dirname, '..', '..', '..', '..', 'scripts', 'economy', 'profiles', `${process.env.SIM_PROFILE}.json`), 'utf8')) : null;
 const RATES = { taxi: 1400, taxiCommissionBps: 1500, resource: 1800, road: 2000, state: 2200, ...(PROFILE?.simulation?.rates || {}) };
+const CHARGE = String(PROFILE?.simulation?.crimeCharge || 'NBTK-1');
 const NPC_TAXI = !!PROFILE?.simulation?.npcTaxi, NPC_TAXI_PER_SHIFT = Number(PROFILE?.simulation?.npcTaxiPerShift ?? 3);
 const P_FAIL = 0.2, P_ARREST = Number(process.env.SIM_P_ARREST || 0.12), CRIME_RUN_MIN = 45, SHIFT_H = 6;
 const POP = { TAXI: 40, BANYA: 40, UT: 20, ALLAM: 60, CRIME: 30, MIXED: 20, UGYFEL: 90 };
@@ -126,9 +128,13 @@ async function crime(p: P, shops: string[]) {
 }
 let PROS: P, JUDGE: P;
 async function arrest(p: P) {
-  const f = ok(await http.post('/api/gov/justice/cases').set(auth(PROS.token)).send({ characterId: PROS.cid, kind: 'CRIMINAL', title: 'Rablás (szimuláció)', defendant: p.cid, charges: ['NBTK-1'] })).body;
+  const f = ok(await http.post('/api/gov/justice/cases').set(auth(PROS.token)).send({ characterId: PROS.cid, kind: 'CRIMINAL', title: 'Bolti lopás (szimuláció)', defendant: p.cid, charges: [CHARGE] })).body;
   ok(await http.post(`/api/gov/justice/cases/${f.publicId}/manage`).set(auth(JUDGE.token)).send({ characterId: JUDGE.cid, judge: JUDGE.cid }));
-  const jail = 60 + Math.floor(rnd() * 4) * 30, fine = String(50000 + Math.floor(rnd() * 5) * 25000);
+  // CORE 9.6: a szimulált bíró a HATÁLYOS jogszabály sávjából szab (alsó határ + a sáv SIM_FINE_SPREAD hányadáig), nem rögzített összegből
+  const law = (await pg.query(`SELECT fine_min::bigint fmin, fine_max::bigint fmax, jail_min_minutes jmin, jail_max_minutes jmax FROM laws WHERE code=$1 AND valid_to IS NULL`, [CHARGE])).rows[0];
+  const spread = Number(process.env.SIM_FINE_SPREAD || PROFILE?.simulation?.fineSpread || 0.2);
+  const fine = String(Math.round((Number(law.fmin) + rnd() * spread * (Number(law.fmax) - Number(law.fmin))) / 5000) * 5000 || Number(law.fmin));
+  const jail = Math.max(1, Math.round(law.jmin + rnd() * spread * (law.jmax - law.jmin)));
   ok(await http.post(`/api/gov/justice/cases/${f.publicId}/verdict`).set(auth(JUDGE.token)).send({ characterId: JUDGE.cid, outcome: 'GUILTY', fineAmount: fine, jailMinutes: jail, reasoning: 'Szimulált eljárás (fiktív).', waiveAppeal: true }));
   p.arrests++; p.jailMin += jail; p.hours += jail / 60;
   for (const x of (ok(await http.get(`/api/gov/citizen/fines?characterId=${p.cid}`).set(auth(p.token))).body.items || []).filter((x: any) => x.status !== 'PAID'))
@@ -137,8 +143,8 @@ async function arrest(p: P) {
 
 beforeAll(async () => {
   const c = new Client({ connectionString: 'postgresql://postgres@localhost:5432/postgres' }); await c.connect();
-  await c.query(`SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname='nemesis_sim90' AND pid<>pg_backend_pid()`);
-  await c.query('DROP DATABASE IF EXISTS nemesis_sim90'); await c.query('CREATE DATABASE nemesis_sim90'); await c.end();
+  await c.query(`SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname=$1 AND pid<>pg_backend_pid()`, [SIM_DB_NAME]);
+  await c.query(`DROP DATABASE IF EXISTS ${SIM_DB_NAME}`); await c.query(`CREATE DATABASE ${SIM_DB_NAME}`); await c.end();
   await runMigrations(SIM_DB, undefined, () => {});
   pg = new Client({ connectionString: SIM_DB }); await pg.connect();
   app = await createApp(); await app.init(); await app.listen(0, '127.0.0.1'); http = request(app.getHttpServer());
@@ -156,6 +162,7 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
   if (PROFILE) {
     for (const [k, v] of Object.entries(PROFILE.settings || {})) await setS(k, Number(v));
     if (NPC_TAXI) await setS('demand_test_only_profiles', 1);   // szimuláció: a NPC-utas profil (élesben tulajdonosi döntés)
+    for (const law of PROFILE.laws || []) ok(await http.post('/api/owner/state/laws').set(auth(OT)).send({ ...law, reason: `Profil: ${PROFILE.name}` }));
     for (const [code, d] of Object.entries(PROFILE.demandProfiles || {})) ok(await http.patch(`/api/owner/work/demand/profiles/${code}`).set(auth(OT)).send({ ...(d as any), reason: `Profil: ${PROFILE.name}` }));
     const nodes = (await pg.query(`SELECT code, regen_per_day FROM resource_nodes`)).rows;
     for (const n of nodes) { const f = (PROFILE.resourceNodes?.[n.code] || PROFILE.resourceNodes?.['*'] || {}).regenFactor; if (f) ok(await http.patch(`/api/owner/work/resources/${n.code}`).set(auth(OT)).send({ regenPerDay: Math.round(n.regen_per_day * f), reason: `Profil: ${PROFILE.name}` })); }
@@ -304,6 +311,15 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
     for (const x of f) P0.byType[x.type] = (BigInt(P0.byType[x.type] || 0) + BigInt(x.amount)).toString();
   }
   for (const k of Object.keys(paths)) { const x = paths[k]; x.netPerCharPerDay = Math.round(Number(x.net) / x.characters / DAYS); x.virtualHourly = x.hours > 0 ? Math.round(Number(x.net) / x.hours) : null; x.net = x.net.toString(); x.hours = +x.hours.toFixed(1); x.jailHours = +x.jailHours.toFixed(1); }
+  // CORE 9.6: a bűnözői életút pénzügyi bontása – bevétel, kiadás, bírság, elkobzás és az elvesztett munkaidő külön
+  const crimeBreakdown: any = {};
+  for (const k of ['CRIME', 'MIXED']) { const x = paths[k]; if (!x) continue; const bt = x.byType; const g = (re: RegExp) => Object.entries(bt).filter(([t]) => re.test(t)).reduce((s2: number, [, v]: any) => s2 + Number(v), 0);
+    const revenue = g(/^CRIME_PAYOUT$|^FENCE|^LOOT/), purchases = g(/^ILLEGAL_PURCHASE$/), laundering = g(/^LAUNDERING$/), fees = g(/^FEE$/), fines = g(/^FINE$/), confiscation = g(/CONFISC|SEIZ/);
+    const lostHours = x.jailHours, refRate = RATES.state, lostWork = Math.round(lostHours * refRate);
+    const crimeNet = revenue + purchases + laundering + fines + confiscation;
+    crimeBreakdown[k] = { characters: x.characters, runs: x.runs, succeeded: x.ok, arrests: x.arrests, revenue, purchases, laundering, fees, fines, confiscation, jailHours: lostHours,
+      lostWorkAtStateRate: -lostWork, crimeNetExclFees: crimeNet, perRun: x.runs ? Math.round(crimeNet / x.runs) : null, perSuccess: x.ok ? Math.round(revenue / x.ok) : null,
+      finePerArrest: x.arrests ? Math.round(fines / x.arrests) : null, hourlyCrimeOnly: x.hours ? Math.round(crimeNet / (x.hours - lostHours || 1)) : null, hourlyInclJail: x.hours ? Math.round(crimeNet / x.hours) : null }; }
   const business: any[] = [];
   for (const B of allBiz) { const now = (await bizBal(B.id)) + (await stockValue(B.id)); const name = (await pg.query(`SELECT name FROM businesses WHERE id=$1`, [B.id])).rows[0].name;
     business.push({ name, start: biz0.get(B.id)!.toString(), end: now.toString(), result: (now - biz0.get(B.id)!).toString(), perDay: Math.round(Number(now - biz0.get(B.id)!) / DAYS) }); }
@@ -311,11 +327,11 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
   const emissions = await eco.emissions(365);
   const out = { generatedAt: new Date().toISOString(), days: DAYS, population: { ...POP, owners: OWN.length, staff: 4, total }, profile: PROFILE ? { name: PROFILE.name, title: PROFILE.title } : null, params: { P_FAIL, P_ARREST, CRIME_RUN_MIN, SHIFT_H, rates: RATES, npcTaxi: NPC_TAXI, taxiRate: `${RATES.taxi} + ${RATES.taxiCommissionBps / 100}% jutalék`, resourceRate: RATES.resource, roadRate: RATES.road, stateRate: 2200 },
     settings: Object.fromEntries((await pg.query(`SELECT key, value::text FROM economy_settings WHERE key LIKE 'crime_%' OR key LIKE 'demand_%' OR key LIKE 'wf_%'`)).rows.map((r: any) => [r.key, r.value])),
-    paths, business, daily: days,
+    paths, crimeBreakdown, business, daily: days,
     demand: (await pg.query(`SELECT p.kind, count(*)::int total, count(*) FILTER (WHERE o.status='FULFILLED')::int fulfilled, count(*) FILTER (WHERE o.status IN ('EXPIRED','CANCELLED'))::int lost, COALESCE(sum(o.paid),0)::text paid FROM npc_orders o JOIN demand_profiles p ON p.code=o.profile_code GROUP BY 1 ORDER BY 1`)).rows,
     emissions: { unbacked: emissions.unbackedMoneyEmissions, byModule: emissions.byModule },
     ledger: { ok: verify.ok, sum: (await pg.query(`SELECT COALESCE(sum(balance),0)::text s FROM ledger_accounts`)).rows[0].s } };
   const dir = join(__dirname, '..', '..', '..', '..', 'docs', 'sim'); mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, `wfsim-9.0${process.env.SIM_TAG ? '-' + process.env.SIM_TAG : ''}.json`), JSON.stringify(out, null, 2));
+  writeFileSync(join(dir, `${process.env.SIM_FILE || 'wfsim-9.0'}${process.env.SIM_TAG ? '-' + process.env.SIM_TAG : ''}.json`), JSON.stringify(out, null, 2));
   expect(verify.ok).toBe(true); expect(out.ledger.sum).toBe('0'); expect(emissions.unbackedMoneyEmissions).toBe(0);
 }, 7200000);

@@ -20,7 +20,7 @@ mkdir -p "$ROOT/docs/meresek"
   if [ "$MODE" = full ]; then
     echo; echo "== Vegyes terhelés (10 perc, 300 VU) =="
     # a futó API ellen (API_URL), tulajdonosi fiókkal (OWNER_LOGIN / OWNER_PASSWORD)
-    (cd "$ROOT/apps/api" && API_URL=${API_URL:-http://localhost:3000} LT_POLICE=1 LT_WF=1 node dist/loadtest/life.js ${LT_USERS:-300} ${LT_DURATION_S:-600}) || echo "(a terhelési teszt hibával zárult – lásd fent)"
+    (cd "$ROOT/apps/api" && API_URL=${API_URL:-http://localhost:3000} LT_POLICE=1 LT_WF=1 LT_AUTO=${LT_AUTO:-1} node dist/loadtest/life.js ${LT_USERS:-300} ${LT_DURATION_S:-600}) || echo "(a terhelési teszt hibával zárult – lásd fent)"
   fi
 } 2>&1 | tee "$OUT"
 echo "Mentve: $OUT"
