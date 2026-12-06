@@ -1,0 +1,6 @@
+-- CORE 11.0 – előzetes névütközés-keresés (nyilvános webes keresés, 2026-12-06; NEM jogi védjegykutatás) eredménye
+UPDATE vehicle_brands SET trademark_status = 'UTKOZES_GYANU', trademark_note = 'Létezik „Voltera” nevű amerikai elektromosjármű-töltőinfrastruktúra cég (volterapower.com) – ugyanabban az ágazatban; végleges használat előtt jogi ellenőrzés, vagy más név javasolt.' WHERE code = 'VOLTERA';
+UPDATE vehicle_brands SET trademark_note = 'Webes keresés: hasonló nevű („Panor Corp.”) amerikai cég járműlámpákra is van bejegyzett védjegye; a „Pannor” forma eltér, de jogi ellenőrzés javasolt.' WHERE code = 'PANNOR';
+UPDATE vehicle_brands SET trademark_note = 'Webes keresés: azonos nevű járműipari márkát nem találtunk (hasonló: „Turvec” – kerékpártárolók, UK). Védjegy-adatbázisban nem ellenőrzött.' WHERE code = 'TURVEX';
+UPDATE vehicle_brands SET trademark_note = 'Webes keresés: azonos nevű járműipari márkát nem találtunk (hasonló: „Dunar” – rizs, India). Védjegy-adatbázisban nem ellenőrzött.' WHERE code = 'DUNARA';
+UPDATE vehicle_brands SET trademark_note = 'Hangzásban a valós magyar buszgyártó Ikarus nevére emlékeztet – erős ütközési kockázat; végleges használat előtt más név javasolt.' WHERE code = 'IKARON';

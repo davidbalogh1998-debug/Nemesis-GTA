@@ -1,4 +1,7 @@
-import { Body, Controller, Get, HttpCode, Param, Patch, Post, Query } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, NotFoundException, Param, Patch, Post, Query, Res } from '@nestjs/common';
+import { existsSync, readFileSync } from 'fs';
+import { join, normalize } from 'path';
+import { ASSETS_DIR } from './paths';
 import { ApiTags } from '@nestjs/swagger';
 import { AuthUser, CurrentUser, Public, RequirePerms } from '../common/auth.decorators';
 import { HuService } from './hu.service';
@@ -9,6 +12,16 @@ import { HuService } from './hu.service';
 export class HuController {
   constructor(private s: HuService) {}
   @Get('brands') @Public() brands() { return this.s.brands(); }
+  /** az eszközcsomag képei a webes katalógushoz (csak PNG/SVG, csak az assets-hu könyvtárból, letiltott eszköz nem szolgálható ki) */
+  @Get('files/:dir/:id/:file') @Public() async file(@Param('dir') dir: string, @Param('id') id: string, @Param('file') file: string, @Res() res: any) {
+    if (!['brands', 'emblems', 'liveries', 'plates', 'uniforms'].includes(dir) || !/^[A-Z0-9_]{2,40}$/.test(id) || !/^[a-z0-9_]{2,40}\.(png|svg)$/.test(file)) throw new NotFoundException();
+    const pre = { brands: 'HU-BRAND-', emblems: 'HU-EMBLEM-', liveries: 'HU-LIVERY-', plates: 'HU-PLATE-', uniforms: 'HU-UNIFORM-' } as any;
+    if (!(await this.s.isServable(pre[dir] + id))) throw new NotFoundException();
+    const p = join(ASSETS_DIR, normalize(`${dir}/${id}/${file}`)); if (!p.startsWith(ASSETS_DIR) || !existsSync(p)) throw new NotFoundException();
+    res.setHeader('Content-Type', file.endsWith('.svg') ? 'image/svg+xml' : 'image/png'); res.setHeader('Cache-Control', 'public, max-age=300'); res.setHeader('X-Content-Type-Options', 'nosniff');
+    if (file.endsWith('.svg')) res.setHeader('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'");
+    res.send(readFileSync(p));
+  }
   @Get('plates/templates') @Public() plates() { return this.s.plateTemplates(); }
   @Get('uniforms') @Public() uniforms() { return this.s.uniforms(); }
   @Post('plates/request') @HttpCode(200) @RequirePerms('assets.own') plateReq(@CurrentUser() u: AuthUser, @Body() d: any) { return this.s.plateRequest(u, d); }

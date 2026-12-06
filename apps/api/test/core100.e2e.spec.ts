@@ -103,7 +103,7 @@ describe('Katalógus és rendszám', () => {
     expect(new Set(cat.items.map((x: any) => x.category)).size).toBe(13);
     expect(cat.items.every((x: any) => !x.platformMap?.gta6)).toBe(true);
     expect(cat.items.filter((x: any) => x.licenseStatus === 'LICENCELT').length).toBe(0);
-    expect(ok(await http.get('/api/auto/plates')).body.items.length).toBe(13);
+    expect(ok(await http.get('/api/auto/plates')).body.items.length).toBe(16)  // CORE 11.0: +REGI, +EGYEDI, +CEGES (szándékos változás, 0042);
     const P1 = await makePlayer();
     const b = ok(await A(P1, 'dealer/buy', { modelCode: 'VOLTA_E1', idempotencyKey: key() })).body;
     expect(b.plate).toMatch(/^[A-Z]{4}-\d{3}$|^[A-Z]{3}-\d{3}$|^[A-Z]{2} [A-Z]{2}-\d{3}$/);

@@ -115,7 +115,9 @@ describe('Járműrendszer', () => {
   it('ajándékozás (tulajdonátruházás pénz nélkül) és biztosítás', async () => {
     const r = await http.post('/api/vehicles/buy').set(auth(A.token)).send({ characterId: A.cid, modelCode: 'CSEPEL_250', idempotencyKey: key() }).expect(200);
     const ins = await http.post(`/api/vehicles/${r.body.vehicleId}/insure`).set(auth(A.token)).send({ characterId: A.cid, days: 30, idempotencyKey: key() }).expect(200);
-    expect(ins.body.paid).toBe('45000');
+    // CORE 10.1 – szándékos változás: értékarányos KGFB (ins_pricing_mode=1) az 1500 NFt/nap átalány (45000) helyett.
+    // CSEPEL_250 (MOTOR): (110 alap + értékrész) × 0,85 bonus = 114 NFt/nap × 30 nap = 3420.
+    expect(ins.body.paid).toBe('3420');
     await http.post(`/api/vehicles/${r.body.vehicleId}/gift`).set(auth(A.token)).send({ characterId: A.cid, to: C.cid }).expect(200);
     const cl = await http.get(`/api/vehicles?characterId=${C.cid}`).set(auth(C.token)).expect(200);
     expect(cl.body.items.some((v: any) => v.id === r.body.vehicleId)).toBe(true);

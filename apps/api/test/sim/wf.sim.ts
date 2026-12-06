@@ -18,7 +18,7 @@ import { env, newUser } from '../helpers';
 const SIM_DB = process.env.SIM_DB_URL || 'postgresql://postgres@localhost:5432/nemesis_sim90';
 const SIM_DB_NAME = SIM_DB.split('/').pop()!.split('?')[0];
 process.env.TEST_DB_URL = SIM_DB;
-env(); process.env.DATABASE_URL = SIM_DB; process.env.REDIS_URL = process.env.SIM_REDIS_URL || 'redis://localhost:6379/7'; process.env.SCHEDULER = 'off';   // a szimuláció maga lépteti az időt (az élő ütemező AFK-zárása a visszadátumozott műszakokat lezárná)
+env(); process.env.DATABASE_URL = SIM_DB; process.env.REDIS_URL = process.env.SIM_REDIS_URL || 'redis://localhost:6379/7'; process.env.SCHEDULER = 'off'; process.env.ACCESS_TTL_SEC = process.env.ACCESS_TTL_SEC || '14400';   // a 30 napos futás 15 percnél tovább tarthat – csak a szimulációban hosszabb a tokenélettartam   // a szimuláció maga lépteti az időt (az élő ütemező AFK-zárása a visszadátumozott műszakokat lezárná)
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { createApp } = require('../../src/main');
 // eslint-disable-next-line @typescript-eslint/no-var-requires

@@ -89,6 +89,8 @@ export class HuService {
       return { ok: true, id, enabled: on };
     });
   }
+  /** webes kiszolgálás: a nyilvántartásban nem szereplő (még nem importált) eszköz kiszolgálható; a letiltott nem */
+  async isServable(id: string) { const a = await this.db.selectFrom('asset_registry').select('enabled').where('id', '=', id).executeTakeFirst(); return !a || a.enabled; }
   /** a FiveM-szerver (nemesis-assets-core) ezt kérdezi le: mely eszközök engedélyezettek (letiltott eszközt a kliens nem tölt be) */
   async fivemManifest() {
     const rows = await this.db.selectFrom('asset_registry').select(['id', 'category', 'version', 'checksum', 'enabled', 'model_id', 'texture_id']).where(sql`'FIVEM' = ANY(platforms)` as any).execute();
