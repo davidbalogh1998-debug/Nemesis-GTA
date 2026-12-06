@@ -7,7 +7,7 @@ import { AuthUser } from '../common/auth.decorators';
 import { AutoCore, bad, conflict, forbidden, notFound } from '../automotive/auto.core';
 import { serviceDutyOk, wearRight } from './rights';
 export { serviceDutyOk, wearRight };
-import { ASSETS_DIR, ENGINE_VERSION, assetPath, fivemModels, semverCmp } from './paths';
+import { ASSETS_DIR, ENGINE_VERSION, WORLD_DIR, assetPath, fivemModels, semverCmp } from './paths';
 
 const ASSET_LICENSE_OK = ['SAJAT_CC0', 'SAJAT_PROJEKT', 'LICENCELT'];
 const reason = (d: any) => { if (!d?.reason || String(d.reason).trim().length < 5) throw bad('REASON_REQUIRED', 'Indoklás kötelező (min. 5 karakter).'); return String(d.reason).trim(); };
@@ -36,6 +36,9 @@ export class HuService {
     const why = reason(d);
     const p = join(ASSETS_DIR, 'manifest.json'); if (!existsSync(p)) throw notFound('MANIFEST_MISSING', 'Nincs assets-hu/manifest.json – futtasd: python3 tools/manifest.py');
     const m = JSON.parse(readFileSync(p, 'utf8'));
+    // CORE 12.0: a Hungarian World csomag manifestje (world-hu/manifest.json) ugyanabba a nyilvántartásba kerül
+    const wp = join(WORLD_DIR, 'manifest.json');
+    if (existsSync(wp) && d?.world !== false) { const w = JSON.parse(readFileSync(wp, 'utf8')); m.assets = [...m.assets, ...w.assets]; m.version = `${m.version}+world-${w.version}`; }
     return this.c.tx(async (t) => {
       let n = 0;
       for (const a of m.assets) {
@@ -98,7 +101,8 @@ export class HuService {
   }
 
   // ====================== MÁRKÁK, KATALÓGUS-ELLENŐRZÉS ======================
-  async brands() { return { items: await this.db.selectFrom('vehicle_brands').selectAll().orderBy('code').execute() }; }
+  /** aktív márkák; a visszavont (pl. VOLTERA, IKARON – CORE 11.1) csak a tulajdonosi nézetben (all=true) */
+  async brands(all = false) /* CORE 11.1 */ { let q = this.db.selectFrom('vehicle_brands').selectAll(); if (!all) q = q.where('active', '=', true); return { items: await q.orderBy('code').execute() }; }
   async updateBrand(u: AuthUser, code: string, d: any) {
     const why = reason(d);
     return this.c.tx(async (t) => {

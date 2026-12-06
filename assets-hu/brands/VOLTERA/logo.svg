@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-<title>Voltera logó</title>
-<!-- NEMESIS Hungarian Assets – saját készítésű forrás (CC0 a projekt részére). Szerkeszthető: a szövegek <text> elemek. -->
-<rect width="512" height="512" fill="none"/><circle cx="256" cy="210" r="160" fill="#0E2A2F"/><path d="M180 260 C150 170 220 90 340 80 C350 190 300 270 200 280 Z" fill="#00A88F"/><path d="M285 110 L230 215 L270 215 L235 310 L320 185 L278 185 L305 110 Z" fill="#E8FFF9" stroke="#0E2A2F" stroke-width="6"/><text x="256" y="452" font-family="Archivo Black, DejaVu Sans, sans-serif" font-size="64" letter-spacing="6" text-anchor="middle" fill="#00A88F">VOLTERA</text>
-</svg>

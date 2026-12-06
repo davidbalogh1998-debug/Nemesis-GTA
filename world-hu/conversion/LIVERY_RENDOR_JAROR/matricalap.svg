@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 2048 2048">
+<!-- MATRICA-LAP: a CodeWalkerből exportált eredeti textúra UV-elrendezésére kell illeszteni (5. lépés). Átlátszó háttér. -->
+<g id="oldalcsik"><rect x="64" y="96" width="1920" height="180" fill="#1F4E9C"/><rect x="64" y="276" width="1920" height="40" fill="#FFFFFF"/><rect x="64" y="316" width="1920" height="60" fill="#E5B400"/></g>
+<g id="felirat_oldal"><text x="1024" y="610" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="260" fill="#1F4E9C" text-anchor="middle" letter-spacing="18">RENDŐRSÉG</text></g>
+<g id="felirat_hatul"><text x="1024" y="900" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="200" fill="#1F4E9C" text-anchor="middle" letter-spacing="14">RENDŐRSÉG</text></g>
+<g id="embléma" transform="translate(224 1060)"><circle cx="240" cy="240" r="230" fill="#1F4E9C"/><circle cx="240" cy="240" r="200" fill="none" stroke="#E5B400" stroke-width="16"/>
+<path d="M240 90 L370 140 V250 C370 330 310 390 240 420 C170 390 110 330 110 250 V140 Z" fill="#FFFFFF"/><text x="240" y="300" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="90" fill="#1F4E9C" text-anchor="middle">NRSZ</text></g>
+<g id="egysegazonosito" transform="translate(900 1120)"><rect width="900" height="300" rx="24" fill="#FFFFFF" stroke="#1F4E9C" stroke-width="14"/><text x="450" y="210" font-family="DejaVu Sans Mono, monospace" font-weight="700" font-size="170" fill="#1F4E9C" text-anchor="middle">NR-101</text></g>
+<g id="tetoszam" transform="translate(624 1560)"><rect width="800" height="400" fill="#FFFFFF"/><text x="400" y="300" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="280" fill="#111111" text-anchor="middle">101</text></g>
+<text x="1024" y="2030" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="28" fill="#888" text-anchor="middle">NEMESIS RP – fiktív Nemesis Rendőrség (NRSZ). Saját grafika; valós rendőrségi jelzés nem.</text>
+</svg>

@@ -4,8 +4,17 @@ import { join, resolve } from 'path';
 export const ASSETS_DIR = process.env.NEMESIS_ASSETS_DIR || resolve(__dirname, '..', '..', '..', '..', 'assets-hu');
 /** a FiveM-csomagok gyökere (repo: fivem/resources/[nemesis-assets]); a manifestben „@fivem/” előtaggal hivatkozva */
 export const FIVEM_ASSETS_DIR = process.env.NEMESIS_FIVEM_ASSETS_DIR || resolve(ASSETS_DIR, '..', 'fivem', 'resources', '[nemesis-assets]');
-export function assetPath(rel: string) { return rel.startsWith('@fivem/') ? join(FIVEM_ASSETS_DIR, rel.slice(7)) : join(ASSETS_DIR, rel); }
-export const ENGINE_VERSION = '11.0.0';
+/** CORE 12.0 – a Hungarian World csomag gyökere (repo: world-hu/); a manifestben „@world/” előtaggal; felülírható: NEMESIS_WORLD_DIR */
+export const WORLD_DIR = process.env.NEMESIS_WORLD_DIR || resolve(ASSETS_DIR, '..', 'world-hu');
+/** a világ FiveM-erőforrásai (repo: fivem/resources/[nemesis-world]); „@fivemworld/” előtag */
+export const FIVEM_WORLD_DIR = process.env.NEMESIS_FIVEM_WORLD_DIR || resolve(ASSETS_DIR, '..', 'fivem', 'resources', '[nemesis-world]');
+export function assetPath(rel: string) {
+  if (rel.startsWith('@fivem/')) return join(FIVEM_ASSETS_DIR, rel.slice(7));
+  if (rel.startsWith('@world/')) return join(WORLD_DIR, rel.slice(7));
+  if (rel.startsWith('@fivemworld/')) return join(FIVEM_WORLD_DIR, rel.slice(12));
+  return join(ASSETS_DIR, rel);
+}
+export const ENGINE_VERSION = '12.0.0';
 let fivemCache: Set<string> | null = null;
 /** a FiveM hivatalos járműlistájából kivonatolt, ellenőrzött eredeti GTA V modellnevek (data/fivem_models.json) */
 export function fivemModels(): Set<string> {

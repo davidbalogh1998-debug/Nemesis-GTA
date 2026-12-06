@@ -244,38 +244,38 @@
    "integration_status": "WEB_KESZ"
   },
   {
-   "id": "HU-BRAND-IKARON",
+   "id": "HU-BRAND-VARKONY",
    "category": "BRAND_LOGO",
-   "name_hu": "Ikaron logó és arculati lap",
+   "name_hu": "Várkony logó és arculati lap",
    "version": "1.0.0",
    "files": [
     {
-     "path": "brands/IKARON/arculat.png",
-     "bytes": 48022,
-     "sha256": "e49feaef4b916edb14e2dbd8d6fb34da3111d0d1c247a9af404e7f3144e08a44",
+     "path": "brands/VARKONY/arculat.png",
+     "bytes": 50011,
+     "sha256": "83843e466949c50586d5c882958e751ca817e2a7b195ead05fe0258f29ec27ae",
      "role": "png"
     },
     {
-     "path": "brands/IKARON/arculat.svg",
-     "bytes": 2342,
-     "sha256": "e0c48caa36d57896a9a112b5cbf8e5fa9edd2e7b6b6070e16595bf1e29f8cabb",
+     "path": "brands/VARKONY/arculat.svg",
+     "bytes": 2348,
+     "sha256": "721ec8845f4a1579bce8485b87b3cad02c20a61df4d04399b0ea777565526759",
      "role": "svg"
     },
     {
-     "path": "brands/IKARON/logo.png",
-     "bytes": 21100,
-     "sha256": "723ea74c189bd244695c7794029abecc5c13de216556d7ba7626859b44942b60",
+     "path": "brands/VARKONY/logo.png",
+     "bytes": 22788,
+     "sha256": "574d90560972257834d8030904f939b8ef542f8b43b6656eaa44b58ce26efeb0",
      "role": "png"
     },
     {
-     "path": "brands/IKARON/logo.svg",
-     "bytes": 864,
-     "sha256": "29a17d6410461db618fac9a9c245544ef08b0b8a7ca6c2c73ccc579f1f239bec",
+     "path": "brands/VARKONY/logo.svg",
+     "bytes": 868,
+     "sha256": "c72e58cc567f3c25b118f13fa2e4a387183993a8f43195a9ce77a1ec413fb665",
      "role": "svg"
     }
    ],
-   "total_bytes": 72328,
-   "checksum": "c89c673c873164aab0ea6965a32d727b538ce90ac653cd2507e2f52e0dc83053",
+   "total_bytes": 76015,
+   "checksum": "2dd8df4758a559bb77f91f4ca895fac9fdd93a7d2fac2da9f7787740aeafc77c",
    "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
    "license": "SAJAT_CC0",
    "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
@@ -340,38 +340,38 @@
    "integration_status": "WEB_KESZ"
   },
   {
-   "id": "HU-BRAND-VOLTERA",
+   "id": "HU-BRAND-ZENGO",
    "category": "BRAND_LOGO",
-   "name_hu": "Voltera logó és arculati lap",
+   "name_hu": "Zengő logó és arculati lap",
    "version": "1.0.0",
    "files": [
     {
-     "path": "brands/VOLTERA/arculat.png",
-     "bytes": 54775,
-     "sha256": "bf8388a53129e10019b49e0bcef0266d80afaa1e3288b0b2df738fecfee3ffaa",
+     "path": "brands/ZENGO/arculat.png",
+     "bytes": 55989,
+     "sha256": "dab58c02d2569579e916adc80afd70faf287ede439cfa3a3a356a414a9046ec6",
      "role": "png"
     },
     {
-     "path": "brands/VOLTERA/arculat.svg",
+     "path": "brands/ZENGO/arculat.svg",
      "bytes": 2264,
-     "sha256": "b4fedb75a4131e154e1fa1c3aa083a062ebacce38bd2e94dccbf96d479995fe9",
+     "sha256": "33e4b8705aca0dc7e3aadc140ccbc18a0fdfad5120d0f392d1aef809461a7324",
      "role": "svg"
     },
     {
-     "path": "brands/VOLTERA/logo.png",
-     "bytes": 22495,
-     "sha256": "818effb7b5f5b4987b2b3d48a4a12fe4ad1d0b32d1f36fffccf78e380da5d52a",
+     "path": "brands/ZENGO/logo.png",
+     "bytes": 22478,
+     "sha256": "c5f22b1ce2e890ab8642210d5f77be5c9b1331c378fa306552e5b74165abb388",
      "role": "png"
     },
     {
-     "path": "brands/VOLTERA/logo.svg",
-     "bytes": 764,
-     "sha256": "d872513504b3be798a469644fc337ccbfd859651c7b8388b7843b1738dc0b65d",
+     "path": "brands/ZENGO/logo.svg",
+     "bytes": 762,
+     "sha256": "1e6d80cacfce413ed20c35853040723c3779721211b29e64d6c706c29d54b24e",
      "role": "svg"
     }
    ],
-   "total_bytes": 80298,
-   "checksum": "dd2f35c6d7568bf22bfe913980121ea7f3ae409067491b2fdd37f57041e4f2d2",
+   "total_bytes": 81493,
+   "checksum": "225fcec896d0c80e284e586e450ec7bb5255c9086b75687ab0f486827f071b68",
    "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
    "license": "SAJAT_CC0",
    "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
@@ -3210,8 +3210,8 @@
     },
     {
      "path": "@fivem/nemesis-vehicle-localization/config.lua",
-     "bytes": 2801,
-     "sha256": "3a2968a687438aba6b222775ef8ee2b2da82a0997bf8a3fd0e3a8be780256a6e",
+     "bytes": 2795,
+     "sha256": "64255ac3b9861aba44e1670a4a755162fb1dd4808ca17a0d7133052060eef9a5",
      "role": "lua"
     },
     {
@@ -3221,8 +3221,8 @@
      "role": "lua"
     }
    ],
-   "total_bytes": 3776,
-   "checksum": "88b28a844870c531d023afe5a7b04fae9dc5f2d2556f3b6baceec3a27f14cfd2",
+   "total_bytes": 3770,
+   "checksum": "45d60570f17371a8a4eee16812594a578d34cb293093835b23ec91265d3483ee",
    "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
    "license": "SAJAT_CC0",
    "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
@@ -3253,8 +3253,8 @@
     },
     {
      "path": "@fivem/nemesis-vehicles-civil/config.lua",
-     "bytes": 8320,
-     "sha256": "8513abb192292c92464a7b736317cdc130b5b354a97c53a6e2403f509a5675e8",
+     "bytes": 8302,
+     "sha256": "658de57c554e02ea41ea5f0eb34811cda9a7e8e326c5f224d4f0e79265c28e98",
      "role": "lua"
     },
     {
@@ -3270,8 +3270,8 @@
      "role": "md"
     }
    ],
-   "total_bytes": 9515,
-   "checksum": "89572c591e43001611f415cd1a6b0708d778a27f08b7ace4867ce37c1bad00e5",
+   "total_bytes": 9497,
+   "checksum": "30c9fc139a728c51db787c7bdeeb91840cc117cf3b3e0a743c13cee3f8161196",
    "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
    "license": "SAJAT_CC0",
    "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
@@ -3503,8 +3503,8 @@
     },
     {
      "path": "@fivem/nemesis-vehicles-public/config.lua",
-     "bytes": 1279,
-     "sha256": "b157ccc31ff5b6c6a38b6c47a086633b49853d6a91dc0d2bfc0592307526b7f2",
+     "bytes": 1281,
+     "sha256": "e9bf5671e720e3663cc37d00a123ecbaf1e5c732213301207f5674c46afdaf91",
      "role": "lua"
     },
     {
@@ -3520,8 +3520,8 @@
      "role": "md"
     }
    ],
-   "total_bytes": 2452,
-   "checksum": "20d4aada279b9204c59414fad2ecaa151bdc98416e1282332fe58b79fb1e8df4",
+   "total_bytes": 2454,
+   "checksum": "d797b595fe228bc4dc219698df4038e6a22cf1d044a9bc31ea24b3c3d1af85d1",
    "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
    "license": "SAJAT_CC0",
    "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",

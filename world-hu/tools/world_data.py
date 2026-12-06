@@ -1,0 +1,105 @@
+"""CORE 12.0 – HUNGARIAN WORLD: kézzel írt törzsadatok (intézményi arculatok, kereskedelmi márkák).
+Minden név FIKTÍV munkanév (NEMESIS RP). Valós intézményi logó, címer vagy védjegy nincs. A márkanevek jogi ellenőrzése nyitott.
+"""
+
+# 19 intézményi arculat – function → (kód, név, rövid név, épületfelirat, színek, szlogen, leírás, intézmény-kód, NEMESIS-szolgáltatás, ikonforma)
+INSTITUTIONS = [
+    ('RENDORKAPITANYSAG', 'NRK', 'Nemesis Rendőrkapitányság', 'NRK', 'RENDŐRKAPITÁNYSÁG', ['#0B3D91', '#FFFFFF', '#C9A227'], 'Szolgálunk és védünk', 'Kerületi rendőrkapitányságok egységes arculata: ügyfélfogadás, feljelentés, MDT-terminál a személyzetnek.', 'RENDORSEG', '/api/gov/police', 'shield'),
+    ('KULONLEGES_EGYSEG', 'NBE', 'Nemesis Bevetési Egység', 'NBE', 'BEVETÉSI EGYSÉG – KÖZPONT', ['#1C1C1C', '#C9A227', '#6B6B6B'], 'Ahol a többiek megállnak', 'A különleges rendőri egység központja (fiktív). Csak szolgálatban lévő, megfelelő rangú tagoknak.', 'RENDORSEG', '/api/police/units', 'star'),
+    ('MENTOALLOMAS', 'NMA', 'Nemesis Mentőállomás', 'NMA', 'MENTŐÁLLOMÁS', ['#FFFFFF', '#D7262E', '#1F4E9C'], 'Minden perc számít', 'Mentőállomások egységes jelzése; a mentőszolgálat bevetési rendszeréhez kapcsolódik.', 'MENTOK', '/api/gov/dispatch', 'cross'),
+    ('KORHAZ', 'NVK', 'Nemesis Városi Kórház', 'NVK', 'VÁROSI KÓRHÁZ', ['#1F7A5A', '#FFFFFF', '#9ED9C3'], 'Gyógyítunk', 'Fekvő- és járóbeteg-ellátás; a LIFE egészségügyi rendszerhez kapcsolódik.', 'MENTOK', '/api/gov/health', 'cross'),
+    ('SURGOSSEGI', 'SBO', 'Sürgősségi Betegellátó Osztály', 'SBO', 'SÜRGŐSSÉGI OSZTÁLY', ['#D7262E', '#FFFFFF', '#1F7A5A'], 'Éjjel-nappal nyitva', 'A kórházak sürgősségi bejárata, külön útbaigazítással.', 'MENTOK', '/api/gov/health', 'cross'),
+    ('TUZOLTOSAG', 'NTP', 'Nemesis Tűzoltóság', 'NTP', 'TŰZOLTÓSÁG', ['#C1121F', '#FFFFFF', '#FFC300'], 'Tűz, víz, baj – itt vagyunk', 'Tűzoltó-parancsnokság és őrsök; a riasztás a bevetési rendszeren érkezik.', 'TUZOLTOSAG', '/api/gov/dispatch', 'flame'),
+    ('BIROSAG', 'NTSZ', 'Nemesis Törvényszék', 'NTSZ', 'TÖRVÉNYSZÉK', ['#3B2F2F', '#E8DCC4', '#C9A227'], 'Igazságot mindenkinek', 'Bírósági tárgyalások, ítéletek – a CORE igazságszolgáltatási moduljához kapcsolódik.', 'BIROSAG', '/api/gov/justice', 'scales'),
+    ('UGYESZSEG', 'NFU', 'Nemesis Főügyészség', 'NFU', 'ÜGYÉSZSÉG', ['#2E3A59', '#E8DCC4', '#9AA5C4'], 'A törvény őrei', 'Vádemelés, ügyészi döntések.', 'UGYESZSEG', '/api/gov/justice', 'scales'),
+    ('BV_INTEZET', 'NBVI', 'Nemesis Büntetés-végrehajtási Intézet', 'NBVI', 'BÜNTETÉS-VÉGREHAJTÁSI INTÉZET', ['#4A4A4A', '#E5E5E5', '#B08D57'], 'Rend és visszailleszkedés', 'Fogvatartás, látogatás, börtönélet – a Prison Life modulhoz kapcsolódik.', 'BV', '/api/gov/prison', 'bars'),
+    ('KORMANYABLAK', 'NKA', 'Nemesis Kormányablak', 'NKA', 'KORMÁNYABLAK', ['#00704A', '#FFFFFF', '#C9A227'], 'Ügyintézés egy helyen', 'Okmányok, igazolványok, rendszámügyek (Rendszám 2.0) digitális ügyintézése.', 'KORMANYABLAK', '/api/gov/citizen', 'door'),
+    ('VAROSHAZA', 'NVH', 'Nemesis Városháza', 'NVH', 'VÁROSHÁZA', ['#7A1F2B', '#F2E3C6', '#C9A227'], 'A város szíve', 'A főváros (fiktív) vezetésének székhelye.', 'ONKORMANYZAT', '/api/gov/institutions', 'tower'),
+    ('ONKORMANYZAT', 'NKO', 'Kerületi Önkormányzat', 'NKO', 'ÖNKORMÁNYZAT', ['#7A1F2B', '#FFFFFF', '#3C6E71'], 'Közösségünkért', 'Kerületi ügyfélszolgálat, helyi engedélyek.', 'ONKORMANYZAT', '/api/gov/institutions', 'tower'),
+    ('ADOHATOSAG', 'NAH', 'Nemesis Adóhatóság', 'NAH', 'ADÓHATÓSÁG', ['#1D3557', '#F1FAEE', '#E63946'], 'Közös kassza, közös jövő', 'Adóbevallás, adófizetés – a CORE gazdasági adórendszeréhez kapcsolódik.', 'NAV', '/api/owner/economy', 'coin'),
+    ('KOZPONTI_BANK', 'NKB', 'Nemesis Központi Bank', 'NKB', 'KÖZPONTI BANK', ['#0E2A47', '#C9A227', '#FFFFFF'], 'A stabil NFt', 'A virtuális NFt pénzügyi rendszer felügyelete (fiktív).', 'KOZPONTI_BANK', '/api/economy', 'coin'),
+    ('AUTOSISKOLA', 'NAS', 'Nemesis Autósiskola', 'NAS', 'AUTÓSISKOLA', ['#F4A300', '#1C1C1C', '#FFFFFF'], 'Biztonsággal az úton', 'Jogosítvány-képzés és vizsga – az oktatási és közlekedési modulhoz kapcsolódik.', 'KOZLEKEDES', '/api/gov/transport', 'wheel'),
+    ('RENDORAKADEMIA', 'NRA', 'Nemesis Rendőrakadémia', 'NRA', 'RENDŐRAKADÉMIA', ['#0B3D91', '#C9A227', '#FFFFFF'], 'Tudás és becsület', 'Rendőri képzések és vizsgák (police trainings).', 'RENDORSEG', '/api/police/trainings', 'book'),
+    ('SZAKKEPZO', 'NSZK', 'Nemesis Szakképző Központ', 'NSZK', 'SZAKKÉPZŐ KÖZPONT', ['#5E3C99', '#FFFFFF', '#F4A300'], 'Szakmát mindenkinek', 'Szakmai képzések és bizonyítványok (CORE oktatás).', None, '/api/life', 'book'),
+    ('KOZLEKEDESI_HATOSAG', 'NKH', 'Nemesis Közlekedési Hatóság', 'NKH', 'KÖZLEKEDÉSI HATÓSÁG', ['#005B96', '#FFFFFF', '#F4A300'], 'Rend az utakon', 'Forgalomba helyezés, műszaki vizsga, rendszám-nyilvántartás.', 'KOZLEKEDES', '/api/gov/transport', 'wheel'),
+    ('KOZUTKEZELO', 'NKK', 'Nemesis Közútkezelő', 'NKK', 'KÖZÚTKEZELŐ', ['#F77F00', '#1C1C1C', '#FFFFFF'], 'Járható utakért', 'Útfenntartás, téli üzemeltetés – a munkaerő-modul közútkezelő feladataihoz kapcsolódik.', 'ONKORMANYZAT', '/api/work', 'cone'),
+]
+
+# 40 fiktív kereskedelmi márka – (kód, név, kategória, színek, szlogen, leírás, Business-tevékenység, ikonforma)
+RETAIL = [
+    ('SARKI_KAMRA', 'Sarki Kamra', 'ELELMISZER', ['#2D6A4F', '#FFFFFF', '#F4A261'], 'A szomszédban', 'Kis alapterületű, hosszú nyitvatartású élelmiszerbolt.', 'RETAIL', 'basket'),
+    ('PAJTA_ABC', 'Pajta ABC', 'ELELMISZER', ['#9C6644', '#FFF8E7', '#386641'], 'Mint vidéken', 'Vidéki hangulatú ABC friss pékáruval.', 'RETAIL', 'basket'),
+    ('NAGYKOSAR', 'Nagykosár', 'SZUPERMARKET', ['#D62828', '#FFFFFF', '#003049'], 'Tele kosár, kis számla', 'Nagy választékú szupermarket-lánc.', 'RETAIL', 'cart'),
+    ('TARHAZ_PIAC', 'Tárház Piac', 'SZUPERMARKET', ['#0081A7', '#FDFCDC', '#F07167'], 'Minden egy helyen', 'Bevásárlóközponti szupermarket.', 'RETAIL', 'cart'),
+    ('PIPACS_TRAFIK', 'Pipacs Trafik', 'DOHANYBOLT', ['#BC4749', '#F2E8CF', '#386641'], 'Hírlap és apróság', 'Trafik – újság, telefonkártya, apróságok (korhatáros termék csak 18 év felett, RP-szabály).', 'RETAIL', 'paper'),
+    ('PANNON_PETROL', 'Pannon Petrol', 'BENZINKUT', ['#1B4332', '#FFD60A', '#FFFFFF'], 'Tele tankkal tovább', 'Töltőállomás-lánc bolttal (CORE 10.0 tankolás).', 'FUEL', 'fuel'),
+    ('ALFOLD_ENERGIA', 'Alföld Energia', 'BENZINKUT', ['#E76F51', '#264653', '#FFFFFF'], 'Az út energiája', 'Autópálya-menti töltőállomások.', 'FUEL', 'fuel'),
+    ('ARAMKOR_TOLTO', 'Áramkör Töltő', 'EV_TOLTO', ['#00B4D8', '#03045E', '#CAF0F8'], 'Zárt kör, tiszta út', 'Elektromos villámtöltő hálózat (CORE 10.0 EV-töltés).', 'FUEL', 'plug'),
+    ('KAMILLA_PATIKA', 'Kamilla Patika', 'GYOGYSZERTAR', ['#2A9D8F', '#FFFFFF', '#E9C46A'], 'Gondoskodunk', 'Gyógyszertár (LIFE egészség – vény nélküli termékek).', 'RETAIL', 'cross'),
+    ('ZSALYA_GYOGYSZERTAR', 'Zsálya Gyógyszertár', 'GYOGYSZERTAR', ['#6A994E', '#F2E8CF', '#386641'], 'Természetesen egészség', 'Kerületi gyógyszertár.', 'RETAIL', 'cross'),
+    ('SZOTTES_DIVAT', 'Szőttes Divat', 'RUHABOLT', ['#7B2CBF', '#FFFFFF', '#E0AAFF'], 'Hordd büszkén', 'Ruházati üzlet (CORE ruházat).', 'RETAIL', 'shirt'),
+    ('BARSONY_DIVATHAZ', 'Bársony Divatház', 'RUHABOLT', ['#370617', '#F8EDEB', '#C9A227'], 'Elegancia minden napra', 'Prémium divatház.', 'RETAIL', 'shirt'),
+    ('KOCKAS_ABROSZ', 'Kockás Abrosz Vendéglő', 'ETTEREM', ['#C1121F', '#FFFFFF', '#669BBC'], 'Mint nagyanyánál', 'Hagyományos magyar vendéglő.', 'FOOD', 'plate'),
+    ('DUNA_TERASZ', 'Duna Terasz Étterem', 'ETTEREM', ['#14213D', '#FCA311', '#E5E5E5'], 'Kilátással', 'Folyóparti étterem.', 'FOOD', 'plate'),
+    ('KIFLI_KALACS', 'Kifli & Kalács', 'PEKSEG', ['#BC6C25', '#FEFAE0', '#606C38'], 'Hajnalban sütve', 'Kézműves pékség.', 'FOOD', 'bread'),
+    ('MORZSA_PEKSEG', 'Morzsa Pékség', 'PEKSEG', ['#DDA15E', '#283618', '#FEFAE0'], 'Az utolsó morzsáig', 'Környékbeli pékség.', 'FOOD', 'bread'),
+    ('PRESSZO_HOLD', 'Presszó Hold', 'KAVEZO', ['#22223B', '#F2E9E4', '#C9ADA7'], 'Éjjel is nyitva', 'Retró presszó.', 'FOOD', 'cup'),
+    ('ZACC_KAVEZO', 'Zacc Kávézó', 'KAVEZO', ['#582F0E', '#FFE8D6', '#B6AD90'], 'A nap első öröme', 'Specialty kávézó.', 'FOOD', 'cup'),
+    ('LANGOS_EXPRESSZ', 'Lángos Expressz', 'GYORSETTEREM', ['#FFB703', '#023047', '#FB8500'], 'Forrón, gyorsan', 'Lángos- és gyorsbüfé.', 'FOOD', 'burger'),
+    ('GYORS_GULYAS', 'Gyors Gulyás', 'GYORSETTEREM', ['#9D0208', '#FFBA08', '#FFFFFF'], 'Bográcsból a pultra', 'Magyaros gyorsétterem.', 'FOOD', 'burger'),
+    ('PANNON_AUTOHAZ', 'Pannon Autóház', 'AUTOKERESKEDES', ['#0B3954', '#BFD7EA', '#FF5A5F'], 'Új autó, új út', 'Újautó-kereskedés (CORE 10.0 márkakereskedés).', 'VEHICLE', 'car'),
+    ('KILOMETER_HASZNALT', 'Kilométer Használtautó', 'HASZNALTAUTO', ['#3A5A40', '#DAD7CD', '#A3B18A'], 'Ellenőrzött múlt', 'Használtautó-telep (CORE 10.0 használtpiac).', 'VEHICLE', 'car'),
+    ('CSAVARKULCS_SZERVIZ', 'Csavarkulcs Szerviz', 'AUTOSZERVIZ', ['#212529', '#F8F9FA', '#FFC300'], 'Megcsináljuk', 'Autószerviz (CORE 10.0 javítás, kopás).', 'SERVICE', 'wrench'),
+    ('FEKPOFA_MUHELY', 'Fékpofa Műhely', 'AUTOSZERVIZ', ['#6C757D', '#FFFFFF', '#D00000'], 'Megállunk melletted', 'Gumi- és fékszerviz.', 'SERVICE', 'wrench'),
+    ('HABZO_AUTOMOSO', 'Habzó Autómosó', 'AUTOMOSO', ['#48CAE4', '#FFFFFF', '#023E8A'], 'Csillogó tisztaság', 'Kézi és gépi autómosó.', 'SERVICE', 'drop'),
+    ('TEGLATAR', 'Tégla-Tár Építőanyag', 'EPITOANYAG', ['#BB3E03', '#E9D8A6', '#001219'], 'Alapoktól a tetőig', 'Építőanyag-kereskedés (nyersanyag-lánc: kavics, homok).', 'RETAIL', 'brick'),
+    ('EZERMESTER', 'Ezermester Áruház', 'BARKACS', ['#F77F00', '#003049', '#FCBF49'], 'Csináld magad!', 'Barkácsáruház.', 'RETAIL', 'hammer'),
+    ('NEMESIS_NEMZETI_BANK', 'Nemesis Nemzeti Bank', 'BANKFIOK', ['#0E2A47', '#C9A227', '#FFFFFF'], 'Biztos alapokon', 'A meglévő játékbeli bankhálózat fiókjai (CORE 3.0 bank).', 'BANK', 'coin'),
+    ('GARAS_TAKAREK', 'Garas Takarék', 'BANKFIOK', ['#386641', '#F2E8CF', '#BC4749'], 'Garasra pontosan', 'Takarékszövetkezet-hálózat (fiktív).', 'BANK', 'coin'),
+    ('VEDOHALO', 'Védőháló Biztosító', 'BIZTOSITO', ['#1D3557', '#A8DADC', '#E63946'], 'Mindig alattad', 'Biztosító (CORE 10.1 KGFB és casco).', 'SERVICE', 'umbrella'),
+    ('KULCSLYUK', 'Kulcslyuk Ingatlan', 'INGATLANIRODA', ['#6D597A', '#FFFFFF', '#E56B6F'], 'Kinyitjuk az ajtót', 'Ingatlaniroda (CORE ingatlanpiac).', 'SERVICE', 'key'),
+    ('POSTAGALAMB', 'Postagalamb Futár', 'FUTARSZOLGALAT', ['#FFD166', '#073B4C', '#FFFFFF'], 'Még ma odaér', 'Futárszolgálat (munkaerő-modul: futár).', 'LOGISTICS', 'box'),
+    ('ALFOLD_FUVAR', 'Alföld Fuvar', 'FUVAROZO', ['#8D0801', '#FFFFFF', '#3D3D3D'], 'Ezer kilométer, egy partner', 'Fuvarozócég (kamionfuvar).', 'LOGISTICS', 'truck'),
+    ('SZEKER_LOGISZTIKA', 'Szekér Logisztika', 'FUVAROZO', ['#283618', '#FEFAE0', '#DDA15E'], 'Rakjuk, visszük', 'Regionális logisztika.', 'LOGISTICS', 'truck'),
+    ('HIDFO_SZALLO', 'Hídfő Szálló', 'SZALLODA', ['#2B2D42', '#EDF2F4', '#D90429'], 'Pihenj a víz mellett', 'Városi szálloda.', 'HOSPITALITY', 'bed'),
+    ('DUNAKAVICS_HOTEL', 'Dunakavics Hotel', 'SZALLODA', ['#5F0F40', '#FB8B24', '#FFFFFF'], 'Kényelem a parton', 'Wellness szálloda.', 'HOSPITALITY', 'bed'),
+    ('ROMKERT', 'Romkert Klub', 'SZORAKOZOHELY', ['#3C096C', '#FF9E00', '#FFFFFF'], 'Itt kezdődik az éjszaka', 'Belvárosi szórakozóhely.', 'HOSPITALITY', 'music'),
+    ('NEONBARKA', 'Neonbárka', 'SZORAKOZOHELY', ['#FF006E', '#3A86FF', '#000000'], 'Hullámzó éjszakák', 'Hajós klub (fiktív).', 'HOSPITALITY', 'music'),
+    ('VASAKARAT', 'Vasakarat Edzőterem', 'EDZOTEREM', ['#000000', '#E63946', '#FFFFFF'], 'Erősebb holnap', 'Edzőterem (LIFE képességek: erőnlét).', 'SERVICE', 'dumbbell'),
+    ('LENDULET_FITNESS', 'Lendület Fitness', 'EDZOTEREM', ['#06D6A0', '#073B4C', '#FFFFFF'], 'Mozdulj!', 'Csoportos órák, kardió.', 'SERVICE', 'dumbbell'),
+]
+
+CATEGORY_HU = {
+    'ELELMISZER': 'Élelmiszerbolt', 'SZUPERMARKET': 'Szupermarket', 'DOHANYBOLT': 'Dohánybolt', 'BENZINKUT': 'Benzinkút', 'EV_TOLTO': 'Elektromos töltőállomás',
+    'GYOGYSZERTAR': 'Gyógyszertár', 'RUHABOLT': 'Ruhabolt', 'ETTEREM': 'Étterem', 'PEKSEG': 'Pékség', 'KAVEZO': 'Kávézó', 'GYORSETTEREM': 'Gyorsétterem',
+    'AUTOKERESKEDES': 'Autókereskedés', 'HASZNALTAUTO': 'Használtautó-kereskedés', 'AUTOSZERVIZ': 'Autószerviz', 'AUTOMOSO': 'Autómosó', 'EPITOANYAG': 'Építőanyag-kereskedés',
+    'BARKACS': 'Barkácsbolt', 'BANKFIOK': 'Bankfiók', 'BIZTOSITO': 'Biztosító', 'INGATLANIRODA': 'Ingatlaniroda', 'FUTARSZOLGALAT': 'Futárszolgálat', 'FUVAROZO': 'Fuvarozócég',
+    'SZALLODA': 'Szálloda', 'SZORAKOZOHELY': 'Szórakozóhely', 'EDZOTEREM': 'Edzőterem',
+}
+
+# kategória → interakciós pont fajta + a meglévő NEMESIS-szolgáltatás (nincs párhuzamos gazdasági rendszer)
+CATEGORY_SERVICE = {
+    'ELELMISZER': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'SZUPERMARKET': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'),
+    'DOHANYBOLT': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'BENZINKUT': ('TANKOLAS', 'GAME_BRIDGE VEHICLE_REFUEL + GET /api/auto/stations'),
+    'EV_TOLTO': ('EV_TOLTES', 'GAME_BRIDGE VEHICLE_REFUEL (EV) + GET /api/auto/stations'), 'GYOGYSZERTAR': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'),
+    'RUHABOLT': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'ETTEREM': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'PEKSEG': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'),
+    'KAVEZO': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'GYORSETTEREM': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'),
+    'AUTOKERESKEDES': ('BOLT_PENZTAR', 'POST /api/auto/dealer/buy'), 'HASZNALTAUTO': ('BOLT_PENZTAR', 'POST /api/auto/used/:id/buy'),
+    'AUTOSZERVIZ': ('JAVITAS', 'WORK AUTOSZERELO feladat (/api/work)'), 'AUTOMOSO': ('AUTOMOSAS', 'WORK szolgáltatás (/api/work)'),
+    'EPITOANYAG': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'BARKACS': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'),
+    'BANKFIOK': ('BANK_UGYINTEZES', 'POST /api/economy/:cid/move + /api/bank'), 'BIZTOSITO': ('INFORMACIO', 'POST /api/auto/casco, GET /api/auto/vehicles/:id/insurance-quote'),
+    'INGATLANIRODA': ('INFORMACIO', 'GET /api/properties'), 'FUTARSZOLGALAT': ('MUNKAHELY', '/api/work (FUTAR)'), 'FUVAROZO': ('MUNKAHELY', '/api/work (KAMIONSOFOR)'),
+    'SZALLODA': ('INFORMACIO', 'GET /api/properties (bérlés)'), 'SZORAKOZOHELY': ('BOLT_PENZTAR', 'POST /api/shops/:id/buy'), 'EDZOTEREM': ('INFORMACIO', '/api/life (képességek)'),
+}
+INST_POINT = {
+    'RENDORKAPITANYSAG': ('MDT_TERMINAL', 'GET /api/gov/police (MDT)', 'DUTY'), 'KULONLEGES_EGYSEG': ('MDT_TERMINAL', 'GET /api/police/units', 'DUTY'),
+    'MENTOALLOMAS': ('JARMU_KIADO', 'POST /api/hu/service-vehicles/:id/checkout', 'DUTY'), 'KORHAZ': ('KORHAZ_FELVETEL', '/api/gov/health', 'PUBLIC'),
+    'SURGOSSEGI': ('KORHAZ_FELVETEL', '/api/gov/health', 'PUBLIC'), 'TUZOLTOSAG': ('JARMU_KIADO', 'POST /api/hu/service-vehicles/:id/checkout', 'DUTY'),
+    'BIROSAG': ('BIROSAGI_IRODA', '/api/gov/justice', 'PUBLIC'), 'UGYESZSEG': ('BIROSAGI_IRODA', '/api/gov/justice', 'PUBLIC'),
+    'BV_INTEZET': ('INFORMACIO', '/api/gov/prison (látogatás)', 'PUBLIC'), 'KORMANYABLAK': ('KORMANYABLAK_UGYFELSZOLGALAT', '/api/gov/citizen + POST /api/hu/plates/request', 'PUBLIC'),
+    'VAROSHAZA': ('INFORMACIO', '/api/gov/institutions', 'PUBLIC'), 'ONKORMANYZAT': ('INFORMACIO', '/api/gov/institutions', 'PUBLIC'),
+    'ADOHATOSAG': ('ADOUGYINTEZES', 'GET /api/economy/:cid/summary (adó)', 'PUBLIC'), 'KOZPONTI_BANK': ('BANK_UGYINTEZES', '/api/economy', 'PUBLIC'),
+    'AUTOSISKOLA': ('VIZSGAHELY', '/api/gov/transport', 'PUBLIC'), 'RENDORAKADEMIA': ('VIZSGAHELY', '/api/police/trainings', 'STAFF'),
+    'SZAKKEPZO': ('VIZSGAHELY', '/api/life (képzés)', 'PUBLIC'), 'KOZLEKEDESI_HATOSAG': ('KORMANYABLAK_UGYFELSZOLGALAT', '/api/gov/transport', 'PUBLIC'),
+    'KOZUTKEZELO': ('MUNKAHELY', '/api/work (KOZUTKEZELO)', 'STAFF'),
+}

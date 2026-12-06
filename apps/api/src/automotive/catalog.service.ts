@@ -35,7 +35,7 @@ export class CatalogService {
       powerKw: m.power_kw, topSpeed: m.top_speed, weightKg: m.weight_kg, seats: m.seats, yearFrom: m.year_from, licenseClass: m.license_class, licenseStatus: m.license_status, platformMap: m.platform_map,
       integrationStatus: m.integration_status, plateTemplate: m.plate_template, dealerSold: m.dealer_sold, serviceOnly: !!m.spec?.csak_intezmeny || !!m.institution_code, spec: m.spec, active: m.active,
       brand: m.brand_code, segment: m.segment, description: m.description, institution: m.institution_code, unitPrefix: m.unit_prefix, liveryAsset: m.livery_asset, legacyMake: m.legacy_make, isNew3dModel: m.is_new_3d_model })),
-      categories: CATEGORY_HU, tiers: TIER_HU, brands: await this.db.selectFrom('vehicle_brands').selectAll().orderBy('code').execute().catch(() => []) };
+      categories: CATEGORY_HU, tiers: TIER_HU, brands: await this.db.selectFrom('vehicle_brands').selectAll().where('active', '=', true).orderBy('code').execute().catch(() => []) };
   }
   plates() { return this.db.selectFrom('plate_templates').selectAll().orderBy('code').execute().then((items: any) => ({ items })); }
   /** tulajdonosi szerkesztés: minden mező indoklással; a meglévő járművek vételára és szerződései NEM változnak (csak a jövőbeli vásárlások ára) */
@@ -60,7 +60,7 @@ export class CatalogService {
     return this.c.tx(async (t) => {
       if (await t.selectFrom('vehicle_models').select('code').where('code', '=', d.code).executeTakeFirst()) throw conflict('DUPLICATE_MODEL_CODE', `Már létezik ${d.code} kódú járműtípus.`);
       const brand = String(d.brandCode || d.brand || '').toUpperCase();
-      if (!(await t.selectFrom('vehicle_brands').select('code').where('code', '=', brand).executeTakeFirst())) throw bad('UNKNOWN_BRAND', 'Létező márkakód (brandCode) kötelező.');
+      if (!(await t.selectFrom('vehicle_brands').select('code').where('code', '=', brand).where('active', '=', true).executeTakeFirst())) throw bad('UNKNOWN_BRAND', 'Létező márkakód (brandCode) kötelező.');
       if ((d.platformMap?.fivem ?? null) === null && d.integrationStatus === 'FIVEM_ELONEZET') throw bad('MISSING_MODEL', 'FiveM-előnézethez FiveM-modell kell (vagy NEM_ELERHETO_MODELL státusz).');
       await t.insertInto('vehicle_models').values({ code: d.code, brand_code: brand, segment: d.segment || null, description: d.description || null, make: String(d.make).slice(0, 40), model: String(d.model).slice(0, 60), class: d.class || 'KOMPAKT', price: BigInt(d.price).toString(), seats: Number(d.seats || 4), trunk_capacity_g: Number(d.trunkG || 200000),
         category: d.category || 'CIVIL', hu_name: d.huName || null, price_tier: d.tier || 'KOZEP', fuel_type: d.fuelType || 'BENZIN', tank_l: Number(d.tankL ?? 50), battery_kwh: Number(d.batteryKwh || 0), cons_l100: Number(d.consL100 ?? 7), cons_kwh100: Number(d.consKwh100 || 0),

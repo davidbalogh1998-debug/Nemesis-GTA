@@ -365,6 +365,17 @@ export class FivemService {
       case 'hu.wear': { const r = FivemAssetHooks.uniformCheck ? await FivemAssetHooks.uniformCheck(s.character_id, String(p.item || '').toUpperCase()) : { ok: false, code: 'NOT_AVAILABLE' };
         if (!r.ok) throw forbidden(r.code, r.reason || 'Ezt a ruhát nem veheted fel.'); return r; }
       case 'hu.vehicle.label': { const m = await this.db.selectFrom('vehicle_models').select(['code', 'hu_name', 'make', 'model', 'brand_code', 'institution_code', 'unit_prefix']).where(sql`platform_map->>'fivem'`, '=', String(p.model || '')).execute(); return { items: m }; }
+      // ---- CORE 12.0: Hungarian World (nemesis-world, nemesis-hu-demo) – csak publikált verzió; a kliens külön ellenőrzi ----
+      case 'hu.world': return FivemAssetHooks.world ? FivemAssetHooks.world() : { version: null, items: [] };
+      case 'hu.world.ads': return FivemAssetHooks.worldAds ? FivemAssetHooks.worldAds() : { items: [] };
+      case 'hu.world.use': {
+        if (!FivemAssetHooks.world || !FivemAssetHooks.worldUse) throw conflict('NOT_AVAILABLE', 'A világréteg nem érhető el.');
+        const w = await FivemAssetHooks.world(); const it = (w.items || []).find((x: any) => x.entity === 'POINT' && x.code === String(p.point || '').toUpperCase());
+        if (!it) throw notFound('POINT_NOT_MAPPED', 'Ez az interakciós pont nincs a publikált FiveM-világban.');
+        if (!isPos(d.pos) || Math.hypot((d.pos as any).x - it.x, (d.pos as any).y - it.y) > 8) throw forbidden('TOO_FAR', 'Túl messze vagy az interakciós ponttól (szerveroldali pozíció).');
+        const ch = await this.db.selectFrom('characters').select('public_id').where('id', '=', s.character_id).executeTakeFirstOrThrow();
+        return FivemAssetHooks.worldUse(u, ch.public_id, it.buildingCode, it.code);
+      }
       case 'hu.showroom': {   // csak fejlesztői környezet (FIVEM_PREVIEW=on és FIVEM_DEV_SHOWROOM=on), csak teszt-fiók
         if (process.env.FIVEM_DEV_SHOWROOM !== 'on') throw forbidden('SHOWROOM_DISABLED', 'A bemutatóhelyszín csak fejlesztői környezetben érhető el.');
         if (!(await this.db.selectFrom('users').select('is_test').where('id', '=', u.id).executeTakeFirst())?.is_test) throw forbidden('TEST_ACCOUNT_ONLY', 'Csak teszt-fiókkal.');

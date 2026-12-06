@@ -22,7 +22,7 @@ CIVIL = [
  # --- családi ---
  ("DUNARA_TAVASZ", 0, "DUNARA", "CSALADI", "CIVIL", "SZEDAN", "Dunara Tavasz 2.0", "Tavasz 2.0", 1200000, "KOZEP", "BENZIN", 55, 0, 7.5, 0, 96, 190, 1400, 5, 2021, "B", "premier", "SZEMELY", "Klasszikus családi szedán, kényelmes futóművel és nagy csomagtérrel."),
  ("DUNARA_HARGITA", 0, "DUNARA", "CSALADI", "CIVIL", "SZEDAN", "Dunara Hargita 2.4", "Hargita 2.4", 1600000, "KOZEP", "BENZIN", 60, 0, 8.5, 0, 110, 195, 1550, 5, 2020, "B", "stanier", "SZEMELY", "Nagy, tekintélyes szedán – taxisok és flották kedvence."),
- ("DUNA_HIBRID", 1, "VOLTERA", "CSALADI", "CIVIL", "SZEDAN", "Voltera Hibrid 1.8 szedán", "Hibrid 1.8", None, "KOZEP", "HIBRID", 43, 1.3, 4.5, 0, 90, 180, 1400, 5, 2023, "B", "asea", "SZEMELY", "Benzin–elektromos hibrid családi szedán. Városban szinte csak villannyal megy."),
+ ("DUNA_HIBRID", 1, "ZENGO", "CSALADI", "CIVIL", "SZEDAN", "Zengő Hibrid 1.8 szedán", "Hibrid 1.8", None, "KOZEP", "HIBRID", 43, 1.3, 4.5, 0, 90, 180, 1400, 5, 2023, "B", "asea", "SZEMELY", "Benzin–elektromos hibrid családi szedán. Városban szinte csak villannyal megy."),
  ("PANNON_SEDAN", 1, "DUNARA", "CSALADI", "CIVIL", "SZEDAN", "Dunara Szedán 1.6", "Szedán 1.6", None, "KOZEP", "BENZIN", 50, 0, 7.0, 0, 85, 185, 1250, 5, 2019, "B", "asea", "SZEMELY", "Egyszerű, tartós szedán. (A régi ára változatlan; a 10.1-es profil 1,6 milliót javasol.)"),
  # --- kombik ---
  ("TISZA_KOMBI", 1, "DUNARA", "KOMBI", "CIVIL", "KOMBI", "Dunara Tisza Kombi 2.0 TDI", "Tisza Kombi 2.0 TDI", None, "KOZEP", "DIZEL", 55, 0, 5.8, 0, 110, 205, 1500, 5, 2022, "B", "regina", "SZEMELY", "Modern dízel kombi hosszú utakra, nagy csomagtérrel."),
@@ -62,11 +62,11 @@ CIVIL = [
  ("TURVEX_PCJ", 0, "TURVEX", "MOTOR", "MOTOR", "MOTOR", "Turvex PCJ 600", "PCJ 600", 1100000, "KOZEP", "BENZIN", 17, 0, 5.0, 0, 75, 230, 190, 2, 2021, "A", "pcj", "MOTOR", "Középkategóriás sportmotor."),
  ("BAKOR_ENDURO", 0, "BAKOR", "MOTOR", "MOTOR", "MOTOR", "Bakor Enduro 450", "Enduro 450", 980000, "KOZEP", "BENZIN", 9, 0, 4.0, 0, 38, 140, 115, 1, 2022, "A", "sanchez", "MOTOR", "Könnyű terepmotor erdei ösvényekre."),
  # --- elektromos ---
- ("VOLTA_E1", 1, "VOLTERA", "ELEKTROMOS", "CIVIL", "KOMPAKT", "Voltera E1 városi", "E1", None, "BELEPO", "ELEKTROMOS", 0, 32, 0, 14.0, 60, 140, 1100, 4, 2024, "B", "dilettante", "ZOLD", "Kis hatótávú, olcsó elektromos városi autó."),
- ("VOLTERA_SZEDAN", 0, "VOLTERA", "ELEKTROMOS", "CIVIL", "SZEDAN", "Voltera Áram Szedán", "Áram Szedán", 1850000, "KOZEP", "ELEKTROMOS", 0, 58, 0, 16.5, 150, 175, 1750, 5, 2024, "B", "surge", "ZOLD", "Csendes elektromos családi szedán, 350 km hatótáv."),
- ("VOLTA_E5", 1, "VOLTERA", "ELEKTROMOS", "CIVIL", "PREMIUM", "Voltera E5 Grand", "E5 Grand", None, "PREMIUM", "ELEKTROMOS", 0, 90, 0, 18.0, 300, 220, 2200, 5, 2025, "B", "neon", "ZOLD", "Prémium elektromos gran turismo."),
- ("VOLTERA_VILLAM", 0, "VOLTERA", "ELEKTROMOS", "CIVIL", "SPORT", "Voltera Villám Roadster", "Villám Roadster", 7500000, "SPORT", "ELEKTROMOS", 0, 70, 0, 17.0, 220, 240, 1300, 2, 2024, "B", "voltic", "ZOLD", "Elektromos sportroadster – azonnali nyomaték."),
- ("VOLTERA_RAJ", 0, "VOLTERA", "ELEKTROMOS", "CIVIL", "SPORT", "Voltera Raj GT", "Raj GT", 12000000, "SPORT", "ELEKTROMOS", 0, 95, 0, 19.0, 420, 260, 2000, 4, 2025, "B", "raiden", "ZOLD", "Négyajtós elektromos sportszedán, 0–100 km/h 3 mp alatt."),
+ ("VOLTA_E1", 1, "ZENGO", "ELEKTROMOS", "CIVIL", "KOMPAKT", "Zengő E1 városi", "E1", None, "BELEPO", "ELEKTROMOS", 0, 32, 0, 14.0, 60, 140, 1100, 4, 2024, "B", "dilettante", "ZOLD", "Kis hatótávú, olcsó elektromos városi autó."),
+ ("VOLTERA_SZEDAN", 0, "ZENGO", "ELEKTROMOS", "CIVIL", "SZEDAN", "Zengő Áram Szedán", "Áram Szedán", 1850000, "KOZEP", "ELEKTROMOS", 0, 58, 0, 16.5, 150, 175, 1750, 5, 2024, "B", "surge", "ZOLD", "Csendes elektromos családi szedán, 350 km hatótáv."),
+ ("VOLTA_E5", 1, "ZENGO", "ELEKTROMOS", "CIVIL", "PREMIUM", "Zengő E5 Grand", "E5 Grand", None, "PREMIUM", "ELEKTROMOS", 0, 90, 0, 18.0, 300, 220, 2200, 5, 2025, "B", "neon", "ZOLD", "Prémium elektromos gran turismo."),
+ ("VOLTERA_VILLAM", 0, "ZENGO", "ELEKTROMOS", "CIVIL", "SPORT", "Zengő Villám Roadster", "Villám Roadster", 7500000, "SPORT", "ELEKTROMOS", 0, 70, 0, 17.0, 220, 240, 1300, 2, 2024, "B", "voltic", "ZOLD", "Elektromos sportroadster – azonnali nyomaték."),
+ ("VOLTERA_RAJ", 0, "ZENGO", "ELEKTROMOS", "CIVIL", "SPORT", "Zengő Raj GT", "Raj GT", 12000000, "SPORT", "ELEKTROMOS", 0, 95, 0, 19.0, 420, 260, 2000, 4, 2025, "B", "raiden", "ZOLD", "Négyajtós elektromos sportszedán, 0–100 km/h 3 mp alatt."),
 ]
 
 # szolgálati járművek: (kód, meglévő?, márka, intézmény, kategória, osztály, magyar név, modellnév, ár, hajtás, fivem, rendszámsablon, festés-sablon, egységazonosító-előtag, leírás)
@@ -84,8 +84,8 @@ SERVICE = [
  ("TUZOLTO_MATYAS", 1, "RADON", "NKSZ", "TUZOLTO", "TUZOLTO", "Tűzoltóautó", "Tűzoltó", None, "DIZEL", "firetruk", "TUZOLTO", "truck", "NKSZ-T", "Vízszállító gyorsbeavatkozó gépjárműfecskendő."),
  ("TUZOLTO_MUSZAKI", 0, "RADON", "NKSZ", "TUZOLTO", "TUZOLTO", "Műszaki mentőjármű", "Műszaki mentő", 42000000, "DIZEL", "mule", "TUZOLTO", "truck", "NKSZ-MM", "Darus műszaki mentő balesetekhez és feszítővágóval."),
  ("TUZOLTO_PARANCSNOKI", 0, "BAKOR", "NKSZ", "TUZOLTO", "TUZOLTO", "Parancsnoki jármű", "Parancsnoki", 13000000, "DIZEL", "fbi2", "TUZOLTO", "suv", "NKSZ-P", "Kárhelyparancsnoki terepjáró."),
- ("VAROSI_BUSZ_12", 1, "IKARON", "NKV", "BUSZ", "BUSZ", "Kék városi busz (12 m, szóló)", "Városi 12", None, "DIZEL", "bus", "BUSZ", "bus", "NKV", "Alacsony padlós szóló városi autóbusz. (A korábbi „csuklós” megnevezés téves volt.)"),
- ("IKARON_CSUKLOS", 0, "IKARON", "NKV", "BUSZ", "BUSZ", "Csuklós városi busz (18 m)", "Városi 18", 68000000, "DIZEL", None, "BUSZ", "bus", "NKV", "NEM ELÉRHETŐ A FIVEM-BEN: a GTA V-ben nincs csuklós buszmodell. Csak webes katalógustétel; saját modellt igényel."),
+ ("VAROSI_BUSZ_12", 1, "VARKONY", "NKV", "BUSZ", "BUSZ", "Kék városi busz (12 m, szóló)", "Városi 12", None, "DIZEL", "bus", "BUSZ", "bus", "NKV", "Alacsony padlós szóló városi autóbusz. (A korábbi „csuklós” megnevezés téves volt.)"),
+ ("IKARON_CSUKLOS", 0, "VARKONY", "NKV", "BUSZ", "BUSZ", "Csuklós városi busz (18 m)", "Városi 18", 68000000, "DIZEL", None, "BUSZ", "bus", "NKV", "NEM ELÉRHETŐ A FIVEM-BEN: a GTA V-ben nincs csuklós buszmodell. Csak webes katalógustétel; saját modellt igényel."),
  ("PANNON_TAXI", 1, "DUNARA", "TAXI", "TAXI", "TAXI", "Sárga taxi (Dunara Hibrid)", "Taxi", None, "HIBRID", "taxi", "TAXI", "taxi", "TX", "Sárga, tetőjeles városi taxi."),
  ("NKV_SZOLGALATI", 0, "CSEPRA", "NKV", "KOZUT", "KOZUT", "Közlekedési szolgálati jármű", "NKV szolgálati", 5200000, "DIZEL", "utillitruck3", "KOZUT", "pickup", "NKV-SZ", "Forgalomirányítók és jegyellenőrök szolgálati pickupja."),
  ("KOZUT_SEPRO", 1, "CSEPRA", "NKK", "KOZUT", "KOZUT", "Közútkezelő szolgálati teherautó", "Közútkezelő", None, "DIZEL", "utillitruck", "KOZUT", "truck", "NKK", "Narancssárga közútkezelő jármű villogóval."),

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- MATRICA-LAP: a freemode ruhadarab (jbib/felső) eredeti textúrájának UV-elrendezésére illesztendő (5. lépés). Átlátszó háttér. -->
+<g id="hat_felirat"><rect x="112" y="80" width="800" height="200" rx="12" fill="#0B3D91"/><text x="512" y="220" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="104" fill="#FFFFFF" text-anchor="middle" letter-spacing="4">RENDŐRSÉG</text></g>
+<g id="mell_embléma" transform="translate(112 380)"><circle cx="150" cy="150" r="140" fill="#0B3D91"/><path d="M150 50 L230 82 V150 C230 200 194 236 150 254 C106 236 70 200 70 150 V82 Z" fill="#FFFFFF"/><text x="150" y="182" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="60" fill="#0B3D91" text-anchor="middle">NRK</text></g>
+<g id="valltapasz" transform="translate(512 380)"><rect width="400" height="300" rx="40" fill="#0B3D91" stroke="#C9A227" stroke-width="14"/><text x="200" y="140" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="800" font-size="70" fill="#FFFFFF" text-anchor="middle">NEMESIS</text><text x="200" y="225" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="700" font-size="56" fill="#C9A227" text-anchor="middle">RENDŐRSÉG</text></g>
+<g id="nevtabla" transform="translate(112 760)"><rect width="520" height="120" rx="10" fill="#1C1C1C"/><text x="260" y="82" font-family="Inter, 'DejaVu Sans', sans-serif" font-weight="700" font-size="58" fill="#FFFFFF" text-anchor="middle">R. 1042</text></g>
+<text x="512" y="1010" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="20" fill="#888" text-anchor="middle">NEMESIS RP – fiktív arculat. Saját grafika.</text>
+</svg>

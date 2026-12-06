@@ -3,11 +3,13 @@ import { NestFactory } from '@nestjs/core';
 import { ValidationPipe, Logger } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import helmet from 'helmet';
+import { json } from 'express';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { config, assertProductionConfig } from './config/config';
 import { runMigrations } from './db/migrate';
 import { DbErrorFilter } from './common/db-errors.filter';
+import { assertNoDevMoney } from './economy/devmoney.guard';
 
 // BigInt biztonságos JSON-kimenete (szövegként, pontosságvesztés nélkül)
 (BigInt.prototype as any).toJSON = function () { return this.toString(); };
@@ -19,6 +21,10 @@ export async function createApp() {
   app.setGlobalPrefix('api');
   app.use(helmet({ contentSecurityPolicy: false }));
   app.use(cookieParser());
+  // CORE 12.0: a világ importja (NEMESIS-WORLD-1, ~1 MB) – csak ezen az egy tulajdonosi útvonalon nagyobb a JSON-korlát (máshol marad az alapértelmezett 100 kB)
+  // (burkoló függvényben: így a Nest a saját globális JSON-feldolgozóját továbbra is regisztrálja – név szerint ismeri fel)
+  const worldImportJson = json({ limit: '8mb' });
+  app.use('/api/owner/world/import', (req: any, res: any, next: any) => worldImportJson(req, res, next));
   app.enableCors({ origin: config.webOrigin.split(','), credentials: true });
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: true, transform: true,
     exceptionFactory: (errs) => { const { BadRequestException } = require('@nestjs/common');
@@ -26,7 +32,7 @@ export async function createApp() {
   app.useGlobalFilters(new DbErrorFilter(app.getHttpAdapter()));
   (app.getHttpAdapter().getInstance() as any).set('trust proxy', 1);
   if (config.swagger) {
-    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('11.0.0-dev').addBearerAuth().build());
+    const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('12.0.0-dev').addBearerAuth().build());
     SwaggerModule.setup('api/docs', app, doc);
   }
   app.enableShutdownHooks();
@@ -78,6 +84,8 @@ async function bootstrap() {
   const wsWorkers = Math.max(0, parseInt(process.env.WS_WORKERS || '0', 10));
   if (cluster.isPrimary) {
     if (process.env.MIGRATE_ON_START !== 'false') await runMigrations(config.databaseUrl);
+    // CORE 11.1: éles módban fejlesztői pénzkibocsátást tartalmazó adatbázissal nem indulunk
+    if (config.isProd) await assertNoDevMoney(config.databaseUrl);
     const wsPool = Math.max(2, parseInt(process.env.WS_DB_POOL || '8', 10));
     const pool = await poolBudget(workers, wsWorkers * wsPool);
     config.dbPoolMax = pool;

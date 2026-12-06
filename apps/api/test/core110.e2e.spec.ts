@@ -130,7 +130,7 @@ async function member(p: P, inst: string, level: number, onDuty: boolean) {
 describe('Márkák és katalógus', () => {
   it('8 fiktív márka, ≥30 civil típus, Csepel/Rába nevek lecserélve az azonosítók megtartásával, nincs „új 3D modell” állítás', async () => {
     const cat = ok(await http.get('/api/auto/catalog?all=1')).body;
-    expect(cat.brands.map((b: any) => b.code).sort()).toEqual(['BAKOR', 'CSEPRA', 'DUNARA', 'IKARON', 'PANNOR', 'RADON', 'TURVEX', 'VOLTERA']);
+    expect(cat.brands.map((b: any) => b.code).sort()).toEqual(['BAKOR', 'CSEPRA', 'DUNARA', 'PANNOR', 'RADON', 'TURVEX', 'VARKONY', 'ZENGO']);   // CORE 11.1: VOLTERA→ZENGO, IKARON→VARKONY (szándékos)
     const civil = cat.items.filter((m: any) => m.segment && !['SZOLGALATI', 'TEHER'].includes(m.segment));
     expect(civil.length).toBeGreaterThanOrEqual(30);
     expect(new Set(civil.map((m: any) => m.segment)).size).toBe(10);

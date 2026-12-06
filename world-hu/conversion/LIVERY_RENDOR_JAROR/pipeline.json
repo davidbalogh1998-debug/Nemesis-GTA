@@ -1,0 +1,59 @@
+{
+ "asset": "LIVERY_RENDOR_JAROR",
+ "kind": "Járműfestés",
+ "source": "assets-hu/liveries/RENDOR_JAROR/livery.svg",
+ "gtaV_base_model": "police",
+ "target_texture": "az alapmodell festhető (sign/livery) textúrája – a pontos név a CodeWalkerben exportált .ytd-ből olvasandó ki (nem találgatunk)",
+ "steps": [
+  {
+   "n": 1,
+   "step": "Forrás (koncepció)",
+   "status": "KESZ",
+   "file": "assets-hu/liveries/RENDOR_JAROR/livery.svg"
+  },
+  {
+   "n": 2,
+   "step": "Matrica-lap SVG (szerkeszthető, elemenként)",
+   "status": "KESZ",
+   "file": "conversion/LIVERY_RENDOR_JAROR/matricalap.svg"
+  },
+  {
+   "n": 3,
+   "step": "PNG textúraforrás 2048×2048, alfa",
+   "status": "KESZ",
+   "file": "conversion/LIVERY_RENDOR_JAROR/matricalap_2048.png"
+  },
+  {
+   "n": 4,
+   "step": "DDS DXT5 (BC3) + mipmap-lánc (ImageMagick)",
+   "status": "KESZ",
+   "file": "conversion/LIVERY_RENDOR_JAROR/matricalap_2048_dxt5.dds",
+   "dds": {
+    "width": 2048,
+    "height": 2048,
+    "mipmaps": 12,
+    "fourcc": "DXT5",
+    "bytes": 5592560,
+    "sha256": "15675ac34d2ca173ea27fc241fbc899d0faecb34a5b5d0ccde0b4b2c1effdf52"
+   }
+  },
+  {
+   "n": 5,
+   "step": "Illesztés a játékmodell UV-sablonjára (az eredeti textúra exportja alapján)",
+   "status": "BLOCKED_BY_TOOLS",
+   "tool": "CodeWalker (Windows) + GIMP/Krita"
+  },
+  {
+   "n": 6,
+   "step": "YTD-csomagolás",
+   "status": "BLOCKED_BY_TOOLS",
+   "tool": "CodeWalker – Tools › YTD editor (nincs Linuxos, nyílt parancssori YTD-író a gépen)"
+  },
+  {
+   "n": 7,
+   "step": "Streamelés FiveM-resource-ból + valódi klienses ellenőrzés",
+   "status": "BLOCKED_BY_TOOLS",
+   "tool": "valódi FiveM-kliens"
+  }
+ ]
+}

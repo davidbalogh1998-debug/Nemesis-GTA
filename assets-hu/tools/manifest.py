@@ -68,8 +68,9 @@ def main():
     for a in out: rows.append(f"| `{a['id']}` | {a['category']} | {a['name_hu']} | {a['version']} | {a['total_bytes']} | `{a['checksum'][:16]}…` | {', '.join(a['platforms'])} | {', '.join(a['status_flags'])} |")
     rows += ['', '## Márkanevek – névütközés-előkeresés (2026-12-06, nyilvános webes keresés, NEM jogi védjegykutatás)', '',
              '| Márka | Eredmény | Javaslat |', '|---|---|---|',
-             '| VOLTERA | Létező amerikai EV-töltőinfrastruktúra cég (azonos ágazat) | **UTKOZES_GYANU** – végleges használat előtt csere javasolt |',
-             '| IKARON | Hangzásban a valós Ikarus buszmárkára emlékeztet | **UTKOZES_GYANU** – csere javasolt |',
+             '| ZENGŐ (a VOLTERA helyett, 12.0) | Járműipari márkát nem találtunk; a Zengő egy mecseki hegycsúcs neve is (földrajzi név) | munkanév – jogi ellenőrzés nyitott |',
+             '| VÁRKONY (az IKARON helyett, 12.0) | Busz- vagy járműmárkát nem találtunk | munkanév – jogi ellenőrzés nyitott |',
+             '| VOLTERA, IKARON | 12.0-ban visszavonva (ütközésgyanú) | – |',
              '| CSEPRA | A „Csep-” előtag valós magyar márkát idézhet | UTKOZES_GYANU – jogi ellenőrzés |',
              '| RÁDON | Valós magyar járműgyártóra emlékeztethet | UTKOZES_GYANU – jogi ellenőrzés |',
              '| PANNOR | Hasonló nevű „Panor Corp.” járműlámpa-védjegye (eltérő írásmód) | munkanév – jogi ellenőrzés |',

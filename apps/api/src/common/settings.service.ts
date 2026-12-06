@@ -259,6 +259,7 @@ export const SETTINGS: Record<string, Def> = {
   plate_fee_change:       { group: 'Járművek – rendszám', label: 'Rendszámcsere díja', kind: 'int', min: 0, max: 10_000_000, unit: 'NFt', def: () => 8000 },
   plate_fee_lost:         { group: 'Járművek – rendszám', label: 'Elveszett rendszám pótlásának díja', kind: 'int', min: 0, max: 10_000_000, unit: 'NFt', def: () => 12000 },
   plate_fee_vanity:       { group: 'Járművek – rendszám', label: 'Egyedi rendszám díja', kind: 'int', min: 0, max: 100_000_000, unit: 'NFt', def: () => 150000 },
+  ad_max_days:            { group: 'Világ – reklám', label: 'Egy hirdetés leghosszabb megjelenése', kind: 'int', min: 1, max: 90, unit: 'nap', def: () => 30 },
   ins_pricing_mode:       { group: 'Járművek – biztosítás', label: 'Díjszámítás (1 = értékarányos, kategória + kártörténet; 0 = régi fix napidíj)', kind: 'int', min: 0, max: 1, def: () => 1 },
   ins_params:             { group: 'Járművek – biztosítás', label: 'Értékarányos díjparaméterek (KGFB alapdíj kategóriánként, értékhányad, casco-díjtétel, csomagok, bonus-malus)', kind: 'json', def: () => require('../automotive/insurance.pricing').DEFAULT_INS },
   auto_casco_bps_month:     { group: 'Járművek – biztosítás', label: 'Casco díja 30 napra a piaci érték %-ában', kind: 'int', min: 0, max: 2000, unit: 'bp', def: () => 120 },

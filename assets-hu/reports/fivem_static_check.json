@@ -1,6 +1,6 @@
 {
- "passed": 71,
- "total": 71,
+ "passed": 141,
+ "total": 141,
  "results": [
   {
    "check": "nemesis-assets-core: fxmanifest.lua",
@@ -19,6 +19,21 @@
   },
   {
    "check": "nemesis-assets-core: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core/shared.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core/client.lua: Lua 5.4 szintaxis",
    "ok": true,
    "info": ""
   },
@@ -44,6 +59,26 @@
   },
   {
    "check": "nemesis-dev-showroom: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom/server.lua: Lua 5.4 szintaxis",
    "ok": true,
    "info": ""
   },
@@ -78,6 +113,21 @@
    "info": ""
   },
   {
+   "check": "nemesis-licenseplates/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
    "check": "nemesis-licenseplates: modellnevek az ellenőrzött GTA V listában",
    "ok": true,
    "info": ""
@@ -104,6 +154,21 @@
   },
   {
    "check": "nemesis-uniforms: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms/client.lua: Lua 5.4 szintaxis",
    "ok": true,
    "info": ""
   },
@@ -138,6 +203,21 @@
    "info": ""
   },
   {
+   "check": "nemesis-vehicle-localization/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
    "check": "nemesis-vehicle-localization: modellnevek az ellenőrzött GTA V listában",
    "ok": true,
    "info": ""
@@ -164,6 +244,21 @@
   },
   {
    "check": "nemesis-vehicles-civil: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil/client.lua: Lua 5.4 szintaxis",
    "ok": true,
    "info": ""
   },
@@ -198,6 +293,21 @@
    "info": ""
   },
   {
+   "check": "nemesis-vehicles-ems/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
    "check": "nemesis-vehicles-ems: modellnevek az ellenőrzött GTA V listában",
    "ok": true,
    "info": ""
@@ -224,6 +334,21 @@
   },
   {
    "check": "nemesis-vehicles-fire: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire/client.lua: Lua 5.4 szintaxis",
    "ok": true,
    "info": ""
   },
@@ -258,6 +383,21 @@
    "info": ""
   },
   {
+   "check": "nemesis-vehicles-industrial/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
    "check": "nemesis-vehicles-industrial: modellnevek az ellenőrzött GTA V listában",
    "ok": true,
    "info": ""
@@ -284,6 +424,21 @@
   },
   {
    "check": "nemesis-vehicles-police: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police/client.lua: Lua 5.4 szintaxis",
    "ok": true,
    "info": ""
   },
@@ -318,6 +473,21 @@
    "info": ""
   },
   {
+   "check": "nemesis-vehicles-public/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
    "check": "nemesis-vehicles-public: modellnevek az ellenőrzött GTA V listában",
    "ok": true,
    "info": ""
@@ -348,12 +518,192 @@
    "info": ""
   },
   {
+   "check": "nemesis-workwear/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
    "check": "nemesis-workwear: modellnevek az ellenőrzött GTA V listában",
    "ok": true,
    "info": ""
   },
   {
    "check": "nemesis-workwear: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: nincs kitalált GTA VI azonosító / nincs valódi pénzes hívás",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: csak fejlesztői konvarral fut",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo/server.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-hu-demo: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world: nincs kitalált GTA VI azonosító / nincs valódi pénzes hívás",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world/shared.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: nincs kitalált GTA VI azonosító / nincs valódi pénzes hívás",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: a configban hivatkozott textúrák a files listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: futásidejű textúrák kettő hatványú méretűek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs/client.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-world-signs: nincs bináris játékfájl",
    "ok": true,
    "info": ""
   }

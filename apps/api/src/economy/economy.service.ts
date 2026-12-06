@@ -11,6 +11,7 @@ import { config } from '../config/config';
 import { AuthUser } from '../common/auth.decorators';
 import { can } from '../common/roles';
 import { SettingsService } from '../common/settings.service';
+import { DEV_MINT_PATTERN } from './devmoney.guard';
 
 type Kind = 'CASH' | 'CHECKING' | 'SAVINGS';
 const KIND_HU: Record<string, string> = { CASH: 'Készpénz', CHECKING: 'Bankszámla', SAVINGS: 'Megtakarítás', BUSINESS: 'Vállalkozási számla', TREASURY: 'Államkincstár', ISSUANCE: 'Központi Bank', TAX_REVENUE: 'Adóbevétel' };
@@ -158,8 +159,11 @@ export class EconomyService {
     const today = await sql<{ s: string }>`SELECT COALESCE(SUM(p.amount),0)::text AS s FROM postings p JOIN journal_entries e ON e.id=p.entry_id
       WHERE e.type='MINT' AND p.amount > 0 AND e.created_at > now() - interval '24 hours' AND e.idempotency_key <> ${'mint:' + key}`.execute(this.db);
     if (BigInt(today.rows[0].s) + amount > daily) throw bad('MINT_DAILY_LIMIT', `A napi kibocsátási keret (${fmtNft(daily)}) túllépve.`);
+    if (config.isProd && DEV_MINT_PATTERN.test(reason)) throw bad('DEV_MINT_FORBIDDEN', 'Éles környezetben fejlesztői/teszt célú pénzkibocsátás nem engedélyezett.');
     const iss = await this.systemAccount('ISSUANCE'), tre = await this.systemAccount('TREASURY');
     const r = await this.ledger.post({ idempotencyKey: `mint:${key}`, type: 'MINT', reason: `Pénzkibocsátás – ${reason}`, actorUserId: u.id, lines: [{ accountId: iss.id, amount: -amount }, { accountId: tre.id, amount }] });
+    // CORE 11.1: nem éles környezetben a kibocsátás fejlesztői jelölést kap (éles indításkor ez megakadályozza az adatbázis használatát)
+    if (!config.isProd) await sql`INSERT INTO dev_only_entries (entry_id, environment, note) VALUES (${r.id}, ${config.env === 'test' ? 'test' : 'development'}, ${'Nem éles környezetben végzett kibocsátás: ' + reason.slice(0, 160)}) ON CONFLICT DO NOTHING`.execute(this.db);
     await this.audit.log('economy.mint', { actor: u.id, targetType: 'entry', targetId: r.id, data: { amount: amount.toString(), reason } });
     return { ok: true, entryId: r.id, replayed: r.replayed };
   }

@@ -1,0 +1,59 @@
+{
+ "asset": "UNIFORM_EGYENRUHA_RENDOR",
+ "kind": "Egyenruha",
+ "source": "assets-hu/uniforms/EGYENRUHA_RENDOR/design.svg",
+ "gtaV_base_model": "mp_m_freemode_01 / mp_f_freemode_01 – felső (jbib)",
+ "target_texture": "a /nemesis_outfit_capture paranccsal rögzített drawable textúrája (CORE 11.0) – a név a kliensben rögzítendő",
+ "steps": [
+  {
+   "n": 1,
+   "step": "Forrás (koncepció)",
+   "status": "KESZ",
+   "file": "assets-hu/uniforms/EGYENRUHA_RENDOR/design.svg"
+  },
+  {
+   "n": 2,
+   "step": "Matrica-lap SVG (szerkeszthető, elemenként)",
+   "status": "KESZ",
+   "file": "conversion/UNIFORM_EGYENRUHA_RENDOR/matricalap.svg"
+  },
+  {
+   "n": 3,
+   "step": "PNG textúraforrás 1024×1024, alfa",
+   "status": "KESZ",
+   "file": "conversion/UNIFORM_EGYENRUHA_RENDOR/matricalap_1024.png"
+  },
+  {
+   "n": 4,
+   "step": "DDS DXT5 (BC3) + mipmap-lánc (ImageMagick)",
+   "status": "KESZ",
+   "file": "conversion/UNIFORM_EGYENRUHA_RENDOR/matricalap_1024_dxt5.dds",
+   "dds": {
+    "width": 1024,
+    "height": 1024,
+    "mipmaps": 11,
+    "fourcc": "DXT5",
+    "bytes": 1398256,
+    "sha256": "8d0c08ab62f2082f124dc4b435cd9c15e1cc63b01b2271d337668998e5b929d5"
+   }
+  },
+  {
+   "n": 5,
+   "step": "Illesztés a játékmodell UV-sablonjára (az eredeti textúra exportja alapján)",
+   "status": "BLOCKED_BY_TOOLS",
+   "tool": "CodeWalker (Windows) + GIMP/Krita"
+  },
+  {
+   "n": 6,
+   "step": "YTD-csomagolás",
+   "status": "BLOCKED_BY_TOOLS",
+   "tool": "CodeWalker – Tools › YTD editor (nincs Linuxos, nyílt parancssori YTD-író a gépen)"
+  },
+  {
+   "n": 7,
+   "step": "Streamelés FiveM-resource-ból + valódi klienses ellenőrzés",
+   "status": "BLOCKED_BY_TOOLS",
+   "tool": "valódi FiveM-kliens"
+  }
+ ]
+}

@@ -11,9 +11,9 @@ Valós márka, logó, szervezeti címer vagy más szerveres anyag NEM szerepel. 
 | `HU-BRAND-BAKOR` | BRAND_LOGO | Bakor logó és arculati lap | 1.0.0 | 70224 | `7b95cbaf914111db…` | WEB | SOURCE_READY |
 | `HU-BRAND-TURVEX` | BRAND_LOGO | Turvex logó és arculati lap | 1.0.0 | 56725 | `e2616e6566cc8f83…` | WEB | SOURCE_READY |
 | `HU-BRAND-RADON` | BRAND_LOGO | Rádon logó és arculati lap | 1.0.0 | 72203 | `668924f3403f7017…` | WEB | SOURCE_READY |
-| `HU-BRAND-IKARON` | BRAND_LOGO | Ikaron logó és arculati lap | 1.0.0 | 72328 | `c89c673c873164aa…` | WEB | SOURCE_READY |
+| `HU-BRAND-VARKONY` | BRAND_LOGO | Várkony logó és arculati lap | 1.0.0 | 76015 | `2dd8df4758a559bb…` | WEB | SOURCE_READY |
 | `HU-BRAND-CSEPRA` | BRAND_LOGO | Csepra logó és arculati lap | 1.0.0 | 69667 | `3a37a4e20481b45b…` | WEB | SOURCE_READY |
-| `HU-BRAND-VOLTERA` | BRAND_LOGO | Voltera logó és arculati lap | 1.0.0 | 80298 | `dd2f35c6d7568bf2…` | WEB | SOURCE_READY |
+| `HU-BRAND-ZENGO` | BRAND_LOGO | Zengő logó és arculati lap | 1.0.0 | 81493 | `225fcec896d0c80e…` | WEB | SOURCE_READY |
 | `HU-EMBLEM-NRSZ` | EMBLEM | Nemesis Rendészeti Szolgálat emblémája (fiktív) | 1.0.0 | 39105 | `0c4ff1b6bfbb762f…` | WEB | SOURCE_READY |
 | `HU-EMBLEM-NMSZ` | EMBLEM | Nemesis Mentőszolgálat emblémája (fiktív) | 1.0.0 | 18667 | `2cebc44f5b5eea76…` | WEB | SOURCE_READY |
 | `HU-EMBLEM-NKSZ` | EMBLEM | Nemesis Katasztrófavédelmi és Tűzoltó Szolgálat emblémája (fiktív) | 1.0.0 | 34742 | `2384e686a1e7e466…` | WEB | SOURCE_READY |
@@ -79,21 +79,22 @@ Valós márka, logó, szervezeti címer vagy más szerveres anyag NEM szerepel. 
 | `HU-FIVEM-NEMESIS-DEV-SHOWROOM` | FIVEM_RESOURCE | FiveM resource: nemesis-dev-showroom | 1.0.0 | 4535 | `b756ba1ddfd7bac2…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-LICENSEPLATES` | FIVEM_RESOURCE | FiveM resource: nemesis-licenseplates | 1.0.0 | 43720 | `68fd58bc75963f71…` | FIVEM | GAME_ASSET_READY, STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-UNIFORMS` | FIVEM_RESOURCE | FiveM resource: nemesis-uniforms | 1.0.0 | 4287 | `d478c3c4c8a065ab…` | FIVEM | STATICALLY_VALIDATED, BLOCKED_BY_TOOLS |
-| `HU-FIVEM-NEMESIS-VEHICLE-LOCALIZATION` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicle-localization | 1.0.0 | 3776 | `88b28a844870c531…` | FIVEM | GAME_ASSET_READY, STATICALLY_VALIDATED |
-| `HU-FIVEM-NEMESIS-VEHICLES-CIVIL` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-civil | 1.0.0 | 9515 | `89572c591e430016…` | FIVEM | STATICALLY_VALIDATED |
+| `HU-FIVEM-NEMESIS-VEHICLE-LOCALIZATION` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicle-localization | 1.0.0 | 3770 | `45d60570f17371a8…` | FIVEM | GAME_ASSET_READY, STATICALLY_VALIDATED |
+| `HU-FIVEM-NEMESIS-VEHICLES-CIVIL` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-civil | 1.0.0 | 9497 | `30c9fc139a728c51…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-VEHICLES-EMS` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-ems | 1.0.0 | 2393 | `b8e5261d0a3676fc…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-VEHICLES-FIRE` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-fire | 1.0.0 | 2220 | `382a427732684df3…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-VEHICLES-INDUSTRIAL` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-industrial | 1.0.0 | 3050 | `2dd315b7a4bf3a1a…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-VEHICLES-POLICE` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-police | 1.0.0 | 2895 | `9768fab33e891f98…` | FIVEM | STATICALLY_VALIDATED |
-| `HU-FIVEM-NEMESIS-VEHICLES-PUBLIC` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-public | 1.0.0 | 2452 | `20d4aada279b9204…` | FIVEM | STATICALLY_VALIDATED |
+| `HU-FIVEM-NEMESIS-VEHICLES-PUBLIC` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-public | 1.0.0 | 2454 | `d797b595fe228bc4…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-WORKWEAR` | FIVEM_RESOURCE | FiveM resource: nemesis-workwear | 1.0.0 | 4111 | `385e75acab06b2f1…` | FIVEM | STATICALLY_VALIDATED, BLOCKED_BY_TOOLS |
 
 ## Márkanevek – névütközés-előkeresés (2026-12-06, nyilvános webes keresés, NEM jogi védjegykutatás)
 
 | Márka | Eredmény | Javaslat |
 |---|---|---|
-| VOLTERA | Létező amerikai EV-töltőinfrastruktúra cég (azonos ágazat) | **UTKOZES_GYANU** – végleges használat előtt csere javasolt |
-| IKARON | Hangzásban a valós Ikarus buszmárkára emlékeztet | **UTKOZES_GYANU** – csere javasolt |
+| ZENGŐ (a VOLTERA helyett, 12.0) | Járműipari márkát nem találtunk; a Zengő egy mecseki hegycsúcs neve is (földrajzi név) | munkanév – jogi ellenőrzés nyitott |
+| VÁRKONY (az IKARON helyett, 12.0) | Busz- vagy járműmárkát nem találtunk | munkanév – jogi ellenőrzés nyitott |
+| VOLTERA, IKARON | 12.0-ban visszavonva (ütközésgyanú) | – |
 | CSEPRA | A „Csep-” előtag valós magyar márkát idézhet | UTKOZES_GYANU – jogi ellenőrzés |
 | RÁDON | Valós magyar járműgyártóra emlékeztethet | UTKOZES_GYANU – jogi ellenőrzés |
 | PANNOR | Hasonló nevű „Panor Corp.” járműlámpa-védjegye (eltérő írásmód) | munkanév – jogi ellenőrzés |
