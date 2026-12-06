@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Dunara logó</title>
+<!-- NEMESIS Hungarian Assets – saját készítésű forrás (CC0 a projekt részére). Szerkeszthető: a szövegek <text> elemek. -->
+<rect width="512" height="512" fill="none"/><circle cx="256" cy="200" r="150" fill="#1E4E8C"/><path d="M116 215 C170 160 220 270 276 215 S380 160 396 205 L396 240 C350 200 320 290 256 250 S160 210 116 260 Z" fill="#F2F4F7"/><path d="M130 280 C190 235 230 320 290 280 S370 245 385 270" stroke="#C9A227" stroke-width="14" fill="none" stroke-linecap="round"/><text x="256" y="452" font-family="Archivo Black, DejaVu Sans, sans-serif" font-size="64" letter-spacing="6" text-anchor="middle" fill="#1E4E8C">DUNARA</text>
+</svg>

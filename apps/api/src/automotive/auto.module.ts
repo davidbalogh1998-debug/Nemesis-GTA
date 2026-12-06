@@ -2,6 +2,7 @@ import { Module, OnModuleInit } from '@nestjs/common';
 import { BizModule } from '../biz/biz.module';
 import { BridgeService, BRIDGE_TYPES_V1 } from '../biz/bridge.service';
 import { TimeService } from '../biz/time.service';
+import { VehiclesService } from '../assets/vehicles.service';
 import { AutoHooks } from '../workforce/technical.service';
 import { AutoController, AutoOwnerController } from './auto.controller';
 import { AutoCore } from './auto.core';
@@ -30,6 +31,7 @@ export class AutomotiveModule implements OnModuleInit {
   onModuleInit() {
     AutoHooks.diagnose = (t, id, kind) => this.v.serviceDiagnosis(t, id, kind);
     AutoHooks.done = (t, o) => this.v.serviceDone(t, o);
+    VehiclesService.kgfbDaily = (t, id) => this.rd.kgfbDaily(t, id);
     for (const x of AUTO_BRIDGE_TYPES) if (!BRIDGE_TYPES_V1.includes(x)) BRIDGE_TYPES_V1.push(x);
     const b = this.bridge, src = (cl: any) => (cl.mode === 'MOCK' ? 'MOCK_ADAPTER' : 'GAME_BRIDGE') as 'MOCK_ADAPTER' | 'GAME_BRIDGE';
     const need = (p: any, ...k: string[]) => { for (const x of k) if (p?.[x] === undefined || p?.[x] === null || p?.[x] === '') throw bad('BRIDGE_PAYLOAD', `${k.join(', ')} kötelező.`); };

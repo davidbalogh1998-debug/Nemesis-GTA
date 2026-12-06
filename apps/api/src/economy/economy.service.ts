@@ -75,12 +75,16 @@ export class EconomyService {
     const accIds = rows.filter((r) => !q.kind || r.kind === q.kind).map((r) => r.id);
     if (!accIds.length) return { items: [], next: null };
     const limit = Math.min(Math.max(q.limit || 30, 1), 100);
-    let qb = this.db.selectFrom('postings').innerJoin('journal_entries as e', 'e.id', 'postings.entry_id').innerJoin('ledger_accounts as a', 'a.id', 'postings.account_id')
+    // CORE 10.1: számlánkénti top-N az (account_id, id DESC) indexen, majd összefésülés. A korábbi `account_id IN (…) ORDER BY id DESC`
+    // a postings_pkey visszafelé olvasását választotta, ami kevés tételű (új) számlánál a teljes tábla bejárását jelentette (~2 s).
+    const before = q.before ? sql`AND p.id < ${String(q.before)}::bigint` : sql``;
+    const dir = q.type === 'in' ? sql`AND p.amount > 0` : q.type === 'out' ? sql`AND p.amount < 0` : sql``;
+    const ids = (await sql<{ id: string }>`SELECT x.id FROM unnest(${accIds}::uuid[]) AS acc(id)
+      CROSS JOIN LATERAL (SELECT p.id FROM postings p WHERE p.account_id = acc.id ${before} ${dir} ORDER BY p.id DESC LIMIT ${limit + 1}) x
+      ORDER BY x.id DESC LIMIT ${limit + 1}`.execute(this.db)).rows.map((r) => r.id);
+    const items = ids.length ? await this.db.selectFrom('postings').innerJoin('journal_entries as e', 'e.id', 'postings.entry_id').innerJoin('ledger_accounts as a', 'a.id', 'postings.account_id')
       .select(['postings.id', 'postings.amount', 'postings.balance_after', 'postings.entry_id', 'e.type', 'e.reason', 'e.created_at', 'e.metadata', 'a.kind'])
-      .where('postings.account_id', 'in', accIds).orderBy('postings.id', 'desc').limit(limit + 1);
-    if (q.before) qb = qb.where('postings.id', '<', q.before);
-    if (q.type === 'in') qb = qb.where('postings.amount', '>', '0'); else if (q.type === 'out') qb = qb.where('postings.amount', '<', '0');
-    const items = await qb.execute();
+      .where('postings.id', 'in', ids).orderBy('postings.id', 'desc').execute() : [];
     const page = items.slice(0, limit);
     // ellenfél megnevezése: a tétel többi sora, ami nem a karakter saját számlája
     const entryIds = [...new Set(page.map((p) => p.entry_id))];

@@ -111,6 +111,8 @@ export class VehiclesService {
     });
   }
 
+  /** CORE 10.1: az értékarányos díjat az automotive modul adja (statikus horog, körkörös DI nélkül); ha nincs, a régi fix napidíj */
+  static kgfbDaily?: (t: any, vehicleId: string) => Promise<bigint | null>;
   /** Kötelező biztosítás megkötése/meghosszabbítása napidíj × nap, az Államkincstárba. */
   async insure(u: AuthUser, id: string, d: { characterId: string; days: number; idempotencyKey: string }) {
     const c = await this.core.myChar(u, d.characterId);
@@ -122,7 +124,8 @@ export class VehiclesService {
       if (await t.selectFrom('journal_entries').select('id').where('idempotency_key', '=', key).executeTakeFirst()) return { ok: true, replayed: true };
       const v = await t.selectFrom('vehicles').select(['id', 'plate', 'owner_character_id', 'insured_until']).where('id', '=', id).forUpdate().executeTakeFirst();
       if (!v || v.owner_character_id !== c.id) throw notFound('VEHICLE_NOT_FOUND', 'Nincs ilyen járműved.');
-      const amount = daily * BigInt(d.days);
+      const vd = VehiclesService.kgfbDaily ? await VehiclesService.kgfbDaily(t, id) : null;
+      const amount = (vd ?? daily) * BigInt(d.days);
       const from = new Date(Math.max(Date.now(), v.insured_until ? new Date(v.insured_until).getTime() + 86400000 : 0));
       const until = new Date(from.getTime() + (d.days - 1) * 86400000).toISOString().slice(0, 10);
       if (amount > 0n) {

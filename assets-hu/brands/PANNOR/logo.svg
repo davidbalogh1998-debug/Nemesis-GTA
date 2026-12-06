@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<title>Pannor logó</title>
+<!-- NEMESIS Hungarian Assets – saját készítésű forrás (CC0 a projekt részére). Szerkeszthető: a szövegek <text> elemek. -->
+<rect width="512" height="512" fill="none"/><path d="M256 52 L392 98 L392 210 C392 300 330 350 256 382 C182 350 120 300 120 210 L120 98 Z" fill="#1B1B1F" stroke="#B08D57" stroke-width="12"/><path d="M256 110 L300 200 L256 290 L212 200 Z" fill="#B08D57"/><text x="256" y="228" font-family="Archivo Black, DejaVu Sans, sans-serif" font-size="64" text-anchor="middle" fill="#1B1B1F">P</text><text x="256" y="452" font-family="Archivo Black, DejaVu Sans, sans-serif" font-size="64" letter-spacing="6" text-anchor="middle" fill="#B08D57">PANNOR</text>
+</svg>

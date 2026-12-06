@@ -13,13 +13,31 @@ export class EnergyService {
   constructor(public c: AutoCore) {}
   get db() { return this.c.db; }
 
+  /**
+   * CORE 10.1 – a kútlista egyetlen körben: 3 lekérdezés (kutak, állami készlet, játékos-kutak telephelyi készlete) + egyszeri
+   * beállítás-olvasás, a korábbi kutanként 2–4 lekérdezés (N+1) helyett. Rövid (5 mp) memóriagyorsítótár: az ár ennyi ideig lehet régi,
+   * a tankolás mindig a friss, zárolt készletből számol.
+   */
+  private listCache: { at: number; data: any } | null = null;
   async list() {
+    if (this.listCache && Date.now() - this.listCache.at < 5000) return this.listCache.data;
     const st = await this.db.selectFrom('fuel_stations as s').leftJoin('business_sites as bs', 'bs.id', 's.business_site_id').leftJoin('businesses as b', 'b.id', 'bs.business_id')
-      .select(['s.id', 's.code', 's.name', 's.sells', 's.ev_kw', 's.fivem_point', 's.business_site_id', 'b.name as operator', 's.active']).where('s.active', '=', true).orderBy('s.code').execute();
-    const out = [];
-    for (const s of st) { const p: any = {}; for (const f of s.sells) p[f] = (await this.price(null, s, f)).toString(); if (s.ev_kw > 0) p.ARAM = (await this.price(null, s, 'ARAM')).toString();
-      out.push({ ...s, operator: s.operator || 'Állami kút', prices: p, stock: await this.stock(null, s) }); }
-    return { items: out };
+      .select(['s.id', 's.code', 's.name', 's.sells', 's.ev_kw', 's.fivem_point', 's.business_site_id', 's.margin_bps', 'b.name as operator', 's.active']).where('s.active', '=', true).orderBy('s.code').execute();
+    const stateStock = await this.db.selectFrom('fuel_station_stock').selectAll().execute();
+    const siteIds = st.map((x: any) => x.business_site_id).filter(Boolean);
+    const siteStock = siteIds.length ? await this.db.selectFrom('stock').select(['site_id', 'item_code', 'quantity', 'avg_cost']).where('site_id', 'in', siteIds).where('item_code', 'in', ['BENZIN', 'DIZEL']).execute() : [];
+    const [pb, pd, pk, dyn] = await Promise.all([this.c.int('fuel_price_benzin'), this.c.int('fuel_price_dizel'), this.c.int('fuel_price_kwh'), this.c.int('fuel_dynamic_max_bps')]);
+    const out = st.map((s: any) => {
+      const stock: any = {}; const prices: any = {};
+      if (s.business_site_id) for (const f of s.sells) { const r: any = siteStock.find((x: any) => x.site_id === s.business_site_id && x.item_code === f); stock[f] = { liters: Number(r?.quantity || 0), capacity: 50000 };
+        const base = f === 'DIZEL' ? pd : pb; const cost = Number(r?.avg_cost || base * 0.7); const p = Math.round(cost * (1 + Number(s.margin_bps || 0) / 10000));
+        prices[f] = String(Math.max(Math.round(base * 0.8), Math.min(Math.round(base * 1.6), p))); }
+      else { for (const r of stateStock.filter((x: any) => x.station_id === s.id)) stock[r.fuel] = { liters: Number(r.liters), capacity: Number(r.capacity) };
+        for (const f of s.sells) { const base = f === 'DIZEL' ? pd : pb; const x = stock[f]; const fill = x ? Math.min(1, x.liters / x.capacity) : 0; prices[f] = String(Math.round(base * (1 + (dyn / 10000) * (1 - fill)))); } }
+      if (s.ev_kw > 0) prices.ARAM = String(pk);
+      const { margin_bps, ...rest } = s; return { ...rest, operator: s.operator || 'Állami kút', prices, stock };
+    });
+    const data = { items: out }; this.listCache = { at: Date.now(), data }; return data;
   }
   private async stock(t: any, s: any): Promise<Record<string, { liters: number; capacity: number }>> {
     const out: any = {};

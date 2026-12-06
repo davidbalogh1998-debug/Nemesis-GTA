@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<title>Nemesis Mentőszolgálat – embléma (fiktív)</title>
+<!-- NEMESIS Hungarian Assets – saját készítésű forrás (CC0 a projekt részére). Szerkeszthető: a szövegek <text> elemek. -->
+<circle cx="200" cy="200" r="180" fill="#D7263D"/><circle cx="200" cy="200" r="150" fill="#FFFFFF"/><path d="M170 100 h60 v70 h70 v60 h-70 v70 h-60 v-70 h-70 v-60 h70 z" fill="#D7263D"/><circle cx="200" cy="200" r="22" fill="#FFD23F"/><text x="200" y="392" font-family="Archivo Black, DejaVu Sans, sans-serif" font-size="34" text-anchor="middle" fill="#222">NMSZ</text>
+</svg>

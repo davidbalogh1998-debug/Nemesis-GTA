@@ -48,6 +48,7 @@ export class AutoController {
   @Post('parking/permit') @HttpCode(200) @RequirePerms(U) permit(@CurrentUser() u: AuthUser, @Body() d: any) { return this.rd.permit(u, d); }
   @Post('vignette') @HttpCode(200) @RequirePerms(U) vignette(@CurrentUser() u: AuthUser, @Body() d: any) { return this.rd.vignette(u, d); }
   @Post('toll/pay') @HttpCode(200) @RequirePerms(U) toll(@CurrentUser() u: AuthUser, @Body() d: any) { return this.rd.payTollDebts(u, d); }
+  @Get('vehicles/:id/insurance-quote') @RequirePerms(U) quote(@CurrentUser() u: AuthUser, @Param('id') id: string, @Query('characterId') cid: string) { return this.rd.quote(u, cid, id); }
   @Post('casco') @HttpCode(200) @RequirePerms(U) casco(@CurrentUser() u: AuthUser, @Body() d: any) { return this.rd.casco(u, d); }
   @Post('claims') @HttpCode(200) @RequirePerms(U) claim(@CurrentUser() u: AuthUser, @Body() d: any) { return this.rd.claim(u, d); }
 }

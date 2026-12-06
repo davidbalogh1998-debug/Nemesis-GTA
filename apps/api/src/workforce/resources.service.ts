@@ -123,7 +123,9 @@ export class ResourceService {
     return { items: (await sql<any>`SELECT code, kind, name, item_code, capacity, available, regen_per_day, per_task_max, operating_cost::text, required_tool FROM resource_nodes WHERE active ORDER BY kind, code`.execute(this.db)).rows };
   }
   /** napi regeneráció (idempotens: naponta egyszer) */
-  async regen() { await sql`UPDATE resource_nodes SET available = LEAST(capacity, available + regen_per_day * GREATEST(0, CURRENT_DATE - last_regen)), last_regen = CURRENT_DATE WHERE last_regen < CURRENT_DATE`.execute(this.db); }
+  /** CORE 10.1: a regeneráció globálisan is hangolható (`res_regen_factor_pct`), lelőhelyenként a `regen_per_day` */
+  async regen() { const f = await this.c.b.settings.int('res_regen_factor_pct').catch(() => 100);
+    await sql`UPDATE resource_nodes SET available = LEAST(capacity, available + ((regen_per_day * ${f}) / 100) * GREATEST(0, CURRENT_DATE - last_regen)), last_regen = CURRENT_DATE WHERE last_regen < CURRENT_DATE`.execute(this.db); }
   async extract(u: AuthUser, d: { characterId: string; node: string; siteId: string }) {
     const ch = await this.c.myChar(u, d.characterId);
     return this.c.tx(async (t) => {
@@ -134,6 +136,10 @@ export class ResourceService {
       if (n.required_tool) { const has = await t.selectFrom('item_instances as i').innerJoin('containers as c', 'c.id', 'i.container_id').select('i.id').where('c.kind', '=', 'CHARACTER').where('c.ref_id', '=', ch.id).where('i.item_code', '=', n.required_tool).executeTakeFirst();
         if (!has) throw forbidden('TOOL_REQUIRED', `Szükséges munkaeszköz: ${n.required_tool}.`); }
       const site = await this.c.b.site(d.siteId, t); if (site.business_id !== ct.business_id) throw bad('NOT_OWN_SITE', 'A munkáltató telephelyére kell beszállítani.');
+      // CORE 10.1 – keresletalapú termelés: ha a telephelyen már a beállított plafon felett áll ez a nyersanyag, előbb el kell adni
+      const ceil = await this.c.b.settings.int('res_stock_ceiling').catch(() => 0);
+      if (ceil > 0) { const st = Number((await sql<any>`SELECT COALESCE(sum(quantity),0)::bigint q FROM stock WHERE site_id = ${site.id} AND item_code = ${n.item_code}`.execute(t)).rows[0].q);
+        if (st >= ceil) throw conflict('STOCK_FULL', `A telephelyen ${st} ${n.item_code} áll eladatlanul (plafon: ${ceil}) – előbb értékesíteni kell (pl. NPC nyersanyag-felvásárlás).`); }
       const task = await this.e.create(t, { prof: p.code, kind: 'KITERMELES', businessId: ct.business_id, contractId: ct.id, assignee: ch.id, orderRef: `NODE:${n.code}`, payload: { node: n.code, site: site.id }, units: 0, key: null });
       return { ok: true, task: task.public_id, node: n.code, perTaskMax: n.per_task_max };
     });
@@ -143,7 +149,11 @@ export class ResourceService {
     if (to === 'EXTRACTED') {   // az adapter jelenti a mennyiséget; a lelőhely készletéből foglal (nem lehet több, mint ami van)
       await this.regen();
       const n = await t.selectFrom('resource_nodes').selectAll().where('code', '=', pl.node).forUpdate().executeTakeFirstOrThrow();
-      const qty = Math.max(1, Math.min(n.per_task_max, Math.round(Number(data?.qty || 0))));
+      // CORE 10.1 – változó kapacitás: a feladatonkénti hozam a lelőhely telítettségével csökken (min_yield_pct-ig), és nem lehet több, mint ami van
+      const fill = n.available / n.capacity, yieldPct = Math.max(n.min_yield_pct ?? 40, Math.round(100 * Math.min(1, 0.4 + fill)));
+      const cap = Math.max(1, Math.floor((n.per_task_max * yieldPct) / 100));
+      const qty = Math.min(n.available, Math.max(1, Math.min(cap, Math.round(Number(data?.qty || 0)))));
+      if (qty < 1) throw conflict('NODE_DEPLETED', `A lelőhely kimerült (elérhető: ${n.available}).`);
       const r = await t.updateTable('resource_nodes').set({ available: sql`available - ${qty}` }).where('code', '=', n.code).where('available', '>=', qty).executeTakeFirst();
       if (!Number(r.numUpdatedRows)) throw conflict('NODE_DEPLETED', `A lelőhely kimerült (elérhető: ${n.available}).`);
       await t.updateTable('wf_tasks').set({ units: qty, payload: JSON.stringify({ ...pl, qty, item: n.item_code, cost: n.operating_cost }) }).where('id', '=', task.id).execute();

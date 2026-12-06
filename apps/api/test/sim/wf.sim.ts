@@ -179,7 +179,10 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
   // cégek és tulajdonosaik
   const OWN: P[] = []; const mkOwner = async () => { const x = await makeChar('CEG', '40000000'); OWN.push(x); return x; };
   const TAXICO = await Promise.all([0, 1, 2, 3].map(async (i) => company(await mkOwner(), `Szim Taxi ${i}`)));
-  const RES = await Promise.all([['BANYA_HOMOK', 'BANYASZ'], ['BANYA_MESZKO', 'BANYASZ'], ['ERDO_BUKK', 'ERDESZ'], ['TO_BALATONI', 'HALASZ'], ['HULL_VIII', 'HULLADEKGYUJTO']].map(async ([node, prof], i) => ({ node, prof, B: await company(await mkOwner(), `Szim Nyersanyag ${i}`, true) })));
+  // CORE 10.1: a profil megadhatja a bányászati lelőhelyeket (kezdő bányász életút); egyébként a 9.0-s vegyes nyersanyag-lista
+  const RES_NODES: string[][] = PROFILE?.simulation?.miningNodes ? PROFILE.simulation.miningNodes.map((n: string) => [n, 'BANYASZ'])
+    : [['BANYA_HOMOK', 'BANYASZ'], ['BANYA_MESZKO', 'BANYASZ'], ['ERDO_BUKK', 'ERDESZ'], ['TO_BALATONI', 'HALASZ'], ['HULL_VIII', 'HULLADEKGYUJTO']];
+  const RES = await Promise.all(RES_NODES.map(async ([node, prof], i) => ({ node, prof, B: await company(await mkOwner(), `Szim Nyersanyag ${i}`, true) })));
   const ROADCO = await Promise.all([0, 1].map(async (i) => company(await mkOwner(), `Szim Útkezelő ${i}`)));
   const people: P[] = [];
   const mk = async (path: string, n: number) => { for (let i = 0; i < n; i++) people.push(await makeChar(path)); };
@@ -252,6 +255,11 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
           else { day.depleted++; await w(p, `tasks/${x.body.task}/cancel`, {}); } }
         await shiftOff(p);
       }
+      // CORE 10.1: keresletalapú termelés – a bányacégek a raktári készletből teljesítik az NPC nyersanyag-felvásárlást
+      if (PROFILE?.simulation?.rawSupply) for (const r of RES) {
+        const item = (await pg.query(`SELECT item_code FROM resource_nodes WHERE code=$1`, [r.node])).rows[0].item_code;
+        for (const o of (await pg.query(`SELECT o.public_id FROM npc_orders o JOIN demand_profiles p ON p.code=o.profile_code WHERE p.kind='RAW_SUPPLY' AND o.status='OPEN' LIMIT 2`)).rows) {
+          const a = await w(r.B.owner, `demand/${o.public_id}/accept`, { business: r.B.b, item, siteId: r.B.site }); if (a.status === 200) day.rawSales = (day.rawSales || 0) + 1; } }
       // közútkezelés: az NPC-kereslet ROADWORK megrendeléseit a cégek elvállalják, a dolgozók teljesítik
       for (const R of ROADCO) for (const o of (await pg.query(`SELECT o.public_id FROM npc_orders o JOIN demand_profiles p ON p.code=o.profile_code WHERE p.kind='ROADWORK' AND o.status='OPEN' LIMIT 2`)).rows)
         await w(R.owner, `demand/${o.public_id}/accept`, { business: R.b });
@@ -296,7 +304,7 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
       day.emitted = (await pg.query(`SELECT total::text FROM uw_emission_days WHERE day=$1`, [vday])).rows[0]?.total || '0';
       days.push(day);
       // eslint-disable-next-line no-console
-      console.log(`nap ${d}/${DAYS}: fuvar ${day.rides}, kitermelés ${day.extracted} (kimerült ${day.depleted}), út ${day.roadTasks}, akció ${day.crimeOk}/${day.crimeRuns}, lebukás ${day.arrests}, NPC ${JSON.stringify(day.npc)}`);
+      console.log(`nap ${d}/${DAYS}: fuvar ${day.rides}, kitermelés ${day.extracted} (kimerült ${day.depleted}, felvásárlás ${day.rawSales || 0}), út ${day.roadTasks}, akció ${day.crimeOk}/${day.crimeRuns}, lebukás ${day.arrests}, NPC ${JSON.stringify(day.npc)}`);
     }
   } finally { UwCore.prototype.gameDay = orig; }
   // életutak: főkönyvi nettó (kezdőtőke nélkül) / órák

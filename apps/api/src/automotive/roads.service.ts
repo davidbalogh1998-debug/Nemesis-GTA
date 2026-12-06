@@ -1,3 +1,4 @@
+import { DEFAULT_INS, InsKind, InsParams, dailyPremium } from './insurance.pricing';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { AuthUser } from '../common/auth.decorators';
@@ -110,18 +111,47 @@ export class RoadsService {
   }
 
   // ---------- casco és kárbejelentés ----------
-  async casco(u: AuthUser, d: { characterId: string; vehicleId: string; days: number; idempotencyKey: string }) {
+  // ---------- CORE 10.1: értékarányos biztosítás ----------
+  async insParams(): Promise<InsParams> { const j = await this.c.json('ins_params'); return { ...DEFAULT_INS, ...(j || {}) }; }
+  /** kártörténet: kifizetett kárügyek + nem tulajdonosi forrású, legalább 3-as súlyosságú balesetek az elmúlt 365 napban */
+  async claimsCount(t: any, vehicleId: string) {
+    const r = (await sql<any>`SELECT (SELECT count(*) FROM insurance_claims WHERE vehicle_id = ${vehicleId} AND status = 'PAID' AND created_at > now() - interval '365 days')
+      + (SELECT count(*) FROM vehicle_accidents WHERE vehicle_id = ${vehicleId} AND source <> 'OWNER' AND severity >= 3 AND at > now() - interval '365 days') AS n`.execute(t)).rows[0];
+    return Number(r.n);
+  }
+  async premium(t: any, v: any, kind: InsKind, pkg?: string) {
+    const p = await this.insParams(); const value = await this.c.value(t, v); const claims = await this.claimsCount(t, v.id);
+    return { ...dailyPremium(p, kind, { value, category: v.category, claims, pkg }), value, claims };
+  }
+  /** a régi /vehicles/:id/insure végpont horga: értékarányos KGFB napidíj (ins_pricing_mode = 1) */
+  async kgfbDaily(t: any, vehicleId: string) {
+    if ((await this.c.int('ins_pricing_mode')) !== 1) return null;
+    const v = await this.c.vehicle(t, vehicleId); return (await this.premium(t, v, 'KGFB')).daily;
+  }
+  /** díjajánlat: KGFB és a három casco-csomag napidíja, 30 napra is */
+  async quote(u: AuthUser, cid: string, ref: string) {
+    const t = this.c.db; const { v } = await this.c.own(t, u, cid, ref); const p = await this.insParams();
+    const k = await this.premium(t, v, 'KGFB'); const legacy = (await this.c.int('ins_pricing_mode')) !== 1;
+    const kd = legacy ? BigInt(await this.c.int('vehicle_insurance_daily')) : k.daily;
+    const casco = await Promise.all(Object.entries(p.cascoPackages).map(async ([code, pk]) => { const q = await this.premium(t, v, 'CASCO', code); return { code, name: pk.hu, daily: q.daily.toString(), month: (q.daily * 30n).toString(), deductibleBps: pk.deductibleBps }; }));
+    return { vehicle: v.plate, category: v.category, value: k.value.toString(), claims365: k.claims, bonusMalus: k.bm, mode: legacy ? 'FIX' : 'ERTEKARANYOS',
+      kgfb: { daily: kd.toString(), month: (kd * 30n).toString(), parts: k.parts }, casco, timeBasis: 'Valós naptári nap (1 biztosítási nap = 1 valós nap; a játékidő nincs gyorsítva).' };
+  }
+  async casco(u: AuthUser, d: { characterId: string; vehicleId: string; days: number; idempotencyKey: string; package?: string }) {
     const days = Math.floor(Number(d.days)); if (days < 30 || days > 365) throw bad('BAD_DAYS', 'Casco 30–365 napra köthető.');
     return this.c.tx(async (t) => {
       const { c, v } = await this.c.own(t, u, d.characterId, d.vehicleId, true);
       const key = `casco:${v.id}:${d.idempotencyKey}`; await this.c.lock(t, key);
       if (await t.selectFrom('journal_entries').select('id').where('idempotency_key', '=', key).executeTakeFirst()) return { ok: true, replayed: true };
-      const value = await this.c.value(t, v); const fee = (value * BigInt(await this.c.int('auto_casco_bps_month')) * BigInt(days)) / 10000n / 30n;
+      const pkg = String(d.package || 'ALAP').toUpperCase(); const pp = await this.insParams(); if (!pp.cascoPackages[pkg]) throw bad('BAD_PACKAGE', 'Ismeretlen casco-csomag.');
+      let fee: bigint; let dedBps = pp.cascoPackages[pkg].deductibleBps;
+      if ((await this.c.int('ins_pricing_mode')) === 1) fee = (await this.premium(t, v, 'CASCO', pkg)).daily * BigInt(days);
+      else { const value = await this.c.value(t, v); fee = (value * BigInt(await this.c.int('auto_casco_bps_month')) * BigInt(days)) / 10000n / 30n; dedBps = await this.c.int('auto_casco_deductible_bps'); }
       const from = new Date(Math.max(Date.now(), v.casco_until ? new Date(v.casco_until).getTime() + 86400000 : 0));
       const until = new Date(from.getTime() + (days - 1) * 86400000).toISOString().slice(0, 10);
       await this.c.post(t, { idempotencyKey: key, type: 'INSURANCE', reason: `Casco – ${v.plate} (${days} nap)`, actorUserId: u.id, actorCharacterId: c.id, lines: [{ accountId: await this.c.payFrom(t, c.id), amount: -fee }, { accountId: (await this.c.treasury(t)).id, amount: fee }] });
-      await t.updateTable('vehicles').set({ casco_until: until }).where('id', '=', v.id).execute();
-      return { ok: true, cascoUntil: until, paid: fee.toString() };
+      await t.updateTable('vehicles').set({ casco_until: until, casco_package: pkg, casco_deductible_bps: dedBps } as any).where('id', '=', v.id).execute();
+      return { ok: true, cascoUntil: until, paid: fee.toString(), package: pkg, deductibleBps: dedBps };
     });
   }
   /**
@@ -147,7 +177,8 @@ export class RoadsService {
       for (const comp of COMPONENTS) { const pp = Math.max(0, Math.min(60, Number(dmg[comp] || 0))); if (!pp) continue;
         for (const part of SERVICE_KINDS[partFor[comp]].parts) { const it = await t.selectFrom('item_catalog').select('base_price').where('code', '=', part.item).executeTakeFirst(); assessed += (BigInt(it?.base_price || 0) * BigInt(part.qty) * BigInt(Math.round(pp))) / 60n; } }
       if (assessed <= 0n) return reject('A rögzített káresemény nem tartalmaz megtérítendő sérülést.');
-      const deductible = (assessed * BigInt(await this.c.int('auto_casco_deductible_bps'))) / 10000n; const pay = assessed - deductible;
+      const dedBps = v.casco_deductible_bps ?? (await this.c.int('auto_casco_deductible_bps'));   // a megkötéskori csomag önrésze
+      const deductible = (assessed * BigInt(dedBps)) / 10000n; const pay = assessed - deductible;
       const e = await this.c.post(t, { idempotencyKey: `claim:${a.id}:CASCO`, type: 'INSURANCE_CLAIM', reason: `Casco-kártérítés – ${v.plate}, ${a.public_id}`, actorUserId: u.id, actorCharacterId: c.id,
         lines: [{ accountId: (await this.c.treasury(t)).id, amount: -pay }, { accountId: await this.c.payFrom(t, c.id), amount: pay }] });
       await t.insertInto('insurance_claims').values({ public_id: pid, vehicle_id: v.id, character_id: c.id, policy: 'CASCO', accident_id: a.id, assessed: assessed.toString(), deductible: deductible.toString(), paid: pay.toString(), status: 'PAID', entry_id: e.id,

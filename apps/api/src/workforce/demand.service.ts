@@ -8,7 +8,7 @@ import { TechnicalService } from './technical.service';
 import { AuthUser } from '../common/auth.decorators';
 
 /** keresleti fajta → kiszolgáló szakma (a kínálat mérése és az elfogadási jog) */
-const KIND_PROF: Record<string, string> = { TAXI: 'TAXIS', COURIER: 'FUTAR', FREIGHT: 'KAMIONSOFOR', SERVICE: 'AUTOSZERELO', CONSTRUCTION: 'EPITOIPARI', RETAIL: 'ELADO', TOW: 'AUTOMENTO', ROADWORK: 'KOZUTKEZELO', SECURITY: 'BIZTONSAGI_OR' };
+const KIND_PROF: Record<string, string> = { TAXI: 'TAXIS', COURIER: 'FUTAR', FREIGHT: 'KAMIONSOFOR', SERVICE: 'AUTOSZERELO', CONSTRUCTION: 'EPITOIPARI', RETAIL: 'ELADO', TOW: 'AUTOMENTO', ROADWORK: 'KOZUTKEZELO', SECURITY: 'BIZTONSAGI_OR', RAW_SUPPLY: 'BANYASZ' };
 
 /**
  * NEMESIS NPC-KERESLET – konfigurálható, keresletvezérelt megrendelésgenerátor, amely NEM teremt pénzt.
@@ -154,6 +154,7 @@ export class DemandService {
           await this.e.create(t, { prof: 'AUTOMENTO', kind: 'VONTATAS', businessId: b.id, orderRef: `TOW:${id}`, open: true, payload: { npc: o.public_id }, key: `tow:${id}` }); out.tow = id; break; }
         case 'CONSTRUCTION': out.project = await this.tech.npcProject(t, { businessId: b.id, npcOrderId: o.id, net: budget * 10000n / (10000n + await this.c.b.bps('vat_bps')), title: o.name }); break;
         case 'RETAIL': out = await this.retailFill(t, o, b, d); break;
+        case 'RAW_SUPPLY': out = await this.rawFill(t, o, b, d); break;
         default: throw bad('KIND_UNSUPPORTED', `Nem támogatott keresleti fajta: ${o.kind}.`);
       }
       await t.updateTable('npc_orders').set({ ref: JSON.stringify(out).slice(0, 200) }).where('id', '=', o.id).execute();
@@ -173,6 +174,19 @@ export class DemandService {
     return { item: row.item_code, qty: q.toString(), total: (q * price).toString() };
   }
 
+  /** CORE 10.1 – NPC nyersanyag-felvásárlás: a cég a megadott telephely készletéből szállít, a cikktörzsi alapáron, a keretig */
+  private async rawFill(t: any, o: any, b: any, d: { item?: string; siteId?: string }) {
+    const item = String(d.item || '').toUpperCase(); const params = typeof o.params === 'string' ? JSON.parse(o.params) : (o.params || {});
+    if (!(params.items || []).includes(item)) throw bad('NOT_DEMANDED', `Ezt a nyersanyagot a megrendelő nem keresi (${(params.items || []).join(', ')}).`);
+    const site = await this.c.b.site(String(d.siteId || ''), t); if (site.business_id !== b.id) throw bad('NOT_OWN_SITE', 'A saját telephelyről kell szállítani.');
+    const unit = BigInt((await t.selectFrom('item_catalog').select('base_price').where('code', '=', item).executeTakeFirstOrThrow()).base_price);
+    const have = BigInt((await sql<any>`SELECT COALESCE(sum(quantity),0)::bigint q FROM stock WHERE site_id = ${site.id} AND item_code = ${item}`.execute(t)).rows[0].q);
+    let q = BigInt(o.budget) / unit; const mx = BigInt(params.maxQty || 6000); if (q > mx) q = mx; if (q > have) q = have;
+    if (q < 1n) throw bad('NO_STOCK', 'Nincs eladható készlet a telephelyen.');
+    await this.c.b.takeStock(t, site.id, item, q, { reason: 'B2B_OUT', ref: ['npc', o.public_id] });
+    await this.settleAmount(t, o, b.id, q * unit, `NPC nyersanyag-felvásárlás – ${q} × ${item}`);
+    return { item, qty: q.toString(), total: (q * unit).toString() };
+  }
   // =================== ELSZÁMOLÁS ===================
   /** kifizetés a letétből (bruttó: nettó a cégnek, ÁFA az adóbevételbe) + a maradék vissza a keretbe */
   private async settleAmount(t: any, o: any, businessId: string, gross: bigint, why: string) {
