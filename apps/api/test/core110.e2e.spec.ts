@@ -231,7 +231,7 @@ describe('Asset Engine', () => {
     expect(code(await OW('post', 'hu/assets/HU-BRAND-BAKOR/enabled', { enabled: true, reason: 'próba' }))).toBe('ASSET_INVALID');
     writeFileSync(join(TMP, 'assets-hu', 'emblems', 'NRSZ', 'emblem.svg'), rf(join(TMP, 'assets-hu', 'emblems', 'NRSZ', 'emblem.svg'), 'utf8') + '<!-- módosítva -->');
     expect(ok(await OW('post', 'hu/assets/HU-EMBLEM-NRSZ/verify')).body.problems.map((p: any) => p.code)).toEqual(expect.arrayContaining(['SIZE_MISMATCH', 'CHECKSUM_MISMATCH']));
-    await pg.query(`UPDATE asset_registry SET min_engine_version='12.0.0' WHERE id='HU-PLATE-TAXI'`);
+    await pg.query(`UPDATE asset_registry SET min_engine_version='99.0.0' WHERE id='HU-PLATE-TAXI'`);
     expect(ok(await OW('post', 'hu/assets/HU-PLATE-TAXI/verify')).body.problems.map((p: any) => p.code)).toContain('INCOMPATIBLE_VERSION');
     await pg.query(`UPDATE asset_registry SET license='TILTOTT' WHERE id='HU-PLATE-MENTO'`);
     expect(ok(await OW('post', 'hu/assets/HU-PLATE-MENTO/verify')).body.problems.map((p: any) => p.code)).toContain('LICENSE_BLOCKED');

@@ -1,0 +1,29 @@
+ calls | mean_ms | total_ms |                                                                                                            query                                                                                                             
+-------+---------+----------+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  7571 |   65.01 |   492181 | SELECT ledger_post($1::uuid, $2, $3, $4, $5, $6::uuid, $7::uuid, $8::jsonb, $9::uuid[], $10::bigint[], $11::uuid, $12, $13::bigint, $14, $15, $16, $17::uuid) AS r
+  8178 |    1.85 |    15114 | SELECT pg_advisory_xact_lock(hashtext($1))
+   462 |   32.60 |    15059 | SELECT id, public_id, personal_id, first_name, last_name, birth_date, gender, nationality, address, phone, status FROM characters WHERE status <> $5 AND (public_id = $1 OR personal_id = $2 OR lower(last_name || $6 || fir
+  2819 |    2.04 |     5746 | SELECT ch.id AS channel_id, count(x.id)::int AS n, count(x.id) FILTER (WHERE $1::uuid = ANY(x.mentions))::int AS mentions FROM unnest($2::uuid[]) AS ch(id) LEFT JOIN read_states r ON r.channel_id = ch.id AND r.user_id = 
+  2819 |    1.40 |     3946 | SELECT c.* FROM chat_channels c LEFT JOIN channel_members m ON m.channel_id = c.id AND m.user_id = $1 AND m.left_at IS NULL WHERE (c.owner_type <> $5 OR m.user_id IS NOT NULL) AND (c.owner_type <> $6 OR c.owner_ref = ANY
+   151 |   25.74 |     3886 | SELECT f.public_id, f.amount::text, f.status, f.reason, f.created_at, c.public_id AS person, c.last_name || $2 || c.first_name AS name, l.code AS law FROM fines f JOIN characters c ON c.id = f.character_id LEFT JOIN laws
+  2819 |    1.30 |     3654 | select * from "chat_categories" order by "position", "id"
+   393 |    8.09 |     3177 | SELECT gov_next_id($1, $2) AS id
+   383 |    8.27 |     3166 | select "entry_id", "account_id", "amount" from "postings" where "entry_id" in ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, 
+   385 |    4.84 |     1863 | select * from "journal_entries" where "seq" > $1 order by "seq" limit $2
+   625 |    2.40 |     1499 | SELECT i.id, i.public_id, i.code, i.type, i.name, i.short_name, i.status, i.monthly_budget::text, l.public_id AS location_id, l.name AS location_name, l.address, l.x, l.y, (SELECT COUNT(*)::int FROM institution_members m
+  1333 |    1.06 |     1409 | SELECT COALESCE(SUM(points),$2)::int AS p FROM license_points WHERE character_id = $1 AND expires_at > now()
+ 37520 |    0.03 |     1243 | select "id", "public_id", "user_id", "status", "first_name", "last_name" from "characters" where ("public_id" = $1 or id::text = $2)
+     1 | 1223.26 |     1223 | SELECT entry_id FROM postings GROUP BY entry_id HAVING SUM(amount) <> $1 OR COUNT(*) < $2
+  1879 |    0.53 |      986 | select "postings"."entry_id", "a"."owner_type", "a"."kind", "a"."owner_id", "ch"."first_name", "ch"."last_name", "ch"."public_id" from "postings" inner join "ledger_accounts" as "a" on "a"."id" = "postings"."account_id" 
+  1879 |    0.42 |      793 | select "postings"."id", "postings"."amount", "postings"."balance_after", "postings"."entry_id", "e"."type", "e"."reason", "e"."created_at", "e"."metadata", "a"."kind" from "postings" inner join "journal_entries" as "e" o
+  3117 |    0.25 |      779 | insert into "item_events" ("idempotency_key", "kind", "item_code", "instance_id", "to_instance_id", "from_container", "to_container", "quantity", "actor_user_id", "actor_character_id", "entry_id") values ($1, $2, $3, $4,
+   427 |    1.62 |      694 | SELECT dc.public_id, dc.priority, dc.source, dc.description, dc.x, dc.y, dc.address, dc.status, dc.created_at FROM dispatch_calls dc WHERE dc.service = $1 AND dc.status NOT IN ($2,$3) ORDER BY dc.priority, dc.created_at 
+  2193 |    0.28 |      614 | delete from "item_instances" where "id" = $1
+   620 |    0.92 |      568 | SELECT (SELECT count(*)::int FROM dispatch_units WHERE institution_id = $1 AND disbanded_at IS NULL AND status <> $7) AS "activeUnits", (SELECT count(*)::int FROM duty_sessions WHERE institution_id = $2 AND ended_at IS N
+  2268 |    0.25 |      567 | insert into "item_events" ("idempotency_key", "kind", "item_code", "to_instance_id", "to_container", "quantity", "actor_user_id", "actor_character_id", "entry_id") values ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+  2451 |    0.21 |      507 | insert into "item_instances" ("serial", "item_code", "container_id", "quantity", "condition_pct", "metadata") values ($1, $2, $3, $4, $5, $6) returning "id"
+     1 |  460.00 |      460 | SELECT a.id, a.name, a.balance, COALESCE(SUM(p.amount),$1)::bigint AS computed FROM ledger_accounts a LEFT JOIN postings p ON p.account_id = a.id GROUP BY a.id HAVING a.balance <> COALESCE(SUM(p.amount),$2)
+  4868 |    0.09 |      428 | select "g"."id" as "group_id", "g"."public_id", "g"."kind", "g"."name", "g"."tag", "g"."level", "g"."reputation", "g"."status", "m"."id" as "member_id", "m"."trust", "r"."id" as "role_id", "r"."code" as "role_code", "r".
+   972 |    0.43 |      420 | SELECT th.public_id, th.kind, th.name, tm.last_read_id, (SELECT json_agg(number) FROM phone_thread_members x WHERE x.thread_id = th.id AND x.left_at IS NULL) AS members, (SELECT row_to_json(m) FROM (SELECT id, from_numbe
+(25 rows)
+

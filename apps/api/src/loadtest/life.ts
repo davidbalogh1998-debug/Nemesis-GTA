@@ -103,8 +103,11 @@ async function setup(pool: Pool) {
   const uw = users.filter((u) => u.grp === 'alvilag');
   for (let i = 0; i < uw.length; i += 10) {
     await Promise.all(uw.slice(i, i + 10).map(async (u, k) => {
-      const tag = `T${(i + k).toString(36).toUpperCase()}${run.slice(-2).toUpperCase().replace(/[^A-Z0-9]/g, 'X')}`.slice(0, 5);
-      const g = must(await j('POST', '/uw/groups', u.token, { characterId: u.cid, kind: 'GANG', name: `Terhelés ${run} ${i + k}`, tag, idempotencyKey: randomUUID() }), 'banda');
+      // CORE 12.0: a rövidítés csak 5 karakter – nagy (sok korábbi futást tartalmazó) DB-n ütközhet, ezért ütközéskor véletlen rövidítéssel újrapróbál (csak az előkészítést érinti)
+      let g: any; for (let attempt = 0; ; attempt++) {
+        const tag = attempt === 0 ? `T${(i + k).toString(36).toUpperCase()}${run.slice(-2).toUpperCase().replace(/[^A-Z0-9]/g, 'X')}`.slice(0, 5) : 'T' + randomUUID().replace(/-/g, '').slice(0, 4).toUpperCase();
+        const r = await j('POST', '/uw/groups', u.token, { characterId: u.cid, kind: 'GANG', name: `Terhelés ${run} ${i + k}${attempt ? '-' + attempt : ''}`, tag, idempotencyKey: randomUUID() });
+        if (r.status === 409 && attempt < 5) continue; g = must(r, 'banda'); break; }
       u.group = g.id;
       must(await j('POST', `/economy/${u.cid}/move`, u.token, { op: 'CASH_WITHDRAW', amount: '100000', idempotencyKey: randomUUID() }), 'készpénz');
     }));

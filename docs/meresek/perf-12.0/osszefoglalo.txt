@@ -1,0 +1,30 @@
+Gép: 2 CPU, 7.8 GB RAM · PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) · Node v22.23.5 · terhelés: 300 VU, 180 mp · 2026-12-06T20:11:06+01:00
+FRISS DB: 31 MB · journal_entries=0 · users=1 · notifications=0
+{"ok":true,"entryId":"175ec7af-6ca8-4d30-a2fd-7979ab946dde","replayed":false}
+[v120-friss]  PÉNZÜGYI n= 8534 p50= 363 p95= 581 p99= 705 max=1543 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 48914 p50= 231 p95= 708 p99= 1024 max=3569 ms 
+Terminated
+KÖZEPES DB: 308 MB · journal_entries=260972 · users=301 · notifications=0
+[v120-kozepes]  PÉNZÜGYI n= 8180 p50= 387 p95= 620 p99= 747 max=1816 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 47528 p50= 256 p95= 777 p99= 1104 max=2124 ms 
+Terminated
+NOTICE:  database "nemesis_perf_large_tpl" does not exist, skipping
+NAGY DB (pillanatkép): 1585 MB · journal_entries=760230 · users=18208 · notifications=63
+NOTICE:  database "nemesis_perf_large" does not exist, skipping
+[v100-nagy]  PÉNZÜGYI n= 2090 p50=2367 p95= 4287 p99= 7398 max=13154 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 12096 p50=2804 p95= 7790 p99=10476 max=18744 ms 
+Terminated
+[v110-nagy]  PÉNZÜGYI n= 7135 p50= 496 p95= 769 p99= 941 max=3136 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 40875 p50= 385 p95= 1175 p99= 1691 max=4097 ms 
+Terminated
+[v120-nagy] 
+Terminated
+KÉSZ 2026-12-06T20:39:31+01:00
+Gép: 2 CPU, 7.8 GB RAM · PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) · Node v22.23.5 · terhelés: 300 VU, 180 mp · 2026-12-06T20:48:56+01:00
+[v120-nagy]  PÉNZÜGYI n= 6767 p50= 528 p95= 803 p99= 998 max=3162 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 39073 p50= 456 p95= 1283 p99= 1741 max=3940 ms 
+Terminated
+KÉSZ 2026-12-06T20:53:23+01:00
+Gép: 2 CPU, 7.8 GB RAM · PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) · Node v22.23.5 · terhelés: 300 VU, 180 mp · 2026-12-06T20:54:40+01:00
+[v120-nagy-index]  PÉNZÜGYI n= 6768 p50= 522 p95= 767 p99= 922 max=2996 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 39929 p50= 437 p95= 1220 p99= 1695 max=4057 ms 
+Terminated
+KÉSZ 2026-12-06T20:58:58+01:00
+Gép: 2 CPU, 7.8 GB RAM · PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) · Node v22.23.5 · terhelés: 100 VU, 180 mp · 2026-12-06T20:59:08+01:00
+[v120-nagy-100vu]  PÉNZÜGYI n= 4174 p50= 15 p95= 49 p99= 94 max=314 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 23526 p50= 9 p95= 35 p99= 61 max=271 ms 
+Terminated
+KÉSZ 2026-12-06T21:02:58+01:00
