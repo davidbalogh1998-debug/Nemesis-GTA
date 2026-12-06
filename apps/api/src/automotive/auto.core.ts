@@ -6,6 +6,7 @@ import { AuthUser } from '../common/auth.decorators';
 import { bad, conflict, forbidden, notFound } from '../common/errors';
 
 export { bad, conflict, forbidden, notFound };
+import { serviceDutyOk } from '../hungarian/rights';
 export const COMPONENTS = ['engine', 'gearbox', 'brakes', 'tires', 'battery', 'body'] as const;
 export type Comp = typeof COMPONENTS[number];
 export const COMP_HU: Record<Comp, string> = { engine: 'Motor', gearbox: 'Váltó', brakes: 'Fék', tires: 'Gumiabroncs', battery: 'Akkumulátor', body: 'Karosszéria' };
@@ -55,9 +56,11 @@ export class AutoCore {
   }
   /** használati jog: tulajdonos, vagy érvényes (nem visszavont, nem lejárt) kulcs birtokosa */
   async canUse(t: any, vehicleId: string, charId: string) {
-    const v = await (t || this.db).selectFrom('vehicles').select(['owner_character_id', 'status', 'registration_status']).where('id', '=', vehicleId).executeTakeFirst();
+    const v = await (t || this.db).selectFrom('vehicles as v').innerJoin('vehicle_models as m', 'm.code', 'v.model_code').select(['v.owner_character_id', 'v.owner_institution_id', 'v.status', 'v.registration_status', 'm.institution_code']).where('v.id', '=', vehicleId).executeTakeFirst();
     if (!v) return false;
     if (v.owner_character_id === charId) return true;
+    // CORE 11.0: intézményi szolgálati jármű – a kulcs mellett aktív tagság ÉS szolgálat is kell (lejárt szolgálat után a kulcs nem elég)
+    if (v.institution_code && v.owner_institution_id) { const ok = await serviceDutyOk(t || this.db, v.owner_institution_id, v.institution_code, charId); if (!ok.member || !ok.onDuty) return false; }
     const k = await (t || this.db).selectFrom('vehicle_keys').select('id').where('vehicle_id', '=', vehicleId).where('holder_character_id', '=', charId).where('revoked_at', 'is', null)
       .where((eb: any) => eb.or([eb('valid_until', 'is', null), eb('valid_until', '>', new Date())])).executeTakeFirst();
     return !!k;

@@ -1,7 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { AuthUser } from '../common/auth.decorators';
-import { AutoCore, bad, notFound } from './auto.core';
+import { AutoCore, bad, conflict, notFound } from './auto.core';
+import { LICENSES, fivemModels } from '../hungarian/paths';
 
 const CATEGORY_HU: Record<string, string> = { CIVIL: 'Civil személyautó', HASZON: 'Haszonjármű', FURGON: 'Furgon', KAMION: 'Kamion', BUSZ: 'Busz', MOTOR: 'Motor', TAXI: 'Taxi', RENDOR: 'Rendőrautó',
   MENTO: 'Mentőautó', TUZOLTO: 'Tűzoltóautó', MEZOGAZDASAGI: 'Mezőgazdasági jármű', EPITOIPARI: 'Építőipari gép', KOZUT: 'Közútkezelő jármű' };
@@ -10,8 +11,12 @@ const TIER_HU: Record<string, string> = { REGI_HASZNALT: 'Régi használt (100�
 const EDITABLE: Record<string, (v: any) => any> = {
   hu_name: (v) => String(v).slice(0, 120), price: (v) => { const b = BigInt(v); if (b <= 0n) throw bad('BAD_VALUE', 'Az ár pozitív.'); return b.toString(); },
   price_tier: String, category: String, fuel_type: String, tank_l: Number, battery_kwh: Number, cons_l100: Number, cons_kwh100: Number, power_kw: Number, top_speed: Number, weight_kg: Number, year_from: Number,
-  license_class: String, license_status: String, platform_map: (v) => { if (v && typeof v === 'object' && v.gta6 && !String(v.gta6).startsWith('HIVATALOS:')) throw bad('NO_FAKE_GTA6_ID', 'GTA VI modellazonosítót csak hivatalos forrásból lehet megadni („HIVATALOS:” előtaggal) – kitalált azonosító tilos.'); return JSON.stringify(v); },
+  license_class: String, platform_map: (v) => { if (v && typeof v === 'object' && v.gta6 && !String(v.gta6).startsWith('HIVATALOS:')) throw bad('NO_FAKE_GTA6_ID', 'GTA VI modellazonosítót csak hivatalos forrásból lehet megadni („HIVATALOS:” előtaggal) – kitalált azonosító tilos.');
+    if (v && v.fivem != null && !fivemModels().has(String(v.fivem))) throw bad('BAD_MODEL_MAPPING', `A(z) „${v.fivem}” nem szerepel a FiveM ellenőrzött GTA V modellistájában (assets-hu/data/fivem_models.json).`);
+    return JSON.stringify(v); },
+  license_status: (v) => { if (!LICENSES.includes(String(v))) throw bad('UNKNOWN_LICENSE', `Ismeretlen vagy tiltott licencstátusz: ${v}.`); return String(v); },
   integration_status: String, spec: (v) => JSON.stringify(v), plate_template: String, dealer_sold: Boolean, active: Boolean,
+  brand_code: String, segment: String, description: (v) => String(v).slice(0, 1000), unit_prefix: String,
 };
 
 /** Magyar járműkatalógus – szerkeszthető (tulajdonos, indoklással, auditnaplóval), platformonkénti leképezéssel és licencstátusszal. */
@@ -28,8 +33,9 @@ export class CatalogService {
     return { items: rows.map((m: any) => ({ code: m.code, name: m.hu_name || `${m.make} ${m.model}`, make: m.make, model: m.model, class: m.class, category: m.category, categoryHu: CATEGORY_HU[m.category], price: m.price,
       tier: m.price_tier, tierHu: TIER_HU[m.price_tier], fuelType: m.fuel_type, tankL: Number(m.tank_l), batteryKwh: Number(m.battery_kwh), consL100: Number(m.cons_l100), consKwh100: Number(m.cons_kwh100),
       powerKw: m.power_kw, topSpeed: m.top_speed, weightKg: m.weight_kg, seats: m.seats, yearFrom: m.year_from, licenseClass: m.license_class, licenseStatus: m.license_status, platformMap: m.platform_map,
-      integrationStatus: m.integration_status, plateTemplate: m.plate_template, dealerSold: m.dealer_sold, serviceOnly: !!m.spec?.csak_intezmeny, spec: m.spec, active: m.active })),
-      categories: CATEGORY_HU, tiers: TIER_HU };
+      integrationStatus: m.integration_status, plateTemplate: m.plate_template, dealerSold: m.dealer_sold, serviceOnly: !!m.spec?.csak_intezmeny || !!m.institution_code, spec: m.spec, active: m.active,
+      brand: m.brand_code, segment: m.segment, description: m.description, institution: m.institution_code, unitPrefix: m.unit_prefix, liveryAsset: m.livery_asset, legacyMake: m.legacy_make, isNew3dModel: m.is_new_3d_model })),
+      categories: CATEGORY_HU, tiers: TIER_HU, brands: await this.db.selectFrom('vehicle_brands').selectAll().orderBy('code').execute().catch(() => []) };
   }
   plates() { return this.db.selectFrom('plate_templates').selectAll().orderBy('code').execute().then((items: any) => ({ items })); }
   /** tulajdonosi szerkesztés: minden mező indoklással; a meglévő járművek vételára és szerződései NEM változnak (csak a jövőbeli vásárlások ára) */
@@ -50,8 +56,13 @@ export class CatalogService {
     if (!d?.reason || String(d.reason).trim().length < 5) throw bad('REASON_REQUIRED', 'Indoklás kötelező.');
     if (!/^[A-Z0-9_]{3,30}$/.test(String(d.code || ''))) throw bad('BAD_CODE', 'Kód: 3–30 nagybetű/szám/aláhúzás.');
     if (d.licenseStatus === 'LICENCELT' && !d.licenseProof) throw bad('LICENSE_PROOF', 'Valódi márkához a felhasználási jog igazolása (licenseProof) kötelező.');
+    if (d.licenseStatus && !LICENSES.includes(d.licenseStatus)) throw bad('UNKNOWN_LICENSE', `Ismeretlen vagy tiltott licencstátusz: ${d.licenseStatus}.`);
     return this.c.tx(async (t) => {
-      await t.insertInto('vehicle_models').values({ code: d.code, make: String(d.make).slice(0, 40), model: String(d.model).slice(0, 60), class: d.class || 'KOMPAKT', price: BigInt(d.price).toString(), seats: Number(d.seats || 4), trunk_capacity_g: Number(d.trunkG || 200000),
+      if (await t.selectFrom('vehicle_models').select('code').where('code', '=', d.code).executeTakeFirst()) throw conflict('DUPLICATE_MODEL_CODE', `Már létezik ${d.code} kódú járműtípus.`);
+      const brand = String(d.brandCode || d.brand || '').toUpperCase();
+      if (!(await t.selectFrom('vehicle_brands').select('code').where('code', '=', brand).executeTakeFirst())) throw bad('UNKNOWN_BRAND', 'Létező márkakód (brandCode) kötelező.');
+      if ((d.platformMap?.fivem ?? null) === null && d.integrationStatus === 'FIVEM_ELONEZET') throw bad('MISSING_MODEL', 'FiveM-előnézethez FiveM-modell kell (vagy NEM_ELERHETO_MODELL státusz).');
+      await t.insertInto('vehicle_models').values({ code: d.code, brand_code: brand, segment: d.segment || null, description: d.description || null, make: String(d.make).slice(0, 40), model: String(d.model).slice(0, 60), class: d.class || 'KOMPAKT', price: BigInt(d.price).toString(), seats: Number(d.seats || 4), trunk_capacity_g: Number(d.trunkG || 200000),
         category: d.category || 'CIVIL', hu_name: d.huName || null, price_tier: d.tier || 'KOZEP', fuel_type: d.fuelType || 'BENZIN', tank_l: Number(d.tankL ?? 50), battery_kwh: Number(d.batteryKwh || 0), cons_l100: Number(d.consL100 ?? 7), cons_kwh100: Number(d.consKwh100 || 0),
         license_status: d.licenseStatus || 'SAJAT_FIKTIV', platform_map: EDITABLE.platform_map(d.platformMap || {}), integration_status: d.integrationStatus || 'CSAK_WEB', spec: JSON.stringify({ ...(d.spec || {}), licenseProof: d.licenseProof || null }) }).execute();
       await this.c.log('auto.catalog_create', u.id, 'vehicle_model', d.code, { ...d }, t);

@@ -1,0 +1,362 @@
+{
+ "passed": 71,
+ "total": 71,
+ "results": [
+  {
+   "check": "nemesis-assets-core: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-assets-core: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-dev-showroom: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-licenseplates: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-uniforms: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicle-localization: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-civil: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-ems: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-fire: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-industrial: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-police: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-vehicles-public: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear: fxmanifest.lua",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear: modellnevek az ellenőrzött GTA V listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-workwear: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "note": "Statikus ellenőrzés – nem valódi FiveM-kliens."
+}

@@ -1,0 +1,36 @@
+"""Statikus ellenőrzés a [nemesis-assets] FiveM-csomagokra (NEM valódi klienses teszt).
+Ellenőriz: fxmanifest megléte és kötelező mezői, hivatkozott fájlok megléte, Lua 5.4 szintaxis, függőségek feloldhatósága,
+a configban szereplő járműmodellek a FiveM ellenőrzött modellistájában vannak, nincs bináris játékfájl (yft/ydr/ytd/ymt) a csomagban."""
+import glob, json, os, re, sys
+from lupa import lua54
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+RES = os.path.join(ROOT, '..', 'fivem', 'resources')
+L = lua54.LuaRuntime(); chk = L.eval('function(s, n) local f, e = load(s, n) if f then return true end return e end')
+models = set(json.load(open(os.path.join(ROOT, 'data', 'fivem_models.json')))['all'])
+known = {os.path.basename(p) for p in glob.glob(os.path.join(RES, '*', '*')) if os.path.isdir(p)}
+results = []
+def ok(name, cond, info=''): results.append({'check': name, 'ok': bool(cond), 'info': info})
+for d in sorted(glob.glob(os.path.join(RES, '[[]nemesis-assets]', '*'))):
+    if not os.path.isdir(d): continue
+    r = os.path.basename(d); mf = os.path.join(d, 'fxmanifest.lua')
+    ok(f'{r}: fxmanifest.lua', os.path.exists(mf)); src = open(mf).read()
+    ok(f'{r}: fx_version + game gta5 + lua54', "fx_version 'cerulean'" in src and "game 'gta5'" in src and "lua54 'yes'" in src)
+    refs = re.findall(r"'([^']+\.(?:lua|png|json))'", src)
+    ok(f'{r}: hivatkozott fájlok léteznek', all(os.path.exists(os.path.join(d, x)) for x in refs), ', '.join(x for x in refs if not os.path.exists(os.path.join(d, x))))
+    deps = re.findall(r"dependency '([^']+)'", src)
+    ok(f'{r}: függőségek feloldhatók', all(x in known for x in deps), ', '.join(x for x in deps if x not in known))
+    for f in glob.glob(os.path.join(d, '*.lua')):
+        res = chk(open(f).read(), f); ok(f'{r}/{os.path.basename(f)}: Lua 5.4 szintaxis', res is True, '' if res is True else str(res))
+    cfg = os.path.join(d, 'config.lua')
+    if os.path.exists(cfg):
+        ms = re.findall(r'model = "([a-z0-9_]+)"', open(cfg).read()) + re.findall(r'\["([a-z0-9_]+)"\] = "', open(cfg).read())
+        bad = [m for m in ms if m not in models]
+        ok(f'{r}: modellnevek az ellenőrzött GTA V listában', not bad, ', '.join(bad))
+    bins = [p for p in glob.glob(os.path.join(d, '**', '*'), recursive=True) if re.search(r'\.(yft|ydr|ytd|ymt|ydd|ybn)$', p)]
+    ok(f'{r}: nincs bináris játékfájl', not bins, ', '.join(bins))
+passed = sum(1 for x in results if x['ok'])
+json.dump({'passed': passed, 'total': len(results), 'results': results, 'note': 'Statikus ellenőrzés – nem valódi FiveM-kliens.'}, open(os.path.join(ROOT, 'reports', 'fivem_static_check.json'), 'w'), ensure_ascii=False, indent=1) if os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True) is None else None
+for x in results:
+    if not x['ok']: print('HIBA', x)
+print(f'{passed}/{len(results)} statikus ellenőrzés sikeres')
+sys.exit(0 if passed == len(results) else 1)

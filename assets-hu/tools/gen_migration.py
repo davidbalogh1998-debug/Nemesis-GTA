@@ -93,6 +93,9 @@ ALTER TABLE vehicle_models ALTER COLUMN brand_code SET NOT NULL;
 -- egy FiveM-modellnév a katalógusban többször is szerepelhet (pl. két típus ugyanazon alapjárművön) – ez szándékos, de a kódok egyediek
 """)
 P("""
+-- CORE 10.1 pontosítás: a 0040-ben felvett oszlop jelentése „a teljes hozamhoz szükséges telítettség (%)” – a neve ezt tükrözze
+ALTER TABLE resource_nodes RENAME COLUMN min_yield_pct TO full_yield_fill_pct;""")
+P("""
 -- ===================== 3. INTÉZMÉNYI ARCULATOK (fiktív) =====================
 CREATE TABLE institution_identities (
   code text PRIMARY KEY,
@@ -142,6 +145,25 @@ CREATE TABLE plate_registry (
   revoked_at timestamptz
 );
 INSERT INTO plate_registry (plate, vehicle_id, template, status) SELECT plate, id, plate_template, 'AKTIV' FROM vehicles WHERE plate IS NOT NULL ON CONFLICT DO NOTHING;
+-- szerveroldali őr: minden rendszám-beállítás/változás a központi nyilvántartáson megy át; másik járműnél aktív vagy
+-- 30 napon belül visszavont/elveszett rendszám nem adható ki (pl. elveszett tábla visszaélésszerű újrafelhasználása ellen)
+CREATE OR REPLACE FUNCTION plate_registry_guard() RETURNS trigger LANGUAGE plpgsql AS $$
+DECLARE r plate_registry%ROWTYPE;
+BEGIN
+  IF TG_OP = 'UPDATE' AND NEW.plate IS NOT DISTINCT FROM OLD.plate THEN RETURN NEW; END IF;
+  SELECT * INTO r FROM plate_registry WHERE plate = NEW.plate FOR UPDATE;
+  IF FOUND AND r.vehicle_id IS DISTINCT FROM NEW.id AND (r.status = 'AKTIV' OR r.revoked_at > now() - interval '30 days') THEN
+    RAISE EXCEPTION 'PLATE_TAKEN: % (%)', NEW.plate, r.status USING ERRCODE = '23505';
+  END IF;
+  IF TG_OP = 'UPDATE' THEN
+    UPDATE plate_registry SET status = CASE WHEN current_setting('nemesis.plate_lost', true) = 'on' THEN 'ELVESZETT' ELSE 'VISSZAVONT' END, revoked_at = now()
+      WHERE plate = OLD.plate AND vehicle_id = NEW.id AND status = 'AKTIV';
+  END IF;
+  INSERT INTO plate_registry (plate, vehicle_id, template, status) VALUES (NEW.plate, NEW.id, NEW.plate_template, 'AKTIV')
+    ON CONFLICT (plate) DO UPDATE SET vehicle_id = EXCLUDED.vehicle_id, template = EXCLUDED.template, status = 'AKTIV', issued_at = now(), revoked_at = NULL;
+  RETURN NEW;
+END $$;
+CREATE TRIGGER vehicles_plate_registry AFTER INSERT OR UPDATE OF plate ON vehicles FOR EACH ROW EXECUTE FUNCTION plate_registry_guard();
 CREATE TABLE plate_blocklist (word text PRIMARY KEY);
 INSERT INTO plate_blocklist VALUES ('RENDOR'),('POLICE'),('MENTO'),('TUZOLTO'),('TAXI'),('NAV'),('KORMANY'),('ADMIN'),('NEMESIS'),('NRSZ'),('NMSZ'),('NKSZ');
 """)

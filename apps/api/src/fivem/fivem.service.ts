@@ -1,3 +1,4 @@
+import { FivemAssetHooks } from '../hungarian/hooks';
 import { Injectable, Logger } from '@nestjs/common';
 import { createHash, randomInt } from 'crypto';
 import { sql } from 'kysely';
@@ -359,6 +360,17 @@ export class FivemService {
         return { ok: true, plate: v.plate };
       }
       case 'fuel.buy': return this.fuelBuy(client, s, u, d);
+      // ---- CORE 11.0: magyar eszközcsomagok (nemesis-assets-core, -uniforms, -workwear, -vehicles-*) ----
+      case 'hu.assets': return FivemAssetHooks.manifest ? FivemAssetHooks.manifest() : { assets: [] };
+      case 'hu.wear': { const r = FivemAssetHooks.uniformCheck ? await FivemAssetHooks.uniformCheck(s.character_id, String(p.item || '').toUpperCase()) : { ok: false, code: 'NOT_AVAILABLE' };
+        if (!r.ok) throw forbidden(r.code, r.reason || 'Ezt a ruhát nem veheted fel.'); return r; }
+      case 'hu.vehicle.label': { const m = await this.db.selectFrom('vehicle_models').select(['code', 'hu_name', 'make', 'model', 'brand_code', 'institution_code', 'unit_prefix']).where(sql`platform_map->>'fivem'`, '=', String(p.model || '')).execute(); return { items: m }; }
+      case 'hu.showroom': {   // csak fejlesztői környezet (FIVEM_PREVIEW=on és FIVEM_DEV_SHOWROOM=on), csak teszt-fiók
+        if (process.env.FIVEM_DEV_SHOWROOM !== 'on') throw forbidden('SHOWROOM_DISABLED', 'A bemutatóhelyszín csak fejlesztői környezetben érhető el.');
+        if (!(await this.db.selectFrom('users').select('is_test').where('id', '=', u.id).executeTakeFirst())?.is_test) throw forbidden('TEST_ACCOUNT_ONLY', 'Csak teszt-fiókkal.');
+        const v = await this.db.selectFrom('vehicle_models').select(['code', 'hu_name', 'platform_map', 'unit_prefix', 'livery_asset', 'segment']).where('segment', '=', 'SZOLGALATI').orderBy('code').execute();
+        const w = await this.db.selectFrom('clothing_defs as d').innerJoin('item_catalog as i', 'i.code', 'd.item_code').select(['d.item_code', 'i.name', 'd.role_hu', 'd.game_model_ref', 'd.game_model_verified']).where('d.role_hu', 'is not', null).orderBy('d.item_code').execute();
+        return { vehicles: v, wear: w }; }
       // ---- munka (taxi, kamion) ----
       case 'duty.start': return this.dutyStart(s, u, d);
       case 'duty.end': return this.dutyEnd(s, u, d);

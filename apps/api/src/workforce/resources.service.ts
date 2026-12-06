@@ -150,8 +150,9 @@ export class ResourceService {
       await this.regen();
       const n = await t.selectFrom('resource_nodes').selectAll().where('code', '=', pl.node).forUpdate().executeTakeFirstOrThrow();
       // CORE 10.1 – változó kapacitás: a feladatonkénti hozam a lelőhely telítettségével csökken (min_yield_pct-ig), és nem lehet több, mint ami van
-      const fill = n.available / n.capacity, yieldPct = Math.max(n.min_yield_pct ?? 40, Math.round(100 * Math.min(1, 0.4 + fill)));
-      const cap = Math.max(1, Math.floor((n.per_task_max * yieldPct) / 100));
+      // full_yield_fill_pct: e telítettség felett teljes hozam, alatta arányosan kevesebb (a kitermelés így a regenerációval egyensúlyba áll, nem merül ki)
+      const fill = n.available / n.capacity, full = Math.max(1, n.full_yield_fill_pct ?? 40) / 100;
+      const cap = Math.max(1, Math.floor(n.per_task_max * Math.min(1, fill / full)));
       const qty = Math.min(n.available, Math.max(1, Math.min(cap, Math.round(Number(data?.qty || 0)))));
       if (qty < 1) throw conflict('NODE_DEPLETED', `A lelőhely kimerült (elérhető: ${n.available}).`);
       const r = await t.updateTable('resource_nodes').set({ available: sql`available - ${qty}` }).where('code', '=', n.code).where('available', '>=', qty).executeTakeFirst();

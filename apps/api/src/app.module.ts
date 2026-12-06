@@ -21,9 +21,10 @@ import { PoliceModule } from './police/police.module';
 import { WorkforceModule } from './workforce/wf.module';
 import { FivemModule } from './fivem/fivem.module';
 import { AutomotiveModule } from './automotive/auto.module';
+import { HungarianModule } from './hungarian/hu.module';
 
 @Module({
-  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule, UnderworldModule, PrisonLifeModule, PoliceModule, WorkforceModule, AutomotiveModule, FivemModule],
+  imports: [ScheduleModule.forRoot(), DbModule, CommonModule, AuthModule, EconomyModule, CharactersModule, WhitelistModule, AdminModule, AssetsModule, BizModule, StateModule, ConnectModule, LifeModule, UnderworldModule, PrisonLifeModule, PoliceModule, WorkforceModule, AutomotiveModule, HungarianModule, FivemModule],
   controllers: [HealthController],
   providers: [{ provide: APP_GUARD, useClass: AuthGuard }],
 })

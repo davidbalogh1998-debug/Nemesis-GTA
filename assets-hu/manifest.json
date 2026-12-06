@@ -1,0 +1,3597 @@
+{
+ "package": "NEMESIS-HungarianAssets",
+ "version": "1.0.0",
+ "engine": "11.0.0",
+ "assets": [
+  {
+   "id": "HU-BRAND-DUNARA",
+   "category": "BRAND_LOGO",
+   "name_hu": "Dunara logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/DUNARA/arculat.png",
+     "bytes": 55905,
+     "sha256": "d22b0cd482077d1d06ad4f92a8398051648d53fd78e24c364fe74bb67a3fa042",
+     "role": "png"
+    },
+    {
+     "path": "brands/DUNARA/arculat.svg",
+     "bytes": 2372,
+     "sha256": "dc000102ab45bfa0bbf8fb899112c2405004919f5df3fe3f7f204a4715720eae",
+     "role": "svg"
+    },
+    {
+     "path": "brands/DUNARA/logo.png",
+     "bytes": 21827,
+     "sha256": "e974207f564c7ecb3016998697900edb4c2ace7566338ed752455f82418df422",
+     "role": "png"
+    },
+    {
+     "path": "brands/DUNARA/logo.svg",
+     "bytes": 814,
+     "sha256": "68d5ff1e3357cac6139b9fc826e203faf7c524bf424c48ddfbeaf793b25226c6",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 80918,
+   "checksum": "42baae3c12af6d7944c0789c56d945715cc5455dbbe11e0111d101e588c6d35b",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-PANNOR",
+   "category": "BRAND_LOGO",
+   "name_hu": "Pannor logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/PANNOR/arculat.png",
+     "bytes": 52255,
+     "sha256": "56a4c8f48949d764422ec3444614d1aab0b2cb495a9b8c7f12c46f584a3a8e05",
+     "role": "png"
+    },
+    {
+     "path": "brands/PANNOR/arculat.svg",
+     "bytes": 2363,
+     "sha256": "38773a78a520347eb3e739d0fe6b38582f89f33d12b2cbfcb23a2476230c95ce",
+     "role": "svg"
+    },
+    {
+     "path": "brands/PANNOR/logo.png",
+     "bytes": 20320,
+     "sha256": "428e7eb9141d04e3d0c95bb3baa69d14df5912f06b4247fa98e93d7f938dd6bf",
+     "role": "png"
+    },
+    {
+     "path": "brands/PANNOR/logo.svg",
+     "bytes": 846,
+     "sha256": "7c1cf220d946b15a5366f6a1af53c0e9870a75e3a8860ef0a8163d29e4394066",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 75784,
+   "checksum": "291e0ce060e3de21dfb55df865cf7f6a652673d52e34f19b008f269ce66cb0b8",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-BAKOR",
+   "category": "BRAND_LOGO",
+   "name_hu": "Bakor logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/BAKOR/arculat.png",
+     "bytes": 49633,
+     "sha256": "24daed9081885a6a74a647dca5317d4cad8dfb6d07f54b3b55648c23a657e88c",
+     "role": "png"
+    },
+    {
+     "path": "brands/BAKOR/arculat.svg",
+     "bytes": 2280,
+     "sha256": "2e8cd05b318ffd79709d9e8a98a0544e506283f65e031ed7ec13ca30673918a1",
+     "role": "svg"
+    },
+    {
+     "path": "brands/BAKOR/logo.png",
+     "bytes": 17546,
+     "sha256": "04c5088fefebad6ab6c42f30599ab4eab7a35a1c5f86665d80da40fb09ec823e",
+     "role": "png"
+    },
+    {
+     "path": "brands/BAKOR/logo.svg",
+     "bytes": 765,
+     "sha256": "5baa7e290ad1780ccd45611468c7313ea91db1efaadf8833fb1bf592cf1ed6ce",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 70224,
+   "checksum": "7b95cbaf914111db6aacba809cbb89dd9b58b604f596eaae18227a41156357f5",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-TURVEX",
+   "category": "BRAND_LOGO",
+   "name_hu": "Turvex logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/TURVEX/arculat.png",
+     "bytes": 45102,
+     "sha256": "36f0c5a40b760ffe03eaffdfb7abdc942b2a29205092e7d4858905a711af420a",
+     "role": "png"
+    },
+    {
+     "path": "brands/TURVEX/arculat.svg",
+     "bytes": 2232,
+     "sha256": "3fcc5183bf79e8f1d7aecb044d296944142f19323acd91e40843e7cb72c85a75",
+     "role": "svg"
+    },
+    {
+     "path": "brands/TURVEX/logo.png",
+     "bytes": 8674,
+     "sha256": "905f0785766815e40a81e9baf8c083c9df63dcbbb7a66ef501c54b8e6d060305",
+     "role": "png"
+    },
+    {
+     "path": "brands/TURVEX/logo.svg",
+     "bytes": 717,
+     "sha256": "571edaa86b77c8b2f8c2aa175d4510bb023e961754e7337cb2bd80b04b94fd48",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 56725,
+   "checksum": "e2616e6566cc8f8326b0866bf85ea662961ee62d8c9a2ebd655e9bd16d2e3fcc",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-RADON",
+   "category": "BRAND_LOGO",
+   "name_hu": "Rádon logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/RADON/arculat.png",
+     "bytes": 47915,
+     "sha256": "648e635259177ba03994d6596fb48f80b377e6ad8e2cf21c2b954296cbc45316",
+     "role": "png"
+    },
+    {
+     "path": "brands/RADON/arculat.svg",
+     "bytes": 3343,
+     "sha256": "5fbe7a9342809677bc602b0d25e2e1b576a258e7e32b34c1362ae1f029ba45bf",
+     "role": "svg"
+    },
+    {
+     "path": "brands/RADON/logo.png",
+     "bytes": 19097,
+     "sha256": "1f610518af3c82dce5b9e3e4c1ea08b9558ff921007b4de2ab2afbb2e7f698d0",
+     "role": "png"
+    },
+    {
+     "path": "brands/RADON/logo.svg",
+     "bytes": 1848,
+     "sha256": "927713659c38ccc4e7b0e6d427eabac8c42c6b33bd3b64e4ce2f54bf5de0817d",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 72203,
+   "checksum": "668924f3403f7017d362b2d296e2c894c93e91a5d648bbcc34ae567aec3785f3",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-IKARON",
+   "category": "BRAND_LOGO",
+   "name_hu": "Ikaron logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/IKARON/arculat.png",
+     "bytes": 48022,
+     "sha256": "e49feaef4b916edb14e2dbd8d6fb34da3111d0d1c247a9af404e7f3144e08a44",
+     "role": "png"
+    },
+    {
+     "path": "brands/IKARON/arculat.svg",
+     "bytes": 2342,
+     "sha256": "e0c48caa36d57896a9a112b5cbf8e5fa9edd2e7b6b6070e16595bf1e29f8cabb",
+     "role": "svg"
+    },
+    {
+     "path": "brands/IKARON/logo.png",
+     "bytes": 21100,
+     "sha256": "723ea74c189bd244695c7794029abecc5c13de216556d7ba7626859b44942b60",
+     "role": "png"
+    },
+    {
+     "path": "brands/IKARON/logo.svg",
+     "bytes": 864,
+     "sha256": "29a17d6410461db618fac9a9c245544ef08b0b8a7ca6c2c73ccc579f1f239bec",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 72328,
+   "checksum": "c89c673c873164aab0ea6965a32d727b538ce90ac653cd2507e2f52e0dc83053",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-CSEPRA",
+   "category": "BRAND_LOGO",
+   "name_hu": "Csepra logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/CSEPRA/arculat.png",
+     "bytes": 50826,
+     "sha256": "4891b484d506fc832ef3f71c937304d155c9be596ec37f4719bdc84abbe03a8c",
+     "role": "png"
+    },
+    {
+     "path": "brands/CSEPRA/arculat.svg",
+     "bytes": 2227,
+     "sha256": "3940dcc28f1ef690883d2fbbcfe48967aed93b1c8ddf5dc601c800930ba519db",
+     "role": "svg"
+    },
+    {
+     "path": "brands/CSEPRA/logo.png",
+     "bytes": 15904,
+     "sha256": "975eae9e2d0ac0ba2015fb6085559c2e13f42363958770c842ef3259fd55ebec",
+     "role": "png"
+    },
+    {
+     "path": "brands/CSEPRA/logo.svg",
+     "bytes": 710,
+     "sha256": "5480f97ad28dbd56530885e4dccaea4e7437801f29a8eff9e2ed70f8f2fa5abc",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 69667,
+   "checksum": "3a37a4e20481b45b9d8bc16d1ac40b6fa55b48552ecf5f556c67f519bf88ab2c",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-BRAND-VOLTERA",
+   "category": "BRAND_LOGO",
+   "name_hu": "Voltera logó és arculati lap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "brands/VOLTERA/arculat.png",
+     "bytes": 54775,
+     "sha256": "bf8388a53129e10019b49e0bcef0266d80afaa1e3288b0b2df738fecfee3ffaa",
+     "role": "png"
+    },
+    {
+     "path": "brands/VOLTERA/arculat.svg",
+     "bytes": 2264,
+     "sha256": "b4fedb75a4131e154e1fa1c3aa083a062ebacce38bd2e94dccbf96d479995fe9",
+     "role": "svg"
+    },
+    {
+     "path": "brands/VOLTERA/logo.png",
+     "bytes": 22495,
+     "sha256": "818effb7b5f5b4987b2b3d48a4a12fe4ad1d0b32d1f36fffccf78e380da5d52a",
+     "role": "png"
+    },
+    {
+     "path": "brands/VOLTERA/logo.svg",
+     "bytes": 764,
+     "sha256": "d872513504b3be798a469644fc337ccbfd859651c7b8388b7843b1738dc0b65d",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 80298,
+   "checksum": "dd2f35c6d7568bf22bfe913980121ea7f3ae409067491b2fdd37f57041e4f2d2",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-NRSZ",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Rendészeti Szolgálat emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/NRSZ/emblem.png",
+     "bytes": 38252,
+     "sha256": "8b3e88bec3c7b331147d4f75a75a03e3a43bef1362e3f2d828317c4e111fd5ba",
+     "role": "png"
+    },
+    {
+     "path": "emblems/NRSZ/emblem.svg",
+     "bytes": 853,
+     "sha256": "15dea5e3863adcbe101d0481be0d61bc29fc8b772fcb30aab03f5cdad0df9142",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39105,
+   "checksum": "0c4ff1b6bfbb762f5defa113ca494e53793aac8f2744bb26931b7f7411a96a2a",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-NMSZ",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Mentőszolgálat emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/NMSZ/emblem.png",
+     "bytes": 17963,
+     "sha256": "2eafdab0889bfd316bd8d52fe6a111dff1c455f6b6658c56e1db7e530d511ca6",
+     "role": "png"
+    },
+    {
+     "path": "emblems/NMSZ/emblem.svg",
+     "bytes": 704,
+     "sha256": "e31d251a092a8965de03a603c69bca03c9af2e4de3d1c76adfcf3fdd02ddbfc3",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 18667,
+   "checksum": "2cebc44f5b5eea7603c4f932cc8f768cc0b385c5059abae606dfed121115e70c",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-NKSZ",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Katasztrófavédelmi és Tűzoltó Szolgálat emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/NKSZ/emblem.png",
+     "bytes": 33806,
+     "sha256": "7184427f9d68b55b3f695f735594a5edfd3a4529e907dd5761952dc606d67a8d",
+     "role": "png"
+    },
+    {
+     "path": "emblems/NKSZ/emblem.svg",
+     "bytes": 936,
+     "sha256": "a8778080e785bcdc49a74a00472cb1345ca7108f2b708af7c258b839eb538093",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 34742,
+   "checksum": "2384e686a1e7e466a6a0ffec7abe9ff8140c15d5a3adef9c4ac17ba307e5d65e",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-NKV",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Közlekedési Vállalat emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/NKV/emblem.png",
+     "bytes": 37845,
+     "sha256": "df03e80fe952442d4cf4ff80d9ea93883a514955cb5be19db771ff1c9fb50ffe",
+     "role": "png"
+    },
+    {
+     "path": "emblems/NKV/emblem.svg",
+     "bytes": 1503,
+     "sha256": "b77f387b028f2b71d73f1ec64e9e4ce8b845eebb3b95cbcc49f152810ee55cfc",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39348,
+   "checksum": "1efa2a55337a34bf65e974a38cae100cccffbf1dbed5483d5628f405a26b1bd6",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-NKK",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Közútkezelő emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/NKK/emblem.png",
+     "bytes": 29707,
+     "sha256": "ea684c0bee553349edf5f00ce91c6a2fb57dbaa71500b0c9afbf263ac59356fc",
+     "role": "png"
+    },
+    {
+     "path": "emblems/NKK/emblem.svg",
+     "bytes": 871,
+     "sha256": "77e261bb39dcc742d33e610117a199c3f1099d2f4147b2abd741f1cce6ccb542",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 30578,
+   "checksum": "b40af4c02744621767066b45152f9fbd1d44aceedd5a07b2ff3667dd4c81a8c6",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-TAXI",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Taxi emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/TAXI/emblem.png",
+     "bytes": 8518,
+     "sha256": "7a341d97b54090b49dcec28003c2cb3a9f5d211dc05baee6e7ebbd6e10b9ba66",
+     "role": "png"
+    },
+    {
+     "path": "emblems/TAXI/emblem.svg",
+     "bytes": 1050,
+     "sha256": "5a020ebf54ed543d724b2a0696f567bcdb6c11dc8258a8d8dd4aebc15e89f6eb",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 9568,
+   "checksum": "0332a30c5a4ae15f788b3c0c76649031c63da143b16ba0a66847acf77ec532be",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-EMBLEM-NBV",
+   "category": "EMBLEM",
+   "name_hu": "Nemesis Büntetés-végrehajtás emblémája (fiktív)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "emblems/NBV/emblem.png",
+     "bytes": 34278,
+     "sha256": "5c556b67ebe3a41d03bc438c3c2a2e75944ba786775a550cda7697a8be9cf1e5",
+     "role": "png"
+    },
+    {
+     "path": "emblems/NBV/emblem.svg",
+     "bytes": 907,
+     "sha256": "7c644fa548782676d4efb6d295035b8ea2dcd7722145ba40cb1935f07c6479b4",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 35185,
+   "checksum": "73195eaee8cbe4ac8ab7411f0ec6c678f0e528526437bb92fc0fb4a88efea5c4",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY"
+   ],
+   "integration_status": "WEB_KESZ"
+  },
+  {
+   "id": "HU-LIVERY-RENDOR_JAROR",
+   "category": "LIVERY",
+   "name_hu": "Járőrautó (Dunara Hargita alap) – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/RENDOR_JAROR/livery.png",
+     "bytes": 45355,
+     "sha256": "929cef203090e6c8d3f212ef86dc769b2dd9e900f310db998467c3b1e9bbc575",
+     "role": "png"
+    },
+    {
+     "path": "liveries/RENDOR_JAROR/livery.svg",
+     "bytes": 5690,
+     "sha256": "cbb38560792c188f7aa07c02c33a6fca80ffc52a1384d1d860a2d0f7ad975104",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 51045,
+   "checksum": "2def8641c63f1ec26bfadc62cb8442d18d6c093d05e90ab62cac2c120e17dbcf",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NRSZ"
+   ],
+   "model_id": "police",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-RENDOR_KOZLEKEDES",
+   "category": "LIVERY",
+   "name_hu": "Közlekedésrendészeti autó – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/RENDOR_KOZLEKEDES/livery.png",
+     "bytes": 45699,
+     "sha256": "25e7847b7e827c96e4f4851bac10f799a723abcc03b34b999f3f5544f248ccd4",
+     "role": "png"
+    },
+    {
+     "path": "liveries/RENDOR_KOZLEKEDES/livery.svg",
+     "bytes": 5681,
+     "sha256": "5ebfd30e069b764131986072517c4d22507d28588a6c28593ec6439d84f3821d",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 51380,
+   "checksum": "07f400ead86ea3a66fd06e9a58803c50d5b311482c84c38d6463a921cb7166b5",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NRSZ"
+   ],
+   "model_id": "police2",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-RENDOR_JELOLETLEN",
+   "category": "LIVERY",
+   "name_hu": "Jelöletlen szolgálati autó – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/RENDOR_JELOLETLEN/livery.png",
+     "bytes": 48078,
+     "sha256": "77048d787e19ca7b5965a3ce855900c7b4b8d797df58825ba437fb3d0e29665f",
+     "role": "png"
+    },
+    {
+     "path": "liveries/RENDOR_JELOLETLEN/livery.svg",
+     "bytes": 1934,
+     "sha256": "8efd38054ae7791eea0592d0e76d35848ed0d74631249dcd3188eff573bccc41",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 50012,
+   "checksum": "6f4322ed1ca44f9aca2db9c9df42ca5c4aad406379f626c1118f21a18fa4c0f4",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NRSZ"
+   ],
+   "model_id": "police4",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-RENDOR_TISZA",
+   "category": "LIVERY",
+   "name_hu": "Rendőrségi terepjáró (Bakor Terra) – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/RENDOR_TISZA/livery.png",
+     "bytes": 48845,
+     "sha256": "bf535c069b7b6fbaf237145701c1d373b0c9e854ea3b8d50cf9e0e7c4f73c705",
+     "role": "png"
+    },
+    {
+     "path": "liveries/RENDOR_TISZA/livery.svg",
+     "bytes": 5700,
+     "sha256": "a3901bb62968148937a55b6f81141c822d7cebfb7b45beccd881d5d22db6f157",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 54545,
+   "checksum": "6fddc727c2c48336df088d8c9efcf58b2ce7e6216dc90473eefb653b692f2670",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NRSZ"
+   ],
+   "model_id": "sheriff2",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-RENDOR_MOTOR",
+   "category": "LIVERY",
+   "name_hu": "Rendőrségi motor – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/RENDOR_MOTOR/livery.png",
+     "bytes": 39873,
+     "sha256": "a8cd7ae4ac54578cf6ed7197bf8134d8f6d4a9730acca72aa1ed7fce1915240d",
+     "role": "png"
+    },
+    {
+     "path": "liveries/RENDOR_MOTOR/livery.svg",
+     "bytes": 1537,
+     "sha256": "02a414279e3e0fc58c61f3815f722d086fa4e840873adc50c59ecfaa1991fa28",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 41410,
+   "checksum": "77b72ebf76bdd0b55277dead59b65d0210156b4dcb8bb9e16ae4e7bfda239a71",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NRSZ"
+   ],
+   "model_id": "policeb",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-RENDOR_KULONLEGES",
+   "category": "LIVERY",
+   "name_hu": "Különleges egység szállítójárműve – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/RENDOR_KULONLEGES/livery.png",
+     "bytes": 48194,
+     "sha256": "dd1067381c3972a568bb2865220dbdf6236df7e1a5d9b3dbe03067db940a65b7",
+     "role": "png"
+    },
+    {
+     "path": "liveries/RENDOR_KULONLEGES/livery.svg",
+     "bytes": 5734,
+     "sha256": "c2b4d0a252d9a6ebb0cf16ad795b4219ab310dd5e5798e853ae5b724967a2f15",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 53928,
+   "checksum": "c74164db39e5babc6627b90bc4cebcb3ab4a1f48e114d2fb9d90868aac962bab",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NRSZ"
+   ],
+   "model_id": "riot",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-MENTO_ALFOLD",
+   "category": "LIVERY",
+   "name_hu": "Mentőautó – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/MENTO_ALFOLD/livery.png",
+     "bytes": 38439,
+     "sha256": "723e72d1d74ff5513a6c2067559404647702b2b194c2e4f1ece11f8f92acfdaa",
+     "role": "png"
+    },
+    {
+     "path": "liveries/MENTO_ALFOLD/livery.svg",
+     "bytes": 3354,
+     "sha256": "03b765612249f21c3df1c62379270996ab97313d71b912d0a8bc469a16d30700",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 41793,
+   "checksum": "44b4ed269eb5e02a9cf90f61d490cb19b4b3b330b6119d7546c2f8f3d485fe0f",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NMSZ"
+   ],
+   "model_id": "ambulance",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-MENTO_ESETKOCSI",
+   "category": "LIVERY",
+   "name_hu": "Esetkocsi – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/MENTO_ESETKOCSI/livery.png",
+     "bytes": 40169,
+     "sha256": "0589902e3eed4f72093d73c345378e586ed4f0a589f3c9729f0e3b95fe7fd45a",
+     "role": "png"
+    },
+    {
+     "path": "liveries/MENTO_ESETKOCSI/livery.svg",
+     "bytes": 3383,
+     "sha256": "04ef0d74c9b0ecf0a9d40bf50def0978625f55ce487bf7fce7d52ac6e9c24484",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 43552,
+   "checksum": "2457d2aeecf6fd6e0dba5971309a4a580ec15037a8f0a1749dc4e170c37eeb33",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NMSZ"
+   ],
+   "model_id": "lguard",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-MENTO_BETEGSZALLITO",
+   "category": "LIVERY",
+   "name_hu": "Betegszállító – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/MENTO_BETEGSZALLITO/livery.png",
+     "bytes": 39292,
+     "sha256": "8c8a39c095ae63a155b6c45a6763bffe4585f227cae055f67e42645552c8fa16",
+     "role": "png"
+    },
+    {
+     "path": "liveries/MENTO_BETEGSZALLITO/livery.svg",
+     "bytes": 3362,
+     "sha256": "9d358fa5b5cad424f09c6bf5a0ef9cc4e61882e79c20d27e7eb8fad340221060",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 42654,
+   "checksum": "78e8c979f46543242cfda48029ed663cbda5e95c7f8486d9fe3274bdb125b5e7",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NMSZ"
+   ],
+   "model_id": "minivan",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-MENTO_ORVOSI",
+   "category": "LIVERY",
+   "name_hu": "Mentőorvosi jármű – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/MENTO_ORVOSI/livery.png",
+     "bytes": 42839,
+     "sha256": "b84b68ba5a6214af5891ac43c624850a3709907b1fc03cbe6c6ed8b666ba334d",
+     "role": "png"
+    },
+    {
+     "path": "liveries/MENTO_ORVOSI/livery.svg",
+     "bytes": 3406,
+     "sha256": "f47f0e386b80ee70fea8529af27e9c124241b2cdc55ee4c698230138e9ca8533",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 46245,
+   "checksum": "bdb09ac6099d7405f07fac5d6d1791ee401a018baf0b46778289ee5158a33c2d",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NMSZ"
+   ],
+   "model_id": "granger",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-TUZOLTO_MATYAS",
+   "category": "LIVERY",
+   "name_hu": "Tűzoltóautó – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/TUZOLTO_MATYAS/livery.png",
+     "bytes": 41850,
+     "sha256": "1372ffa6017d77c1fce1a8a52129050cc43cc2bdee3d5dc5b83462ceef0268d3",
+     "role": "png"
+    },
+    {
+     "path": "liveries/TUZOLTO_MATYAS/livery.svg",
+     "bytes": 3431,
+     "sha256": "163fc3445c4c4100a1be09b28798d3f9a92035a118300c286f1ae3255a96d17c",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 45281,
+   "checksum": "47a03e09d5ddff62a269dec73a9ad8134b4f3de5662b691254dab38fc273f800",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKSZ"
+   ],
+   "model_id": "firetruk",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-TUZOLTO_MUSZAKI",
+   "category": "LIVERY",
+   "name_hu": "Műszaki mentőjármű – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/TUZOLTO_MUSZAKI/livery.png",
+     "bytes": 44235,
+     "sha256": "bc77f85dfb6af001f969a9faa9d74b449560f0f0f63b10a167e17a8bfe49b2a4",
+     "role": "png"
+    },
+    {
+     "path": "liveries/TUZOLTO_MUSZAKI/livery.svg",
+     "bytes": 3445,
+     "sha256": "6a75ddce3794fb2e366253009942a9ccac7387411cf08f334b240fb9e64d9cdd",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 47680,
+   "checksum": "398d9e82167631636e904613b0c84acec5d12522040362d63d9c7cc42fdf2028",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKSZ"
+   ],
+   "model_id": "mule",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-TUZOLTO_PARANCSNOKI",
+   "category": "LIVERY",
+   "name_hu": "Parancsnoki jármű – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/TUZOLTO_PARANCSNOKI/livery.png",
+     "bytes": 44790,
+     "sha256": "cbc607ae9bc31bf4520cc1455103e4f858a8f751a336382e831be799801150bd",
+     "role": "png"
+    },
+    {
+     "path": "liveries/TUZOLTO_PARANCSNOKI/livery.svg",
+     "bytes": 3407,
+     "sha256": "536b0ab93ce30a40f673f8e7e7496144da36262cba6af9e21c65dcb8f92f2284",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 48197,
+   "checksum": "b9332d95282f94ba99b0c589644f274da082f84c56ce631c3a234ea841ba452b",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKSZ"
+   ],
+   "model_id": "fbi2",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-VAROSI_BUSZ_12",
+   "category": "LIVERY",
+   "name_hu": "Kék városi busz (12 m, szóló) – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/VAROSI_BUSZ_12/livery.png",
+     "bytes": 37195,
+     "sha256": "73d50c31fbdad6af61201ef39393f7cdf34a987ff334ded9dee99c60430c4888",
+     "role": "png"
+    },
+    {
+     "path": "liveries/VAROSI_BUSZ_12/livery.svg",
+     "bytes": 1958,
+     "sha256": "e21521458824a1bed8da096c59764c2253d6aeb0548a55218e3de87f74c58da9",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39153,
+   "checksum": "9ceb89af0f74f8f158e9309cc85db0691a1ae976bc0ad4cbbe366eba4abdd435",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKV"
+   ],
+   "model_id": "bus",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-IKARON_CSUKLOS",
+   "category": "LIVERY",
+   "name_hu": "Csuklós városi busz (18 m) – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/IKARON_CSUKLOS/livery.png",
+     "bytes": 38640,
+     "sha256": "ac0d66a36a8fcedd561bc019296b564e2c4765ee39bddc69753be55961d87319",
+     "role": "png"
+    },
+    {
+     "path": "liveries/IKARON_CSUKLOS/livery.svg",
+     "bytes": 1974,
+     "sha256": "2e3679909a2eb5862a76dd2301cb12a3fd96813a1635be8864c82b1af9003ed2",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 40614,
+   "checksum": "e004b49e42d1dfd380ad7e27df2c030815e606518ad0a88c0f1ec6b40f2e7b01",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKV"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "NINCS_MODELL"
+  },
+  {
+   "id": "HU-LIVERY-PANNON_TAXI",
+   "category": "LIVERY",
+   "name_hu": "Sárga taxi (Dunara Hibrid) – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/PANNON_TAXI/livery.png",
+     "bytes": 39796,
+     "sha256": "c388ef56eb05cd8ead303372dc5df35423a07560dce4561e48f981b583a7e63c",
+     "role": "png"
+    },
+    {
+     "path": "liveries/PANNON_TAXI/livery.svg",
+     "bytes": 4137,
+     "sha256": "ffa02425c36a40c41c6e474c432b8d16c946f10a36d8c2bb84be1a857c89823e",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 43933,
+   "checksum": "45a65f71d6214ebba63a710eb12fd38ec110e8155cc81a61ffffbb7afd805ed2",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-TAXI"
+   ],
+   "model_id": "taxi",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-NKV_SZOLGALATI",
+   "category": "LIVERY",
+   "name_hu": "Közlekedési szolgálati jármű – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/NKV_SZOLGALATI/livery.png",
+     "bytes": 42012,
+     "sha256": "9aff8d1ab98aed09dc5c79132eb5d81d5ecaa6bfd0ebdc87b76646a8eb4435d3",
+     "role": "png"
+    },
+    {
+     "path": "liveries/NKV_SZOLGALATI/livery.svg",
+     "bytes": 2031,
+     "sha256": "e1a785206a24e30f5978cd570202bd18bcf471c534a15b85d8d2c149e06ed969",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 44043,
+   "checksum": "58e2f81c14c8ceb522f609b7222a2ca539f2ef6cc663fd06e11a5fee49774c26",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKV"
+   ],
+   "model_id": "utillitruck3",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-KOZUT_SEPRO",
+   "category": "LIVERY",
+   "name_hu": "Közútkezelő szolgálati teherautó – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/KOZUT_SEPRO/livery.png",
+     "bytes": 45085,
+     "sha256": "bb38f9d1c28644103f77633ad840986ac5e67d6ce8c09f58131ca6fd2cf1237f",
+     "role": "png"
+    },
+    {
+     "path": "liveries/KOZUT_SEPRO/livery.svg",
+     "bytes": 3475,
+     "sha256": "df45162dab9d2dca2ddf3c30463f5506a0992e573cfd07997fb3521c7c23bdbb",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 48560,
+   "checksum": "78a826053be797c3ba04d890c564c53a9a53baf3bd53069a9f3814167f6cc736",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKK"
+   ],
+   "model_id": "utillitruck",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-AUTOMENTO",
+   "category": "LIVERY",
+   "name_hu": "Autómentő – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/AUTOMENTO/livery.png",
+     "bytes": 42815,
+     "sha256": "509d3c7768d3839937a819cfe29e709d1ee2c4631e1905979f3bdd65c1251278",
+     "role": "png"
+    },
+    {
+     "path": "liveries/AUTOMENTO/livery.svg",
+     "bytes": 2024,
+     "sha256": "1018d266efd17945076ee2723a4ed9852ca942bcf5dff9debcda71ed95a844ef",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 44839,
+   "checksum": "9065d6cea396596dae0357338d30b951885242e98e68bd3b6b7f753c396fc59a",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [],
+   "model_id": "towtruck",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-HULLADEK",
+   "category": "LIVERY",
+   "name_hu": "Hulladékgyűjtő – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/HULLADEK/livery.png",
+     "bytes": 40647,
+     "sha256": "c6b498e2a56e9a9f4d7a4cabe874a1afaedb3e6a7eae0602ec88caedc5cff3fd",
+     "role": "png"
+    },
+    {
+     "path": "liveries/HULLADEK/livery.svg",
+     "bytes": 3431,
+     "sha256": "af76ecfbfe88375ebe44898d34b35564c2dd3d1537fe17298737235d9312b034",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 44078,
+   "checksum": "8b7ca5ee8cac8f5f2b60d84c049cc4f4d5c7f8c33b6a66660590946e6687205b",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [
+    "HU-EMBLEM-NKK"
+   ],
+   "model_id": "trash",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-FUTAR",
+   "category": "LIVERY",
+   "name_hu": "Futárszolgálati furgon – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/FUTAR/livery.png",
+     "bytes": 41388,
+     "sha256": "5d0c15a1b4b33633866f38ce18049a3da19337658e0f63e611e470ff08b8bf91",
+     "role": "png"
+    },
+    {
+     "path": "liveries/FUTAR/livery.svg",
+     "bytes": 1981,
+     "sha256": "41397ddf07e88b741caec2b5136f093a6cb6e4a6481010fefaacdb43838fd201",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 43369,
+   "checksum": "36439cb7eeaef2f3d2b1d42d79dcb4a3c6aa19238908720f77a9230d9a264352",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [],
+   "model_id": "boxville2",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-EPITO_MIXER",
+   "category": "LIVERY",
+   "name_hu": "Betonmixer – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/EPITO_MIXER/livery.png",
+     "bytes": 38926,
+     "sha256": "116b1b551390731cd87340d08bb3313f52d5873a7ba96199159517340b9a0571",
+     "role": "png"
+    },
+    {
+     "path": "liveries/EPITO_MIXER/livery.svg",
+     "bytes": 2011,
+     "sha256": "cb758b64433dbc5e0f28f694936bc440f51462f0c0584c683a34a4a5a60285b5",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 40937,
+   "checksum": "3c6e9c706188ed04d831e70bd6e4445abfe2d135084712e058c78ef0afe3c838",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [],
+   "model_id": "mixer",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-EPITO_KOTRO",
+   "category": "LIVERY",
+   "name_hu": "Lánctalpas tológép – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/EPITO_KOTRO/livery.png",
+     "bytes": 37329,
+     "sha256": "08cb45391bda8587443acbedd7c96ef5660305b3f29a6d0bc043397f0f3961e8",
+     "role": "png"
+    },
+    {
+     "path": "liveries/EPITO_KOTRO/livery.svg",
+     "bytes": 1889,
+     "sha256": "c3c944d18e76bc233b391a3a0ea8cc0fb9543b73769aec31a42ccf02db9fab7a",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39218,
+   "checksum": "052b65ba5175b314d9869d7ca8f80ad5c10c9fadcff351dde5dce4fc145cf00a",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [],
+   "model_id": "bulldozer",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-LIVERY-MEZO_TRAKTOR",
+   "category": "LIVERY",
+   "name_hu": "Mezőgazdasági traktor – festési terv",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "liveries/MEZO_TRAKTOR/livery.png",
+     "bytes": 41332,
+     "sha256": "cc652c023458b637f9d49a4c8e8b60c04374b8e38afba3cb1e5c03424e45ea23",
+     "role": "png"
+    },
+    {
+     "path": "liveries/MEZO_TRAKTOR/livery.svg",
+     "bytes": 1891,
+     "sha256": "8ded3e06042fecdf292090ed085e0616f6a31a6317fdb1936937bd0c8f3b00ba",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 43223,
+   "checksum": "a55296cbb925473b5c80bd2d528a712bfe22c0d32ef702abb6a8c1ab5894ea5a",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM",
+    "GTA6"
+   ],
+   "dependencies": [],
+   "model_id": "tractor2",
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_HIANYZIK"
+  },
+  {
+   "id": "HU-PLATE-BUSZ",
+   "category": "PLATE",
+   "name_hu": "BUSZ rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/BUSZ/plate_background.png",
+     "bytes": 15654,
+     "sha256": "1b42e63c214d244aff14bda88fbfde12143e111276b1726c525e24eaad8dbe36",
+     "role": "png"
+    },
+    {
+     "path": "plates/BUSZ/plate_background.svg",
+     "bytes": 883,
+     "sha256": "4576bdab91439d2cbd9534e7e42a4e029d5725c62680b975ae28acee59bb3f48",
+     "role": "svg"
+    },
+    {
+     "path": "plates/BUSZ/plate_preview.png",
+     "bytes": 19469,
+     "sha256": "11cae4c8c337b53190222c6a28abf65185aaf18a1af7799ff262a996f452f85d",
+     "role": "png"
+    },
+    {
+     "path": "plates/BUSZ/plate_preview.svg",
+     "bytes": 881,
+     "sha256": "8c6735e284c7bd12cc1b72a9192bf86d44eb7e1192f0574bae5679a01a97a9d9",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 36887,
+   "checksum": "fd54d5d60dbf315d3691e76ce951483aa8a2c646bdccf9cb84fe5eed629ee100",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-CEGES",
+   "category": "PLATE",
+   "name_hu": "CEGES rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/CEGES/plate_background.png",
+     "bytes": 18294,
+     "sha256": "afb07a4d712b80eff218cd579a548dcfa1de57154788ae7df30e47aff960e0c4",
+     "role": "png"
+    },
+    {
+     "path": "plates/CEGES/plate_background.svg",
+     "bytes": 1007,
+     "sha256": "d1a53548ddd3077831b3dc2e4c4ecf8bbf016ed712404afdd106aa829cc2ec24",
+     "role": "svg"
+    },
+    {
+     "path": "plates/CEGES/plate_preview.png",
+     "bytes": 19492,
+     "sha256": "1aaf8854d780d61fe058e9917bfaf067c2834b1b9abf9d62c0d6a6ed842dcaf9",
+     "role": "png"
+    },
+    {
+     "path": "plates/CEGES/plate_preview.svg",
+     "bytes": 1004,
+     "sha256": "cafacc0cce10ae667a4ecc4343e935725feb3805c8b5c4adc293851d49f2250d",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39797,
+   "checksum": "65d7bf8882406ade9293cf08b3154d972c98ddeb1ee460c94d3e792bd03fb9ce",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-EGYEDI",
+   "category": "PLATE",
+   "name_hu": "EGYEDI rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/EGYEDI/plate_background.png",
+     "bytes": 15654,
+     "sha256": "1b42e63c214d244aff14bda88fbfde12143e111276b1726c525e24eaad8dbe36",
+     "role": "png"
+    },
+    {
+     "path": "plates/EGYEDI/plate_background.svg",
+     "bytes": 880,
+     "sha256": "7636897416025771afc677c16c2fd22def6f873b316a167fea6e3ab7271a3d5b",
+     "role": "svg"
+    },
+    {
+     "path": "plates/EGYEDI/plate_preview.png",
+     "bytes": 17767,
+     "sha256": "a6a9dcb561803f84d5b69c146a482367785034c6b5b68d023c3c314b8aef2045",
+     "role": "png"
+    },
+    {
+     "path": "plates/EGYEDI/plate_preview.svg",
+     "bytes": 876,
+     "sha256": "29eb5e7f3284f62518aeea7989adb2d08fd743b2c323f47531b31a5d31fcc25c",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 35177,
+   "checksum": "a815695241effdec746bbb80d0e066c301a6ba63f23cd0316c6fa1e1a32be18d",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-IDEIGLENES",
+   "category": "PLATE",
+   "name_hu": "IDEIGLENES rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/IDEIGLENES/plate_background.png",
+     "bytes": 19502,
+     "sha256": "2b860646056a5a48c7df3804df56b18c6b625bcc34e216e779d76ac68e4c9570",
+     "role": "png"
+    },
+    {
+     "path": "plates/IDEIGLENES/plate_background.svg",
+     "bytes": 1022,
+     "sha256": "e09157bcfa2121f07655f36e56c61ea7fcab0784125ed5602c3abd2bafdebfdc",
+     "role": "svg"
+    },
+    {
+     "path": "plates/IDEIGLENES/plate_preview.png",
+     "bytes": 19287,
+     "sha256": "e654622ae7fec701042b5bae3efb59052e4b6baa7230439c01f941b07b62381f",
+     "role": "png"
+    },
+    {
+     "path": "plates/IDEIGLENES/plate_preview.svg",
+     "bytes": 1018,
+     "sha256": "090cf7025d076db2b7e3c0301ca66e43a7e019efc32ae9c0855c8f6c2b74f68c",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 40829,
+   "checksum": "8506175e3be9018e65e09a74cf3b36c174faf494f9770f03851a9fcfd51cde7f",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-MENTO",
+   "category": "PLATE",
+   "name_hu": "MENTO rendszám (háttér + előnézet + futásidejű textúra)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/MENTO/plate_background.png",
+     "bytes": 15369,
+     "sha256": "6fa3e5b0ed308198f858d638d852df25ba9103aa5ab42da225c42d17261a5792",
+     "role": "png"
+    },
+    {
+     "path": "plates/MENTO/plate_background.svg",
+     "bytes": 950,
+     "sha256": "b65ceb2b620bec1a2f849a262d6ec802d8f633fa2b19d7d2b0d63a6969d9c0f8",
+     "role": "svg"
+    },
+    {
+     "path": "plates/MENTO/plate_preview.png",
+     "bytes": 15943,
+     "sha256": "0eb079d9f54fdf8966393d929b1d09e8ef1085ac7e8371937b14767e6f3f7621",
+     "role": "png"
+    },
+    {
+     "path": "plates/MENTO/plate_preview.svg",
+     "bytes": 947,
+     "sha256": "5d32099009b5146dd7b5e8184591f0bc5083439f3148b34a4c72dbd59d51e4fb",
+     "role": "svg"
+    },
+    {
+     "path": "plates/MENTO/plate_texture_512x128.png",
+     "bytes": 6422,
+     "sha256": "c4cdbf2a282a67d32541c65c7502d607d136b397ce4296b0225adeb8c5ce7086",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 39631,
+   "checksum": "9e5ca551552ace7f93e75331b594c4bde80b70b3bb036087ba546ed2e6b257ce",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": "vehshare/plate04",
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "FIVEM_FUTASIDEJU_TEXTURA"
+  },
+  {
+   "id": "HU-PLATE-MOTOR",
+   "category": "PLATE",
+   "name_hu": "MOTOR rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/MOTOR/plate_background.png",
+     "bytes": 15654,
+     "sha256": "1b42e63c214d244aff14bda88fbfde12143e111276b1726c525e24eaad8dbe36",
+     "role": "png"
+    },
+    {
+     "path": "plates/MOTOR/plate_background.svg",
+     "bytes": 889,
+     "sha256": "8c42c92f0e882ab8892b0c0fe5177b50783f234740eba307093f11900e9c6827",
+     "role": "svg"
+    },
+    {
+     "path": "plates/MOTOR/plate_preview.png",
+     "bytes": 16067,
+     "sha256": "749960cd3a77f2d3d5da7f3d385e960128226a604dff7bfd2ccb142602aeb763",
+     "role": "png"
+    },
+    {
+     "path": "plates/MOTOR/plate_preview.svg",
+     "bytes": 886,
+     "sha256": "81cf330c68f650728be38d58a6c7317254c82210466d40b888d3e2d51b3a22f9",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 33496,
+   "checksum": "6a0b2f3f3d29cb5f66ae4e36a6be3ca9cee375532f89c93884770891bac1cd41",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-REGI",
+   "category": "PLATE",
+   "name_hu": "REGI rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/REGI/plate_background.png",
+     "bytes": 15648,
+     "sha256": "08f1faf52a0d51eb166499c632dad9a43294951b12bba9d07b9367ca1f38128a",
+     "role": "png"
+    },
+    {
+     "path": "plates/REGI/plate_background.svg",
+     "bytes": 891,
+     "sha256": "c00913f5be1897677a7bb0a862188389feaa3a2530f9c41892730f331b21e5d4",
+     "role": "svg"
+    },
+    {
+     "path": "plates/REGI/plate_preview.png",
+     "bytes": 15544,
+     "sha256": "4918eb7f959330ce7f6e9047cd84f6089e093f5d4c81393c15ce1d9518007b71",
+     "role": "png"
+    },
+    {
+     "path": "plates/REGI/plate_preview.svg",
+     "bytes": 887,
+     "sha256": "8b654bc356c60ef7793d48cee29a4a19c722619c6b9611d207124f662691df96",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 32970,
+   "checksum": "035f1c5a1ee21f5de256b94a1ca2da454dd612750557ce1f2988599342408205",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-RENDOR",
+   "category": "PLATE",
+   "name_hu": "RENDOR rendszám (háttér + előnézet + futásidejű textúra)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/RENDOR/plate_background.png",
+     "bytes": 15714,
+     "sha256": "9e6c262243db61f402d287b341296fd2e2ed4eb5349b4fc10d86e11a32c713cb",
+     "role": "png"
+    },
+    {
+     "path": "plates/RENDOR/plate_background.svg",
+     "bytes": 946,
+     "sha256": "73dfd150fbf2a19dec3fa9f17071f7d38a260a4436c1e922e4fbedcd9792c3b2",
+     "role": "svg"
+    },
+    {
+     "path": "plates/RENDOR/plate_preview.png",
+     "bytes": 17122,
+     "sha256": "3b6fd62dfce82c2f688958a004302d6ce78f25f1ed336e3bb2c578cff3ad314c",
+     "role": "png"
+    },
+    {
+     "path": "plates/RENDOR/plate_preview.svg",
+     "bytes": 943,
+     "sha256": "7414dc0c45822381b826c3a6fe306001ceba4eb8f6020167b62634a6aac6ba11",
+     "role": "svg"
+    },
+    {
+     "path": "plates/RENDOR/plate_texture_512x128.png",
+     "bytes": 6565,
+     "sha256": "98ba211a28eae19a5a12ec4e0a71a816edda1c846db042a65670d6d26193d041",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 41290,
+   "checksum": "3555d154e06deb0916651f6d7b692bb3840ed63e2b2ae7a713615096ab360bd7",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": "vehshare/plate03",
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "FIVEM_FUTASIDEJU_TEXTURA"
+  },
+  {
+   "id": "HU-PLATE-SZEMELY",
+   "category": "PLATE",
+   "name_hu": "SZEMELY rendszám (háttér + előnézet + futásidejű textúra)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/SZEMELY/plate_background.png",
+     "bytes": 15654,
+     "sha256": "1b42e63c214d244aff14bda88fbfde12143e111276b1726c525e24eaad8dbe36",
+     "role": "png"
+    },
+    {
+     "path": "plates/SZEMELY/plate_background.svg",
+     "bytes": 879,
+     "sha256": "e5f7c29c990e63189437c770a50e7ee1a058ad0ae2b75f4cee3d8066be73982e",
+     "role": "svg"
+    },
+    {
+     "path": "plates/SZEMELY/plate_preview.png",
+     "bytes": 20197,
+     "sha256": "17c091887fdb6e23ff45c6219bab789cb0a5591089a4ef38c161ca291071e669",
+     "role": "png"
+    },
+    {
+     "path": "plates/SZEMELY/plate_preview.svg",
+     "bytes": 877,
+     "sha256": "7cee6a5981df76062885118880c7deb9a9940dcd5ce718f5592c7b7ac01883de",
+     "role": "svg"
+    },
+    {
+     "path": "plates/SZEMELY/plate_texture_512x128.png",
+     "bytes": 6547,
+     "sha256": "ba9c691bb90bd256d1e6806fa092e4b27d321e789e6d72a40539a8c4f2f8e6c5",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 44154,
+   "checksum": "3cac7efda28699207529e6e159e7f61771b1abfbd9bd9658ccf4b064bc5f9f98",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": "vehshare/plate01",
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "FIVEM_FUTASIDEJU_TEXTURA"
+  },
+  {
+   "id": "HU-PLATE-TAXI",
+   "category": "PLATE",
+   "name_hu": "TAXI rendszám (háttér + előnézet + futásidejű textúra)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/TAXI/plate_background.png",
+     "bytes": 19970,
+     "sha256": "2ea651736b30be8f591da70aed6e83e7c1d3e9ea125398cb196bf1cf97b4734a",
+     "role": "png"
+    },
+    {
+     "path": "plates/TAXI/plate_background.svg",
+     "bytes": 1011,
+     "sha256": "3e5e849c619481d8930f88801c0d8ce5c448293c755332db164a87181ff57b6f",
+     "role": "svg"
+    },
+    {
+     "path": "plates/TAXI/plate_preview.png",
+     "bytes": 17756,
+     "sha256": "49f9c00c453289010786f12a3fc6fab98f990c937271cb4e64331eb2980ea1e2",
+     "role": "png"
+    },
+    {
+     "path": "plates/TAXI/plate_preview.svg",
+     "bytes": 1008,
+     "sha256": "3d2b0a66dfe81ca62d58964036891d3723715f5c7148d0bea0ea8b688eccfe6a",
+     "role": "svg"
+    },
+    {
+     "path": "plates/TAXI/plate_texture_512x128.png",
+     "bytes": 8261,
+     "sha256": "c8733c671abf2dc7de25ff9b5df3f2e5229943e777afbacae1f33bd9cfbde224",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 48006,
+   "checksum": "a4b88a607506e5121348399476518fe54f4d112338903b6627084359d64ab0ae",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": "vehshare/plate02",
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "FIVEM_FUTASIDEJU_TEXTURA"
+  },
+  {
+   "id": "HU-PLATE-TEHER",
+   "category": "PLATE",
+   "name_hu": "TEHER rendszám (háttér + előnézet)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/TEHER/plate_background.png",
+     "bytes": 15654,
+     "sha256": "1b42e63c214d244aff14bda88fbfde12143e111276b1726c525e24eaad8dbe36",
+     "role": "png"
+    },
+    {
+     "path": "plates/TEHER/plate_background.svg",
+     "bytes": 890,
+     "sha256": "459d9591923028db7d91d72b2a587dc73e07c13036f7ad271a0c3851afd8dc25",
+     "role": "svg"
+    },
+    {
+     "path": "plates/TEHER/plate_preview.png",
+     "bytes": 19855,
+     "sha256": "8a13d4761119b1aa596144280bb7a4a85c1257e7080a944ba2ed11def1a7e481",
+     "role": "png"
+    },
+    {
+     "path": "plates/TEHER/plate_preview.svg",
+     "bytes": 888,
+     "sha256": "f6f064a6ebc251772f406dee927b8871de302ce6ba48bb2457c6e5f70a5a6025",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 37287,
+   "checksum": "3a9cc097106ab97774db6b0a0bcc28fb972b626091d7e48d085af0deca1e0cc9",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "CSAK_WEB_A_GTA_6_SLOTJA_MIATT"
+  },
+  {
+   "id": "HU-PLATE-TUZOLTO",
+   "category": "PLATE",
+   "name_hu": "TUZOLTO rendszám (háttér + előnézet + futásidejű textúra)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/TUZOLTO/plate_background.png",
+     "bytes": 15356,
+     "sha256": "971c6990f903645c134e18aab515ccb54094ed6cf810867f6a752379cbb96528",
+     "role": "png"
+    },
+    {
+     "path": "plates/TUZOLTO/plate_background.svg",
+     "bytes": 947,
+     "sha256": "67689692bf8f1ec153e7c3812acd39d74b72970521f7ea1bd406b76a944be349",
+     "role": "svg"
+    },
+    {
+     "path": "plates/TUZOLTO/plate_preview.png",
+     "bytes": 19018,
+     "sha256": "137224b643673927b45de795189af19d13571f244385ed6e0a7ddadeace3902e",
+     "role": "png"
+    },
+    {
+     "path": "plates/TUZOLTO/plate_preview.svg",
+     "bytes": 944,
+     "sha256": "b62612cf2c4fc30ba54b28dd84268287f58d17bc99b85166b46f19f7c63e8110",
+     "role": "svg"
+    },
+    {
+     "path": "plates/TUZOLTO/plate_texture_512x128.png",
+     "bytes": 6468,
+     "sha256": "1ff7c51d33d9ea4ffbf8e8e1ccea96ce5502f290a1a4a9a5b37aaac3df4562c3",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 42733,
+   "checksum": "f8936f476901323b87fa4e17a6de379bd0a51423375c611a22b9f67216fb16c0",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": "vehshare/plate05",
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "FIVEM_FUTASIDEJU_TEXTURA"
+  },
+  {
+   "id": "HU-PLATE-ZOLD",
+   "category": "PLATE",
+   "name_hu": "ZOLD rendszám (háttér + előnézet + futásidejű textúra)",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "plates/ZOLD/plate_background.png",
+     "bytes": 15770,
+     "sha256": "5ba77591c9fb333dbd751068c1fcc951dbad1ece5871addf9b41447b3339c18d",
+     "role": "png"
+    },
+    {
+     "path": "plates/ZOLD/plate_background.svg",
+     "bytes": 884,
+     "sha256": "6a33a48b1bfb5d9dbfdf5e013e55ce72e9e3c5fdd8a40cc734c2b2d1b81f505d",
+     "role": "svg"
+    },
+    {
+     "path": "plates/ZOLD/plate_preview.png",
+     "bytes": 18716,
+     "sha256": "ae85866feb2eb54fff51813c53fc4d2b9c46785d4a7c1b702892c061c20956b8",
+     "role": "png"
+    },
+    {
+     "path": "plates/ZOLD/plate_preview.svg",
+     "bytes": 882,
+     "sha256": "d6e50b8f0857cd4c1d186d8ef89bdebc4665a41958243e392b526dd62c9a24ab",
+     "role": "svg"
+    },
+    {
+     "path": "plates/ZOLD/plate_texture_512x128.png",
+     "bytes": 6597,
+     "sha256": "9e606a91b3ecfc06c2c1660a1e654379ee3427f2c1228396d749681a21458a47",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 42849,
+   "checksum": "fd74ebc60d281bcc6025732560aac44034a44d5f36ebd13b7183cb1bdd392e76",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB",
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": "vehshare/yankton_plate",
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "SOURCE_READY",
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "FIVEM_FUTASIDEJU_TEXTURA"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_RENDOR",
+   "category": "UNIFORM",
+   "name_hu": "Rendőrségi járőr egyenruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_RENDOR/design.png",
+     "bytes": 43372,
+     "sha256": "7720eeff14c594e8e17169f16b9200c17e8a892103fc3473dd40fc87ef2a0dc3",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_RENDOR/design.svg",
+     "bytes": 2267,
+     "sha256": "e3364ddd09920566b3ec2683902c5380f9e2e947af2a3251b9632437950f170e",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 45639,
+   "checksum": "706278fcfe96e3dbd804442a2c101de9aa3f9b2654c037c1885924380816a38c",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_KOZLEKEDES",
+   "category": "UNIFORM",
+   "name_hu": "Közlekedésrendészeti egyenruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_KOZLEKEDES/design.png",
+     "bytes": 45355,
+     "sha256": "1afad9afcda604b589507ff357aa85b8410083d0e1e12dc3940bb4b41e0fb111",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_KOZLEKEDES/design.svg",
+     "bytes": 2893,
+     "sha256": "6a9d19fb3eec1ce296997e047fc4635a08070b0031955255505fa23004815984",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 48248,
+   "checksum": "4cbb5defae8a4ff8b949998821a204ce2be0cc0e35cf72b59cdb8db9e03feee4",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_NYOMOZO",
+   "category": "UNIFORM",
+   "name_hu": "Nyomozói mellény és igazolványtartó – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_NYOMOZO/design.png",
+     "bytes": 48226,
+     "sha256": "b5e99861ccfb642b97e4be1809b56ac1d881409994f649a914ac5fe029cbd750",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_NYOMOZO/design.svg",
+     "bytes": 2219,
+     "sha256": "dba5736397ad338a3e08afba0e540b0c3f4623c636b6c77b5f0d5c22f5ce3862",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 50445,
+   "checksum": "4f9c59e198fbb6bea8a5d81fdfc23df394d78b31b93faefaaa94c2dd407599d1",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_KULONLEGES",
+   "category": "UNIFORM",
+   "name_hu": "Különleges egység bevetési ruházat – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_KULONLEGES/design.png",
+     "bytes": 44944,
+     "sha256": "1a56bc196398aa3bcb77eba70d7a71d613062113d77702688940abdd01040765",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_KULONLEGES/design.svg",
+     "bytes": 2637,
+     "sha256": "064ec25713135dc76f085ba2b684b3afc309d21c06eab2176cb55839e08d9a52",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 47581,
+   "checksum": "aaca3b15d500e3f75e7574865f5d8b2580500c8a35e49987723e51f63a3b8355",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_MENTOS",
+   "category": "UNIFORM",
+   "name_hu": "Mentős egyenruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_MENTOS/design.png",
+     "bytes": 37627,
+     "sha256": "4b12e09f9fc734a8ef7df552fbad5180b20c08076bcc571a49eaf397c5a66b7e",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_MENTOS/design.svg",
+     "bytes": 2187,
+     "sha256": "35883917b22e65ac4831ac075885d3e6713625dc023e27daea17b6b3f6ab837c",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39814,
+   "checksum": "e7e69821781a4d85dbf2c05ac3d010d07f6e49cb005c562c4e75355d850263ae",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_ORVOS",
+   "category": "UNIFORM",
+   "name_hu": "Orvosi köpeny – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_ORVOS/design.png",
+     "bytes": 42355,
+     "sha256": "7774682a8bb297b92598568d9266cc5b0663991925d305e5ab6169241ace3f38",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_ORVOS/design.svg",
+     "bytes": 2053,
+     "sha256": "9bad0c578b8bc181f1b810c3b8bf442553e941f5ecb85d1332922761d1ca53d1",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 44408,
+   "checksum": "72d156ef891fbf7f04d6432e197e5328f691843df5c7e265267760a44e827a06",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_TUZOLTO",
+   "category": "UNIFORM",
+   "name_hu": "Tűzoltó védőruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_TUZOLTO/design.png",
+     "bytes": 39130,
+     "sha256": "e5b8f38cc4e024b1d8cedd910d2dc370e039aef4c2205d0a8195e04f71b57cd6",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_TUZOLTO/design.svg",
+     "bytes": 2339,
+     "sha256": "6d30baa9ce831d1b70322df8df2d8c5a133e0504018d1c46777cf2702d294bcc",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 41469,
+   "checksum": "870d8e58e151191d6161df9516b6bc9b7092e74eaef6db44c72eb5013e66ca65",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-EGYENRUHA_BORTONOR",
+   "category": "UNIFORM",
+   "name_hu": "Börtönőri egyenruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/EGYENRUHA_BORTONOR/design.png",
+     "bytes": 39870,
+     "sha256": "4d6da746cf0f1648a6b6fc9892a26ee4eff0a216e81d505f5ca2ff83a7775f63",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/EGYENRUHA_BORTONOR/design.svg",
+     "bytes": 2261,
+     "sha256": "a0584c74527aa7c4e824fa46890c7aca3b70f506a4c8e0afc7d636800c37cc9f",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 42131,
+   "checksum": "1043478328ad60ebcb09f97e161a59954033a7b7d09d97f3cbeb3214b47c9579",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-RABRUHA",
+   "category": "UNIFORM",
+   "name_hu": "Fogvatartotti ruházat – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/RABRUHA/design.png",
+     "bytes": 35666,
+     "sha256": "a375d4a5cc9e4a3facf67662f335c5ff938e86719b9526b2cd2761f3881f1392",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/RABRUHA/design.svg",
+     "bytes": 2060,
+     "sha256": "f1010e507068dd17fa902673ace6c0bd613da0e59bb24088f30dc36562094e37",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 37726,
+   "checksum": "3c6a380322e401515ea783fce791860e135b52afc718931a3f724431ccda6cab",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_AUTOSZERELO",
+   "category": "WORKWEAR",
+   "name_hu": "Autószerelő overall – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_AUTOSZERELO/design.png",
+     "bytes": 45997,
+     "sha256": "96b357346ae0ddead2fa1b6706b7df67ed7370604d794555a715c5af29a79e16",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_AUTOSZERELO/design.svg",
+     "bytes": 2336,
+     "sha256": "dc5e3c56cb34be5c24b2aff5ff3c9c881fc98a3c827db28c23ae6650fe3a9cb0",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 48333,
+   "checksum": "f62dd57bd9b05b58a1de95431a7e0c2965f01302c8178b1f0884f5f5f150c25e",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_EPITO",
+   "category": "WORKWEAR",
+   "name_hu": "Építőipari láthatósági munkaruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_EPITO/design.png",
+     "bytes": 47839,
+     "sha256": "566c91f1d3301e65bf7a52c2c7073b61e610e933828d97c0b92635b8cba25584",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_EPITO/design.svg",
+     "bytes": 2668,
+     "sha256": "5075785b2f2a1eb0b6314df18e81f5286723f4383330563d88c5985e805ab98e",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 50507,
+   "checksum": "176fe91b2e0467b08a251c6e3b5a4eb13b6a260a042816a9e4724531f06f0377",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_FUTAR",
+   "category": "WORKWEAR",
+   "name_hu": "Futár dzseki – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_FUTAR/design.png",
+     "bytes": 34486,
+     "sha256": "c307fb2731e7486e9eb6e4deb04d246d850070e5a2235c56dfbe80c908f2f4ee",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_FUTAR/design.svg",
+     "bytes": 2175,
+     "sha256": "1bfeddd6ee4c3407f3081d03f1725aa8f4be30d37f3b1f34bfe5fa710af30cc9",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 36661,
+   "checksum": "ecb4576ea7ef359291e312b2cb23fc9fe3e8df467348d58cd3e5003911de8a1d",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_BUSZSOFOR",
+   "category": "WORKWEAR",
+   "name_hu": "Buszsofőri formaruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_BUSZSOFOR/design.png",
+     "bytes": 37714,
+     "sha256": "e5159b9aaeabd0e02b24997f829763d07d65ab4b22bbea5915990ddd6336f016",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_BUSZSOFOR/design.svg",
+     "bytes": 2217,
+     "sha256": "e099e08af8d6403a3da5854f092c74d522a3a818e268f51ffe5ac088baff7622",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 39931,
+   "checksum": "fbd0417cfeaf023b7036ea173675be570e00413498c97bbbad416de970dea6e3",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_BIZTONSAGI",
+   "category": "WORKWEAR",
+   "name_hu": "Biztonsági őr formaruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_BIZTONSAGI/design.png",
+     "bytes": 40473,
+     "sha256": "5a0e486df0a87357bdd8cb0bbace5af74ae44d2b177ba4035cee303c33bee190",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_BIZTONSAGI/design.svg",
+     "bytes": 2256,
+     "sha256": "da5ebb8a47436c01a442cafeaa387e3cfb83f3155f28c1724dc3c9aa4ec32411",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 42729,
+   "checksum": "fa4bfa4d0f093469ed63b4fda3ccdf54f618034526b82323b820cf903558c7fa",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_KOZUT",
+   "category": "WORKWEAR",
+   "name_hu": "Közútkezelői láthatósági mellény – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_KOZUT/design.png",
+     "bytes": 44429,
+     "sha256": "490dd94c2727898e1b420378c240932c31a2274903f16e2118ebb775a9d8dadc",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_KOZUT/design.svg",
+     "bytes": 2621,
+     "sha256": "3cda227a0558644f65fb0c1ef194896b76be6e36ee310c48fe8b58f6673c6ec6",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 47050,
+   "checksum": "153f9aaf359b9f1bae39ff200cd235545f0e59adf3221bd62936fd0068c9f9e9",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_BOLTI",
+   "category": "WORKWEAR",
+   "name_hu": "Bolti dolgozó póló és kötény – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_BOLTI/design.png",
+     "bytes": 47822,
+     "sha256": "396f90b27614c3f4b01ddb798dc1424e4361cc70efd6b9891af869eddccc011b",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_BOLTI/design.svg",
+     "bytes": 2366,
+     "sha256": "dd3241e79d124e1100c347b1af50998e261e6bf08911cd086bc949d4499cf875",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 50188,
+   "checksum": "51f0e5ac12462feb4d86afc79a56db7ac24c5a866a3df94b020abe353c06c34b",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-UNIFORM-MUNKARUHA_MEZO",
+   "category": "WORKWEAR",
+   "name_hu": "Mezőgazdasági munkaruha – tervlap",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "uniforms/MUNKARUHA_MEZO/design.png",
+     "bytes": 50930,
+     "sha256": "41457e117b528fff0b1ac6b9ce01d042f736f076e263a804a427385c55593125",
+     "role": "png"
+    },
+    {
+     "path": "uniforms/MUNKARUHA_MEZO/design.svg",
+     "bytes": 2367,
+     "sha256": "f26ae12f16389ac07c3fb1885f3325222455d3e335ee55557c77ee2aa2ff247e",
+     "role": "svg"
+    }
+   ],
+   "total_bytes": 53297,
+   "checksum": "50f555132460582970aa0541f9b86052d7f50d2204f8442eb16999a13bc4c68f",
+   "source": "Saját, programból generált vektorgrafika (assets-hu/tools/build_assets.py); PNG: rsvg-convert",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "WEB"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "CONCEPT_ONLY",
+    "BLOCKED_BY_TOOLS",
+    "BLOCKED_BY_GTA_VI"
+   ],
+   "integration_status": "TERV_YTD_ES_AZONOSITO_HIANYZIK"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-ASSETS-CORE",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-assets-core",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-assets-core/client.lua",
+     "bytes": 798,
+     "sha256": "efd00c5fcf4bba2ec813b3877d79d949d3499263063bc0ea254cb7e88906a05a",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-assets-core/fxmanifest.lua",
+     "bytes": 355,
+     "sha256": "a17a42d61108bcd77f7f7a00bf45f5d27fd3b3289ad632774ec3377105ec28e8",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-assets-core/shared.lua",
+     "bytes": 212,
+     "sha256": "e7a80c325922b5544d90e6ace254c051034fdf9dfce82c4bd6d2b65e5aba0bde",
+     "role": "lua"
+    }
+   ],
+   "total_bytes": 1365,
+   "checksum": "d409328f0f1c6db161c48150c8274d354624878fb46f0e167c4b395ff0a94eed",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-DEV-SHOWROOM",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-dev-showroom",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-dev-showroom/client.lua",
+     "bytes": 2845,
+     "sha256": "a4fca9c5ccfe441e46f36afee669c83d7a4d1cc0991e6f69d5724c2a92d6ad05",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-dev-showroom/config.lua",
+     "bytes": 324,
+     "sha256": "c299427f8acb4d04697fa4e5cc25c400443de00b4851ad721eaa3722d951255a",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-dev-showroom/fxmanifest.lua",
+     "bytes": 398,
+     "sha256": "48b4a326d27bff8766d456bafe37b91c7223ffa2f7636767bf2bb6d2189f8fbc",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-dev-showroom/server.lua",
+     "bytes": 968,
+     "sha256": "17ce091a2d38de8c961b06c6e6021a44181047e54f2a8de0da7dde6ab32b6c60",
+     "role": "lua"
+    }
+   ],
+   "total_bytes": 4535,
+   "checksum": "b756ba1ddfd7bac29fa6466fcf89ff078823d6d249d2ac97558cd437699facc2",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-LICENSEPLATES",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-licenseplates",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-licenseplates/client.lua",
+     "bytes": 1264,
+     "sha256": "6c9285c6f3e46849a69c7f2e4dbc79e74987bc886af67672b2c39d4c6aa78306",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/config.lua",
+     "bytes": 1139,
+     "sha256": "3db7b95f41af775516d6b85f1dbc2ac8b32a8bcdb1e3163796f07c0d8104d39c",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/fxmanifest.lua",
+     "bytes": 457,
+     "sha256": "48f48275715e6e9d1a1876424b1824a22735d724e1691e8c0597e322c14a6ed7",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/plates/MENTO.png",
+     "bytes": 6422,
+     "sha256": "c4cdbf2a282a67d32541c65c7502d607d136b397ce4296b0225adeb8c5ce7086",
+     "role": "png"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/plates/RENDOR.png",
+     "bytes": 6565,
+     "sha256": "98ba211a28eae19a5a12ec4e0a71a816edda1c846db042a65670d6d26193d041",
+     "role": "png"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/plates/SZEMELY.png",
+     "bytes": 6547,
+     "sha256": "ba9c691bb90bd256d1e6806fa092e4b27d321e789e6d72a40539a8c4f2f8e6c5",
+     "role": "png"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/plates/TAXI.png",
+     "bytes": 8261,
+     "sha256": "c8733c671abf2dc7de25ff9b5df3f2e5229943e777afbacae1f33bd9cfbde224",
+     "role": "png"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/plates/TUZOLTO.png",
+     "bytes": 6468,
+     "sha256": "1ff7c51d33d9ea4ffbf8e8e1ccea96ce5502f290a1a4a9a5b37aaac3df4562c3",
+     "role": "png"
+    },
+    {
+     "path": "@fivem/nemesis-licenseplates/plates/ZOLD.png",
+     "bytes": 6597,
+     "sha256": "9e606a91b3ecfc06c2c1660a1e654379ee3427f2c1228396d749681a21458a47",
+     "role": "png"
+    }
+   ],
+   "total_bytes": 43720,
+   "checksum": "68fd58bc75963f717458ea5dd111ecda4c4a66ac4c68a15a55ab054dcc8c3a81",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE",
+    "HU-PLATE-SZEMELY",
+    "HU-PLATE-TAXI",
+    "HU-PLATE-RENDOR",
+    "HU-PLATE-MENTO",
+    "HU-PLATE-TUZOLTO",
+    "HU-PLATE-ZOLD"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-UNIFORMS",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-uniforms",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-uniforms/client.lua",
+     "bytes": 1252,
+     "sha256": "726d4e9b84b32aed6a258c473967d392aa44265e4eec71621dd8da766769d2c3",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-uniforms/config.lua",
+     "bytes": 2684,
+     "sha256": "dc994ac9f563d616649a8e3d29c4ab213de357e25e11d2c984a74003c17ee47f",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-uniforms/fxmanifest.lua",
+     "bytes": 351,
+     "sha256": "efa5a4a9e68db0acaa97731414322889afcce9cac33d395193480205e5f1e162",
+     "role": "lua"
+    }
+   ],
+   "total_bytes": 4287,
+   "checksum": "d478c3c4c8a065ab19e64e8439b66d13dbcb237bf77000a25043c1ad44e674b5",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_TOOLS"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLE-LOCALIZATION",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicle-localization",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicle-localization/client.lua",
+     "bytes": 689,
+     "sha256": "f48b6e5447d56ecc071ae39dd6ef73e9cf5e558b5bade1f99d6d582218eec5e3",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicle-localization/config.lua",
+     "bytes": 2801,
+     "sha256": "3a2968a687438aba6b222775ef8ee2b2da82a0997bf8a3fd0e3a8be780256a6e",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicle-localization/fxmanifest.lua",
+     "bytes": 286,
+     "sha256": "056ec3289396a094c41ff1148d1db4e5cb5279860173d185506d60675480d93a",
+     "role": "lua"
+    }
+   ],
+   "total_bytes": 3776,
+   "checksum": "88b28a844870c531d023afe5a7b04fae9dc5f2d2556f3b6baceec3a27f14cfd2",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "GAME_ASSET_READY",
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLES-CIVIL",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicles-civil",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicles-civil/client.lua",
+     "bytes": 649,
+     "sha256": "2171a7d4f4e0175f75f0146017f8ffddd08402258494a45572981190e27c4d6d",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-civil/config.lua",
+     "bytes": 8320,
+     "sha256": "8513abb192292c92464a7b736317cdc130b5b354a97c53a6e2403f509a5675e8",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-civil/fxmanifest.lua",
+     "bytes": 326,
+     "sha256": "ad026f37db07f8d4a90c57b7172fcbe6180eb0106ee5c5142b9411a67b77a944",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-civil/stream/README.md",
+     "bytes": 220,
+     "sha256": "c8d09893a8c066e0095835b5c332960b2fec40d8841391d3dbd5cafc5fa35e76",
+     "role": "md"
+    }
+   ],
+   "total_bytes": 9515,
+   "checksum": "89572c591e43001611f415cd1a6b0708d778a27f08b7ace4867ce37c1bad00e5",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLES-EMS",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicles-ems",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicles-ems/client.lua",
+     "bytes": 643,
+     "sha256": "5e2e3a788f2af8e61d6f6697505096bec15f2efe7ccde4ea7d65045c6fc22e66",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-ems/config.lua",
+     "bytes": 1238,
+     "sha256": "4ef2480434dcc4689c0f69ba94ac086feb162cfae57632d3f169aaee97808796",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-ems/fxmanifest.lua",
+     "bytes": 292,
+     "sha256": "c351f515ae9cb93a814000fa6adae860a71bc642c5dea1abe2b732ee6aaabc2d",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-ems/stream/README.md",
+     "bytes": 220,
+     "sha256": "c8d09893a8c066e0095835b5c332960b2fec40d8841391d3dbd5cafc5fa35e76",
+     "role": "md"
+    }
+   ],
+   "total_bytes": 2393,
+   "checksum": "b8e5261d0a3676fce22240613cee8c072ce1743c7ab5d3a01c87858d1b210145",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLES-FIRE",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicles-fire",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicles-fire/client.lua",
+     "bytes": 646,
+     "sha256": "f865a9d030f8b9541017b9d0e3963cc295dd788bbe8c7f4ecfbba8119e9c496f",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-fire/config.lua",
+     "bytes": 1064,
+     "sha256": "42d693c5d5d5a6cfd857aeaec4990fd732d7e1b7edb2e30a04eeeb0f7f855ad0",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-fire/fxmanifest.lua",
+     "bytes": 290,
+     "sha256": "ca19d6ec6c8925ce0566a1ae966f1963ad83c38043551b9b2673316be453b3f8",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-fire/stream/README.md",
+     "bytes": 220,
+     "sha256": "c8d09893a8c066e0095835b5c332960b2fec40d8841391d3dbd5cafc5fa35e76",
+     "role": "md"
+    }
+   ],
+   "total_bytes": 2220,
+   "checksum": "382a427732684df381d992552a7bb9c7ff76495de81a8edd8b2ae87c72a9ba14",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLES-INDUSTRIAL",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicles-industrial",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicles-industrial/client.lua",
+     "bytes": 664,
+     "sha256": "df0afca785a6dc556d8b36cdeaa9c32f8b1d436de2169274b657df3b12ed362e",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-industrial/config.lua",
+     "bytes": 1830,
+     "sha256": "f9dc13be6884706319a2f163f854752e241cb1c46dd1dd03ba062d10fb3ff97e",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-industrial/fxmanifest.lua",
+     "bytes": 336,
+     "sha256": "4d23203ef97a009cd77c5aaaf331624dcd9135e9add47affd4a30c605882a815",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-industrial/stream/README.md",
+     "bytes": 220,
+     "sha256": "c8d09893a8c066e0095835b5c332960b2fec40d8841391d3dbd5cafc5fa35e76",
+     "role": "md"
+    }
+   ],
+   "total_bytes": 3050,
+   "checksum": "2dd315b7a4bf3a1a0da8d5ba4c14800b394410802bb21b17e8c3e3065c1d9118",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLES-POLICE",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicles-police",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicles-police/client.lua",
+     "bytes": 652,
+     "sha256": "3433de45899a8a35e167485464e509e0d2c1ad3e5c86032f89e10f23ab153c20",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-police/config.lua",
+     "bytes": 1733,
+     "sha256": "78e79ce2568bc3b5683cbe430fb98a0ef458f49063db9022a094d70877826706",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-police/fxmanifest.lua",
+     "bytes": 290,
+     "sha256": "5a172505090397abbc126401cf12a52ecb3694b0f15a689738e9648998640149",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-police/stream/README.md",
+     "bytes": 220,
+     "sha256": "c8d09893a8c066e0095835b5c332960b2fec40d8841391d3dbd5cafc5fa35e76",
+     "role": "md"
+    }
+   ],
+   "total_bytes": 2895,
+   "checksum": "9768fab33e891f983f6da072be885de6f46a61a87fd61ff81e7660692a89b94c",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-VEHICLES-PUBLIC",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-vehicles-public",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-vehicles-public/client.lua",
+     "bytes": 652,
+     "sha256": "aa7676146fa4409df6e0e6c9df732534f6bcff310469a56b3118b6aa28117278",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-public/config.lua",
+     "bytes": 1279,
+     "sha256": "b157ccc31ff5b6c6a38b6c47a086633b49853d6a91dc0d2bfc0592307526b7f2",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-public/fxmanifest.lua",
+     "bytes": 301,
+     "sha256": "75456b6358034a66019c0a5ac2d5940e82777590653abc67ef73015971421459",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-vehicles-public/stream/README.md",
+     "bytes": 220,
+     "sha256": "c8d09893a8c066e0095835b5c332960b2fec40d8841391d3dbd5cafc5fa35e76",
+     "role": "md"
+    }
+   ],
+   "total_bytes": 2452,
+   "checksum": "20d4aada279b9204c59414fad2ecaa151bdc98416e1282332fe58b79fb1e8df4",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  },
+  {
+   "id": "HU-FIVEM-NEMESIS-WORKWEAR",
+   "category": "FIVEM_RESOURCE",
+   "name_hu": "FiveM resource: nemesis-workwear",
+   "version": "1.0.0",
+   "files": [
+    {
+     "path": "@fivem/nemesis-workwear/client.lua",
+     "bytes": 1252,
+     "sha256": "b79178351f2f1dfae0b298d0f7bdb9fed169f321d0eadc9888dc3b8b3eda5c7d",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-workwear/config.lua",
+     "bytes": 2508,
+     "sha256": "85a56ac7589cd38b2cbc34e744b4bb7cc8601a0af9d34ee36856df3763a586b1",
+     "role": "lua"
+    },
+    {
+     "path": "@fivem/nemesis-workwear/fxmanifest.lua",
+     "bytes": 351,
+     "sha256": "7496682ad7b78767ac4355d5eba7a3594609fcdb0e32ac55417f0999d229ff32",
+     "role": "lua"
+    }
+   ],
+   "total_bytes": 4111,
+   "checksum": "385e75acab06b2f1eec960a029ff6539ab7798962a03ccb618f24e21888cfc00",
+   "source": "Saját Lua/konfiguráció (assets-hu/tools/gen_fivem.py)",
+   "license": "SAJAT_CC0",
+   "license_note": "Saját készítésű, a NEMESIS RP projekt tulajdona (CC0-kompatibilis felhasználás a projekten belül). Betűk: DejaVu Sans (Bitstream Vera/DejaVu licenc), Archivo Black és Anton (SIL OFL 1.1) – név szerint hivatkozva, a PNG-kben körvonalként renderelve.",
+   "platforms": [
+    "FIVEM"
+   ],
+   "dependencies": [
+    "HU-FIVEM-NEMESIS-ASSETS-CORE"
+   ],
+   "model_id": null,
+   "texture_id": null,
+   "min_engine_version": "11.0.0",
+   "status_flags": [
+    "STATICALLY_VALIDATED",
+    "BLOCKED_BY_TOOLS"
+   ],
+   "integration_status": "FIVEM_ELONEZET_KLIENSBEN_NEM_TESZTELT"
+  }
+ ],
+ "legend": {
+  "CONCEPT_ONLY": "látványterv, nem játékfájl",
+  "SOURCE_READY": "szerkeszthető forrás kész",
+  "GAME_ASSET_READY": "a játékmotor által betölthető formátum (dokumentált módon)",
+  "STATICALLY_VALIDATED": "statikusan ellenőrzött (szintaxis, hivatkozások, modellnevek)",
+  "FIVEM_CLIENT_TESTED": "valódi FiveM-kliensben tesztelt – EGYIK ESZKÖZ SEM",
+  "BLOCKED_BY_TOOLS": "külső eszköz (CodeWalker/OpenIV, valódi kliens) kell",
+  "BLOCKED_BY_GTA_VI": "GTA VI-ra nincs hivatalos eszköz/API"
+ }
+}

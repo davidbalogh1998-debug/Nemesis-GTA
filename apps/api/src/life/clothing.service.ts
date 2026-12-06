@@ -1,3 +1,4 @@
+import { wearRight } from '../hungarian/rights';
 import { Injectable } from '@nestjs/common';
 import { sql } from 'kysely';
 import { LifeCore } from './life.core';
@@ -45,7 +46,13 @@ export class ClothingService {
   private async uniformRights(t: any, charId: string) {
     const ms = await t.selectFrom('institution_members as m').innerJoin('institutions as i', 'i.id', 'm.institution_id').select(['i.code', 'i.short_name']).where('m.character_id', '=', charId).where('m.status', '=', 'ACTIVE').execute();
     const defs = await t.selectFrom('clothing_defs as d').innerJoin('item_catalog as c', 'c.code', 'd.item_code').select(['c.code', 'c.name', 'd.uniform_institution_code']).where('d.uniform_institution_code', 'is not', null).execute();
-    return defs.filter((d: any) => ms.some((m: any) => m.code === d.uniform_institution_code)).map((d: any) => ({ code: d.code, name: d.name, institution: d.uniform_institution_code }));
+    const base = defs.filter((d: any) => ms.some((m: any) => m.code === d.uniform_institution_code)).map((d: any) => ({ code: d.code, name: d.name, institution: d.uniform_institution_code }));
+    // CORE 11.0: munkaruhák és rabruha is kiadható; mindegyiket a központi wearRight dönti el (rangszint is)
+    const extra = await t.selectFrom('clothing_defs as d').innerJoin('item_catalog as c', 'c.code', 'd.item_code').select(['c.code', 'c.name', 'd.uniform_institution_code'])
+      .where((eb: any) => eb.or([eb('d.workwear_professions', 'is not', null), eb('d.inmate_only', '=', true)])).execute();
+    const out = [];
+    for (const d of [...base, ...extra.map((d: any) => ({ code: d.code, name: d.name, institution: d.uniform_institution_code }))]) if ((await wearRight(t, charId, d.code)).ok) out.push(d);
+    return out;
   }
 
   async equip(u: AuthUser, d: { characterId: string; instanceId: string }) {
@@ -56,10 +63,9 @@ export class ClothingService {
       const def = await t.selectFrom('clothing_defs').selectAll().where('item_code', '=', inst.item_code).executeTakeFirst();
       if (!def) throw bad('NOT_CLOTHING', 'Ez nem ruhadarab.');
       if (inst.condition_pct < 10) throw conflict('WORN_OUT', 'Ez a ruhadarab tönkrement.');
-      if (def.uniform_institution_code) {
-        const m = await t.selectFrom('institution_members as m').innerJoin('institutions as i', 'i.id', 'm.institution_id').select(['m.id']).where('m.character_id', '=', c.id).where('m.status', '=', 'ACTIVE').where('i.code', '=', def.uniform_institution_code).executeTakeFirst();
-        if (!m) throw forbidden('UNIFORM_NOT_ALLOWED', 'Ezt az egyenruhát csak az intézmény aktív tagja viselheti.');
-      }
+      // CORE 11.0: egyenruha (tagság + rangszint), munkaruha (aktív munkaszerződés), rabruha (fogvatartás) – szerveroldali döntés
+      const right = await wearRight(t, c.id, inst.item_code);
+      if (!right.ok) throw forbidden(String(right.code), right.code === 'UNIFORM_NOT_ALLOWED' ? 'Ezt az egyenruhát csak az intézmény aktív tagja viselheti.' : right.reason || 'Ezt a ruhát nem viselheted.');
       await t.deleteFrom('character_outfit').where('character_id', '=', c.id).where('slot', '=', def.slot).execute();
       await t.insertInto('character_outfit').values({ character_id: c.id, slot: def.slot, item_instance_id: inst.id }).onConflict((oc: any) => oc.column('item_instance_id').doUpdateSet({ slot: def.slot, character_id: c.id, equipped_at: new Date() })).execute();
       await t.updateTable('item_instances').set({ condition_pct: Math.max(0, inst.condition_pct - 1), updated_at: new Date() }).where('id', '=', inst.id).execute();
