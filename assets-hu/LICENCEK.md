@@ -87,3 +87,16 @@ Valós márka, logó, szervezeti címer vagy más szerveres anyag NEM szerepel. 
 | `HU-FIVEM-NEMESIS-VEHICLES-POLICE` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-police | 1.0.0 | 2895 | `9768fab33e891f98…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-VEHICLES-PUBLIC` | FIVEM_RESOURCE | FiveM resource: nemesis-vehicles-public | 1.0.0 | 2452 | `20d4aada279b9204…` | FIVEM | STATICALLY_VALIDATED |
 | `HU-FIVEM-NEMESIS-WORKWEAR` | FIVEM_RESOURCE | FiveM resource: nemesis-workwear | 1.0.0 | 4111 | `385e75acab06b2f1…` | FIVEM | STATICALLY_VALIDATED, BLOCKED_BY_TOOLS |
+
+## Márkanevek – névütközés-előkeresés (2026-12-06, nyilvános webes keresés, NEM jogi védjegykutatás)
+
+| Márka | Eredmény | Javaslat |
+|---|---|---|
+| VOLTERA | Létező amerikai EV-töltőinfrastruktúra cég (azonos ágazat) | **UTKOZES_GYANU** – végleges használat előtt csere javasolt |
+| IKARON | Hangzásban a valós Ikarus buszmárkára emlékeztet | **UTKOZES_GYANU** – csere javasolt |
+| CSEPRA | A „Csep-” előtag valós magyar márkát idézhet | UTKOZES_GYANU – jogi ellenőrzés |
+| RÁDON | Valós magyar járműgyártóra emlékeztethet | UTKOZES_GYANU – jogi ellenőrzés |
+| PANNOR | Hasonló nevű „Panor Corp.” járműlámpa-védjegye (eltérő írásmód) | munkanév – jogi ellenőrzés |
+| DUNARA, TURVEX, BAKOR | Azonos nevű járműipari márkát nem találtunk | munkanév – védjegy-adatbázisban nem ellenőrzött |
+
+Az adatbázisban: `vehicle_brands.trademark_status` / `trademark_note` (0042, 0043).

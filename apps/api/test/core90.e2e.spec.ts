@@ -265,6 +265,36 @@ describe('Nyersanyag és termelés – véges lelőhely, vetőmagból termény, 
     expect(JSON.stringify(await work(MINER, y.task, 'RESOURCE_GATHERED', { qty: 1 }))).toContain('NODE_DEPLETED');
     ok(await w(MINER, `tasks/${y.task}/cancel`, {}));
   });
+  it('CORE 10.1 bányászat: regenerációs szorzó, változó hozam, arányos üzemköltség, készletplafon (STOCK_FULL)', async () => {
+    const node = (await pg.query(`SELECT * FROM resource_nodes WHERE kind='MINING' ORDER BY code LIMIT 1`)).rows[0];
+    const wh = FARM.sites.WAREHOUSE;
+    // regenerációs szorzó: 200% → egy nap alatt a napi regeneráció kétszerese (a kapacitásig)
+    await setS('res_regen_factor_pct', 200);
+    await pg.query(`UPDATE resource_nodes SET available = 0, last_regen = CURRENT_DATE - 1 WHERE code=$1`, [node.code]);
+    await app.get(require('../src/workforce/resources.service').ResourceService).regen();
+    const regen = (await pg.query(`SELECT available FROM resource_nodes WHERE code=$1`, [node.code])).rows[0].available;
+    expect(regen).toBe(Math.min(node.capacity, node.regen_per_day * 2));
+    await setS('res_regen_factor_pct', 100);
+    // változó hozam: a telítettség (available/capacity) a teljes hozam küszöbe alatt → arányosan kisebb feladatonkénti hozam
+    const fullPct = node.full_yield_fill_pct ?? 40;
+    const avail = Math.floor(node.capacity * fullPct / 200);   // a küszöb fele
+    await pg.query(`UPDATE resource_nodes SET available = $2, last_regen = CURRENT_DATE WHERE code=$1`, [node.code, avail]);
+    const b0 = await bizBal(FARM.b);
+    const x = ok(await w(MINER, 'resources/extract', { node: node.code, siteId: wh })).body; await ago(x.task);
+    accepted(await work(MINER, x.task, 'RESOURCE_GATHERED', { qty: node.per_task_max * 100 }));
+    const got = avail - (await pg.query(`SELECT available FROM resource_nodes WHERE code=$1`, [node.code])).rows[0].available;
+    expect(got).toBe(Math.max(1, Math.floor(node.per_task_max * (avail / node.capacity) / (fullPct / 100))));
+    expect(got).toBeLessThan(node.per_task_max);
+    ok(await w(MINER, `tasks/${x.task}/advance`, { to: 'STORED' }));
+    // arányos üzemköltség: operating_cost × hozam / feladatonkénti plafon (felfelé kerekítve)
+    if (BigInt(node.operating_cost) > 0n) { const ptm = BigInt(node.per_task_max);
+      expect(b0 - await bizBal(FARM.b)).toBe((BigInt(node.operating_cost) * BigInt(got) + ptm - 1n) / ptm); }
+    // készletplafon: ha a telephelyen a nyersanyag eléri a plafont, nincs új kitermelés
+    const st = await stockOf(wh, node.item_code); expect(st).toBeGreaterThan(0);
+    await setS('res_stock_ceiling', st);
+    expect(code(await w(MINER, 'resources/extract', { node: node.code, siteId: wh }))).toBe('STOCK_FULL');
+    await setS('res_stock_ceiling', 0);
+  });
   it('földbérlet, vetés vetőmagból (raktári bevételezéssel), érés, betakarítás a cég készletébe – egyszer', async () => {
     const parcel = (await pg.query(`SELECT public_id, area_ha FROM land_parcels WHERE status='STATE' ORDER BY public_id LIMIT 1`)).rows[0].public_id;
     expect(code(await w(STRANGER, `land/${parcel}/lease`, { business: FARM.b }))).toBe('NOT_MANAGER');

@@ -136,7 +136,15 @@ def connect(src, code=None):
     return out
 
 FUELN = 'hfuel' + str(int(time.time())); ATMN = 'hatm' + str(int(time.time())); FINEN = 'hfine' + str(int(time.time()))
+def reset_test_fixtures():
+    """Ismételt futtatás: a korábbi futások rendőrségi próbái büntetőpontot adnak a TESZT-karaktereknek, ami eléri a bevonási
+    határt. Csak a harness teszt-fiókjain (is_test vagy teszt1/teszt2): a pontok lejárnak, a bevont jogosítvány visszaáll (teszt-fixture, nem játékszabály)."""
+    t = "SELECT c.id FROM characters c JOIN users u ON u.id = c.user_id WHERE u.is_test OR u.username IN ('teszt1', 'teszt2')"
+    sql(f"UPDATE license_points SET expires_at = now() - interval '1 second' WHERE expires_at > now() AND character_id IN ({t})")
+    sql(f"UPDATE character_licenses SET status = 'VALID' WHERE type LIKE 'JOGOSITVANY_%' AND status = 'REVOKED' AND character_id IN ({t})")
+
 def main():
+    reset_test_fixtures()
     global CAT
     print('NEMESIS FiveM-szerverkód harness – NEM valódi FiveM-teszt (csonkolt natívok, valódi API + HMAC + HTTP)\n')
     settle(500, 6)

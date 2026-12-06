@@ -1,0 +1,2607 @@
+{
+  "generatedAt": "2026-12-06T15:30:25.699Z",
+  "days": 30,
+  "population": {
+    "TAXI": 40,
+    "BANYA": 40,
+    "UT": 20,
+    "ALLAM": 60,
+    "CRIME": 30,
+    "MIXED": 20,
+    "UGYFEL": 90,
+    "owners": 11,
+    "staff": 4,
+    "total": 315
+  },
+  "profile": {
+    "name": "javasolt-10.1",
+    "title": "CORE 10.1 fejlesztői tesztprofil – a javasolt-9.6 + értékarányos biztosítás + bányászati hangolás (NEM éles beállítás)"
+  },
+  "params": {
+    "P_FAIL": 0.2,
+    "P_ARREST": 0.12,
+    "CRIME_RUN_MIN": 45,
+    "SHIFT_H": 6,
+    "rates": {
+      "taxi": 1900,
+      "taxiCommissionBps": 1500,
+      "resource": 12,
+      "road": 2100,
+      "state": 2200
+    },
+    "npcTaxi": true,
+    "taxiRate": "1900 + 15% jutalék",
+    "resourceRate": 12,
+    "roadRate": 2100,
+    "stateRate": 2200
+  },
+  "settings": {
+    "crime_newbie_min_age_h": "0",
+    "crime_victim_protect_h": "0",
+    "crime_char_cap_factor_pct": "140",
+    "crime_police_base_pct": "75",
+    "demand_tax_recycle_bps": "1500",
+    "demand_taxi_daily_budget": "2000000",
+    "demand_taxi_weekly_budget": "10000000",
+    "demand_taxi_per_driver": "4",
+    "demand_test_only_profiles": "1"
+  },
+  "paths": {
+    "TAXI": {
+      "characters": 40,
+      "hours": 7200,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 5100,
+      "net": "8473426",
+      "byType": {
+        "GRANT": "12000000",
+        "STARTER_GRANT": "12000000",
+        "PAYROLL": "8473426"
+      },
+      "netPerCharPerDay": 7061,
+      "virtualHourly": 1177
+    },
+    "BANYA": {
+      "characters": 40,
+      "hours": 900,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 1200,
+      "net": "1240918",
+      "byType": {
+        "GRANT": "12000000",
+        "STARTER_GRANT": "12000000",
+        "PAYROLL": "1240918"
+      },
+      "netPerCharPerDay": 1034,
+      "virtualHourly": 1379
+    },
+    "UT": {
+      "characters": 20,
+      "hours": 3600,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 120,
+      "net": "5027400",
+      "byType": {
+        "GRANT": "6000000",
+        "STARTER_GRANT": "6000000",
+        "PAYROLL": "5027400"
+      },
+      "netPerCharPerDay": 8379,
+      "virtualHourly": 1397
+    },
+    "ALLAM": {
+      "characters": 60,
+      "hours": 14400,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 0,
+      "net": "16831089",
+      "byType": {
+        "SERVICE_FEE": "-4236111",
+        "GRANT": "18000000",
+        "STARTER_GRANT": "18000000",
+        "STATE_SALARY": "21067200"
+      },
+      "netPerCharPerDay": 9351,
+      "virtualHourly": 1169
+    },
+    "CRIME": {
+      "characters": 30,
+      "hours": 1348.9,
+      "jailHours": 63.4,
+      "runs": 1714,
+      "ok": 1380,
+      "arrests": 170,
+      "tasks": 0,
+      "net": "3268255",
+      "byType": {
+        "FEE": "-500000",
+        "FINE": "-4510000",
+        "ILLEGAL_PURCHASE": "-1507457",
+        "GRANT": "9000000",
+        "LAUNDERING": "-2712715",
+        "STARTER_GRANT": "9000000",
+        "CRIME_PAYOUT": "12498427"
+      },
+      "netPerCharPerDay": 3631,
+      "virtualHourly": 2423
+    },
+    "MIXED": {
+      "characters": 20,
+      "hours": 2812.2,
+      "jailHours": 16.9,
+      "runs": 527,
+      "ok": 406,
+      "arrests": 48,
+      "tasks": 0,
+      "net": "6906479",
+      "byType": {
+        "FINE": "-1240000",
+        "STATE_SALARY": "3511200",
+        "STARTER_GRANT": "6000000",
+        "ILLEGAL_PURCHASE": "-625929",
+        "CRIME_PAYOUT": "6789063",
+        "LAUNDERING": "-1527855",
+        "GRANT": "6000000"
+      },
+      "netPerCharPerDay": 11511,
+      "virtualHourly": 2456
+    },
+    "UGYFEL": {
+      "characters": 90,
+      "hours": 0,
+      "jailHours": 0,
+      "runs": 0,
+      "ok": 0,
+      "arrests": 0,
+      "tasks": 0,
+      "net": "-6731239",
+      "byType": {
+        "SERVICE_FEE": "-6731239",
+        "STARTER_GRANT": "27000000",
+        "GRANT": "27000000"
+      },
+      "netPerCharPerDay": -2493,
+      "virtualHourly": null
+    }
+  },
+  "crimeBreakdown": {
+    "CRIME": {
+      "characters": 30,
+      "runs": 1714,
+      "succeeded": 1380,
+      "arrests": 170,
+      "revenue": 12498427,
+      "purchases": -1507457,
+      "laundering": -2712715,
+      "fees": -500000,
+      "fines": -4510000,
+      "confiscation": 0,
+      "jailHours": 63.4,
+      "lostWorkAtStateRate": -139480,
+      "crimeNetExclFees": 3768255,
+      "perRun": 2199,
+      "perSuccess": 9057,
+      "finePerArrest": -26529,
+      "hourlyCrimeOnly": 2931,
+      "hourlyInclJail": 2794
+    },
+    "MIXED": {
+      "characters": 20,
+      "runs": 527,
+      "succeeded": 406,
+      "arrests": 48,
+      "revenue": 6789063,
+      "purchases": -625929,
+      "laundering": -1527855,
+      "fees": 0,
+      "fines": -1240000,
+      "confiscation": 0,
+      "jailHours": 16.9,
+      "lostWorkAtStateRate": -37180,
+      "crimeNetExclFees": 3395279,
+      "perRun": 6443,
+      "perSuccess": 16722,
+      "finePerArrest": -25833,
+      "hourlyCrimeOnly": 1215,
+      "hourlyInclJail": 1207
+    }
+  },
+  "business": [
+    {
+      "name": "Szim Taxi 0",
+      "start": "3000000",
+      "end": "3981609",
+      "result": "981609",
+      "perDay": 32720
+    },
+    {
+      "name": "Szim Taxi 1",
+      "start": "3000000",
+      "end": "3983696",
+      "result": "983696",
+      "perDay": 32790
+    },
+    {
+      "name": "Szim Taxi 2",
+      "start": "3000000",
+      "end": "4005720",
+      "result": "1005720",
+      "perDay": 33524
+    },
+    {
+      "name": "Szim Taxi 3",
+      "start": "3000000",
+      "end": "3989205",
+      "result": "989205",
+      "perDay": 32974
+    },
+    {
+      "name": "Szim Nyersanyag 0",
+      "start": "3000000",
+      "end": "3038160",
+      "result": "38160",
+      "perDay": 1272
+    },
+    {
+      "name": "Szim Nyersanyag 1",
+      "start": "3000000",
+      "end": "2839042",
+      "result": "-160958",
+      "perDay": -5365
+    },
+    {
+      "name": "Szim Nyersanyag 2",
+      "start": "3000000",
+      "end": "3121353",
+      "result": "121353",
+      "perDay": 4045
+    },
+    {
+      "name": "Szim Nyersanyag 3",
+      "start": "3000000",
+      "end": "3082382",
+      "result": "82382",
+      "perDay": 2746
+    },
+    {
+      "name": "Szim Nyersanyag 4",
+      "start": "3000000",
+      "end": "3111956",
+      "result": "111956",
+      "perDay": 3732
+    },
+    {
+      "name": "Szim Útkezelő 0",
+      "start": "3000000",
+      "end": "1630150",
+      "result": "-1369850",
+      "perDay": -45662
+    },
+    {
+      "name": "Szim Útkezelő 1",
+      "start": "3000000",
+      "end": "1474853",
+      "result": "-1525147",
+      "perDay": -50838
+    }
+  ],
+  "daily": [
+    {
+      "day": 0,
+      "vday": "2026-12-06",
+      "snapshot": {
+        "day": "2026-12-06",
+        "money_players": "591171221",
+        "money_businesses": "33000000",
+        "money_groups": "0",
+        "dirty_money": "0",
+        "emitted": "625700000",
+        "sunk": "1528779",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.3929",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      }
+    },
+    {
+      "day": 1,
+      "vday": "2026-12-07",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 54,
+      "crimeRuns": 76,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2680944",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 9,
+      "snapshot": {
+        "day": "2026-12-07",
+        "money_players": "592061733",
+        "money_businesses": "33173216",
+        "money_groups": "0",
+        "dirty_money": "711039",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.3141",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "28827946",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 2800
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 4000
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 5000
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 2600
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 2600
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "711039"
+    },
+    {
+      "day": 2,
+      "vday": "2026-12-08",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 56,
+      "crimeRuns": 78,
+      "arrests": 10,
+      "npc": {
+        "generated": 118,
+        "reserved": "2678728",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 7,
+      "snapshot": {
+        "day": "2026-12-08",
+        "money_players": "593150828",
+        "money_businesses": "33223906",
+        "money_groups": "0",
+        "dirty_money": "833940",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.3025",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "27872763",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 1015
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 1471
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 2485
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 968
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 1091
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 565
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 313
+        }
+      ],
+      "emitted": "772815"
+    },
+    {
+      "day": 3,
+      "vday": "2026-12-09",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 63,
+      "crimeRuns": 78,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2581857",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-09",
+        "money_players": "594449128",
+        "money_businesses": "33309255",
+        "money_groups": "0",
+        "dirty_money": "868987",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2941",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "27047135",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 447
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 611
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 1174
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 390
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 484
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "808764"
+    },
+    {
+      "day": 4,
+      "vday": "2026-12-10",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 57,
+      "crimeRuns": 80,
+      "arrests": 5,
+      "npc": {
+        "generated": 118,
+        "reserved": "2852180",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 6,
+      "snapshot": {
+        "day": "2026-12-10",
+        "money_players": "595804287",
+        "money_businesses": "33346876",
+        "money_groups": "0",
+        "dirty_money": "872153",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2870",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "26360070",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 315
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 390
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 765
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 231
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 318
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "793618"
+    },
+    {
+      "day": 5,
+      "vday": "2026-12-11",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 63,
+      "crimeRuns": 79,
+      "arrests": 7,
+      "npc": {
+        "generated": 118,
+        "reserved": "2765683",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-11",
+        "money_players": "597124389",
+        "money_businesses": "33374848",
+        "money_groups": "0",
+        "dirty_money": "876760",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2871",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "25691390",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 285
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 334
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 642
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 188
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 273
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "804832"
+    },
+    {
+      "day": 6,
+      "vday": "2026-12-12",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 65,
+      "crimeRuns": 77,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2551634",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-12",
+        "money_players": "598139320",
+        "money_businesses": "33404341",
+        "money_groups": "0",
+        "dirty_money": "777875",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2873",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\"}}"
+      },
+      "demand": {
+        "balance": "25025133",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 278
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 320
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 604
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 176
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 261
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "329980"
+    },
+    {
+      "day": 7,
+      "vday": "2026-12-13",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 60,
+      "crimeRuns": 77,
+      "arrests": 7,
+      "npc": {
+        "generated": 118,
+        "reserved": "2819984",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-13",
+        "money_players": "599003340",
+        "money_businesses": "33474394",
+        "money_groups": "0",
+        "dirty_money": "715903",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2875",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\"}}"
+      },
+      "demand": {
+        "balance": "24329416",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 316
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 594
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 174
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 257
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "164327"
+    },
+    {
+      "day": 8,
+      "vday": "2026-12-14",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 54,
+      "crimeRuns": 77,
+      "arrests": 7,
+      "npc": {
+        "generated": 118,
+        "reserved": "2246922",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 7,
+      "snapshot": {
+        "day": "2026-12-14",
+        "money_players": "600157003",
+        "money_businesses": "33536090",
+        "money_groups": "0",
+        "dirty_money": "787577",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2874",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\"}}"
+      },
+      "demand": {
+        "balance": "23621803",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 315
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 590
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 173
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "670471"
+    },
+    {
+      "day": 9,
+      "vday": "2026-12-15",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 56,
+      "crimeRuns": 77,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2754769",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-15",
+        "money_players": "601424090",
+        "money_businesses": "33545052",
+        "money_groups": "0",
+        "dirty_money": "838682",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2873",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\"}}"
+      },
+      "demand": {
+        "balance": "22986668",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "768199"
+    },
+    {
+      "day": 10,
+      "vday": "2026-12-16",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 66,
+      "crimeRuns": 79,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2621393",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-16",
+        "money_players": "602737634",
+        "money_businesses": "33573441",
+        "money_groups": "0",
+        "dirty_money": "853194",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2876",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\"}}"
+      },
+      "demand": {
+        "balance": "22343729",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "820099"
+    },
+    {
+      "day": 11,
+      "vday": "2026-12-17",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 56,
+      "crimeRuns": 78,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2574967",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-17",
+        "money_players": "603953795",
+        "money_businesses": "33567317",
+        "money_groups": "0",
+        "dirty_money": "860213",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2871",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\"}}"
+      },
+      "demand": {
+        "balance": "21733491",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "713097"
+    },
+    {
+      "day": 12,
+      "vday": "2026-12-18",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 58,
+      "crimeRuns": 78,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2882594",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-18",
+        "money_players": "605242109",
+        "money_businesses": "33594240",
+        "money_groups": "0",
+        "dirty_money": "865448",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2875",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\"}}"
+      },
+      "demand": {
+        "balance": "21095087",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "819419"
+    },
+    {
+      "day": 13,
+      "vday": "2026-12-19",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 62,
+      "crimeRuns": 78,
+      "arrests": 4,
+      "npc": {
+        "generated": 118,
+        "reserved": "2925005",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-19",
+        "money_players": "606391404",
+        "money_businesses": "33632526",
+        "money_groups": "0",
+        "dirty_money": "836793",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2876",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\"}}"
+      },
+      "demand": {
+        "balance": "20435453",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "426804"
+    },
+    {
+      "day": 14,
+      "vday": "2026-12-20",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 58,
+      "crimeRuns": 76,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2847404",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-20",
+        "money_players": "607292116",
+        "money_businesses": "33663872",
+        "money_groups": "0",
+        "dirty_money": "766554",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2867",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\"}}"
+      },
+      "demand": {
+        "balance": "19780094",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "203399"
+    },
+    {
+      "day": 15,
+      "vday": "2026-12-21",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 57,
+      "crimeRuns": 79,
+      "arrests": 5,
+      "npc": {
+        "generated": 118,
+        "reserved": "2936484",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-21",
+        "money_players": "608540541",
+        "money_businesses": "33692621",
+        "money_groups": "0",
+        "dirty_money": "805735",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2875",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\"}}"
+      },
+      "demand": {
+        "balance": "19123125",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "716232"
+    },
+    {
+      "day": 16,
+      "vday": "2026-12-22",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 59,
+      "crimeRuns": 74,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2881510",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-22",
+        "money_players": "609799193",
+        "money_businesses": "33737114",
+        "money_groups": "0",
+        "dirty_money": "848017",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2869",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\"}}"
+      },
+      "demand": {
+        "balance": "18427738",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "768209"
+    },
+    {
+      "day": 17,
+      "vday": "2026-12-23",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 57,
+      "crimeRuns": 78,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2844689",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-23",
+        "money_players": "611083387",
+        "money_businesses": "33791654",
+        "money_groups": "0",
+        "dirty_money": "854225",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2873",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\"}}"
+      },
+      "demand": {
+        "balance": "17748559",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "720334"
+    },
+    {
+      "day": 18,
+      "vday": "2026-12-24",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 58,
+      "crimeRuns": 79,
+      "arrests": 5,
+      "npc": {
+        "generated": 118,
+        "reserved": "3023969",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-24",
+        "money_players": "612400594",
+        "money_businesses": "33843262",
+        "money_groups": "0",
+        "dirty_money": "849690",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2873",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\"}}"
+      },
+      "demand": {
+        "balance": "17068350",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "701212"
+    },
+    {
+      "day": 19,
+      "vday": "2026-12-25",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 59,
+      "crimeRuns": 77,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2805833",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-25",
+        "money_players": "613666613",
+        "money_businesses": "33878292",
+        "money_groups": "0",
+        "dirty_money": "877060",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2869",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "16409298",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "801738"
+    },
+    {
+      "day": 20,
+      "vday": "2026-12-26",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 57,
+      "crimeRuns": 78,
+      "arrests": 4,
+      "npc": {
+        "generated": 118,
+        "reserved": "2957458",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-26",
+        "money_players": "614844929",
+        "money_businesses": "33918621",
+        "money_groups": "0",
+        "dirty_money": "812856",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2873",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "15740340",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "454372"
+    },
+    {
+      "day": 21,
+      "vday": "2026-12-27",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 65,
+      "crimeRuns": 80,
+      "arrests": 8,
+      "npc": {
+        "generated": 118,
+        "reserved": "2723374",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 6,
+      "snapshot": {
+        "day": "2026-12-27",
+        "money_players": "615814034",
+        "money_businesses": "33940030",
+        "money_groups": "0",
+        "dirty_money": "767389",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2869",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "15094635",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "336568"
+    },
+    {
+      "day": 22,
+      "vday": "2026-12-28",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 63,
+      "crimeRuns": 78,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "3179503",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-28",
+        "money_players": "617067358",
+        "money_businesses": "33987206",
+        "money_groups": "0",
+        "dirty_money": "787366",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2875",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "14437390",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "715050"
+    },
+    {
+      "day": 23,
+      "vday": "2026-12-29",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 59,
+      "crimeRuns": 75,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2821971",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-29",
+        "money_players": "618354985",
+        "money_businesses": "34065522",
+        "money_groups": "0",
+        "dirty_money": "827196",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2871",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "13732267",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "722424"
+    },
+    {
+      "day": 24,
+      "vday": "2026-12-30",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 60,
+      "crimeRuns": 77,
+      "arrests": 9,
+      "npc": {
+        "generated": 118,
+        "reserved": "2853342",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-30",
+        "money_players": "619635111",
+        "money_businesses": "34061803",
+        "money_groups": "0",
+        "dirty_money": "843121",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2871",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "13109824",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "836667"
+    },
+    {
+      "day": 25,
+      "vday": "2026-12-31",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 61,
+      "crimeRuns": 71,
+      "arrests": 16,
+      "npc": {
+        "generated": 118,
+        "reserved": "2735974",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2026-12-31",
+        "money_players": "620708505",
+        "money_businesses": "34127270",
+        "money_groups": "0",
+        "dirty_money": "826939",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2878",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "12397660",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "747130"
+    },
+    {
+      "day": 26,
+      "vday": "2027-01-01",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 60,
+      "crimeRuns": 78,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2893223",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2027-01-01",
+        "money_players": "621994852",
+        "money_businesses": "34162235",
+        "money_groups": "0",
+        "dirty_money": "811415",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2893",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "11723643",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "774831"
+    },
+    {
+      "day": 27,
+      "vday": "2027-01-02",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 64,
+      "crimeRuns": 79,
+      "arrests": 6,
+      "npc": {
+        "generated": 118,
+        "reserved": "2970862",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2027-01-02",
+        "money_players": "623139926",
+        "money_businesses": "34176189",
+        "money_groups": "0",
+        "dirty_money": "788897",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2873",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "11095008",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "524839"
+    },
+    {
+      "day": 28,
+      "vday": "2027-01-03",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 58,
+      "crimeRuns": 75,
+      "arrests": 10,
+      "npc": {
+        "generated": 118,
+        "reserved": "2851484",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2027-01-03",
+        "money_players": "624092003",
+        "money_businesses": "34207192",
+        "money_groups": "0",
+        "dirty_money": "758992",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2871",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "10423100",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "362279"
+    },
+    {
+      "day": 29,
+      "vday": "2027-01-04",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 59,
+      "crimeRuns": 78,
+      "arrests": 7,
+      "npc": {
+        "generated": 118,
+        "reserved": "2624182",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2027-01-04",
+        "money_players": "625252515",
+        "money_businesses": "34222446",
+        "money_groups": "0",
+        "dirty_money": "756305",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2880",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "9776422",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "606775"
+    },
+    {
+      "day": 30,
+      "vday": "2027-01-05",
+      "rides": 170,
+      "extracted": 40,
+      "depleted": 0,
+      "roadTasks": 4,
+      "crimeOk": 62,
+      "crimeRuns": 76,
+      "arrests": 10,
+      "npc": {
+        "generated": 118,
+        "reserved": "2615768",
+        "budget": "5000000"
+      },
+      "npcRides": 90,
+      "rawSales": 5,
+      "snapshot": {
+        "day": "2027-01-05",
+        "money_players": "626355518",
+        "money_businesses": "34258126",
+        "money_groups": "0",
+        "dirty_money": "810810",
+        "emitted": "0",
+        "sunk": "0",
+        "shop_price_index": "1.0000",
+        "bm_price_index": "1.2874",
+        "data": "{\"raw\":{\"IMP_BUZA\":\"90\",\"IMP_PAMUT\":\"400\",\"IMP_FA\":\"1800\",\"IMP_VASERC\":\"120\",\"IMP_KOOLAJ\":\"160\",\"IMP_HOMOK\":\"25\",\"IMP_MESZKO\":\"40\",\"IMP_REZ\":\"2600\",\"IMP_VETOMAG_PAMUT\":\"300\",\"IMP_BENZIN\":\"434\",\"IMP_SZILICIUM\":\"3200\",\"IMP_VEGYI\":\"4800\",\"IMP_VIZ\":\"150\",\"IMP_VETOMAG_BUZA\":\"220\",\"IMP_FEKBETET\":\"12600\",\"IMP_FEKTARCSA\":\"22400\",\"IMP_AKKUMULATOR\":\"29400\",\"IMP_MOTORALKATRESZ\":\"84000\",\"IMP_VALTOALKATRESZ\":\"66500\",\"IMP_KAROSSZERIA_ELEM\":\"38500\",\"IMP_FESTEK\":\"4550\",\"IMP_DIZEL\":\"420\",\"IMP_MOTOROLAJ\":\"6650\",\"IMP_OLAJSZURO\":\"2450\",\"IMP_VETOMAG_BURGONYA\":\"260\",\"IMP_VETOMAG_PAPRIKA\":\"400\",\"IMP_GUMI_SZETT\":\"67200\",\"IMP_AUTOSAMPON\":\"1750\",\"IMP_TUNING_MOTOR_1\":\"315000\",\"IMP_TUNING_FUTOMU_1\":\"224000\",\"IMP_MUANYAG\":\"520\",\"IMP_TUNING_OPTIKA_1\":\"126000\",\"IMP_FELNI_SPORT\":\"182000\",\"IMP_BELSO_SPORT\":\"168000\"}}"
+      },
+      "demand": {
+        "balance": "9101947",
+        "escrow": "0"
+      },
+      "nodes": [
+        {
+          "code": "BANYA_AGYAG",
+          "available": 276
+        },
+        {
+          "code": "BANYA_HOMOK",
+          "available": 314
+        },
+        {
+          "code": "BANYA_KAVICS",
+          "available": 589
+        },
+        {
+          "code": "BANYA_MESZKO",
+          "available": 172
+        },
+        {
+          "code": "BANYA_MESZKO2",
+          "available": 256
+        }
+      ],
+      "stock": [
+        {
+          "item_code": "AGYAG",
+          "q": 0
+        },
+        {
+          "item_code": "HOMOK",
+          "q": 0
+        },
+        {
+          "item_code": "KAVICS",
+          "q": 0
+        },
+        {
+          "item_code": "MESZKO",
+          "q": 0
+        }
+      ],
+      "emitted": "691967"
+    }
+  ],
+  "demand": [
+    {
+      "kind": "RAW_SUPPLY",
+      "total": 720,
+      "fulfilled": 160,
+      "lost": 560,
+      "paid": "4343348"
+    },
+    {
+      "kind": "ROADWORK",
+      "total": 120,
+      "fulfilled": 120,
+      "lost": 0,
+      "paid": "7172625"
+    },
+    {
+      "kind": "TAXI",
+      "total": 2700,
+      "fulfilled": 2700,
+      "lost": 0,
+      "paid": "9382080"
+    }
+  ],
+  "emissions": {
+    "unbacked": 0,
+    "byModule": [
+      {
+        "module_id": "crime.robbery",
+        "source": "CRIME_PAYOUT",
+        "amount": "19287490",
+        "items": 0,
+        "n": 1176
+      }
+    ]
+  },
+  "ledger": {
+    "ok": true,
+    "sum": "0"
+  }
+}

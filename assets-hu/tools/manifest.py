@@ -66,6 +66,15 @@ def main():
             'Valós márka, logó, szervezeti címer vagy más szerveres anyag NEM szerepel. Fizetős modell/script nincs. GTA V eredeti fájlt a csomag nem tartalmaz és nem módosít.', '',
             '| Azonosító | Kategória | Név | Verzió | Méret (B) | SHA-256 (eszköz) | Platform | Státusz |', '|---|---|---|---|---:|---|---|---|']
     for a in out: rows.append(f"| `{a['id']}` | {a['category']} | {a['name_hu']} | {a['version']} | {a['total_bytes']} | `{a['checksum'][:16]}…` | {', '.join(a['platforms'])} | {', '.join(a['status_flags'])} |")
+    rows += ['', '## Márkanevek – névütközés-előkeresés (2026-12-06, nyilvános webes keresés, NEM jogi védjegykutatás)', '',
+             '| Márka | Eredmény | Javaslat |', '|---|---|---|',
+             '| VOLTERA | Létező amerikai EV-töltőinfrastruktúra cég (azonos ágazat) | **UTKOZES_GYANU** – végleges használat előtt csere javasolt |',
+             '| IKARON | Hangzásban a valós Ikarus buszmárkára emlékeztet | **UTKOZES_GYANU** – csere javasolt |',
+             '| CSEPRA | A „Csep-” előtag valós magyar márkát idézhet | UTKOZES_GYANU – jogi ellenőrzés |',
+             '| RÁDON | Valós magyar járműgyártóra emlékeztethet | UTKOZES_GYANU – jogi ellenőrzés |',
+             '| PANNOR | Hasonló nevű „Panor Corp.” járműlámpa-védjegye (eltérő írásmód) | munkanév – jogi ellenőrzés |',
+             '| DUNARA, TURVEX, BAKOR | Azonos nevű járműipari márkát nem találtunk | munkanév – védjegy-adatbázisban nem ellenőrzött |',
+             '', 'Az adatbázisban: `vehicle_brands.trademark_status` / `trademark_note` (0042, 0043).']
     open(os.path.join(ROOT, 'LICENCEK.md'), 'w').write('\n'.join(rows) + '\n')
     print(len(out), 'eszköz,', sum(a['total_bytes'] for a in out), 'bájt; FiveM:', sum(a['total_bytes'] for a in out if 'FIVEM' in a['platforms']))
 

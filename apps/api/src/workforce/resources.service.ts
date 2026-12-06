@@ -124,7 +124,7 @@ export class ResourceService {
   }
   /** napi regeneráció (idempotens: naponta egyszer) */
   /** CORE 10.1: a regeneráció globálisan is hangolható (`res_regen_factor_pct`), lelőhelyenként a `regen_per_day` */
-  async regen() { const f = await this.c.b.settings.int('res_regen_factor_pct').catch(() => 100);
+  async regen() { const f = await this.c.int('res_regen_factor_pct');
     await sql`UPDATE resource_nodes SET available = LEAST(capacity, available + ((regen_per_day * ${f}) / 100) * GREATEST(0, CURRENT_DATE - last_regen)), last_regen = CURRENT_DATE WHERE last_regen < CURRENT_DATE`.execute(this.db); }
   async extract(u: AuthUser, d: { characterId: string; node: string; siteId: string }) {
     const ch = await this.c.myChar(u, d.characterId);
@@ -137,7 +137,7 @@ export class ResourceService {
         if (!has) throw forbidden('TOOL_REQUIRED', `Szükséges munkaeszköz: ${n.required_tool}.`); }
       const site = await this.c.b.site(d.siteId, t); if (site.business_id !== ct.business_id) throw bad('NOT_OWN_SITE', 'A munkáltató telephelyére kell beszállítani.');
       // CORE 10.1 – keresletalapú termelés: ha a telephelyen már a beállított plafon felett áll ez a nyersanyag, előbb el kell adni
-      const ceil = await this.c.b.settings.int('res_stock_ceiling').catch(() => 0);
+      const ceil = await this.c.int('res_stock_ceiling');
       if (ceil > 0) { const st = Number((await sql<any>`SELECT COALESCE(sum(quantity),0)::bigint q FROM stock WHERE site_id = ${site.id} AND item_code = ${n.item_code}`.execute(t)).rows[0].q);
         if (st >= ceil) throw conflict('STOCK_FULL', `A telephelyen ${st} ${n.item_code} áll eladatlanul (plafon: ${ceil}) – előbb értékesíteni kell (pl. NPC nyersanyag-felvásárlás).`); }
       const task = await this.e.create(t, { prof: p.code, kind: 'KITERMELES', businessId: ct.business_id, contractId: ct.id, assignee: ch.id, orderRef: `NODE:${n.code}`, payload: { node: n.code, site: site.id }, units: 0, key: null });
@@ -157,13 +157,15 @@ export class ResourceService {
       if (qty < 1) throw conflict('NODE_DEPLETED', `A lelőhely kimerült (elérhető: ${n.available}).`);
       const r = await t.updateTable('resource_nodes').set({ available: sql`available - ${qty}` }).where('code', '=', n.code).where('available', '>=', qty).executeTakeFirst();
       if (!Number(r.numUpdatedRows)) throw conflict('NODE_DEPLETED', `A lelőhely kimerült (elérhető: ${n.available}).`);
-      await t.updateTable('wf_tasks').set({ units: qty, payload: JSON.stringify({ ...pl, qty, item: n.item_code, cost: n.operating_cost }) }).where('id', '=', task.id).execute();
+      await t.updateTable('wf_tasks').set({ units: qty, payload: JSON.stringify({ ...pl, qty, item: n.item_code, cost: n.operating_cost, ptm: n.per_task_max }) }).where('id', '=', task.id).execute();
     }
     if (to === 'STORED') {
       const cur = await t.selectFrom('wf_tasks').select('payload').where('id', '=', task.id).executeTakeFirstOrThrow(); const q = cur.payload;
       await this.c.b.addStock(t, q.site, q.item, BigInt(q.qty), { reason: 'WORK_OUTPUT', ref: ['task', task.public_id] });
-      if (BigInt(q.cost || 0) > 0n) { const tre = await this.c.sysAccount('TREASURY', t);
-        await this.c.post(t, { idempotencyKey: `res-cost:${task.id}`, type: 'RESOURCE_COST', reason: `Kitermelési költség (üzemanyag, engedély) – ${task.public_id}`, lines: [{ accountId: await this.c.bizAccount(task.business_id, t), amount: -BigInt(q.cost) }, { accountId: tre.id, amount: BigInt(q.cost) }] }); }
+      // CORE 10.1: az üzemköltség (üzemanyag, engedély) a kitermelt mennyiséggel arányos – teljes hozamnál a lelőhely `operating_cost`-ja, kisebb hozamnál arányosan kevesebb (felfelé kerekítve)
+      const ptm = BigInt(q.ptm || q.qty || 1); const cost = q.cost ? (BigInt(q.cost) * BigInt(q.qty) + ptm - 1n) / ptm : 0n;
+      if (cost > 0n) { const tre = await this.c.sysAccount('TREASURY', t);
+        await this.c.post(t, { idempotencyKey: `res-cost:${task.id}`, type: 'RESOURCE_COST', reason: `Kitermelési költség (üzemanyag, engedély) – ${task.public_id}`, lines: [{ accountId: await this.c.bizAccount(task.business_id, t), amount: -cost }, { accountId: tre.id, amount: cost }] }); }
       await this.e.verify(t, { ...task, state: 'STORED' }, src === 'GAME_BRIDGE' ? 'ADAPTER' : 'SERVER');
     }
     if (to === 'CANCELLED' || to === 'FAILED') {   // kitermelt, de be nem szállított mennyiség visszakerül a lelőhelyre

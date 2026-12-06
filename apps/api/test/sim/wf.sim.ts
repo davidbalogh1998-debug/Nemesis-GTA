@@ -43,6 +43,8 @@ const PROFILE: any = process.env.SIM_PROFILE ? JSON.parse(require('fs').readFile
 const RATES = { taxi: 1400, taxiCommissionBps: 1500, resource: 1800, road: 2000, state: 2200, ...(PROFILE?.simulation?.rates || {}) };
 const CHARGE = String(PROFILE?.simulation?.crimeCharge || 'NBTK-1');
 const NPC_TAXI = !!PROFILE?.simulation?.npcTaxi, NPC_TAXI_PER_SHIFT = Number(PROFILE?.simulation?.npcTaxiPerShift ?? 3);
+// CORE 10.1: a bányász darabbér EGYSÉGENKÉNT értendő (rates.resource NFt/egység); az aktív óra = teljesített kitermelés × feladatidő
+const MINING_TASK_MIN = Number(PROFILE?.simulation?.miningTaskMinutes ?? 45), MINING_TASKS_PER_SHIFT = Number(PROFILE?.simulation?.miningTasksPerShift ?? 1);
 const P_FAIL = 0.2, P_ARREST = Number(process.env.SIM_P_ARREST || 0.12), CRIME_RUN_MIN = 45, SHIFT_H = 6;
 const POP = { TAXI: 40, BANYA: 40, UT: 20, ALLAM: 60, CRIME: 30, MIXED: 20, UGYFEL: 90 };
 let seed = 90090; const rnd = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff);
@@ -93,10 +95,10 @@ async function shiftOn(p: P) {
   await pg.query(`UPDATE work_shifts s SET presence_verified_at = now() - interval '${SHIFT_H} hours', started_at = now() - interval '${SHIFT_H} hours', last_activity_at = now() FROM employment_contracts e WHERE e.id=s.contract_id AND e.public_id=$1 AND s.ended_at IS NULL`, [p.contract]);
   return true;
 }
-async function shiftOff(p: P) {
+async function shiftOff(p: P, activeH = SHIFT_H) {
   // a Mock adapter percvödrös aktivitásának összesített megfelelője (modellegyszerűsítés)
   await pg.query(`UPDATE work_shifts s SET active_minutes = ${SHIFT_H * 60}, last_activity_at = now() FROM employment_contracts e WHERE e.id=s.contract_id AND e.public_id=$1 AND s.ended_at IS NULL AND s.status='ACTIVE'`, [p.contract]);
-  await w(p, 'shifts/end', { contract: p.contract }); p.hours += SHIFT_H;
+  await w(p, 'shifts/end', { contract: p.contract }); p.hours += activeH;
 }
 const runRow = async (id: string) => (await pg.query('SELECT * FROM crime_runs WHERE public_id=$1', [id])).rows[0];
 async function crime(p: P, shops: string[]) {
@@ -158,7 +160,6 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
   OT = (await http.post('/api/auth/login').set('x-nemesis-client', 'native').send({ login: 'sim90owner', password: o.password }).expect(200)).body.accessToken;
   await http.post('/api/admin/economy/mint').set(auth(OT)).send({ amount: '100000000000', reason: 'Szimuláció kezdő pénzkínálat', idempotencyKey: 'sim90-mint' }).expect(200);
   for (const [k, v] of [['crime_newbie_min_age_h', 0], ['crime_victim_protect_h', 0], ['prison_routine_enforced', 0], ['edu_requirements_enabled', 0], ['max_businesses_per_character', 10], ['demand_test_only_profiles', 0]] as [string, number][]) await setS(k, v);
-  for (const kv of (process.env.SIM_SET || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); await setS(k.trim(), Number(v)); }
   if (PROFILE) {
     for (const [k, v] of Object.entries(PROFILE.settings || {})) await setS(k, Number(v));
     if (NPC_TAXI) await setS('demand_test_only_profiles', 1);   // szimuláció: a NPC-utas profil (élesben tulajdonosi döntés)
@@ -167,6 +168,8 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
     const nodes = (await pg.query(`SELECT code, regen_per_day FROM resource_nodes`)).rows;
     for (const n of nodes) { const f = (PROFILE.resourceNodes?.[n.code] || PROFILE.resourceNodes?.['*'] || {}).regenFactor; if (f) ok(await http.patch(`/api/owner/work/resources/${n.code}`).set(auth(OT)).send({ regenPerDay: Math.round(n.regen_per_day * f), reason: `Profil: ${PROFILE.name}` })); }
   }
+  // SIM_SET a profil UTÁN: a futásonkénti felülírás nyer (CORE 10.1 javítás – korábban a profil felülírta)
+  for (const kv of (process.env.SIM_SET || '').split(',').filter(Boolean)) { const [k, v] = kv.split('='); await setS(k.trim(), Number(v)); }
   const cl = ok(await http.post('/api/owner/economy/bridge/clients').set(auth(OT)).send({ name: 'Szimuláció 9.0 Mock', mode: 'MOCK', reason: 'CORE 9.0 szimuláció' })).body; bridgeKey = cl.keyId; bridgeSecret = cl.secret;
   const shops: string[] = []; for (let i = 0; i < 30; i++) shops.push(await loc(i % 3 ? 'SHOP' : 'FUEL', 'Szimulációs üzlet'));
   const rank = async (inst: string, code: string) => String((await pg.query(`SELECT r.id FROM institution_ranks r JOIN institutions i ON i.id=r.institution_id WHERE i.code=$1 AND r.code=$2`, [inst, code])).rows[0].id);
@@ -248,12 +251,16 @@ it(`CORE 9.0 szimuláció: ${DAYS} nap, ≥300 karakter, civil / üzleti / álla
       // nyersanyag: napi 1 kitermelés dolgozónként a véges lelőhelyből
       for (const p of by('BANYA')) {
         if (!(await shiftOn(p))) continue;
-        const x = await w(p, 'resources/extract', { node: p.biz.node, siteId: p.biz.site });
-        if (x.status === 200) { await age(x.body.task);
+        let done = 0;
+        for (let k = 0; k < MINING_TASKS_PER_SHIFT; k++) {
+          const x = await w(p, 'resources/extract', { node: p.biz.node, siteId: p.biz.site });
+          if (x.status !== 200) { if (x.body?.code === 'STOCK_FULL') day.stockFull = (day.stockFull || 0) + 1; break; }
+          await age(x.body.task);
           const e = await bridge('WORK_EVENT', { characterId: p.cid, task: x.body.task, event: 'RESOURCE_GATHERED', data: { qty: 100000 } });
-          if (e.status === 'ACCEPTED') { await age(x.body.task); if ((await w(p, `tasks/${x.body.task}/advance`, { to: 'STORED' })).status === 200) { day.extracted++; p.tasks++; } }
-          else { day.depleted++; await w(p, `tasks/${x.body.task}/cancel`, {}); } }
-        await shiftOff(p);
+          if (e.status === 'ACCEPTED') { await age(x.body.task); if ((await w(p, `tasks/${x.body.task}/advance`, { to: 'STORED' })).status === 200) { day.extracted++; p.tasks++; done++; } }
+          else { day.depleted++; await w(p, `tasks/${x.body.task}/cancel`, {}); break; }
+        }
+        await shiftOff(p, (done * MINING_TASK_MIN) / 60);
       }
       // CORE 10.1: keresletalapú termelés – a bányacégek a raktári készletből teljesítik az NPC nyersanyag-felvásárlást
       if (PROFILE?.simulation?.rawSupply) for (const r of RES) {
