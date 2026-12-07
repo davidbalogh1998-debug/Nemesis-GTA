@@ -7,3 +7,14 @@ dump.rdb
 apps/web/src/index.html
 data/
 apps/api/data/
+# CORE 12.1 – titkok soha ne kerüljenek a tárolóba (a .env.dev és a *.example sablonok szándékosan követettek)
+.env
+.env.local
+.env.*.local
+.env.staging
+*.pem
+*.key
+id_rsa*
+fivem/license.cfg
+fivem/server.cfg
+fxclient.json

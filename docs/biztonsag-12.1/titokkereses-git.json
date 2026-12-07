@@ -1,0 +1,842 @@
+[
+ {
+  "source": "git:a0ab8fbf1f",
+  "path": ".env.dev",
+  "line": 13,
+  "rule": "ASSIGNED_SECRET",
+  "match": "dev…ef(42)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a0ab8fbf1f",
+  "path": ".env.dev",
+  "line": 20,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:a76b9f4551",
+  "path": ".env.prod.example",
+  "line": 15,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(48)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a76b9f4551",
+  "path": ".env.prod.example",
+  "line": 18,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(59)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a76b9f4551",
+  "path": ".env.prod.example",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(47)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:393039675b",
+  "path": "apps/api/src/biz/bridge.service.ts",
+  "line": 42,
+  "rule": "ASSIGNED_SECRET",
+  "match": "`nb…32(21)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:98c41b4477",
+  "path": "apps/api/src/config/config.ts",
+  "line": 78,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:98c41b4477",
+  "path": "apps/api/src/config/config.ts",
+  "line": 107,
+  "rule": "ASSIGNED_SECRET",
+  "match": "min…at(10)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:2cad25be39",
+  "path": "apps/api/src/loadtest/connect.ts",
+  "line": 70,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:fe1ca2e62f",
+  "path": "apps/api/src/loadtest/economy.ts",
+  "line": 44,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:16a541ec9a",
+  "path": "apps/api/src/loadtest/gov.ts",
+  "line": 41,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:5e90986839",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 82,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:b26f5945e9",
+  "path": "apps/api/src/loadtest/run.ts",
+  "line": 37,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:dcbf1ff0a9",
+  "path": "apps/api/src/state/core.ts",
+  "line": 128,
+  "rule": "ASSIGNED_SECRET",
+  "match": "par…(i(12)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:16ee9f1e73",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 43,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Arr…({(12)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:16ee9f1e73",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 81,
+  "rule": "ASSIGNED_SECRET",
+  "match": "number[]",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:25eae67f6d",
+  "path": "apps/api/test/connect.e2e.spec.ts",
+  "line": 112,
+  "rule": "ASSIGNED_SECRET",
+  "match": "tes…kl(43)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:25eae67f6d",
+  "path": "apps/api/test/connect.e2e.spec.ts",
+  "line": 364,
+  "rule": "ASSIGNED_SECRET",
+  "match": "tes…kl(43)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 44,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 45,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 50,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 55,
+  "rule": "ASSIGNED_SECRET",
+  "match": "r1.…en(20)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 72,
+  "rule": "ASSIGNED_SECRET",
+  "match": "l2.…en(16)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 78,
+  "rule": "ASSIGNED_SECRET",
+  "match": "UjJ…65(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 79,
+  "rule": "ASSIGNED_SECRET",
+  "match": "UjJ…65(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:f8af17ea2a",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 80,
+  "rule": "ASSIGNED_SECRET",
+  "match": "UjJ…65(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:bc63e5cd82",
+  "path": "apps/api/test/core31.e2e.spec.ts",
+  "line": 89,
+  "rule": "DB_URL_WITH_PASSWORD",
+  "match": "eros",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a1f7248d4c",
+  "path": "apps/api/test/core51.e2e.spec.ts",
+  "line": 131,
+  "rule": "ASSIGNED_SECRET",
+  "match": "ran…16(14)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:a8a32d7020",
+  "path": "apps/api/test/helpers.ts",
+  "line": 16,
+  "rule": "ASSIGNED_SECRET",
+  "match": "tes…ij(33)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a8a32d7020",
+  "path": "apps/api/test/helpers.ts",
+  "line": 26,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:90dbdb92f5",
+  "path": "apps/api/test/security.e2e.spec.ts",
+  "line": 41,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:1f3a4fc8f3",
+  "path": "docker-compose.yml",
+  "line": 13,
+  "rule": "ASSIGNED_SECRET",
+  "match": "${P…RD(19)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:1f3a4fc8f3",
+  "path": "docker-compose.yml",
+  "line": 42,
+  "rule": "DB_URL_WITH_PASSWORD",
+  "match": "${P…D}(20)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:1f3a4fc8f3",
+  "path": "docker-compose.yml",
+  "line": 99,
+  "rule": "ASSIGNED_SECRET",
+  "match": "${P…RD(19)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:b9340cd2e2",
+  "path": "docs/FIVEM_TELEPITES_HU.md",
+  "line": 27,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Erő…23(13)",
+  "allowed": "dokumentációs példaérték (a tulajdonos a sajátját adja meg)"
+ },
+ {
+  "source": "git:b9340cd2e2",
+  "path": "docs/FIVEM_TELEPITES_HU.md",
+  "line": 44,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Erő…23(13)",
+  "allowed": "dokumentációs példaérték (a tulajdonos a sajátját adja meg)"
+ },
+ {
+  "source": "git:b9340cd2e2",
+  "path": "docs/FIVEM_TELEPITES_HU.md",
+  "line": 44,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Cég…ó1(16)",
+  "allowed": "dokumentációs példaérték (a tulajdonos a sajátját adja meg)"
+ },
+ {
+  "source": "git:fbbfd746b5",
+  "path": "docs/HELYI_INDITAS.md",
+  "line": 33,
+  "rule": "ASSIGNED_SECRET",
+  "match": "dev…ef(40)",
+  "allowed": "dokumentációs példaérték (a tulajdonos a sajátját adja meg)"
+ },
+ {
+  "source": "git:fbbfd746b5",
+  "path": "docs/HELYI_INDITAS.md",
+  "line": 74,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:fbbfd746b5",
+  "path": "docs/HELYI_INDITAS.md",
+  "line": 134,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:fbbfd746b5",
+  "path": "docs/HELYI_INDITAS.md",
+  "line": 135,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:9e42d5f2e7",
+  "path": "docs/MIGRACIO_5.0.md",
+  "line": 60,
+  "rule": "ASSIGNED_SECRET",
+  "match": "<ku…v>(10)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:e4fb486adb",
+  "path": "scripts/bench/perf-12.0.sh",
+  "line": 14,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:e4fb486adb",
+  "path": "scripts/bench/perf-12.0.sh",
+  "line": 17,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:e4fb486adb",
+  "path": "scripts/bench/perf-12.0.sh",
+  "line": 23,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a5282a90a8",
+  "path": "scripts/fivem/init-dev-db.sh",
+  "line": 5,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Erő…23(13)",
+  "allowed": "dokumentációs példaérték (a tulajdonos a sajátját adja meg)"
+ },
+ {
+  "source": "git:a5282a90a8",
+  "path": "scripts/fivem/init-dev-db.sh",
+  "line": 22,
+  "rule": "ASSIGNED_SECRET",
+  "match": "$OW…RD(15)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:58ec2b606b",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 82,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:ca19e7012b",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 80,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:d025d8bb42",
+  "path": "apps/api/src/biz/bridge.service.ts",
+  "line": 40,
+  "rule": "ASSIGNED_SECRET",
+  "match": "`nb…32(21)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:6ade158d32",
+  "path": "apps/api/src/config/config.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:6ade158d32",
+  "path": "apps/api/src/config/config.ts",
+  "line": 105,
+  "rule": "ASSIGNED_SECRET",
+  "match": "min…at(10)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:8d3afe3761",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 78,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:700b7877f0",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 43,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Arr…({(12)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:700b7877f0",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 81,
+  "rule": "ASSIGNED_SECRET",
+  "match": "number[]",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:3f724b1bb4",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:d5b007034a",
+  "path": "apps/api/src/state/core.ts",
+  "line": 120,
+  "rule": "ASSIGNED_SECRET",
+  "match": "par…(i(12)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:918feab2c7",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 43,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Arr…({(12)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:918feab2c7",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 56,
+  "rule": "ASSIGNED_SECRET",
+  "match": "number[]",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:9d60eb8b48",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:47599b697f",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 43,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Arr…({(12)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:47599b697f",
+  "path": "apps/api/src/underworld/uw.core.ts",
+  "line": 56,
+  "rule": "ASSIGNED_SECRET",
+  "match": "number[]",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:fb7188e27f",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:85dde9c6b1",
+  "path": "apps/api/src/loadtest/life.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:74754ad997",
+  "path": ".env.dev",
+  "line": 13,
+  "rule": "ASSIGNED_SECRET",
+  "match": "dev…ef(42)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:74754ad997",
+  "path": ".env.dev",
+  "line": 20,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:bc98410a88",
+  "path": ".env.prod.example",
+  "line": 15,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(48)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:bc98410a88",
+  "path": ".env.prod.example",
+  "line": 18,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(59)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:bc98410a88",
+  "path": ".env.prod.example",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(47)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:a9bd8f88ed",
+  "path": "apps/api/src/config/config.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:a9bd8f88ed",
+  "path": "apps/api/src/config/config.ts",
+  "line": 100,
+  "rule": "ASSIGNED_SECRET",
+  "match": "min…at(10)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:8bc5288873",
+  "path": "docker-compose.yml",
+  "line": 13,
+  "rule": "ASSIGNED_SECRET",
+  "match": "${P…RD(19)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:8bc5288873",
+  "path": "docker-compose.yml",
+  "line": 42,
+  "rule": "DB_URL_WITH_PASSWORD",
+  "match": "${P…D}(20)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:8bc5288873",
+  "path": "docker-compose.yml",
+  "line": 83,
+  "rule": "ASSIGNED_SECRET",
+  "match": "${P…RD(19)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:117035542c",
+  "path": ".env.prod.example",
+  "line": 15,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(48)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:117035542c",
+  "path": ".env.prod.example",
+  "line": 18,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(59)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:f32be42d76",
+  "path": "apps/api/src/config/config.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:954ba0dd78",
+  "path": "apps/api/test/connect.e2e.spec.ts",
+  "line": 112,
+  "rule": "ASSIGNED_SECRET",
+  "match": "tes…kl(43)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:954ba0dd78",
+  "path": "apps/api/test/connect.e2e.spec.ts",
+  "line": 364,
+  "rule": "ASSIGNED_SECRET",
+  "match": "tes…kl(43)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:69509a62da",
+  "path": "docker-compose.yml",
+  "line": 13,
+  "rule": "ASSIGNED_SECRET",
+  "match": "${P…RD(19)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:69509a62da",
+  "path": "docker-compose.yml",
+  "line": 42,
+  "rule": "DB_URL_WITH_PASSWORD",
+  "match": "${P…D}(20)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:69509a62da",
+  "path": "docker-compose.yml",
+  "line": 65,
+  "rule": "ASSIGNED_SECRET",
+  "match": "${P…RD(19)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:e606e7002e",
+  "path": "apps/api/src/config/config.ts",
+  "line": 76,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:7900ee8988",
+  "path": ".env.prod.example",
+  "line": 15,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(48)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:d0a5f615d2",
+  "path": "apps/api/src/config/config.ts",
+  "line": 74,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:98f488eb1c",
+  "path": "apps/api/src/biz/bridge.service.ts",
+  "line": 35,
+  "rule": "ASSIGNED_SECRET",
+  "match": "`nb…32(21)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:7b0e7c4c84",
+  "path": ".env.prod.example",
+  "line": 15,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(48)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:2de806c7f2",
+  "path": "apps/api/src/biz/bridge.service.ts",
+  "line": 34,
+  "rule": "ASSIGNED_SECRET",
+  "match": "`nb…32(21)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:577e4fd04d",
+  "path": "apps/api/src/config/config.ts",
+  "line": 68,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:26d3118507",
+  "path": "apps/api/src/loadtest/economy.ts",
+  "line": 44,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Loa…45(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 44,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 45,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 50,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 55,
+  "rule": "ASSIGNED_SECRET",
+  "match": "r1.…en(20)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 72,
+  "rule": "ASSIGNED_SECRET",
+  "match": "l2.…en(16)",
+  "allowed": "kódbeli változó (nem érték) – téves találat"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 78,
+  "rule": "ASSIGNED_SECRET",
+  "match": "UjJ…65(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 79,
+  "rule": "ASSIGNED_SECRET",
+  "match": "UjJ…65(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:3fb1ca4b37",
+  "path": "apps/api/test/core.e2e.spec.ts",
+  "line": 80,
+  "rule": "ASSIGNED_SECRET",
+  "match": "UjJ…65(13)",
+  "allowed": "teszt-/terheléses fiókok jelszava (csak teszt-DB)"
+ },
+ {
+  "source": "git:f0842c48fc",
+  "path": "apps/api/test/helpers.ts",
+  "line": 16,
+  "rule": "ASSIGNED_SECRET",
+  "match": "tes…ij(33)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:f0842c48fc",
+  "path": "apps/api/test/helpers.ts",
+  "line": 26,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Jel…45(11)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:ec67db6c6f",
+  "path": ".env.dev",
+  "line": 13,
+  "rule": "ASSIGNED_SECRET",
+  "match": "dev…ef(42)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:ec67db6c6f",
+  "path": ".env.dev",
+  "line": 20,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:8d094d37a6",
+  "path": ".env.prod.example",
+  "line": 15,
+  "rule": "ASSIGNED_SECRET",
+  "match": "CSE…ok(48)",
+  "allowed": "példa / sablon / környezeti hivatkozás"
+ },
+ {
+  "source": "git:7a6a857332",
+  "path": "apps/api/src/config/config.ts",
+  "line": 66,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ },
+ {
+  "source": "git:d1b291a974",
+  "path": "apps/api/src/config/config.ts",
+  "line": 58,
+  "rule": "ASSIGNED_SECRET",
+  "match": "Tul…26(14)",
+  "allowed": "dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)"
+ }
+]
