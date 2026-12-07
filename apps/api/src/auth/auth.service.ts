@@ -25,6 +25,17 @@ export class AuthService {
 
   private async limit(key: string, n: number, sec: number) { if (!(await this.redis.hit(key, n, sec))) throw tooMany(); }
 
+  /**
+   * CORE 12.1: TOTP-kód ellenőrzése visszajátszás ellen. Egy érvényes kódot (az ablakon belül) fiókonként csak egyszer fogadunk el –
+   * egy elfogott / vállon át leolvasott kód így nem használható fel újra. Ez független a RATE_LIMIT kapcsolótól.
+   */
+  private async totpOk(uid: string, secret: string | null, code: string) {
+    if (!secret || !/^\d{6}$/.test(code) || !authenticator.check(code, secret)) return false;
+    const fresh = await this.redis.client.set(`totp:used:${uid}:${code}`, '1', 'EX', 120, 'NX');
+    if (!fresh) { await this.audit.log('auth.totp_replay_blocked', { actor: uid }); return false; }
+    return true;
+  }
+
   async register(d: { email: string; username: string; password: string; birthYear: number; acceptRules: boolean }, c: Ctx) {
     await this.limit(`reg:${c.ip}`, 5, 3600);
     if (!d.acceptRules) throw bad('RULES_NOT_ACCEPTED', 'A szabályzatot el kell fogadni.');
@@ -107,7 +118,9 @@ export class AuthService {
       .select(['user_tokens.id as tid', 'users.id', 'users.totp_secret']).where('token_hash', '=', sha256(d.mfaToken))
       .where('purpose', '=', 'MFA_LOGIN').where('used_at', 'is', null).where('expires_at', '>', new Date()).executeTakeFirst();
     if (!row) throw unauthorized('MFA_EXPIRED', 'A belépési folyamat lejárt, kezdd újra.');
-    const valid = (row.totp_secret && /^\d{6}$/.test(d.code) && authenticator.check(d.code, row.totp_secret)) || (await this.useRecoveryCode(row.id, d.code));
+    // CORE 12.1: fiókonkénti próbálkozási korlát is (az IP-alapú önmagában több címről megkerülhető)
+    await this.limit(`mfa:u:${row.id}`, 10, 600);
+    const valid = (await this.totpOk(row.id, row.totp_secret, d.code)) || (await this.useRecoveryCode(row.id, d.code));
     if (!valid) throw unauthorized('MFA_INVALID', 'Hibás hitelesítő kód.');
     await this.db.updateTable('user_tokens').set({ used_at: new Date() }).where('id', '=', row.tid).execute();
     return this.createSession(row.id, c);
@@ -160,8 +173,13 @@ export class AuthService {
   async revokeSession(sid: string, reason: string, userId?: string) {
     let q = this.db.updateTable('sessions').set({ revoked_at: new Date(), revoke_reason: reason }).where('id', '=', sid).where('revoked_at', 'is', null);
     if (userId) q = q.where('user_id', '=', userId);
-    await q.execute(); await this.redis.client.del(`sess:${sid}`);
+    // CORE 12.1: csak akkor bontunk kapcsolatot / ürítünk gyorsítótárat, ha a munkamenet tényleg ehhez a felhasználóhoz tartozott
+    // (korábban egy idegen munkamenet-azonosítóval mások WebSocket-kapcsolata is bontható volt)
+    const r = await q.executeTakeFirst();
+    if (!Number(r.numUpdatedRows)) return false;
+    await this.redis.client.del(`sess:${sid}`);
     await this.redis.client.publish('cx:sess', JSON.stringify({ sid })); // NEMESIS Connect: nyitott WebSocket-kapcsolatok azonnali bontása
+    return true;
   }
   async revokeAll(userId: string, reason: string, exceptSid?: string) {
     let q = this.db.updateTable('sessions').set({ revoked_at: new Date(), revoke_reason: reason }).where('user_id', '=', userId).where('revoked_at', 'is', null);
@@ -194,6 +212,7 @@ export class AuthService {
     return { ok: true, message: 'Az új jelszó beállítva. Jelentkezz be.' };
   }
   async changePassword(uid: string, sid: string, cur: string, next: string) {
+    await this.limit(`pwchg:${uid}`, 10, 3600); // CORE 12.1: ellopott munkamenettel se lehessen korlátlanul jelszót találgatni
     const u = await this.db.selectFrom('users').select('password_hash').where('id', '=', uid).executeTakeFirstOrThrow();
     if (!(await argon2.verify(u.password_hash, cur))) throw bad('BAD_PASSWORD', 'A jelenlegi jelszó hibás.');
     await this.db.updateTable('users').set({ password_hash: await argon2.hash(next, { type: argon2.argon2id }), updated_at: new Date() }).where('id', '=', uid).execute();
@@ -217,7 +236,8 @@ export class AuthService {
   async enable2fa(uid: string, code: string) {
     const u = await this.db.selectFrom('users').select(['totp_secret', 'totp_enabled']).where('id', '=', uid).executeTakeFirstOrThrow();
     if (!u.totp_secret || u.totp_enabled) throw bad('NO_SETUP', 'Előbb indítsd el a beállítást.');
-    if (!authenticator.check(code, u.totp_secret)) throw bad('MFA_INVALID', 'Hibás kód. Ellenőrizd a telefonod idejét.');
+    await this.limit(`2fa-en:${uid}`, 10, 600);
+    if (!(await this.totpOk(uid, u.totp_secret, code))) throw bad('MFA_INVALID', 'Hibás kód. Ellenőrizd a telefonod idejét.');
     const codes = Array.from({ length: 8 }, () => token(6).replace(/[^A-Za-z0-9]/g, 'X').slice(0, 8).toUpperCase());
     await this.dbs.tx(async (t) => {
       await t.updateTable('users').set({ totp_enabled: true }).where('id', '=', uid).execute();
@@ -231,8 +251,9 @@ export class AuthService {
   async disable2fa(uid: string, password: string, code: string) {
     const u = await this.db.selectFrom('users').select(['password_hash', 'totp_secret', 'totp_enabled']).where('id', '=', uid).executeTakeFirstOrThrow();
     if (!u.totp_enabled) throw bad('NOT_ENABLED', 'A kétlépcsős azonosítás nincs bekapcsolva.');
+    await this.limit(`2fa-dis:${uid}`, 10, 3600);
     if (!(await argon2.verify(u.password_hash, password))) throw bad('BAD_PASSWORD', 'Hibás jelszó.');
-    const ok = (u.totp_secret && authenticator.check(code, u.totp_secret)) || (await this.useRecoveryCode(uid, code));
+    const ok = (await this.totpOk(uid, u.totp_secret, code)) || (await this.useRecoveryCode(uid, code));
     if (!ok) throw bad('MFA_INVALID', 'Hibás kód.');
     await this.db.updateTable('users').set({ totp_enabled: false, totp_secret: null }).where('id', '=', uid).execute();
     await this.db.deleteFrom('recovery_codes').where('user_id', '=', uid).execute();

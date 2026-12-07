@@ -66,6 +66,11 @@ export const config = {
   gameEpoch: Date.parse(env.GAME_TIME_EPOCH || '2026-11-01T00:00:00Z'),
   /** Éles Game Bridge kliensek (GTA VI szerveroldali integráció) – amíg nincs hivatalos RP-platform, kikapcsolva. */
   bridgeLiveEnabled: env.BRIDGE_LIVE === 'on',
+  // CORE 12.1: csak ezektől a hálózatoktól fogadjuk el az X-Forwarded-For fejlécet (alapból: helyi gép, link-local és privát hálózat – pl. a Caddy a Docker-hálózaton).
+  // Közvetlenül kitett API-nál a kliens így nem hamisíthatja az IP-címét (IP-alapú korlátok). Értékek: "false" | szám (ugrások) | Express trust-proxy lista.
+  trustProxy: env.TRUST_PROXY ?? 'loopback, linklocal, uniquelocal',
+  // CORE 12.1: a FiveM munkamenet-végpontokon a törzsbeli _nonce egyszer használatos; true esetén kötelező is
+  bridgeRequireNonce: env.BRIDGE_REQUIRE_NONCE === 'true',
   /** CORE 9.5: FiveM fejlesztői tesztszerver-adapter. Éles környezetben technikailag mindig ki van kapcsolva; csak megjelölt FiveM-tesztadatbázissal működik. */
   fivemPreview: env.NODE_ENV !== 'production' && env.FIVEM_PREVIEW === 'on',
   schedulerIntervalMs: int('SCHEDULER_INTERVAL_MS', 15000),

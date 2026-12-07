@@ -20,6 +20,16 @@ interface Conn { ws: WebSocket; user: AuthUser | null; subs: Set<string>; alive:
  *  - Munkamenet visszavonása / kitiltás: a kapcsolat 30 mp-en belül (azonnali jelzésnél azonnal) bezárul.
  *  - Újracsatlakozás: {t:'resume', since:{csatorna: utolsóId}} – a kimaradt üzeneteket az adatbázisból kapja (nincs vesztés; a sorrend az id).
  */
+
+// CORE 12.1: a WebSocket-kapcsolat kliens-IP-je ugyanazzal a megbízható-proxy szabállyal, mint a HTTP-kéréseké (TRUST_PROXY)
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+const proxyaddr = require('proxy-addr');
+let trustFn: any = null;
+function wsClientIp(req: any): string {
+  if (!trustFn) { const v = String(config.trustProxy).trim(); trustFn = v === '' || v === 'false' ? () => false : /^\d+$/.test(v) ? ((_a: string, i: number) => i < Number(v)) : proxyaddr.compile(v.split(',').map((x) => x.trim()).filter(Boolean)); }
+  try { return String(proxyaddr(req, trustFn) || ''); } catch { return String(req.socket?.remoteAddress || ''); }
+}
+
 @Injectable()
 export class CxGateway implements OnApplicationBootstrap, OnModuleDestroy {
   private log = new Logger('Connect-WS');
@@ -53,7 +63,7 @@ export class CxGateway implements OnApplicationBootstrap, OnModuleDestroy {
 
   private send(c: Conn, m: any) { if (c.ws.readyState === WebSocket.OPEN) c.ws.send(JSON.stringify(m)); }
   private onConn(ws: WebSocket, req: any) {
-    const c: Conn = { ws, user: null, subs: new Set(), alive: true, msgs: 0, win: Date.now(), ip: (req.headers['x-forwarded-for']?.split(',')[0]?.trim()) || req.socket.remoteAddress || '' };
+    const c: Conn = { ws, user: null, subs: new Set(), alive: true, msgs: 0, win: Date.now(), ip: wsClientIp(req) };
     this.conns.add(c);
     const authTimer = setTimeout(() => { if (!c.user) ws.close(4401, 'auth timeout'); }, 5000);
     ws.on('pong', () => { c.alive = true; });

@@ -26,9 +26,22 @@ if not GetConvar('onesync', 'off'):find('on') and GetConvar('onesync', 'off') ~=
 end
 
 --- aláírt kérés az API felé: cb(ok, data, errCode)
+-- CORE 12.1: egyedi, egyszer használatos _nonce minden kérésben (az aláírás része – visszajátszás ellen; a szerver 330 mp-ig megjegyzi)
+local NONCE_ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
+local nonceSeq = 0
+math.randomseed(os.time() + (GetGameTimer and GetGameTimer() or 0))
+local function newNonce()
+  nonceSeq = nonceSeq + 1
+  local t = { tostring(os.time()), '-', tostring(nonceSeq), '-' }
+  for _ = 1, 16 do local i = math.random(1, #NONCE_ABC); t[#t + 1] = NONCE_ABC:sub(i, i) end
+  return table.concat(t)
+end
+
 function NemesisApi(path, body, cb)
   if not SIGNKEY then return cb(false, nil, 'NO_SECRET') end
-  local raw = json.encode(body or {})
+  body = body or {}
+  if type(body) == 'table' and body._nonce == nil then body._nonce = newNonce() end
+  local raw = json.encode(body)
   local ts = tostring(os.time())
   local sig = NemesisCrypto.hmacHex(SIGNKEY, ts .. '.' .. raw)
   local t0 = GetGameTimer()

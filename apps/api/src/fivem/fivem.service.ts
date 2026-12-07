@@ -3,9 +3,9 @@ import { Injectable, Logger } from '@nestjs/common';
 import { createHash, randomInt } from 'crypto';
 import { sql } from 'kysely';
 import { AuthUser } from '../common/auth.decorators';
-import { bad, conflict, forbidden, notFound } from '../common/errors';
+import { bad, conflict, forbidden, notFound, unauthorized } from '../common/errors';
 import { SettingsService } from '../common/settings.service';
-import { fivemAllowed } from '../config/config';
+import { config, fivemAllowed } from '../config/config';
 import { BizCore } from '../biz/core';
 import { BridgeService } from '../biz/bridge.service';
 import { EconomyService } from '../economy/economy.service';
@@ -25,6 +25,7 @@ import { InstitutionsService } from '../state/institutions.service';
 import { AutoCore } from '../automotive/auto.core';
 import { Vehicle2Service } from '../automotive/vehicle2.service';
 import { EnergyService } from '../automotive/energy.service';
+import { RedisService } from '../db/redis.service';
 import { FPoint, VEHICLE_MAP, WORK_VEHICLES, catalog, dist2d, point, pointsOf } from './fivem.catalog';
 
 type Pos = { x: number; y: number; z: number; h?: number };
@@ -51,7 +52,7 @@ export class FivemService {
   constructor(private k: BizCore, private bridge: BridgeService, private settings: SettingsService, private eco: EconomyService, private ledger: LedgerService,
     private assets: AssetsCore, private inv: InventoryService, private veh: VehiclesService, private vitals: VitalsService, private food: FoodService, private phone: PhoneService,
     private wf: JobEngine, private transport: TransportService, private crime: CrimeService, private custody: CustodyService, private traffic: TrafficService, private inst: InstitutionsService,
-    private auto: AutoCore, private v2: Vehicle2Service, private energy: EnergyService) {}
+    private auto: AutoCore, private v2: Vehicle2Service, private energy: EnergyService, private redis: RedisService) {}
   /** CORE 10.0: a heartbeat-ek közti, szerveroldalon mért távolság törtrésze járművenként (1 km-enként telemetriaként a Vehicle Engine 2.0-ba) */
   private kmAcc = new Map<string, number>();
   private get db(): any { return this.k.db; }
@@ -67,6 +68,15 @@ export class FivemService {
     await this.guard();
     const c = await this.bridge.authenticate(h, raw);
     if (c.mode !== 'FIVEM_DEV') throw forbidden('FIVEM_CLIENT_REQUIRED', 'Ehhez FIVEM_DEV módú bridge-kliens kell.');
+    // CORE 12.1: visszajátszás elleni védelem. Az aláírás a törzset fedi, így a törzsbeli _nonce nem cserélhető ki;
+    // egy elfogott, érvényes kérés az időablakon (300 mp) belül sem küldhető el újra. A műveletek ezen felül actionId szerint idempotensek.
+    let nonce: string | undefined;
+    try { const b = JSON.parse(String(raw ?? '')); nonce = typeof b?._nonce === 'string' ? b._nonce : undefined; } catch { /* a végpont maga jelzi */ }
+    if (nonce !== undefined) {
+      if (!/^[A-Za-z0-9_-]{12,64}$/.test(nonce)) throw unauthorized('BRIDGE_NONCE', 'Érvénytelen nonce.');
+      const fresh = await this.redis.client.set(`fx:nonce:${c.id}:${nonce}`, '1', 'EX', 330, 'NX');
+      if (!fresh) { await this.flag(null, 'REPLAY_BLOCKED', { client: c.key_id, nonce }); throw unauthorized('BRIDGE_REPLAY', 'Ez a kérés már feldolgozásra került (visszajátszás).'); }
+    } else if (config.bridgeRequireNonce) throw unauthorized('BRIDGE_NONCE_REQUIRED', 'A kéréshez egyedi _nonce kell.');
     return c;
   }
   private async flag(sessionId: string | null, kind: string, data: any, t?: any) {

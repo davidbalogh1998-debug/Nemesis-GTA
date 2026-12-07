@@ -42,10 +42,10 @@ PAGES_LIVE.munka = () => {
 };
 function wfHely(m){
   const act=m.contracts.filter(c=>c.status==='ACTIVE');
-  const top=`<div class="grid g4 mt">${stat('brief','Aktív munkaviszony',act.length,act.map(c=>c.profession||c.job_name).join(', ')||'nincs')
+  const top=`<div class="grid g4 mt">${stat('brief','Aktív munkaviszony',act.length,esc(act.map(c=>c.profession||c.job_name).join(', ')||'nincs'))
     +stat('star','Ügyfél-értékelés',m.ratings&&m.ratings.n?`${m.ratings.avg} / 5`:'—',m.ratings?`${m.ratings.n} értékelés`:'')
     +stat('coins','Kereset (30 nap)',money((m.earnings||[]).reduce((s,e)=>s+N(e.net),0)),'nettó, bérjegyzékek szerint')
-    +stat('file','Bizonyítványok',(m.certificates||[]).filter(c=>c.status==='VALID').length,(m.licenses||[]).filter(l=>l.status==='VALID').map(l=>l.type).join(', ')||'—')}</div>`;
+    +stat('file','Bizonyítványok',(m.certificates||[]).filter(c=>c.status==='VALID').length,esc((m.licenses||[]).filter(l=>l.status==='VALID').map(l=>l.type).join(', ')||'—'))}</div>`;
   const cts=`<div class="panel mt"><div class="ph">${I('brief','gi')} Munkaszerződéseim</div>${tbl3(['Szerződés','Munkáltató','Szakma / munkakör','Feltételek','>Bér','Műszak',''],m.contracts.map(c=>{
     const s=c.open_shift;
     const shift = c.status!=='ACTIVE'?`<small>${esc(c.end_kind||'Lezárt')}</small>`: s?`${wfTag(s.status)}<br><small>${s.status==='ACTIVE'?`${s.active_minutes} aktív perc`:'a játékbeli jelenlét igazolására vár'}</small>`:'<small>nincs nyitott műszak</small>';

@@ -12,7 +12,9 @@ const API = new URL(process.env.API_TARGET || 'http://127.0.0.1:3000');
 const WS = new URL(process.env.WS_TARGET || API.href);
 const ROOT = path.resolve(__dirname, '..', 'apps', 'web');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
-const SEC = { 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' };
+// CORE 12.1: tartalombiztonsági szabály (CSP) – ugyanaz, mint az éles Caddy-beállításban (infra/caddy/Caddyfile)
+const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
+const SEC = { 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' };
 
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/api/')) {

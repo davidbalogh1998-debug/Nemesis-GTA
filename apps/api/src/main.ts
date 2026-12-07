@@ -14,6 +14,14 @@ import { assertNoDevMoney } from './economy/devmoney.guard';
 // BigInt biztonságos JSON-kimenete (szövegként, pontosságvesztés nélkül)
 (BigInt.prototype as any).toJSON = function () { return this.toString(); };
 
+/** CORE 12.1: TRUST_PROXY értelmezése az Express számára ("false" → nem bízunk; szám → ugrásszám; egyébként cím-/hálózatlista). */
+export function trustProxySetting(v: string): boolean | number | string {
+  const t = String(v).trim();
+  if (t === '' || t === 'false') return false;
+  if (/^\d+$/.test(t)) return Number(t);
+  return t;
+}
+
 export async function createApp() {
   assertProductionConfig();
   if (config.isProd && !config.documentSigningSecret) new Logger('NEMESIS').warn('DOCUMENT_SIGNING_SECRET nincs megadva – az okmány-aláírókulcs a JWT_SECRET-ből származik; JWT-titok cseréjekor minden okmány aláírása érvénytelenné válna. Állíts be külön titkot!');
@@ -30,7 +38,7 @@ export async function createApp() {
     exceptionFactory: (errs) => { const { BadRequestException } = require('@nestjs/common');
       return new BadRequestException({ code: 'VALIDATION', message: errs.flatMap((e) => Object.values(e.constraints || {}))[0] || 'Érvénytelen adatok.', fields: errs.map((e) => e.property) }); } }));
   app.useGlobalFilters(new DbErrorFilter(app.getHttpAdapter()));
-  (app.getHttpAdapter().getInstance() as any).set('trust proxy', 1);
+  (app.getHttpAdapter().getInstance() as any).set('trust proxy', trustProxySetting(config.trustProxy));
   if (config.swagger) {
     const doc = SwaggerModule.createDocument(app, new DocumentBuilder().setTitle('NEMESIS Core Engine API').setVersion('12.0.0-dev').addBearerAuth().build());
     SwaggerModule.setup('api/docs', app, doc);
