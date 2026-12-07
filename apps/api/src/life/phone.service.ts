@@ -55,7 +55,7 @@ export class PhoneService {
     const now = Date.now(); const mins = Math.max(0, (now - new Date(p.battery_at).getTime()) / 60000);
     let b = Number(p.battery_pct);
     if (p.charging_since) b = Math.min(100, b + mins * Number(p.charge_pct_per_min));
-    else if (await this.k.online(charId)) b = Math.max(0, b - (mins / 60) * (100 / Number(p.battery_hours)));
+    else if (await this.k.online(charId, t)) b = Math.max(0, b - (mins / 60) * (100 / Number(p.battery_hours)));
     b = clamp(b - drain);
     await t.updateTable('phones').set({ battery_pct: r2(b), battery_at: new Date(now) }).where('id', '=', p.id).execute();
     p.battery_pct = r2(b);

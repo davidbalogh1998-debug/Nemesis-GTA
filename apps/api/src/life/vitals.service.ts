@@ -37,7 +37,7 @@ export class VitalsService {
     const v = this.num(row);
     const hours = Math.max(0, (now.getTime() - new Date(v.last_calc_at).getTime()) / 3600e3);
     if (hours <= 0) return v;
-    const online = await this.k.online(charId);
+    const online = await this.k.online(charId, t);
     const protect = (await this.k.int('life_offline_protection')) === 1;
     const h = online || !protect ? hours : 0;
     const before = { ...v };
@@ -143,7 +143,7 @@ export class VitalsService {
       const injuries = await t.selectFrom('character_injuries').select(['public_id', 'kind', 'body_part', 'severity', 'bleeding', 'status', 'created_at', 'heals_at', 'rehab_sessions'])
         .where('character_id', '=', c.id).where('status', '<>', 'HEALED').orderBy('created_at', 'desc').execute();
       const inc = await t.selectFrom('incapacities').select(['reason', 'ends_at']).where('character_id', '=', c.id).where('revoked_at', 'is', null).where('ends_at', '>', new Date()).orderBy('ends_at', 'desc').executeTakeFirst();
-      const online = await this.k.online(c.id);
+      const online = await this.k.online(c.id, t);
       return { character: c.public_id, online, offlineProtection: (await this.k.int('life_offline_protection')) === 1,
         vitals: { health: v.health, hunger: v.hunger, thirst: v.thirst, energy: v.energy, fatigue: v.fatigue, hygiene: v.hygiene, stress: v.stress, stamina: v.stamina, bodyTemp: v.body_temp, bac: v.bac },
         lifeState: v.life_state, downedAt: v.downed_at,

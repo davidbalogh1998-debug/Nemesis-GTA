@@ -48,8 +48,9 @@ export class LifeCore {
     return { ...c, fullName: `${c.last_name} ${c.first_name}` };
   }
   async activeChar(ref: string, t?: any) { const c = await this.char(ref, t); if (c.status !== 'ACTIVE') throw notFound('CHARACTER_NOT_FOUND', 'Nincs ilyen aktív állampolgár.'); return c; }
-  async online(charId: string) {
-    const p = await this.db.selectFrom('character_presence').select(['online']).where('character_id', '=', charId).executeTakeFirst();
+  /** CORE 13.0: tranzakción belül a tranzakció kapcsolatát kell használni (különben párhuzamos kéréseknél a kapcsolatkészlet kimerülhet) */
+  async online(charId: string, t?: any) {
+    const p = await (t || this.db).selectFrom('character_presence').select(['online']).where('character_id', '=', charId).executeTakeFirst();
     return !!p?.online;
   }
 
