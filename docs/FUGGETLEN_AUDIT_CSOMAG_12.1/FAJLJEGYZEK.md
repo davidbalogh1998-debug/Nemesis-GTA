@@ -1,0 +1,81 @@
+# Fájljegyzék – biztonságkritikus fájlok (SHA-256)
+
+Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
+
+## Hitelesítés, munkamenet, jogosultság
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/auth/auth.service.ts` | 271 | `6e5b8622ba023ab801c810d1c4a09b8fca7c91c394c0a6bac5fe1eeb6fc892bb` |
+| `apps/api/src/auth/auth.controller.ts` | 60 | `8764d2c2e15d568267ab56599e7f3740897a25d3a8dbb6981c536013f97b686d` |
+| `apps/api/src/auth/dto.ts` | 18 | `de12919e5cd165a9f7755a17784373bf29052bfee498c32c1744c148052c81d8` |
+| `apps/api/src/auth/auth.module.ts` | 11 | `0fa12e57dad468439eb3bd4b90afedfba53b8ee9cc38c8ce06f4511c7774e3a3` |
+| `apps/api/src/common/auth.guard.ts` | 47 | `f087d6c84500139ef9d9105b7cb848f640780879f05912410d092d8a917bd757` |
+| `apps/api/src/common/auth.decorators.ts` | 12 | `9493ecfa188b8978dee9d2aaf44d630e92528ba16cbe31e850b0d8411254cf9f` |
+| `apps/api/src/common/roles.ts` | 37 | `cafc5a6ec24a04f04346d67a42cb800cd0d0b28fb0c11bc10914c0108b67aa17` |
+| `apps/api/src/admin/admin.controller.ts` | 105 | `1664178eb655c0eed45a55296974e8139885c93498706cd36a90c2a1015889d3` |
+
+## Konfiguráció, indulás, DB
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/config/config.ts` | 126 | `67944cfd01bd6abaf30d71a90b084b3c3e9b3e1b05826eabf891f9e80430261e` |
+| `apps/api/src/main.ts` | 111 | `fdf742f5f4bc47644e23662569f339cc6d1282a9327cd4201b20b5e11545220b` |
+| `apps/api/src/db/db.service.ts` | 32 | `791d200f4da3450ecd06e0a41a4698c70e543ee9500423480f78ace3e2887a0a` |
+| `apps/api/src/db/redis.service.ts` | 17 | `e3c21b6bcf0f8aa978df044a324d8b39719e695d4ca0a3ebf852c94d7d48eab9` |
+| `apps/api/src/db/migrate.ts` | 72 | `57ebc82f8d3a9fe7782e65d830347839216a388afa7b5b94de9cab623af57864` |
+| `apps/api/src/economy/devmoney.guard.ts` | 32 | `19793df7f827e11bca3012e8e256e0f42e08b6317cd9c01feb166c65a2f55d09` |
+| `infra/postgres/app-role.sql` | 29 | `1a8985ca91f821165d1c08123caaaa4a34535939592ebbcb457fa28f63dd210c` |
+
+## Főkönyv és pénzmozgás
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/economy/ledger.service.ts` | 130 | `1334bdd8046640219c11ac30ed5feb9684d3ff5f56e20ef557871368fb19efc7` |
+| `apps/api/src/economy/economy.service.ts` | 233 | `e8035fa445b4238088977806f5905ddb396f50f46e819dacc21cfe31634b5fb1` |
+| `apps/api/src/economy/economy.controller.ts` | 39 | `b470bf320d0993fd97b2f4cacb102bff76643bb68caece67eb5725835c3cf7f6` |
+
+## Külső adapterek (bridge, FiveM)
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/biz/bridge.service.ts` | 135 | `4f8591113e912b8273dfb46b7eeb4b2a6612bd1f87dbcd8e7f03528ed936ce88` |
+| `apps/api/src/fivem/fivem.service.ts` | 662 | `e9422c14290fbecbc2de90fa8a7b30113461416a6b75b18f5b523f0ae23ea1b6` |
+| `apps/api/src/fivem/fivem.controller.ts` | 36 | `69950d0c347c3844ce6af7fc0470445c8b6aa6494aa68e734f0840a0a4a0f392` |
+| `fivem/resources/[nemesis]/nemesis-bridge/server/main.lua` | 286 | `e8062efdb53b676dacb5c9e9dc62ffc66947a76587b51cc5a0658d9d36c29b7b` |
+
+## Valós idejű kommunikáció és fájlok
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/connect/ws.gateway.ts` | 205 | `824191c9b5118f7b1ee2537a908ef0b9fc44f196d91826236fc54e9d2e281afc` |
+| `apps/api/src/connect/files.service.ts` | 169 | `9c716a67db0833faa618c57096e2adf69d779661d18ad6dd93b3067b8e059f77` |
+| `apps/api/src/connect/connect.controller.ts` | 138 | `98193c728cbaf27e1a5e46b74d7e2fe9014a45e0d9af1266a7519f2de5716de5` |
+| `apps/api/src/mail/mail.service.ts` | 33 | `896c270b67d71d4c57b955f7267847f1aea3989e104f364f7b599d28d243e9fe` |
+
+## Web és kiszolgálás
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/web/src/app.js` | 3714 | `02c7e016b099f5ace7979452eb2e64da2c839b38956e983d5ca9f3e7a5bf9916` |
+| `apps/web/src/world.js` | 244 | `ea894868b2db7e6b04c23115f5e0d0f1d927c475e626c460f8f71440efbdf895` |
+| `apps/web/src/wf.js` | 256 | `9e520dd68755453d92688c4e90e021c4a97ce00c87c27ed89817bcd2b4fc6c02` |
+| `apps/web/src/police.js` | 280 | `9e7d9d3eb2154f620dc447839ab56829b09781a183b5ec9daad17b182a217bd1` |
+| `infra/caddy/Caddyfile` | 42 | `a10f7e499d84f56b16e09f5269b23d764bb50fd756e68cfb5b4f7e622e04a518` |
+| `scripts/dev-proxy.js` | 43 | `9df8ac3a38c3ecc5c84700b514b2c61e1ee7e505dc697171055469e447760b05` |
+| `docker-compose.yml` | 117 | `d58c703c5929e6c8b00696aef729d7e901d9606ed922e2843549af8fb3240475` |
+| `docker-compose.prod.yml` | 20 | `9e43a0aa11d202220781450d43be08df99ba4d4c85dd2df95be43ebf857c6ecf` |
+| `apps/api/Dockerfile` | 23 | `ee1d260a98b3a6c64cf533f03e3934c05cda3ac2d7a7146770cac1567b1ce269` |
+| `scripts/backup-loop.sh` | 22 | `001943fd03683e139563197e8d0283bc66a51d10ff1176d7dee7403882d6a3e1` |
+
+## Biztonsági eszközök és tesztek
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `scripts/security/scan_secrets.py` | 91 | `1631215896673841ebf5dc9b65ad07646824bf024757f099bffb0c9e6d0b09d5` |
+| `scripts/security/xss_seed.py` | 29 | `137157ea1a5493d840569c464184ef6fbc5f72dbf0858c0edc582865eb15e49a` |
+| `scripts/security/xss_crawl.js` | 40 | `f1416bb30880b85f07edd0998f691361fd7a7b2bde538e0ddd333cbd8ca3db4b` |
+| `apps/api/test/core121.security.e2e.spec.ts` | 136 | `e3c6e31caed1cf255714128929cc927f19aec3b0bdedd8afb7e086b075ce612d` |
+| `apps/api/test/security.e2e.spec.ts` | 45 | `17fe93d78742b7131d99197eda85787550d405dbb978ea619a3c57091becc11b` |
+| `apps/api/test/mail.smtp.spec.ts` | 86 | `775f49d3ece4518a6a3b9ad05d4ea2835a968463f75eb3708f684711c509cc25` |
+
