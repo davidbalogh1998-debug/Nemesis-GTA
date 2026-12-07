@@ -69,6 +69,9 @@ export const config = {
   // CORE 12.1: csak ezektől a hálózatoktól fogadjuk el az X-Forwarded-For fejlécet (alapból: helyi gép, link-local és privát hálózat – pl. a Caddy a Docker-hálózaton).
   // Közvetlenül kitett API-nál a kliens így nem hamisíthatja az IP-címét (IP-alapú korlátok). Értékek: "false" | szám (ugrások) | Express trust-proxy lista.
   trustProxy: env.TRUST_PROXY ?? 'loopback, linklocal, uniquelocal',
+  // CORE 12.1: legkisebb jogosultság – a migrációk (DDL) külön, tulajdonosi kapcsolattal futhatnak; az API futásidejű szerepköre csak adatot kezel
+  // (infra/postgres/app-role.sql). Ha nincs megadva, a DATABASE_URL-t használja (korábbi viselkedés).
+  migrationDatabaseUrl: env.MIGRATION_DATABASE_URL || '',
   // CORE 12.1: a FiveM munkamenet-végpontokon a törzsbeli _nonce egyszer használatos; true esetén kötelező is
   bridgeRequireNonce: env.BRIDGE_REQUIRE_NONCE === 'true',
   /** CORE 9.5: FiveM fejlesztői tesztszerver-adapter. Éles környezetben technikailag mindig ki van kapcsolva; csak megjelölt FiveM-tesztadatbázissal működik. */

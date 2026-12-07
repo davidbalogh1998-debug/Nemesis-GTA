@@ -91,7 +91,7 @@ async function bootstrap() {
   // CORE 5.1: WS_WORKERS > 0 → külön WebSocket-workerek (NEMESIS_ROLE=ws, WS_PORT), a többi worker csak HTTP API (NEMESIS_ROLE=api)
   const wsWorkers = Math.max(0, parseInt(process.env.WS_WORKERS || '0', 10));
   if (cluster.isPrimary) {
-    if (process.env.MIGRATE_ON_START !== 'false') await runMigrations(config.databaseUrl);
+    if (process.env.MIGRATE_ON_START !== 'false') await runMigrations(config.migrationDatabaseUrl || config.databaseUrl);
     // CORE 11.1: éles módban fejlesztői pénzkibocsátást tartalmazó adatbázissal nem indulunk
     if (config.isProd) await assertNoDevMoney(config.databaseUrl);
     const wsPool = Math.max(2, parseInt(process.env.WS_DB_POOL || '8', 10));

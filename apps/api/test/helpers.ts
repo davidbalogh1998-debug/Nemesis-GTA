@@ -33,3 +33,5 @@ export async function newUser(app: any, opts: { name?: string } = {}) {
   return { name, email, password, token: l.body.accessToken as string, refresh: l.body.refreshToken as string };
 }
 export const totp = (secret: string) => authenticator.generate(secret);
+/** CORE 12.1: a következő 30 mp-es időlépés kódja (az ablakon belül érvényes) – mert egy már felhasznált kód nem fogadható el újra */
+export const totpNext = (secret: string) => authenticator.clone({ epoch: Date.now() + 30_000 }).generate(secret);

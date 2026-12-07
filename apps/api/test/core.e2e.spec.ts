@@ -1,6 +1,6 @@
 import request from 'supertest';
 import { Client } from 'pg';
-import { freshDb, env, newUser, lastMailToken, totp, TEST_DB } from './helpers';
+import { freshDb, env, newUser, lastMailToken, totp, totpNext, TEST_DB } from './helpers';
 
 env();
 // a konfiguráció a környezeti változókból töltődik, ezért az importok a beállítás után jönnek
@@ -66,7 +66,7 @@ describe('Fiókrendszer', () => {
     const l = await http.post('/api/auth/login').send({ login: u.name, password: u.password }).expect(200);
     expect(l.body.mfaRequired).toBe(true);
     await http.post('/api/auth/login/mfa').send({ mfaToken: l.body.mfaToken, code: '000000' }).expect(401);
-    const ok = await http.post('/api/auth/login/mfa').send({ mfaToken: l.body.mfaToken, code: totp(s.body.secret) }).expect(200);
+    const ok = await http.post('/api/auth/login/mfa').send({ mfaToken: l.body.mfaToken, code: totpNext(s.body.secret) }).expect(200);
     expect(ok.body.accessToken).toBeTruthy();
     const l2 = await http.post('/api/auth/login').send({ login: u.name, password: u.password }).expect(200);
     await http.post('/api/auth/login/mfa').send({ mfaToken: l2.body.mfaToken, code: en.body.recoveryCodes[0] }).expect(200);
