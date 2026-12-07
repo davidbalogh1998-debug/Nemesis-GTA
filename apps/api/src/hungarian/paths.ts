@@ -14,7 +14,7 @@ export function assetPath(rel: string) {
   if (rel.startsWith('@fivemworld/')) return join(FIVEM_WORLD_DIR, rel.slice(12));
   return join(ASSETS_DIR, rel);
 }
-export const ENGINE_VERSION = '12.0.0';
+export const ENGINE_VERSION = '12.1.0';
 let fivemCache: Set<string> | null = null;
 /** a FiveM hivatalos járműlistájából kivonatolt, ellenőrzött eredeti GTA V modellnevek (data/fivem_models.json) */
 export function fivemModels(): Set<string> {

@@ -229,7 +229,7 @@ export class WorldEditorService {
         catalog_point: m.catalog_point, verified: !!m.verified, verified_note: m.verified_note }).execute();
     }
   }
-  async exportWorld() { return { format: 'NEMESIS-WORLD-1', exportedAt: new Date().toISOString(), engine: '12.0.0', data: await this.snapshot(this.db) }; }
+  async exportWorld() { return { format: 'NEMESIS-WORLD-1', exportedAt: new Date().toISOString(), engine: '12.1.0', data: await this.snapshot(this.db) }; }
   /** import: formátum- és tartalomellenőrzés; dryRun=true esetén csak az eredményt adja vissza (semmi nem változik) */
   async importWorld(u: AuthUser, d: any) {
     const why = reason(d);
