@@ -1,6 +1,6 @@
 # Fájljegyzék – biztonságkritikus fájlok (SHA-256)
 
-Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
+Készült a `6260473ebe26` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
 
 ## Hitelesítés, munkamenet, jogosultság
 
@@ -20,7 +20,7 @@ Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját pé
 | Fájl | Sorok | SHA-256 |
 |---|---:|---|
 | `apps/api/src/config/config.ts` | 126 | `67944cfd01bd6abaf30d71a90b084b3c3e9b3e1b05826eabf891f9e80430261e` |
-| `apps/api/src/main.ts` | 111 | `fdf742f5f4bc47644e23662569f339cc6d1282a9327cd4201b20b5e11545220b` |
+| `apps/api/src/main.ts` | 111 | `8e2a750303badd68ae6afeafb0c84ae9be9d87f29dc200917acb44b17c2784c7` |
 | `apps/api/src/db/db.service.ts` | 32 | `791d200f4da3450ecd06e0a41a4698c70e543ee9500423480f78ace3e2887a0a` |
 | `apps/api/src/db/redis.service.ts` | 17 | `e3c21b6bcf0f8aa978df044a324d8b39719e695d4ca0a3ebf852c94d7d48eab9` |
 | `apps/api/src/db/migrate.ts` | 72 | `57ebc82f8d3a9fe7782e65d830347839216a388afa7b5b94de9cab623af57864` |
@@ -40,8 +40,8 @@ Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját pé
 | Fájl | Sorok | SHA-256 |
 |---|---:|---|
 | `apps/api/src/biz/bridge.service.ts` | 135 | `4f8591113e912b8273dfb46b7eeb4b2a6612bd1f87dbcd8e7f03528ed936ce88` |
-| `apps/api/src/fivem/fivem.service.ts` | 662 | `e9422c14290fbecbc2de90fa8a7b30113461416a6b75b18f5b523f0ae23ea1b6` |
-| `apps/api/src/fivem/fivem.controller.ts` | 36 | `69950d0c347c3844ce6af7fc0470445c8b6aa6494aa68e734f0840a0a4a0f392` |
+| `apps/api/src/fivem/fivem.service.ts` | 757 | `40e721eee82b9fe0784186711e96a0ebd48f3dd1dab1ac5202a0e059f6b88131` |
+| `apps/api/src/fivem/fivem.controller.ts` | 39 | `156931120646ec1d8086a31a48fade9e2ce9d674a3bbc389166b54362ea0ecf7` |
 | `fivem/resources/[nemesis]/nemesis-bridge/server/main.lua` | 286 | `e8062efdb53b676dacb5c9e9dc62ffc66947a76587b51cc5a0658d9d36c29b7b` |
 
 ## Valós idejű kommunikáció és fájlok
@@ -62,11 +62,30 @@ Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját pé
 | `apps/web/src/wf.js` | 256 | `9e520dd68755453d92688c4e90e021c4a97ce00c87c27ed89817bcd2b4fc6c02` |
 | `apps/web/src/police.js` | 280 | `9e7d9d3eb2154f620dc447839ab56829b09781a183b5ec9daad17b182a217bd1` |
 | `infra/caddy/Caddyfile` | 42 | `a10f7e499d84f56b16e09f5269b23d764bb50fd756e68cfb5b4f7e622e04a518` |
-| `scripts/dev-proxy.js` | 43 | `9df8ac3a38c3ecc5c84700b514b2c61e1ee7e505dc697171055469e447760b05` |
+| `scripts/dev-proxy.js` | 52 | `5d4010e9c489db0c46d6fc3addc9416d673d7c866665e7c391b9ff25dc3d20f0` |
 | `docker-compose.yml` | 117 | `d58c703c5929e6c8b00696aef729d7e901d9606ed922e2843549af8fb3240475` |
 | `docker-compose.prod.yml` | 20 | `9e43a0aa11d202220781450d43be08df99ba4d4c85dd2df95be43ebf857c6ecf` |
 | `apps/api/Dockerfile` | 23 | `ee1d260a98b3a6c64cf533f03e3934c05cda3ac2d7a7146770cac1567b1ce269` |
 | `scripts/backup-loop.sh` | 22 | `001943fd03683e139563197e8d0283bc66a51d10ff1176d7dee7403882d6a3e1` |
+
+## Párhuzamosság / DB-kapcsolatkészlet (3.9)
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/life/life.core.ts` | 142 | `0f4fbe277398266c2db8b70ce2ad516bd839e554858d348c5ee5cfa40534a9e6` |
+| `apps/api/src/life/vitals.service.ts` | 168 | `bee4342da0ea052e84df7cb9ed050e7190dc76cfa0f16bde4eb63278d6ba2a89` |
+| `apps/api/src/life/phone.service.ts` | 438 | `2d28899e7e7ef3b17e611c91b65c6b93d3bbfd46570f6036760a05d11277ee02` |
+
+## CORE 13.0 NUI (Player Experience)
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/fivem/ui-ops.ts` | 147 | `ab8ba17f3cd69b50032089b074653c21a6ea936e218c5a6ea1820d37b64cac38` |
+| `apps/api/test/core130.nui.e2e.spec.ts` | 204 | `685275a9b315fa1c3c9b75f3a260ae24ce0d324ad90e413b5974178b5e8b373b` |
+| `fivem/resources/[nemesis-ui]/nemesis-ui/server/main.lua` | 133 | `1e4908aa31dded6f45225e8f08527147239e76137a56465bb89e90f3759dacae` |
+| `fivem/resources/[nemesis-ui]/nemesis-ui/client/main.lua` | 205 | `42493acf5fef8b2ed2e7f820e7432e54e47aa2571124a104e0796a3f8688c9ef` |
+| `fivem/resources/[nemesis-ui]/nemesis-ui/html/js/core.js` | 140 | `5a302e9d5a0d02fc023730dbb2fd8f92e4c35e530b0d0dfe1ab115384c04cee5` |
+| `fivem/resources/[nemesis-ui]/nemesis-ui/html/js/preview.js` | 123 | `90f7ccff4061e0486212d4c14f5bb2b9b2c3a1fa54f2dc82d5d98b086f6908f1` |
 
 ## Biztonsági eszközök és tesztek
 
@@ -75,7 +94,7 @@ Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját pé
 | `scripts/security/scan_secrets.py` | 91 | `1631215896673841ebf5dc9b65ad07646824bf024757f099bffb0c9e6d0b09d5` |
 | `scripts/security/xss_seed.py` | 29 | `137157ea1a5493d840569c464184ef6fbc5f72dbf0858c0edc582865eb15e49a` |
 | `scripts/security/xss_crawl.js` | 40 | `f1416bb30880b85f07edd0998f691361fd7a7b2bde538e0ddd333cbd8ca3db4b` |
-| `apps/api/test/core121.security.e2e.spec.ts` | 136 | `e3c6e31caed1cf255714128929cc927f19aec3b0bdedd8afb7e086b075ce612d` |
+| `apps/api/test/core121.security.e2e.spec.ts` | 153 | `62c1ea35df7bcaac5c00401fa3d68d50556dada0f3a375eeff200d6a51cfda7b` |
 | `apps/api/test/security.e2e.spec.ts` | 45 | `17fe93d78742b7131d99197eda85787550d405dbb978ea619a3c57091becc11b` |
 | `apps/api/test/mail.smtp.spec.ts` | 86 | `775f49d3ece4518a6a3b9ad05d4ea2835a968463f75eb3708f684711c509cc25` |
 
