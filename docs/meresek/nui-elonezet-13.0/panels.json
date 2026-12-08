@@ -1,0 +1,92 @@
+[
+ {
+  "id": "mdt",
+  "jsErr": 0,
+  "renderMs": 15,
+  "sample": "Nem vagy a rendőrség tagja."
+ },
+ {
+  "id": "mento",
+  "jsErr": 0,
+  "renderMs": 12,
+  "sample": "Ehhez Mentőszolgálat munkaszerződés kell."
+ },
+ {
+  "id": "diszpecser",
+  "jsErr": 0,
+  "renderMs": 14,
+  "sample": "Nincs diszpécser-jogosultságod."
+ },
+ {
+  "id": "munka",
+  "jsErr": 0,
+  "renderMs": 21,
+  "sample": "SZERZŐDÉS MUNKÁLTATÓ SZAKMA ÁLLAPOT MSZ-000002 Nagy ABC Taxis ACTIVE Műszak kezdése Műszak"
+ },
+ {
+  "id": "taxi",
+  "jsErr": 0,
+  "renderMs": 13,
+  "sample": "FUVAR ÁLLAPOT HONNAN → HOVÁ DÍJ TX-000011 PAID → 3580 NFt TX-000010 PAID → 3580 NFt TX-000"
+ },
+ {
+  "id": "fuvar",
+  "jsErr": 0,
+  "renderMs": 18,
+  "sample": "Nincs fuvar."
+ },
+ {
+  "id": "szerviz",
+  "jsErr": 0,
+  "renderMs": 0,
+  "sample": "Lekérdezés"
+ },
+ {
+  "id": "autohaz",
+  "jsErr": 0,
+  "renderMs": 20,
+  "sample": "MODELL KATEGÓRIA ÁR Kék városi busz (12 m, szóló) Busz 45 000 000 NFt Csuklós városi busz "
+ },
+ {
+  "id": "tankolas",
+  "jsErr": 0,
+  "renderMs": 11,
+  "sample": "(s.prices || s.fuels || [{}]).map is not a function"
+ },
+ {
+  "id": "atm",
+  "jsErr": 0,
+  "renderMs": 28,
+  "sample": "Készpénz 263 937 NFt Bankszámla 159 792 040 NFt 48 746 NFt Megtakarítás 0 NFt TÉTEL ÖSSZEG"
+ },
+ {
+  "id": "bolt",
+  "jsErr": 0,
+  "renderMs": 0,
+  "sample": "A(z) „shop.list” művelet csak a játékban érhető el (a szerver a hitelesített pozíciót elle"
+ },
+ {
+  "id": "ingatlan",
+  "jsErr": 0,
+  "renderMs": 39,
+  "sample": "INGATLAN CÍM Kossuth lakás 4 szobás I. kerület, Szilágyi Erzsébet fasor 76. Liget lakás 3 "
+ },
+ {
+  "id": "ruha",
+  "jsErr": 0,
+  "renderMs": 24,
+  "sample": "DARAB HELY ÁLLAPOT Pamutpóló Felső Felvétel Pamutpóló Felső Felvétel"
+ },
+ {
+  "id": "borton",
+  "jsErr": 0,
+  "renderMs": 33,
+  "sample": "Nem vagy fogvatartott."
+ },
+ {
+  "id": "bunozes",
+  "jsErr": 0,
+  "renderMs": 15,
+  "sample": "ESEMÉNY ÁLLAPOT SZAKASZ SUCCEEDED SUCCEEDED Fiktív, játékbeli események. A szakaszok fizik"
+ }
+]

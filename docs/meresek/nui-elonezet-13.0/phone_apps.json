@@ -1,0 +1,104 @@
+[
+ {
+  "app": "telefon",
+  "ms": 1125,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Telefon Hívandó NMS-szám Hívás Hang csak ellenőrzött hangszol"
+ },
+ {
+  "app": "uzenetek",
+  "ms": 1120,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Üzenetek Új üzenet NMS-678-4913 · –"
+ },
+ {
+  "app": "nevjegyek",
+  "ms": 1121,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Névjegyek Új névjegy Nincs névjegy."
+ },
+ {
+  "app": "bank",
+  "ms": 1130,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Mobilbank Készpénz 263 937 NFt Bankszámla 159 792 040 NFt Meg"
+ },
+ {
+  "app": "terkep",
+  "ms": 1129,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Térkép Allee Barkácsáruház XI. kerület, Bocskai út 107. Andrá"
+ },
+ {
+  "app": "taxi",
+  "ms": 1119,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Taxi Taxi rendelése Fuvaraim Nincs fuvar."
+ },
+ {
+  "app": "mento",
+  "ms": 1129,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Autómentő Autómentő hívása Nincs mentés."
+ },
+ {
+  "app": "allas",
+  "ms": 1117,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Álláskereső Taxis Nagy ABC · 3000 NFt Jelentkezés Raktáros Ki"
+ },
+ {
+  "app": "fuvar",
+  "ms": 1113,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Fuvarbörze Nincs fuvar."
+ },
+ {
+  "app": "piac",
+  "ms": 1117,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Piactér Mátra GT Coupé – IK TS-730 27 500 000 NFt VEHICLE · 1"
+ },
+ {
+  "app": "ugyfelkapu",
+  "ms": 1123,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Ügyfélkapu Okmányaim Nincs okmány. Bírságaim 50 000 NFt UNPAI"
+ },
+ {
+  "app": "112",
+  "ms": 1106,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Segélyhívó A segélyhívás helyét a szerver a hitelesített pozí"
+ },
+ {
+  "app": "hirek",
+  "ms": 1117,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Hírek Nincs hír."
+ },
+ {
+  "app": "ceg",
+  "ms": 1117,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Vállalkozások Kiss Malom Kft. KFT vezető · 100% · 2 834 220 N"
+ },
+ {
+  "app": "jarmu",
+  "ms": 1131,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Járműveim DP DV-314 Dunara Start 1.0 ACTIVE · Zár / nyit CJ F"
+ },
+ {
+  "app": "ingatlan",
+  "ms": 1126,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Ingatlanjaim Tulajdon Kossuth lakás 4 szobás I. kerület, Szil"
+ },
+ {
+  "app": "beallitas",
+  "ms": 1106,
+  "jsErr": 0,
+  "sample": "06:54 NMS-648-6331 · 🔋93% ‹ Beállítások NMS-szám NMS-648-6331 Akkumulátor 93% Hang csak e"
+ }
+]

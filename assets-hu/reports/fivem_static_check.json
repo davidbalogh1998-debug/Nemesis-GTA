@@ -1,6 +1,6 @@
 {
- "passed": 141,
- "total": 141,
+ "passed": 163,
+ "total": 163,
  "results": [
   {
    "check": "nemesis-assets-core: fxmanifest.lua",
@@ -704,6 +704,116 @@
   },
   {
    "check": "nemesis-world-signs: nincs bináris játékfájl",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: fx_version + game gta5 + lua54",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: hivatkozott fájlok léteznek",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: függőségek feloldhatók",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: az index.html által betöltött szkriptek a files listában",
+   "ok": true,
+   "info": "js/core.js, js/hud.js, js/phone.js, js/inv.js, js/interact.js, js/panels.js, js/chars.js, js/main.js"
+  },
+  {
+   "check": "nemesis-ui: az előnézeti átvitel (preview.js) nincs a FiveM files listában",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/client/main.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/config.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/fxmanifest.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/server/main.lua: Lua 5.4 szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/chars.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/core.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/hud.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/interact.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/inv.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/main.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/panels.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/phone.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui/html/js/preview.js: JavaScript-szintaxis",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: a kliens nem küld HTTP-kérést és nem hívja közvetlenül a NEMESIS API-t",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: a kliens nem állít pénzt / tárgyat (nincs balance/cash/addItem írás)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: a szerver csak engedélylistás adapterműveletet továbbít (ADAPTER-lista)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "check": "nemesis-ui: nincs kitalált GTA VI azonosító / valódi pénzes fizetés / valódi telefonszám",
    "ok": true,
    "info": ""
   }

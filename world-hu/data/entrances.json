@@ -1,0 +1,929 @@
+[
+{
+"code": "HW-BJ-00001",
+"building_code": "HW-EP-00001",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 503.0,
+"y": 478.2
+},
+{
+"code": "HW-BJ-00002",
+"building_code": "HW-EP-00001",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 503.3,
+"y": 478.0
+},
+{
+"code": "HW-BJ-00003",
+"building_code": "HW-EP-00001",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 502.7,
+"y": 478.0
+},
+{
+"code": "HW-BJ-00004",
+"building_code": "HW-EP-00002",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 552.3,
+"y": 426.0
+},
+{
+"code": "HW-BJ-00005",
+"building_code": "HW-EP-00002",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 552.6,
+"y": 425.8
+},
+{
+"code": "HW-BJ-00006",
+"building_code": "HW-EP-00002",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 552.0,
+"y": 425.8
+},
+{
+"code": "HW-BJ-00007",
+"building_code": "HW-EP-00003",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 492.0,
+"y": 498.7
+},
+{
+"code": "HW-BJ-00008",
+"building_code": "HW-EP-00003",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 492.3,
+"y": 498.5
+},
+{
+"code": "HW-BJ-00009",
+"building_code": "HW-EP-00003",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 491.7,
+"y": 498.5
+},
+{
+"code": "HW-BJ-00010",
+"building_code": "HW-EP-00004",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 499.0,
+"y": 522.88
+},
+{
+"code": "HW-BJ-00011",
+"building_code": "HW-EP-00004",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 499.3,
+"y": 522.68
+},
+{
+"code": "HW-BJ-00012",
+"building_code": "HW-EP-00005",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 521.4,
+"y": 528.3
+},
+{
+"code": "HW-BJ-00013",
+"building_code": "HW-EP-00005",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 521.7,
+"y": 528.1
+},
+{
+"code": "HW-BJ-00014",
+"building_code": "HW-EP-00006",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 505.0,
+"y": 521.2
+},
+{
+"code": "HW-BJ-00015",
+"building_code": "HW-EP-00006",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 505.3,
+"y": 521.0
+},
+{
+"code": "HW-BJ-00016",
+"building_code": "HW-EP-00006",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 504.7,
+"y": 521.0
+},
+{
+"code": "HW-BJ-00017",
+"building_code": "HW-EP-00007",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 487.0,
+"y": 509.2
+},
+{
+"code": "HW-BJ-00018",
+"building_code": "HW-EP-00007",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 487.3,
+"y": 509.0
+},
+{
+"code": "HW-BJ-00019",
+"building_code": "HW-EP-00008",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 493.0,
+"y": 500.2
+},
+{
+"code": "HW-BJ-00020",
+"building_code": "HW-EP-00008",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 493.3,
+"y": 500.0
+},
+{
+"code": "HW-BJ-00021",
+"building_code": "HW-EP-00009",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 575.0,
+"y": 512.2
+},
+{
+"code": "HW-BJ-00022",
+"building_code": "HW-EP-00009",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 575.3,
+"y": 512.0
+},
+{
+"code": "HW-BJ-00023",
+"building_code": "HW-EP-00010",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 500.0,
+"y": 470.7
+},
+{
+"code": "HW-BJ-00024",
+"building_code": "HW-EP-00010",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 500.3,
+"y": 470.5
+},
+{
+"code": "HW-BJ-00025",
+"building_code": "HW-EP-00011",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 495.57,
+"y": 514.0
+},
+{
+"code": "HW-BJ-00026",
+"building_code": "HW-EP-00011",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 495.87,
+"y": 513.8
+},
+{
+"code": "HW-BJ-00027",
+"building_code": "HW-EP-00012",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 499.0,
+"y": 512.2
+},
+{
+"code": "HW-BJ-00028",
+"building_code": "HW-EP-00012",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 499.3,
+"y": 512.0
+},
+{
+"code": "HW-BJ-00029",
+"building_code": "HW-EP-00013",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 496.0,
+"y": 508.7
+},
+{
+"code": "HW-BJ-00030",
+"building_code": "HW-EP-00013",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 496.3,
+"y": 508.5
+},
+{
+"code": "HW-BJ-00031",
+"building_code": "HW-EP-00014",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 495.5,
+"y": 503.2
+},
+{
+"code": "HW-BJ-00032",
+"building_code": "HW-EP-00014",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 495.8,
+"y": 503.0
+},
+{
+"code": "HW-BJ-00033",
+"building_code": "HW-EP-00015",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 457.2,
+"y": 542.2
+},
+{
+"code": "HW-BJ-00034",
+"building_code": "HW-EP-00015",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 457.5,
+"y": 542.0
+},
+{
+"code": "HW-BJ-00035",
+"building_code": "HW-EP-00016",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 385.7,
+"y": 520.2
+},
+{
+"code": "HW-BJ-00036",
+"building_code": "HW-EP-00016",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 386.0,
+"y": 520.0
+},
+{
+"code": "HW-BJ-00037",
+"building_code": "HW-EP-00017",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 489.7,
+"y": 554.5
+},
+{
+"code": "HW-BJ-00038",
+"building_code": "HW-EP-00017",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 490.0,
+"y": 554.3
+},
+{
+"code": "HW-BJ-00039",
+"building_code": "HW-EP-00018",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 507.0,
+"y": 470.2
+},
+{
+"code": "HW-BJ-00040",
+"building_code": "HW-EP-00018",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 507.3,
+"y": 470.0
+},
+{
+"code": "HW-BJ-00041",
+"building_code": "HW-EP-00019",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 556.2,
+"y": 507.4
+},
+{
+"code": "HW-BJ-00042",
+"building_code": "HW-EP-00019",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 556.5,
+"y": 507.2
+},
+{
+"code": "HW-BJ-00043",
+"building_code": "HW-EP-00020",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 499.94,
+"y": 513.09
+},
+{
+"code": "HW-BJ-00044",
+"building_code": "HW-EP-00020",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 500.24,
+"y": 512.89
+},
+{
+"code": "HW-BJ-00045",
+"building_code": "HW-EP-00020",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 499.64,
+"y": 512.89
+},
+{
+"code": "HW-BJ-00046",
+"building_code": "HW-EP-00021",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 489.59,
+"y": 529.17
+},
+{
+"code": "HW-BJ-00047",
+"building_code": "HW-EP-00021",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 489.89,
+"y": 528.97
+},
+{
+"code": "HW-BJ-00048",
+"building_code": "HW-EP-00021",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 489.29,
+"y": 528.97
+},
+{
+"code": "HW-BJ-00049",
+"building_code": "HW-EP-00022",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 464.74,
+"y": 530.04
+},
+{
+"code": "HW-BJ-00050",
+"building_code": "HW-EP-00022",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 465.04,
+"y": 529.84
+},
+{
+"code": "HW-BJ-00051",
+"building_code": "HW-EP-00022",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 464.44,
+"y": 529.84
+},
+{
+"code": "HW-BJ-00052",
+"building_code": "HW-EP-00023",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 559.29,
+"y": 497.17
+},
+{
+"code": "HW-BJ-00053",
+"building_code": "HW-EP-00023",
+"name_hu": "Személyzeti bejárat",
+"kind": "SZEMELYZETI",
+"access": "STAFF",
+"x": 559.59,
+"y": 496.97
+},
+{
+"code": "HW-BJ-00054",
+"building_code": "HW-EP-00023",
+"name_hu": "Gépjármű-beálló",
+"kind": "GARAZS",
+"access": "STAFF",
+"x": 558.99,
+"y": 496.97
+},
+{
+"code": "HW-BJ-00055",
+"building_code": "HW-EP-00024",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 497.6,
+"y": 512.3
+},
+{
+"code": "HW-BJ-00056",
+"building_code": "HW-EP-00025",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 438.5,
+"y": 689.5
+},
+{
+"code": "HW-BJ-00057",
+"building_code": "HW-EP-00026",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 524.3,
+"y": 506.8
+},
+{
+"code": "HW-BJ-00058",
+"building_code": "HW-EP-00027",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 486.2,
+"y": 524.7
+},
+{
+"code": "HW-BJ-00059",
+"building_code": "HW-EP-00028",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 477.7,
+"y": 551.5
+},
+{
+"code": "HW-BJ-00060",
+"building_code": "HW-EP-00029",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 490.39,
+"y": 477.91
+},
+{
+"code": "HW-BJ-00061",
+"building_code": "HW-EP-00030",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 455.6,
+"y": 523.5
+},
+{
+"code": "HW-BJ-00062",
+"building_code": "HW-EP-00031",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 567.55,
+"y": 516.26
+},
+{
+"code": "HW-BJ-00063",
+"building_code": "HW-EP-00032",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 309.9,
+"y": 394.5
+},
+{
+"code": "HW-BJ-00064",
+"building_code": "HW-EP-00033",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 473.2,
+"y": 460.6
+},
+{
+"code": "HW-BJ-00065",
+"building_code": "HW-EP-00034",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 552.2,
+"y": 430.2
+},
+{
+"code": "HW-BJ-00066",
+"building_code": "HW-EP-00035",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 566.2,
+"y": 491.9
+},
+{
+"code": "HW-BJ-00067",
+"building_code": "HW-EP-00036",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 545.3,
+"y": 529.5
+},
+{
+"code": "HW-BJ-00068",
+"building_code": "HW-EP-00037",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 454.7,
+"y": 488.7
+},
+{
+"code": "HW-BJ-00069",
+"building_code": "HW-EP-00038",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 396.0,
+"y": 510.1
+},
+{
+"code": "HW-BJ-00070",
+"building_code": "HW-EP-00039",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 503.1,
+"y": 463.5
+},
+{
+"code": "HW-BJ-00071",
+"building_code": "HW-EP-00040",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 505.6,
+"y": 575.2
+},
+{
+"code": "HW-BJ-00072",
+"building_code": "HW-EP-00041",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 503.4,
+"y": 549.1
+},
+{
+"code": "HW-BJ-00073",
+"building_code": "HW-EP-00042",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 494.3,
+"y": 518.6
+},
+{
+"code": "HW-BJ-00074",
+"building_code": "HW-EP-00043",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 492.2,
+"y": 490.8
+},
+{
+"code": "HW-BJ-00075",
+"building_code": "HW-EP-00044",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 520.0,
+"y": 505.8
+},
+{
+"code": "HW-BJ-00076",
+"building_code": "HW-EP-00045",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 488.7,
+"y": 532.5
+},
+{
+"code": "HW-BJ-00077",
+"building_code": "HW-EP-00046",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 490.6,
+"y": 541.8
+},
+{
+"code": "HW-BJ-00078",
+"building_code": "HW-EP-00047",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 459.7,
+"y": 540.6
+},
+{
+"code": "HW-BJ-00079",
+"building_code": "HW-EP-00048",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 493.5,
+"y": 468.8
+},
+{
+"code": "HW-BJ-00080",
+"building_code": "HW-EP-00049",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 478.2,
+"y": 451.2
+},
+{
+"code": "HW-BJ-00081",
+"building_code": "HW-EP-00050",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 552.6,
+"y": 425.5
+},
+{
+"code": "HW-BJ-00082",
+"building_code": "HW-EP-00051",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 572.7,
+"y": 503.4
+},
+{
+"code": "HW-BJ-00083",
+"building_code": "HW-EP-00052",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 541.2,
+"y": 512.7
+},
+{
+"code": "HW-BJ-00084",
+"building_code": "HW-EP-00053",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 497.08,
+"y": 511.97
+},
+{
+"code": "HW-BJ-00085",
+"building_code": "HW-EP-00054",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 492.96,
+"y": 475.1
+},
+{
+"code": "HW-BJ-00086",
+"building_code": "HW-EP-00055",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 452.64,
+"y": 529.98
+},
+{
+"code": "HW-BJ-00087",
+"building_code": "HW-EP-00056",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 512.5,
+"y": 382.2
+},
+{
+"code": "HW-BJ-00088",
+"building_code": "HW-EP-00057",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 500.4,
+"y": 443.2
+},
+{
+"code": "HW-BJ-00089",
+"building_code": "HW-EP-00058",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 500.9,
+"y": 576.5
+},
+{
+"code": "HW-BJ-00090",
+"building_code": "HW-EP-00059",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 503.9,
+"y": 548.5
+},
+{
+"code": "HW-BJ-00091",
+"building_code": "HW-EP-00060",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 487.0,
+"y": 499.8
+},
+{
+"code": "HW-BJ-00092",
+"building_code": "HW-EP-00061",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 437.8,
+"y": 613.1
+},
+{
+"code": "HW-BJ-00093",
+"building_code": "HW-EP-00062",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 517.3,
+"y": 497.8
+},
+{
+"code": "HW-BJ-00094",
+"building_code": "HW-EP-00063",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 357.3,
+"y": 621.4
+},
+{
+"code": "HW-BJ-00095",
+"building_code": "HW-EP-00064",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 482.9,
+"y": 539.7
+},
+{
+"code": "HW-BJ-00096",
+"building_code": "HW-EP-00065",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 357.6,
+"y": 620.8
+},
+{
+"code": "HW-BJ-00097",
+"building_code": "HW-EP-00066",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 477.4,
+"y": 488.5
+},
+{
+"code": "HW-BJ-00098",
+"building_code": "HW-EP-00067",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 483.1,
+"y": 462.8
+},
+{
+"code": "HW-BJ-00099",
+"building_code": "HW-EP-00068",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 553.67,
+"y": 528.14
+},
+{
+"code": "HW-BJ-00100",
+"building_code": "HW-EP-00069",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 565.58,
+"y": 501.51
+},
+{
+"code": "HW-BJ-00101",
+"building_code": "HW-EP-00070",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 545.54,
+"y": 529.68
+},
+{
+"code": "HW-BJ-00102",
+"building_code": "HW-EP-00071",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 462.4,
+"y": 526.48
+},
+{
+"code": "HW-BJ-00103",
+"building_code": "HW-EP-00072",
+"name_hu": "Főbejárat",
+"kind": "FO",
+"access": "PUBLIC",
+"x": 560.43,
+"y": 506.35
+}
+]

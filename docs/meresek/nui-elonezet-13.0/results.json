@@ -1,0 +1,151 @@
+{
+  "note": "Böngészős NUI-előnézet – NEM valódi játékteszt.",
+  "perf": {
+    "uiOpMedianMs": 7,
+    "panelRenderMaxMs": 39,
+    "hudRenderMs": 0.09099999999976717,
+    "phoneOpenMs": 24.900000000023283,
+    "domNodes": 422,
+    "jsHeapMB": 3
+  },
+  "results": [
+    {
+      "n": 1,
+      "name": "Betöltőképernyő: logó, valódi API-állapot, motorverzió, folyamatjelző 100%, szabályok",
+      "ok": true,
+      "note": "NEMESIS RP | Magyar szerepjáték – fejlesztői előnézet | Betöltés… | 100% | Kapcsolat a NEMESIS szerverrel: rendben | Motor: 13.0.0-dev"
+    },
+    {
+      "n": 2,
+      "name": "Karakterválasztó: meglévő karakterek a CORE-ból, adatlap, előnézet- és indítás gomb",
+      "ok": true,
+      "note": "1 karakter"
+    },
+    {
+      "n": 3,
+      "name": "Új karakter: üres űrlapot a szerver elutasítja, karakter nem jön létre",
+      "ok": true,
+      "note": null
+    },
+    {
+      "n": 4,
+      "name": "Spawn után HUD: készpénz és bank NFt-ben (valódi API), életállapot, helynév, idő; fókusz visszaadva",
+      "ok": true,
+      "note": "263 937 NFt Bank: 159 792 040 NFt 48 Fáradt Budapest, Belváros (szimulált) Andrássy út 06:54 📱 NMS-648-6331 🔋 93% 🎙 — Munka: Taxis"
+    },
+    {
+      "n": 5,
+      "name": "Olvasási felületi műveletek a valódi API ellen: nincs szerverhiba (jogosultsági elutasítás megengedett)",
+      "ok": true,
+      "note": "OK 42, elutasítva 11 (police.me, police.dashboard, police.wanted, police.patrol, police.assets, ems.board, ems.queue, dispatch.board, admin.dashboard, admin.users, admin.fivem), szerverhiba 0"
+    },
+    {
+      "n": 6,
+      "name": "Telefon (F1): kezdőképernyő 17 alkalmazással, fókusz a telefonon",
+      "ok": true,
+      "note": "telefon,uzenetek,nevjegyek,bank,terkep,taxi,mento,allas,fuvar,piac,ugyfelkapu,112,hirek,ceg,jarmu,ingatlan,beallitas"
+    },
+    {
+      "n": 7,
+      "name": "Telefon: mind a 17 alkalmazás megnyílik JavaScript-hiba nélkül (valódi adat vagy üres állapot)",
+      "ok": true,
+      "note": "mind rendben"
+    },
+    {
+      "n": 8,
+      "name": "Telefon: csak virtuális NMS-hívószám, valódi (+36) szám és OOC-adat (e-mail) nincs a válaszban",
+      "ok": true,
+      "note": "NMS-648-6331"
+    },
+    {
+      "n": 9,
+      "name": "Escape: telefon bezárva, a játék vezérlése (NUI-fókusz) visszaállt",
+      "ok": true,
+      "note": null
+    },
+    {
+      "n": 10,
+      "name": "Táska (I): tárgylista, tárolók, gyorssáv; fókusz a táskán",
+      "ok": true,
+      "note": "Tárgylista ✕ Tárgyak és tárolók Céges raktár Szolgálati felszerelés Nálam (zsebek, táska) 29.3 / 30."
+    },
+    {
+      "n": 11,
+      "name": "Táska bezárása után fókusz visszaállt",
+      "ok": true,
+      "note": null
+    },
+    {
+      "n": 12,
+      "name": "Interakciós menü (E): bankautomata pont műveletei megjelennek",
+      "ok": true,
+      "note": "Interakció ✕ HELYSZÍN: BANKAUTOMATA (SZIMULÁLT) 💳 Készpénzfelvétel 📄 Egyenleg SZEMÉLYEK A KÖZELBEN"
+    },
+    {
+      "n": 13,
+      "name": "Pozícióhoz kötött művelet az előnézetben elutasítva (CSAK_JATEKBAN) – pénz nem mozdul",
+      "ok": true,
+      "note": "CSAK_JATEKBAN: A(z) „bank.withdraw” művelet csak a játékban érhető el (a szerver"
+    },
+    {
+      "n": 14,
+      "name": "Szakmai felületek menü (F6): 15 felület játékosnak (admin rejtve)",
+      "ok": true,
+      "note": "mdt,mento,diszpecser,munka,taxi,fuvar,szerviz,autohaz,tankolas,atm,bolt,ingatlan,ruha,borton,bunozes"
+    },
+    {
+      "n": 15,
+      "name": "Mind a 15 szakmai felület megnyílik JS-hiba nélkül; jogosultság nélkül „nincs jogosultság” üzenet",
+      "ok": true,
+      "note": "diszpecser – jogosultság nélkül"
+    },
+    {
+      "n": 16,
+      "name": "HUD-szerkesztő (F7): méret, átlátszóság, elemek, előbeállítások",
+      "ok": true,
+      "note": null
+    },
+    {
+      "n": 17,
+      "name": "Jármű-műszerfal: sebesség, fokozat, fordulatszám, üzemanyag, öv (szimulált adat)",
+      "ok": true,
+      "note": "96 km/h · 3. fokozat ⛽ Üzemanyag 64% ⚠ Öv nincs bekapcsolva Motor 96% Karosszéria 88% SIM-001 · moto"
+    },
+    {
+      "n": 18,
+      "name": "Megszakadt kapcsolat: figyelmeztetés, a kérések hibát adnak (nincs hamis siker); újracsatlakozás után helyreáll",
+      "ok": true,
+      "note": "figyelmeztetés: true, hiba: NO_RESPONSE, utána látható: false"
+    },
+    {
+      "n": 19,
+      "name": "Felbontások 1280×720 … 3840×2160: a telefon és a HUD a képernyőn belül",
+      "ok": true,
+      "note": "1280×720:OK 1366×768:OK 1920×1080:OK 2560×1440:OK 3840×2160:OK"
+    },
+    {
+      "n": 20,
+      "name": "Felület-teljesítmény (böngésző, tájékoztató): HUD-renderelés < 4 ms, panel < 1500 ms",
+      "ok": true,
+      "note": "{\"uiOpMedianMs\":7,\"panelRenderMaxMs\":39,\"hudRenderMs\":0.09099999999976717,\"phoneOpenMs\":24.900000000023283,\"domNodes\":422,\"jsHeapMB\":3}"
+    },
+    {
+      "n": 21,
+      "name": "Bezárás után nincs beragadt fókusz",
+      "ok": true,
+      "note": null
+    },
+    {
+      "n": 22,
+      "name": "Nincs JavaScript-hiba és nincs 5xx szerverválasz",
+      "ok": true,
+      "note": ""
+    },
+    {
+      "n": 23,
+      "name": "Valódi GTA V FiveM-kliens",
+      "ok": null,
+      "note": "NEM ELLENŐRIZVE – ez böngészős előnézet; ld. docs/FIVEM_ELFOGADASI_UTMUTATO_13.0.md"
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+[
+ {
+  "code": "DUNARA",
+  "name": "Dunara",
+  "segment": "Személyautók",
+  "tier": "BELEPO–KOZEP",
+  "colors": [
+   "#1E4E8C",
+   "#F2F4F7",
+   "#C9A227"
+  ],
+  "tagline": "A Duna-parti hétköznapok autója",
+  "desc": "Megbízható, takarékos személyautók városba és családnak. Az arculat folyóhullámot idéző kék íve a mindennapi közlekedés nyugalmát jelzi.",
+  "dealer": "Dunara Szalon – kék-fehér üvegportál, hullámívű logófal, családbarát átvevőtér",
+  "shape": "wave"
+ },
+ {
+  "code": "PANNOR",
+  "name": "Pannor",
+  "segment": "Prémium autók",
+  "tier": "PREMIUM",
+  "colors": [
+   "#1B1B1F",
+   "#B08D57",
+   "#EDE6D6"
+  ],
+  "tagline": "Csendes elegancia",
+  "desc": "Prémium szedánok és kupék visszafogott, arany-fekete arculattal. A címer pajzsformája a hagyomány és a minőség jelképe.",
+  "dealer": "Pannor Ház – sötét kőburkolat, arany betűk, zárt bemutatóterem egyéni átadással",
+  "shape": "shield"
+ },
+ {
+  "code": "BAKOR",
+  "name": "Bakor",
+  "segment": "Terepjárók",
+  "tier": "KOZEP–PREMIUM",
+  "colors": [
+   "#2F4A2B",
+   "#D9C9A3",
+   "#E07A1F"
+  ],
+  "tagline": "Ahol az út véget ér",
+  "desc": "Strapabíró terepjárók és SUV-k erdei utakra, hegyvidékre. A hegygerincet idéző embléma a magyar középhegységekre utal.",
+  "dealer": "Bakor Telep – fa és acél csarnok, terepbemutató pálya, gumi- és felszerelésbolt",
+  "shape": "mountain"
+ },
+ {
+  "code": "TURVEX",
+  "name": "Turvex",
+  "segment": "Sportautók és motorok",
+  "tier": "SPORT–SZUPER",
+  "colors": [
+   "#C8102E",
+   "#111111",
+   "#FFFFFF"
+  ],
+  "tagline": "Pulzusra hangolva",
+  "desc": "Sportautók, szuperautók és motorkerékpárok. A dinamikus, dőlt nyílforma a sebességet és a versenymúltat jelzi.",
+  "dealer": "Turvex Arena – fekete-piros versenyboksz hangulat, fényes padló, dinamométer-bemutató",
+  "shape": "arrow"
+ },
+ {
+  "code": "RADON",
+  "name": "Rádon",
+  "segment": "Teherautók",
+  "tier": "SZOLGALATI",
+  "colors": [
+   "#F2A900",
+   "#222222",
+   "#FFFFFF"
+  ],
+  "tagline": "Bírja a terhet",
+  "desc": "Nehéz tehergépjárművek, vontatók és felépítményes teherautók. A fogaskerék-embléma az ipari erőt jelzi.",
+  "dealer": "Rádon Haszonjármű-központ – nagy szervizcsarnok, mérlegház, flottaértékesítés",
+  "shape": "gear"
+ },
+ {
+  "code": "VARKONY",
+  "name": "Várkony",
+  "segment": "Buszok",
+  "tier": "SZOLGALATI",
+  "colors": [
+   "#0057B8",
+   "#FFFFFF",
+   "#7FB3E6"
+  ],
+  "tagline": "Együtt utazunk",
+  "desc": "Városi és helyközi autóbuszok. A szárnyas kör a közösségi közlekedés szabadságát jelképezi.",
+  "dealer": "Várkony Flottacentrum – önkormányzati és céges flottaértékesítés, buszbemutató",
+  "shape": "wing",
+  "replaces": "IKARON"
+ },
+ {
+  "code": "CSEPRA",
+  "name": "Csepra",
+  "segment": "Haszonjárművek",
+  "tier": "KOZEP",
+  "colors": [
+   "#4A5A6A",
+   "#F5F5F5",
+   "#F28C28"
+  ],
+  "tagline": "Dolgozik helyetted",
+  "desc": "Furgonok, platós kisteherautók, szolgálati és mezőgazdasági járművek. A rakodódoboz-forma a praktikumot jelzi.",
+  "dealer": "Csepra Üzleti Pont – vállalkozói ügyfélszolgálat, felépítmény-konfigurátor, lízingiroda",
+  "shape": "box"
+ },
+ {
+  "code": "ZENGO",
+  "name": "Zengő",
+  "segment": "Elektromos járművek",
+  "tier": "BELEPO–SPORT",
+  "colors": [
+   "#00A88F",
+   "#0E2A2F",
+   "#E8FFF9"
+  ],
+  "tagline": "Csendben, messzire",
+  "desc": "Elektromos és hibrid személyautók. A villámot és levelet egyesítő jel a tiszta energiára utal.",
+  "dealer": "Zengő Stúdió – világos, zöld növényfal, töltőoszlop-bemutató, tesztvezetés-foglalás",
+  "shape": "bolt",
+  "replaces": "VOLTERA"
+ }
+]

@@ -1,0 +1,23 @@
+PASS [1] Betöltőképernyő: logó, valódi API-állapot, motorverzió, folyamatjelző 100%, szabályok — NEMESIS RP | Magyar szerepjáték – fejlesztői előnézet | Betöltés… | 100% | Kapcsolat a NEMESIS szerverrel: rendben | Motor: 13.0.0-dev
+PASS [2] Karakterválasztó: meglévő karakterek a CORE-ból, adatlap, előnézet- és indítás gomb — 1 karakter
+PASS [3] Új karakter: üres űrlapot a szerver elutasítja, karakter nem jön létre
+PASS [4] Spawn után HUD: készpénz és bank NFt-ben (valódi API), életállapot, helynév, idő; fókusz visszaadva — 263 937 NFt Bank: 159 792 040 NFt 48 Fáradt Budapest, Belváros (szimulált) Andrássy út 06:54 📱 NMS-648-6331 🔋 93% 🎙 — Munka: Taxis
+PASS [5] Olvasási felületi műveletek a valódi API ellen: nincs szerverhiba (jogosultsági elutasítás megengedett) — OK 42, elutasítva 11 (police.me, police.dashboard, police.wanted, police.patrol, police.assets, ems.board, ems.queue, dispatch.board, admin.dashboard, admin.users, admin.fivem), szerverhiba 0
+PASS [6] Telefon (F1): kezdőképernyő 17 alkalmazással, fókusz a telefonon — telefon,uzenetek,nevjegyek,bank,terkep,taxi,mento,allas,fuvar,piac,ugyfelkapu,112,hirek,ceg,jarmu,ingatlan,beallitas
+PASS [7] Telefon: mind a 17 alkalmazás megnyílik JavaScript-hiba nélkül (valódi adat vagy üres állapot) — mind rendben
+PASS [8] Telefon: csak virtuális NMS-hívószám, valódi (+36) szám és OOC-adat (e-mail) nincs a válaszban — NMS-648-6331
+PASS [9] Escape: telefon bezárva, a játék vezérlése (NUI-fókusz) visszaállt
+PASS [10] Táska (I): tárgylista, tárolók, gyorssáv; fókusz a táskán — Tárgylista ✕ Tárgyak és tárolók Céges raktár Szolgálati felszerelés Nálam (zsebek, táska) 29.3 / 30.
+PASS [11] Táska bezárása után fókusz visszaállt
+PASS [12] Interakciós menü (E): bankautomata pont műveletei megjelennek — Interakció ✕ HELYSZÍN: BANKAUTOMATA (SZIMULÁLT) 💳 Készpénzfelvétel 📄 Egyenleg SZEMÉLYEK A KÖZELBEN
+PASS [13] Pozícióhoz kötött művelet az előnézetben elutasítva (CSAK_JATEKBAN) – pénz nem mozdul — CSAK_JATEKBAN: A(z) „bank.withdraw” művelet csak a játékban érhető el (a szerver
+PASS [14] Szakmai felületek menü (F6): 15 felület játékosnak (admin rejtve) — mdt,mento,diszpecser,munka,taxi,fuvar,szerviz,autohaz,tankolas,atm,bolt,ingatlan,ruha,borton,bunozes
+PASS [15] Mind a 15 szakmai felület megnyílik JS-hiba nélkül; jogosultság nélkül „nincs jogosultság” üzenet — diszpecser – jogosultság nélkül
+PASS [16] HUD-szerkesztő (F7): méret, átlátszóság, elemek, előbeállítások
+PASS [17] Jármű-műszerfal: sebesség, fokozat, fordulatszám, üzemanyag, öv (szimulált adat) — 96 km/h · 3. fokozat ⛽ Üzemanyag 64% ⚠ Öv nincs bekapcsolva Motor 96% Karosszéria 88% SIM-001 · moto
+PASS [18] Megszakadt kapcsolat: figyelmeztetés, a kérések hibát adnak (nincs hamis siker); újracsatlakozás után helyreáll — figyelmeztetés: true, hiba: NO_RESPONSE, utána látható: false
+PASS [19] Felbontások 1280×720 … 3840×2160: a telefon és a HUD a képernyőn belül — 1280×720:OK 1366×768:OK 1920×1080:OK 2560×1440:OK 3840×2160:OK
+PASS [20] Felület-teljesítmény (böngésző, tájékoztató): HUD-renderelés < 4 ms, panel < 1500 ms — {"uiOpMedianMs":7,"panelRenderMaxMs":39,"hudRenderMs":0.09099999999976717,"phoneOpenMs":24.900000000023283,"domNodes":422,"jsHeapMB":3}
+PASS [21] Bezárás után nincs beragadt fókusz
+PASS [22] Nincs JavaScript-hiba és nincs 5xx szerverválasz
+UNVERIFIED [23] Valódi GTA V FiveM-kliens — NEM ELLENŐRIZVE – ez böngészős előnézet; ld. docs/FIVEM_ELFOGADASI_UTMUTATO_13.0.md

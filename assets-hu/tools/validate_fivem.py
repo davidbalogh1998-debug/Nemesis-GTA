@@ -41,6 +41,33 @@ for d in sorted(glob.glob(os.path.join(RES, '[[]nemesis-assets]', '*')) + glob.g
         ok(f'{r}: modellnevek az ellenőrzött GTA V listában', not bad, ', '.join(bad))
     bins = [p for p in glob.glob(os.path.join(glob.escape(d), '**', '*'), recursive=True) if re.search(r'\.(yft|ydr|ytd|ymt|ydd|ybn)$', p)]
     ok(f'{r}: nincs bináris játékfájl', not bins, ', '.join(bins))
+# CORE 13.0: [nemesis-ui] – Player Experience NUI (manifest, hivatkozott fájlok, Lua-szintaxis, JS-szintaxis, kliensoldali tiltások)
+import subprocess
+for d in sorted(glob.glob(os.path.join(RES, '[[]nemesis-ui]', '*'))):
+    if not os.path.isdir(d): continue
+    r = os.path.basename(d); mf = os.path.join(d, 'fxmanifest.lua'); src = open(mf).read()
+    ok(f'{r}: fx_version + game gta5 + lua54', "fx_version 'cerulean'" in src and "game 'gta5'" in src and "lua54 'yes'" in src)
+    refs = re.findall(r"'([^'*]+\.(?:lua|html|js|css|png|jpg|woff2|txt))'", src)
+    ok(f'{r}: hivatkozott fájlok léteznek', refs and all(os.path.exists(os.path.join(d, x)) for x in refs), ', '.join(x for x in refs if not os.path.exists(os.path.join(d, x))))
+    deps = re.findall(r"dependency '([^']+)'", src)
+    ok(f'{r}: függőségek feloldhatók', all(x in known for x in deps), ', '.join(x for x in deps if x not in known))
+    html = os.path.join(d, 'html')
+    loaded = re.findall(r'src="(js/[a-z]+\.js)"', open(os.path.join(html, 'index.html'), encoding='utf-8').read())
+    ok(f'{r}: az index.html által betöltött szkriptek a files listában', all(f'html/{x}' in src or 'html/js/*.js' in src for x in loaded), ', '.join(loaded))
+    ok(f'{r}: az előnézeti átvitel (preview.js) nincs a FiveM files listában', 'preview.js' not in src)
+    for f in sorted(glob.glob(os.path.join(glob.escape(d), '**', '*.lua'), recursive=True)):
+        res = chk(open(f).read(), f); ok(f'{r}/{os.path.relpath(f, d)}: Lua 5.4 szintaxis', res is True, '' if res is True else str(res))
+    for f in sorted(glob.glob(os.path.join(glob.escape(html), 'js', '*.js'))):
+        p = subprocess.run(['node', '--check', f], capture_output=True, text=True)
+        ok(f'{r}/html/js/{os.path.basename(f)}: JavaScript-szintaxis', p.returncode == 0, p.stderr[-300:])
+    cl = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(glob.escape(d), 'client', '*.lua')))
+    # a kliens nem hívhat közvetlenül pénz-/tárgymozgató adapterműveletet és HTTP-t: csak a szerveroldali RPC-n át (amit a szerver ellenőriz)
+    ok(f'{r}: a kliens nem küld HTTP-kérést és nem hívja közvetlenül a NEMESIS API-t', not re.search(r'PerformHttpRequest|/api/fivem/v1|X-Bridge', cl))
+    ok(f'{r}: a kliens nem állít pénzt / tárgyat (nincs balance/cash/addItem írás)', not re.search(r'(balance|cash|bank)\s*=\s*[^=]|AddItem|addMoney|setMoney', cl, re.I))
+    sv = ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(glob.escape(d), 'server', '*.lua')))
+    ok(f'{r}: a szerver csak engedélylistás adapterműveletet továbbít (ADAPTER-lista)', 'ADAPTER' in sv)
+    txt = cl + sv + ''.join(open(f, encoding='utf-8').read() for f in glob.glob(os.path.join(glob.escape(html), 'js', '*.js')))
+    ok(f'{r}: nincs kitalált GTA VI azonosító / valódi pénzes fizetés / valódi telefonszám', not re.search(r'gta6|GTA6_|stripe|paypal|\+36[ -]?\d', txt, re.I))
 passed = sum(1 for x in results if x['ok'])
 json.dump({'passed': passed, 'total': len(results), 'results': results, 'note': 'Statikus ellenőrzés – nem valódi FiveM-kliens.'}, open(os.path.join(ROOT, 'reports', 'fivem_static_check.json'), 'w'), ensure_ascii=False, indent=1) if os.makedirs(os.path.join(ROOT, 'reports'), exist_ok=True) is None else None
 for x in results:

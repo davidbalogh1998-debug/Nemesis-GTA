@@ -1,0 +1,56 @@
+# =====================================================================
+#  NEMESIS RP – FiveM FEJLESZTŐI TESZTSZERVER (CORE 13.0-dev, Player Experience 1.0)
+#  Másold server.cfg néven a szerver mappájába. NEM éles szerver.
+#  Változás a 12.0-hoz képest: a nemesis-hud és a nemesis-character helyett a nemesis-ui fut
+#  (provide 'nemesis-hud' – a többi erőforrás exports['nemesis-hud'] hívásai változatlanul működnek).
+# =====================================================================
+
+endpoint_add_tcp "127.0.0.1:30120"
+endpoint_add_udp "127.0.0.1:30120"
+
+sv_master1 ""
+sets tags "nemesis, dev, private"
+sv_hostname "NEMESIS RP – fejlesztői teszt (privát)"
+sets sv_projectName "NEMESIS RP – FiveM PREVIEW"
+sets sv_projectDesc "Magyar RP fejlesztői tesztszerver."
+sv_maxclients 8
+sv_scriptHookAllowed 0
+
+# OneSync: KÖTELEZŐ (a NEMESIS szerveroldalon olvassa ki a pozíciókat)
+set onesync on
+
+# Licenckulcs: a TULAJDONOSNAK kell megadnia (https://keymaster.fivem.net). A NEMESIS nem tartalmaz és nem generál kulcsot.
+# sv_licenseKey "IDE_JON_A_SAJAT_KULCSOD"
+exec license.cfg
+
+# A FiveM alap erőforrásai (cfx-server-data) – a nemesis-ui a spawnmanagert használja
+ensure mapmanager
+ensure spawnmanager
+ensure sessionmanager
+ensure hardcap
+ensure chat
+
+# NEMESIS titkok és API-kapcsolat (szerveroldali convarok, a kliens nem kapja meg)
+exec nemesis.cfg
+
+# NEMESIS erőforrások – a bridge az első, utána a nemesis-ui (betöltőképernyő, karakterválasztó, HUD, telefon, tárgylista, panelek)
+ensure nemesis-bridge
+ensure nemesis-ui
+# NE indítsd mellé: nemesis-hud, nemesis-character (a nemesis-ui helyettesíti őket)
+ensure nemesis-inventory
+ensure nemesis-phone
+ensure nemesis-bank
+ensure nemesis-vehicles
+ensure nemesis-fuel-preview
+ensure nemesis-taxi
+ensure nemesis-trucking
+ensure nemesis-robbery-preview
+ensure nemesis-police-preview
+
+# Járműcsomagok és Magyar világ (CORE 11.0 / 12.0) – a HU_TELEPITES_12.0.md szerint, ha telepítve vannak
+# ensure [nemesis-assets]
+# ensure nemesis-world
+# ensure nemesis-world-signs
+# ensure nemesis-hu-demo        # csak fejlesztői konvarral
+
+set nemesis_debug 1

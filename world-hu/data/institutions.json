@@ -1,0 +1,325 @@
+[
+ {
+  "function": "RENDORKAPITANYSAG",
+  "code": "NRK",
+  "name": "Nemesis Rendőrkapitányság",
+  "short": "NRK",
+  "text": "RENDŐRKAPITÁNYSÁG",
+  "colors": [
+   "#0B3D91",
+   "#FFFFFF",
+   "#C9A227"
+  ],
+  "tagline": "Szolgálunk és védünk",
+  "desc": "Kerületi rendőrkapitányságok egységes arculata: ügyfélfogadás, feljelentés, MDT-terminál a személyzetnek.",
+  "institution": "RENDORSEG",
+  "service": "/api/gov/police",
+  "shape": "shield"
+ },
+ {
+  "function": "KULONLEGES_EGYSEG",
+  "code": "NBE",
+  "name": "Nemesis Bevetési Egység",
+  "short": "NBE",
+  "text": "BEVETÉSI EGYSÉG – KÖZPONT",
+  "colors": [
+   "#1C1C1C",
+   "#C9A227",
+   "#6B6B6B"
+  ],
+  "tagline": "Ahol a többiek megállnak",
+  "desc": "A különleges rendőri egység központja (fiktív). Csak szolgálatban lévő, megfelelő rangú tagoknak.",
+  "institution": "RENDORSEG",
+  "service": "/api/police/units",
+  "shape": "star"
+ },
+ {
+  "function": "MENTOALLOMAS",
+  "code": "NMA",
+  "name": "Nemesis Mentőállomás",
+  "short": "NMA",
+  "text": "MENTŐÁLLOMÁS",
+  "colors": [
+   "#FFFFFF",
+   "#D7262E",
+   "#1F4E9C"
+  ],
+  "tagline": "Minden perc számít",
+  "desc": "Mentőállomások egységes jelzése; a mentőszolgálat bevetési rendszeréhez kapcsolódik.",
+  "institution": "MENTOK",
+  "service": "/api/gov/dispatch",
+  "shape": "cross"
+ },
+ {
+  "function": "KORHAZ",
+  "code": "NVK",
+  "name": "Nemesis Városi Kórház",
+  "short": "NVK",
+  "text": "VÁROSI KÓRHÁZ",
+  "colors": [
+   "#1F7A5A",
+   "#FFFFFF",
+   "#9ED9C3"
+  ],
+  "tagline": "Gyógyítunk",
+  "desc": "Fekvő- és járóbeteg-ellátás; a LIFE egészségügyi rendszerhez kapcsolódik.",
+  "institution": "MENTOK",
+  "service": "/api/gov/health",
+  "shape": "cross"
+ },
+ {
+  "function": "SURGOSSEGI",
+  "code": "SBO",
+  "name": "Sürgősségi Betegellátó Osztály",
+  "short": "SBO",
+  "text": "SÜRGŐSSÉGI OSZTÁLY",
+  "colors": [
+   "#D7262E",
+   "#FFFFFF",
+   "#1F7A5A"
+  ],
+  "tagline": "Éjjel-nappal nyitva",
+  "desc": "A kórházak sürgősségi bejárata, külön útbaigazítással.",
+  "institution": "MENTOK",
+  "service": "/api/gov/health",
+  "shape": "cross"
+ },
+ {
+  "function": "TUZOLTOSAG",
+  "code": "NTP",
+  "name": "Nemesis Tűzoltóság",
+  "short": "NTP",
+  "text": "TŰZOLTÓSÁG",
+  "colors": [
+   "#C1121F",
+   "#FFFFFF",
+   "#FFC300"
+  ],
+  "tagline": "Tűz, víz, baj – itt vagyunk",
+  "desc": "Tűzoltó-parancsnokság és őrsök; a riasztás a bevetési rendszeren érkezik.",
+  "institution": "TUZOLTOSAG",
+  "service": "/api/gov/dispatch",
+  "shape": "flame"
+ },
+ {
+  "function": "BIROSAG",
+  "code": "NTSZ",
+  "name": "Nemesis Törvényszék",
+  "short": "NTSZ",
+  "text": "TÖRVÉNYSZÉK",
+  "colors": [
+   "#3B2F2F",
+   "#E8DCC4",
+   "#C9A227"
+  ],
+  "tagline": "Igazságot mindenkinek",
+  "desc": "Bírósági tárgyalások, ítéletek – a CORE igazságszolgáltatási moduljához kapcsolódik.",
+  "institution": "BIROSAG",
+  "service": "/api/gov/justice",
+  "shape": "scales"
+ },
+ {
+  "function": "UGYESZSEG",
+  "code": "NFU",
+  "name": "Nemesis Főügyészség",
+  "short": "NFU",
+  "text": "ÜGYÉSZSÉG",
+  "colors": [
+   "#2E3A59",
+   "#E8DCC4",
+   "#9AA5C4"
+  ],
+  "tagline": "A törvény őrei",
+  "desc": "Vádemelés, ügyészi döntések.",
+  "institution": "UGYESZSEG",
+  "service": "/api/gov/justice",
+  "shape": "scales"
+ },
+ {
+  "function": "BV_INTEZET",
+  "code": "NBVI",
+  "name": "Nemesis Büntetés-végrehajtási Intézet",
+  "short": "NBVI",
+  "text": "BÜNTETÉS-VÉGREHAJTÁSI INTÉZET",
+  "colors": [
+   "#4A4A4A",
+   "#E5E5E5",
+   "#B08D57"
+  ],
+  "tagline": "Rend és visszailleszkedés",
+  "desc": "Fogvatartás, látogatás, börtönélet – a Prison Life modulhoz kapcsolódik.",
+  "institution": "BV",
+  "service": "/api/gov/prison",
+  "shape": "bars"
+ },
+ {
+  "function": "KORMANYABLAK",
+  "code": "NKA",
+  "name": "Nemesis Kormányablak",
+  "short": "NKA",
+  "text": "KORMÁNYABLAK",
+  "colors": [
+   "#00704A",
+   "#FFFFFF",
+   "#C9A227"
+  ],
+  "tagline": "Ügyintézés egy helyen",
+  "desc": "Okmányok, igazolványok, rendszámügyek (Rendszám 2.0) digitális ügyintézése.",
+  "institution": "KORMANYABLAK",
+  "service": "/api/gov/citizen",
+  "shape": "door"
+ },
+ {
+  "function": "VAROSHAZA",
+  "code": "NVH",
+  "name": "Nemesis Városháza",
+  "short": "NVH",
+  "text": "VÁROSHÁZA",
+  "colors": [
+   "#7A1F2B",
+   "#F2E3C6",
+   "#C9A227"
+  ],
+  "tagline": "A város szíve",
+  "desc": "A főváros (fiktív) vezetésének székhelye.",
+  "institution": "ONKORMANYZAT",
+  "service": "/api/gov/institutions",
+  "shape": "tower"
+ },
+ {
+  "function": "ONKORMANYZAT",
+  "code": "NKO",
+  "name": "Kerületi Önkormányzat",
+  "short": "NKO",
+  "text": "ÖNKORMÁNYZAT",
+  "colors": [
+   "#7A1F2B",
+   "#FFFFFF",
+   "#3C6E71"
+  ],
+  "tagline": "Közösségünkért",
+  "desc": "Kerületi ügyfélszolgálat, helyi engedélyek.",
+  "institution": "ONKORMANYZAT",
+  "service": "/api/gov/institutions",
+  "shape": "tower"
+ },
+ {
+  "function": "ADOHATOSAG",
+  "code": "NAH",
+  "name": "Nemesis Adóhatóság",
+  "short": "NAH",
+  "text": "ADÓHATÓSÁG",
+  "colors": [
+   "#1D3557",
+   "#F1FAEE",
+   "#E63946"
+  ],
+  "tagline": "Közös kassza, közös jövő",
+  "desc": "Adóbevallás, adófizetés – a CORE gazdasági adórendszeréhez kapcsolódik.",
+  "institution": "NAV",
+  "service": "/api/owner/economy",
+  "shape": "coin"
+ },
+ {
+  "function": "KOZPONTI_BANK",
+  "code": "NKB",
+  "name": "Nemesis Központi Bank",
+  "short": "NKB",
+  "text": "KÖZPONTI BANK",
+  "colors": [
+   "#0E2A47",
+   "#C9A227",
+   "#FFFFFF"
+  ],
+  "tagline": "A stabil NFt",
+  "desc": "A virtuális NFt pénzügyi rendszer felügyelete (fiktív).",
+  "institution": "KOZPONTI_BANK",
+  "service": "/api/economy",
+  "shape": "coin"
+ },
+ {
+  "function": "AUTOSISKOLA",
+  "code": "NAS",
+  "name": "Nemesis Autósiskola",
+  "short": "NAS",
+  "text": "AUTÓSISKOLA",
+  "colors": [
+   "#F4A300",
+   "#1C1C1C",
+   "#FFFFFF"
+  ],
+  "tagline": "Biztonsággal az úton",
+  "desc": "Jogosítvány-képzés és vizsga – az oktatási és közlekedési modulhoz kapcsolódik.",
+  "institution": "KOZLEKEDES",
+  "service": "/api/gov/transport",
+  "shape": "wheel"
+ },
+ {
+  "function": "RENDORAKADEMIA",
+  "code": "NRA",
+  "name": "Nemesis Rendőrakadémia",
+  "short": "NRA",
+  "text": "RENDŐRAKADÉMIA",
+  "colors": [
+   "#0B3D91",
+   "#C9A227",
+   "#FFFFFF"
+  ],
+  "tagline": "Tudás és becsület",
+  "desc": "Rendőri képzések és vizsgák (police trainings).",
+  "institution": "RENDORSEG",
+  "service": "/api/police/trainings",
+  "shape": "book"
+ },
+ {
+  "function": "SZAKKEPZO",
+  "code": "NSZK",
+  "name": "Nemesis Szakképző Központ",
+  "short": "NSZK",
+  "text": "SZAKKÉPZŐ KÖZPONT",
+  "colors": [
+   "#5E3C99",
+   "#FFFFFF",
+   "#F4A300"
+  ],
+  "tagline": "Szakmát mindenkinek",
+  "desc": "Szakmai képzések és bizonyítványok (CORE oktatás).",
+  "institution": null,
+  "service": "/api/life",
+  "shape": "book"
+ },
+ {
+  "function": "KOZLEKEDESI_HATOSAG",
+  "code": "NKH",
+  "name": "Nemesis Közlekedési Hatóság",
+  "short": "NKH",
+  "text": "KÖZLEKEDÉSI HATÓSÁG",
+  "colors": [
+   "#005B96",
+   "#FFFFFF",
+   "#F4A300"
+  ],
+  "tagline": "Rend az utakon",
+  "desc": "Forgalomba helyezés, műszaki vizsga, rendszám-nyilvántartás.",
+  "institution": "KOZLEKEDES",
+  "service": "/api/gov/transport",
+  "shape": "wheel"
+ },
+ {
+  "function": "KOZUTKEZELO",
+  "code": "NKK",
+  "name": "Nemesis Közútkezelő",
+  "short": "NKK",
+  "text": "KÖZÚTKEZELŐ",
+  "colors": [
+   "#F77F00",
+   "#1C1C1C",
+   "#FFFFFF"
+  ],
+  "tagline": "Járható utakért",
+  "desc": "Útfenntartás, téli üzemeltetés – a munkaerő-modul közútkezelő feladataihoz kapcsolódik.",
+  "institution": "ONKORMANYZAT",
+  "service": "/api/work",
+  "shape": "cone"
+ }
+]

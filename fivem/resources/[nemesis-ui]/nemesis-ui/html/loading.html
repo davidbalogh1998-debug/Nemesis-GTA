@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<title>NEMESIS RP – betöltés</title>
+<link rel="stylesheet" href="css/ui.css">
+<style>
+  body{background:#06080c url(img/herobg.jpg) center/cover no-repeat}
+  .ld{position:fixed;inset:0;background:linear-gradient(90deg,rgba(6,8,12,.94) 0,rgba(6,8,12,.7) 55%,rgba(6,8,12,.35));display:grid;grid-template-columns:minmax(380px,560px) 1fr;user-select:none}
+  .lc{padding:56px 52px;display:flex;flex-direction:column;gap:18px;overflow:auto}
+  .lc img{height:84px;object-fit:contain;object-position:left}
+  .bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#b8892f,#f2d184);transition:width .3s}
+  .st{display:flex;gap:10px;align-items:center;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}.dot.ok{background:var(--green)}.dot.bad{background:var(--red)}
+  .rules li{margin:0 0 8px 18px;font-size:13px;color:#d8dbe2}.up{font-size:12.5px;margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="ld"><div class="lc">
+  <img src="img/logo.png" alt="NEMESIS">
+  <div><div style="font-size:24px;font-weight:800" id="sname">NEMESIS RP</div><div class="mut" id="stag">Magyar szerepjáték</div></div>
+  <div><div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:6px"><span id="phase">Betöltés…</span><b id="pct">0%</b></div><div class="bar"><i id="bar"></i></div></div>
+  <div class="card"><div class="st"><span class="dot" id="adot"></span><span id="api">Kapcsolat a NEMESIS szerverrel: ellenőrzés…</span></div>
+    <div class="st" style="margin-top:6px;color:var(--muted)" id="sinfo"></div></div>
+  <div class="card"><b>Szabályzat (kivonat)</b><ul class="rules" id="rules" style="margin-top:8px"></ul><div class="mut" style="font-size:12px" id="rurl"></div></div>
+  <div class="card"><b>Frissítések</b><div id="ups" style="margin-top:8px"></div></div>
+  <div class="err" id="lerr"></div>
+</div><div></div></div>
+<script>
+'use strict';
+// A FiveM betöltőképernyő: a valódi betöltési folyamat (loadProgress) és a szerver handover-adatai (nemesis-ui/server/main.lua). Böngészőben: előnézet.
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const PH = { INIT_BEFORE_MAP_LOADED: 'Indítás…', MAP: 'Térkép betöltése…', INIT_AFTER_MAP_LOADED: 'Világ előkészítése…', INIT_SESSION: 'Munkamenet indítása…' };
+let last = 0, started = Date.now();
+function setP(f) { const p = Math.max(last, Math.min(1, Number(f) || 0)); last = p; $('#bar').style.width = (p * 100).toFixed(0) + '%'; $('#pct').textContent = (p * 100).toFixed(0) + '%'; }
+window.addEventListener('message', (e) => {
+  const d = e.data || {};
+  if (d.eventName === 'loadProgress') setP(d.loadFraction);
+  if (d.eventName === 'startInitFunctionOrder' || d.eventName === 'startDataFileEntries') $('#phase').textContent = PH[d.type] || 'Betöltés…';
+  if (d.eventName === 'onLogLine' && d.message) $('#phase').textContent = String(d.message).slice(0, 80);
+});
+function apply(h) {
+  const n = (h && h.nemesis) || null;
+  if (!n) { $('#api').textContent = 'Szerverinformáció nem érkezett (a NEMESIS UI szerveroldala nem fut?)'; $('#adot').className = 'dot bad'; return; }
+  if (n.server) { $('#sname').textContent = n.server.name || 'NEMESIS RP'; $('#stag').textContent = n.server.tagline || ''; if (n.server.rulesUrl) $('#rurl').textContent = 'Teljes szabályzat: ' + n.server.rulesUrl; }
+  const a = n.api || {};
+  $('#adot').className = 'dot ' + (a.ok ? 'ok' : 'bad');
+  $('#api').textContent = a.ok ? 'Kapcsolat a NEMESIS szerverrel: rendben' : 'A NEMESIS szerver jelenleg nem érhető el' + (a.error ? ' (' + a.error + ')' : '') + ' – a csatlakozás megtagadható.';
+  $('#sinfo').textContent = [a.engine ? 'Motor: ' + a.engine : '', a.online !== undefined && a.online !== null ? 'Online: ' + a.online + ' játékos' : ''].filter(Boolean).join(' · ');
+  $('#rules').innerHTML = (n.rules || []).map((r) => '<li>' + esc(r) + '</li>').join('');
+  $('#ups').innerHTML = (n.updates || []).map((u) => '<div class="up"><b class="gold">' + esc(u.version) + '</b> – ' + esc(u.text) + '</div>').join('');
+}
+apply(window.nuiHandoverData);
+// hibakezelés: ha a betöltés megakad, a felhasználó tájékoztatást kap
+setInterval(() => { if (Date.now() - started > 180000 && last < 0.99) $('#lerr').textContent = 'A betöltés szokatlanul sokáig tart. Ellenőrizd a hálózatot; ha nem halad, lépj ki (F8 → quit) és csatlakozz újra.'; }, 5000);
+// böngészős előnézet: szimulált folyamat + valódi API-állapot (NEM valódi játékbetöltés)
+if (typeof GetParentResourceName !== 'function' && !window.nuiHandoverData) {
+  document.body.insertAdjacentHTML('beforeend', '<div class="sim" style="right:12px;top:12px">BÖNGÉSZŐS ELŐNÉZET – szimulált betöltés, valódi API-állapot</div>');
+  let f = 0; const t = setInterval(() => { f += 0.07; setP(f); if (f >= 1) clearInterval(t); }, 300);
+  fetch('/api/health').then((r) => r.json()).then((h) => apply({ nemesis: { server: { name: 'NEMESIS RP', tagline: 'Magyar szerepjáték – fejlesztői előnézet', rulesUrl: location.origin + '/#szabalyzat' },
+    api: { ok: h.status === 'ok', engine: h.version, online: null }, rules: ['Az IC és OOC kommunikációt tartsd külön.', 'A gazdaság virtuális NFt-ben működik – valódi pénz nincs.'], updates: [{ version: h.version, text: 'Előnézet – a szerver a config.lua-ból küldi a valódi listát.' }] } }))
+    .catch(() => apply({ nemesis: { api: { ok: false, error: 'API nem érhető el' } } }));
+}
+</script>
+</body>
+</html>

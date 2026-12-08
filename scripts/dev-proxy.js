@@ -11,7 +11,8 @@ const API = new URL(process.env.API_TARGET || 'http://127.0.0.1:3000');
 // CORE 5.1: külön WebSocket-workerek esetén (WS_WORKERS>0) a /api/ws ide megy (alap: ugyanaz, mint az API)
 const WS = new URL(process.env.WS_TARGET || API.href);
 const ROOT = path.resolve(__dirname, '..', 'apps', 'web');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
+const NUI = path.resolve(__dirname, '..', 'fivem', 'resources', '[nemesis-ui]', 'nemesis-ui', 'html');
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.jpg': 'image/jpeg', '.woff2': 'font/woff2','.webmanifest': 'application/manifest+json', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
 // CORE 12.1: tartalombiztonsági szabály (CSP) – ugyanaz, mint az éles Caddy-beállításban (infra/caddy/Caddyfile)
 const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 const SEC = { 'Content-Security-Policy': CSP, 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'SAMEORIGIN', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Permissions-Policy': 'camera=(self), microphone=(self), display-capture=(self), geolocation=()' };
@@ -23,6 +24,14 @@ const server = http.createServer((req, res) => {
     return req.pipe(p);
   }
   const clean = decodeURIComponent(req.url.split('?')[0]);
+  // CORE 13.0: böngészős NUI-előnézet (csak fejlesztői proxyn; NEM valódi játékteszt) – a nemesis-ui erőforrás html mappája
+  if (clean === '/nui' || clean.startsWith('/nui/')) {
+    const rel = clean === '/nui' || clean === '/nui/' ? '/index.html' : clean.slice(4);
+    const f = path.resolve(NUI, '.' + rel);
+    if (!f.startsWith(NUI) || clean.includes('\0') || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end(); }
+    res.writeHead(200, { 'Content-Type': TYPES[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache', ...SEC });
+    return fs.createReadStream(f).pipe(res);
+  }
   let file = path.resolve(ROOT, '.' + clean);
   if (!file.startsWith(ROOT) || clean.includes('\0')) { res.writeHead(400); return res.end(); }
   if (clean === '/' || !fs.existsSync(file) || fs.statSync(file).isDirectory() || file.includes(`${path.sep}src${path.sep}`)) file = path.join(ROOT, 'index.html');

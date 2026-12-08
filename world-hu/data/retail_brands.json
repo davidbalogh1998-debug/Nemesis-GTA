@@ -1,0 +1,602 @@
+[
+ {
+  "code": "SARKI_KAMRA",
+  "name": "Sarki Kamra",
+  "category": "ELELMISZER",
+  "categoryHu": "Élelmiszerbolt",
+  "colors": [
+   "#2D6A4F",
+   "#FFFFFF",
+   "#F4A261"
+  ],
+  "tagline": "A szomszédban",
+  "desc": "Kis alapterületű, hosszú nyitvatartású élelmiszerbolt.",
+  "activity": "RETAIL",
+  "shape": "basket"
+ },
+ {
+  "code": "PAJTA_ABC",
+  "name": "Pajta ABC",
+  "category": "ELELMISZER",
+  "categoryHu": "Élelmiszerbolt",
+  "colors": [
+   "#9C6644",
+   "#FFF8E7",
+   "#386641"
+  ],
+  "tagline": "Mint vidéken",
+  "desc": "Vidéki hangulatú ABC friss pékáruval.",
+  "activity": "RETAIL",
+  "shape": "basket"
+ },
+ {
+  "code": "NAGYKOSAR",
+  "name": "Nagykosár",
+  "category": "SZUPERMARKET",
+  "categoryHu": "Szupermarket",
+  "colors": [
+   "#D62828",
+   "#FFFFFF",
+   "#003049"
+  ],
+  "tagline": "Tele kosár, kis számla",
+  "desc": "Nagy választékú szupermarket-lánc.",
+  "activity": "RETAIL",
+  "shape": "cart"
+ },
+ {
+  "code": "TARHAZ_PIAC",
+  "name": "Tárház Piac",
+  "category": "SZUPERMARKET",
+  "categoryHu": "Szupermarket",
+  "colors": [
+   "#0081A7",
+   "#FDFCDC",
+   "#F07167"
+  ],
+  "tagline": "Minden egy helyen",
+  "desc": "Bevásárlóközponti szupermarket.",
+  "activity": "RETAIL",
+  "shape": "cart"
+ },
+ {
+  "code": "PIPACS_TRAFIK",
+  "name": "Pipacs Trafik",
+  "category": "DOHANYBOLT",
+  "categoryHu": "Dohánybolt",
+  "colors": [
+   "#BC4749",
+   "#F2E8CF",
+   "#386641"
+  ],
+  "tagline": "Hírlap és apróság",
+  "desc": "Trafik – újság, telefonkártya, apróságok (korhatáros termék csak 18 év felett, RP-szabály).",
+  "activity": "RETAIL",
+  "shape": "paper"
+ },
+ {
+  "code": "PANNON_PETROL",
+  "name": "Pannon Petrol",
+  "category": "BENZINKUT",
+  "categoryHu": "Benzinkút",
+  "colors": [
+   "#1B4332",
+   "#FFD60A",
+   "#FFFFFF"
+  ],
+  "tagline": "Tele tankkal tovább",
+  "desc": "Töltőállomás-lánc bolttal (CORE 10.0 tankolás).",
+  "activity": "FUEL",
+  "shape": "fuel"
+ },
+ {
+  "code": "ALFOLD_ENERGIA",
+  "name": "Alföld Energia",
+  "category": "BENZINKUT",
+  "categoryHu": "Benzinkút",
+  "colors": [
+   "#E76F51",
+   "#264653",
+   "#FFFFFF"
+  ],
+  "tagline": "Az út energiája",
+  "desc": "Autópálya-menti töltőállomások.",
+  "activity": "FUEL",
+  "shape": "fuel"
+ },
+ {
+  "code": "ARAMKOR_TOLTO",
+  "name": "Áramkör Töltő",
+  "category": "EV_TOLTO",
+  "categoryHu": "Elektromos töltőállomás",
+  "colors": [
+   "#00B4D8",
+   "#03045E",
+   "#CAF0F8"
+  ],
+  "tagline": "Zárt kör, tiszta út",
+  "desc": "Elektromos villámtöltő hálózat (CORE 10.0 EV-töltés).",
+  "activity": "FUEL",
+  "shape": "plug"
+ },
+ {
+  "code": "KAMILLA_PATIKA",
+  "name": "Kamilla Patika",
+  "category": "GYOGYSZERTAR",
+  "categoryHu": "Gyógyszertár",
+  "colors": [
+   "#2A9D8F",
+   "#FFFFFF",
+   "#E9C46A"
+  ],
+  "tagline": "Gondoskodunk",
+  "desc": "Gyógyszertár (LIFE egészség – vény nélküli termékek).",
+  "activity": "RETAIL",
+  "shape": "cross"
+ },
+ {
+  "code": "ZSALYA_GYOGYSZERTAR",
+  "name": "Zsálya Gyógyszertár",
+  "category": "GYOGYSZERTAR",
+  "categoryHu": "Gyógyszertár",
+  "colors": [
+   "#6A994E",
+   "#F2E8CF",
+   "#386641"
+  ],
+  "tagline": "Természetesen egészség",
+  "desc": "Kerületi gyógyszertár.",
+  "activity": "RETAIL",
+  "shape": "cross"
+ },
+ {
+  "code": "SZOTTES_DIVAT",
+  "name": "Szőttes Divat",
+  "category": "RUHABOLT",
+  "categoryHu": "Ruhabolt",
+  "colors": [
+   "#7B2CBF",
+   "#FFFFFF",
+   "#E0AAFF"
+  ],
+  "tagline": "Hordd büszkén",
+  "desc": "Ruházati üzlet (CORE ruházat).",
+  "activity": "RETAIL",
+  "shape": "shirt"
+ },
+ {
+  "code": "BARSONY_DIVATHAZ",
+  "name": "Bársony Divatház",
+  "category": "RUHABOLT",
+  "categoryHu": "Ruhabolt",
+  "colors": [
+   "#370617",
+   "#F8EDEB",
+   "#C9A227"
+  ],
+  "tagline": "Elegancia minden napra",
+  "desc": "Prémium divatház.",
+  "activity": "RETAIL",
+  "shape": "shirt"
+ },
+ {
+  "code": "KOCKAS_ABROSZ",
+  "name": "Kockás Abrosz Vendéglő",
+  "category": "ETTEREM",
+  "categoryHu": "Étterem",
+  "colors": [
+   "#C1121F",
+   "#FFFFFF",
+   "#669BBC"
+  ],
+  "tagline": "Mint nagyanyánál",
+  "desc": "Hagyományos magyar vendéglő.",
+  "activity": "FOOD",
+  "shape": "plate"
+ },
+ {
+  "code": "DUNA_TERASZ",
+  "name": "Duna Terasz Étterem",
+  "category": "ETTEREM",
+  "categoryHu": "Étterem",
+  "colors": [
+   "#14213D",
+   "#FCA311",
+   "#E5E5E5"
+  ],
+  "tagline": "Kilátással",
+  "desc": "Folyóparti étterem.",
+  "activity": "FOOD",
+  "shape": "plate"
+ },
+ {
+  "code": "KIFLI_KALACS",
+  "name": "Kifli & Kalács",
+  "category": "PEKSEG",
+  "categoryHu": "Pékség",
+  "colors": [
+   "#BC6C25",
+   "#FEFAE0",
+   "#606C38"
+  ],
+  "tagline": "Hajnalban sütve",
+  "desc": "Kézműves pékség.",
+  "activity": "FOOD",
+  "shape": "bread"
+ },
+ {
+  "code": "MORZSA_PEKSEG",
+  "name": "Morzsa Pékség",
+  "category": "PEKSEG",
+  "categoryHu": "Pékség",
+  "colors": [
+   "#DDA15E",
+   "#283618",
+   "#FEFAE0"
+  ],
+  "tagline": "Az utolsó morzsáig",
+  "desc": "Környékbeli pékség.",
+  "activity": "FOOD",
+  "shape": "bread"
+ },
+ {
+  "code": "PRESSZO_HOLD",
+  "name": "Presszó Hold",
+  "category": "KAVEZO",
+  "categoryHu": "Kávézó",
+  "colors": [
+   "#22223B",
+   "#F2E9E4",
+   "#C9ADA7"
+  ],
+  "tagline": "Éjjel is nyitva",
+  "desc": "Retró presszó.",
+  "activity": "FOOD",
+  "shape": "cup"
+ },
+ {
+  "code": "ZACC_KAVEZO",
+  "name": "Zacc Kávézó",
+  "category": "KAVEZO",
+  "categoryHu": "Kávézó",
+  "colors": [
+   "#582F0E",
+   "#FFE8D6",
+   "#B6AD90"
+  ],
+  "tagline": "A nap első öröme",
+  "desc": "Specialty kávézó.",
+  "activity": "FOOD",
+  "shape": "cup"
+ },
+ {
+  "code": "LANGOS_EXPRESSZ",
+  "name": "Lángos Expressz",
+  "category": "GYORSETTEREM",
+  "categoryHu": "Gyorsétterem",
+  "colors": [
+   "#FFB703",
+   "#023047",
+   "#FB8500"
+  ],
+  "tagline": "Forrón, gyorsan",
+  "desc": "Lángos- és gyorsbüfé.",
+  "activity": "FOOD",
+  "shape": "burger"
+ },
+ {
+  "code": "GYORS_GULYAS",
+  "name": "Gyors Gulyás",
+  "category": "GYORSETTEREM",
+  "categoryHu": "Gyorsétterem",
+  "colors": [
+   "#9D0208",
+   "#FFBA08",
+   "#FFFFFF"
+  ],
+  "tagline": "Bográcsból a pultra",
+  "desc": "Magyaros gyorsétterem.",
+  "activity": "FOOD",
+  "shape": "burger"
+ },
+ {
+  "code": "PANNON_AUTOHAZ",
+  "name": "Pannon Autóház",
+  "category": "AUTOKERESKEDES",
+  "categoryHu": "Autókereskedés",
+  "colors": [
+   "#0B3954",
+   "#BFD7EA",
+   "#FF5A5F"
+  ],
+  "tagline": "Új autó, új út",
+  "desc": "Újautó-kereskedés (CORE 10.0 márkakereskedés).",
+  "activity": "VEHICLE",
+  "shape": "car"
+ },
+ {
+  "code": "KILOMETER_HASZNALT",
+  "name": "Kilométer Használtautó",
+  "category": "HASZNALTAUTO",
+  "categoryHu": "Használtautó-kereskedés",
+  "colors": [
+   "#3A5A40",
+   "#DAD7CD",
+   "#A3B18A"
+  ],
+  "tagline": "Ellenőrzött múlt",
+  "desc": "Használtautó-telep (CORE 10.0 használtpiac).",
+  "activity": "VEHICLE",
+  "shape": "car"
+ },
+ {
+  "code": "CSAVARKULCS_SZERVIZ",
+  "name": "Csavarkulcs Szerviz",
+  "category": "AUTOSZERVIZ",
+  "categoryHu": "Autószerviz",
+  "colors": [
+   "#212529",
+   "#F8F9FA",
+   "#FFC300"
+  ],
+  "tagline": "Megcsináljuk",
+  "desc": "Autószerviz (CORE 10.0 javítás, kopás).",
+  "activity": "SERVICE",
+  "shape": "wrench"
+ },
+ {
+  "code": "FEKPOFA_MUHELY",
+  "name": "Fékpofa Műhely",
+  "category": "AUTOSZERVIZ",
+  "categoryHu": "Autószerviz",
+  "colors": [
+   "#6C757D",
+   "#FFFFFF",
+   "#D00000"
+  ],
+  "tagline": "Megállunk melletted",
+  "desc": "Gumi- és fékszerviz.",
+  "activity": "SERVICE",
+  "shape": "wrench"
+ },
+ {
+  "code": "HABZO_AUTOMOSO",
+  "name": "Habzó Autómosó",
+  "category": "AUTOMOSO",
+  "categoryHu": "Autómosó",
+  "colors": [
+   "#48CAE4",
+   "#FFFFFF",
+   "#023E8A"
+  ],
+  "tagline": "Csillogó tisztaság",
+  "desc": "Kézi és gépi autómosó.",
+  "activity": "SERVICE",
+  "shape": "drop"
+ },
+ {
+  "code": "TEGLATAR",
+  "name": "Tégla-Tár Építőanyag",
+  "category": "EPITOANYAG",
+  "categoryHu": "Építőanyag-kereskedés",
+  "colors": [
+   "#BB3E03",
+   "#E9D8A6",
+   "#001219"
+  ],
+  "tagline": "Alapoktól a tetőig",
+  "desc": "Építőanyag-kereskedés (nyersanyag-lánc: kavics, homok).",
+  "activity": "RETAIL",
+  "shape": "brick"
+ },
+ {
+  "code": "EZERMESTER",
+  "name": "Ezermester Áruház",
+  "category": "BARKACS",
+  "categoryHu": "Barkácsbolt",
+  "colors": [
+   "#F77F00",
+   "#003049",
+   "#FCBF49"
+  ],
+  "tagline": "Csináld magad!",
+  "desc": "Barkácsáruház.",
+  "activity": "RETAIL",
+  "shape": "hammer"
+ },
+ {
+  "code": "NEMESIS_NEMZETI_BANK",
+  "name": "Nemesis Nemzeti Bank",
+  "category": "BANKFIOK",
+  "categoryHu": "Bankfiók",
+  "colors": [
+   "#0E2A47",
+   "#C9A227",
+   "#FFFFFF"
+  ],
+  "tagline": "Biztos alapokon",
+  "desc": "A meglévő játékbeli bankhálózat fiókjai (CORE 3.0 bank).",
+  "activity": "BANK",
+  "shape": "coin"
+ },
+ {
+  "code": "GARAS_TAKAREK",
+  "name": "Garas Takarék",
+  "category": "BANKFIOK",
+  "categoryHu": "Bankfiók",
+  "colors": [
+   "#386641",
+   "#F2E8CF",
+   "#BC4749"
+  ],
+  "tagline": "Garasra pontosan",
+  "desc": "Takarékszövetkezet-hálózat (fiktív).",
+  "activity": "BANK",
+  "shape": "coin"
+ },
+ {
+  "code": "VEDOHALO",
+  "name": "Védőháló Biztosító",
+  "category": "BIZTOSITO",
+  "categoryHu": "Biztosító",
+  "colors": [
+   "#1D3557",
+   "#A8DADC",
+   "#E63946"
+  ],
+  "tagline": "Mindig alattad",
+  "desc": "Biztosító (CORE 10.1 KGFB és casco).",
+  "activity": "SERVICE",
+  "shape": "umbrella"
+ },
+ {
+  "code": "KULCSLYUK",
+  "name": "Kulcslyuk Ingatlan",
+  "category": "INGATLANIRODA",
+  "categoryHu": "Ingatlaniroda",
+  "colors": [
+   "#6D597A",
+   "#FFFFFF",
+   "#E56B6F"
+  ],
+  "tagline": "Kinyitjuk az ajtót",
+  "desc": "Ingatlaniroda (CORE ingatlanpiac).",
+  "activity": "SERVICE",
+  "shape": "key"
+ },
+ {
+  "code": "POSTAGALAMB",
+  "name": "Postagalamb Futár",
+  "category": "FUTARSZOLGALAT",
+  "categoryHu": "Futárszolgálat",
+  "colors": [
+   "#FFD166",
+   "#073B4C",
+   "#FFFFFF"
+  ],
+  "tagline": "Még ma odaér",
+  "desc": "Futárszolgálat (munkaerő-modul: futár).",
+  "activity": "LOGISTICS",
+  "shape": "box"
+ },
+ {
+  "code": "ALFOLD_FUVAR",
+  "name": "Alföld Fuvar",
+  "category": "FUVAROZO",
+  "categoryHu": "Fuvarozócég",
+  "colors": [
+   "#8D0801",
+   "#FFFFFF",
+   "#3D3D3D"
+  ],
+  "tagline": "Ezer kilométer, egy partner",
+  "desc": "Fuvarozócég (kamionfuvar).",
+  "activity": "LOGISTICS",
+  "shape": "truck"
+ },
+ {
+  "code": "SZEKER_LOGISZTIKA",
+  "name": "Szekér Logisztika",
+  "category": "FUVAROZO",
+  "categoryHu": "Fuvarozócég",
+  "colors": [
+   "#283618",
+   "#FEFAE0",
+   "#DDA15E"
+  ],
+  "tagline": "Rakjuk, visszük",
+  "desc": "Regionális logisztika.",
+  "activity": "LOGISTICS",
+  "shape": "truck"
+ },
+ {
+  "code": "HIDFO_SZALLO",
+  "name": "Hídfő Szálló",
+  "category": "SZALLODA",
+  "categoryHu": "Szálloda",
+  "colors": [
+   "#2B2D42",
+   "#EDF2F4",
+   "#D90429"
+  ],
+  "tagline": "Pihenj a víz mellett",
+  "desc": "Városi szálloda.",
+  "activity": "HOSPITALITY",
+  "shape": "bed"
+ },
+ {
+  "code": "DUNAKAVICS_HOTEL",
+  "name": "Dunakavics Hotel",
+  "category": "SZALLODA",
+  "categoryHu": "Szálloda",
+  "colors": [
+   "#5F0F40",
+   "#FB8B24",
+   "#FFFFFF"
+  ],
+  "tagline": "Kényelem a parton",
+  "desc": "Wellness szálloda.",
+  "activity": "HOSPITALITY",
+  "shape": "bed"
+ },
+ {
+  "code": "ROMKERT",
+  "name": "Romkert Klub",
+  "category": "SZORAKOZOHELY",
+  "categoryHu": "Szórakozóhely",
+  "colors": [
+   "#3C096C",
+   "#FF9E00",
+   "#FFFFFF"
+  ],
+  "tagline": "Itt kezdődik az éjszaka",
+  "desc": "Belvárosi szórakozóhely.",
+  "activity": "HOSPITALITY",
+  "shape": "music"
+ },
+ {
+  "code": "NEONBARKA",
+  "name": "Neonbárka",
+  "category": "SZORAKOZOHELY",
+  "categoryHu": "Szórakozóhely",
+  "colors": [
+   "#FF006E",
+   "#3A86FF",
+   "#000000"
+  ],
+  "tagline": "Hullámzó éjszakák",
+  "desc": "Hajós klub (fiktív).",
+  "activity": "HOSPITALITY",
+  "shape": "music"
+ },
+ {
+  "code": "VASAKARAT",
+  "name": "Vasakarat Edzőterem",
+  "category": "EDZOTEREM",
+  "categoryHu": "Edzőterem",
+  "colors": [
+   "#000000",
+   "#E63946",
+   "#FFFFFF"
+  ],
+  "tagline": "Erősebb holnap",
+  "desc": "Edzőterem (LIFE képességek: erőnlét).",
+  "activity": "SERVICE",
+  "shape": "dumbbell"
+ },
+ {
+  "code": "LENDULET_FITNESS",
+  "name": "Lendület Fitness",
+  "category": "EDZOTEREM",
+  "categoryHu": "Edzőterem",
+  "colors": [
+   "#06D6A0",
+   "#073B4C",
+   "#FFFFFF"
+  ],
+  "tagline": "Mozdulj!",
+  "desc": "Csoportos órák, kardió.",
+  "activity": "SERVICE",
+  "shape": "dumbbell"
+ }
+]

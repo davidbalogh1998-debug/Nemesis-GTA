@@ -10,6 +10,8 @@ GROUPS = [
  ('Külső adapterek (bridge, FiveM)', ['apps/api/src/biz/bridge.service.ts', 'apps/api/src/fivem/fivem.service.ts', 'apps/api/src/fivem/fivem.controller.ts', 'fivem/resources/[nemesis]/nemesis-bridge/server/main.lua']),
  ('Valós idejű kommunikáció és fájlok', ['apps/api/src/connect/ws.gateway.ts', 'apps/api/src/connect/files.service.ts', 'apps/api/src/connect/connect.controller.ts', 'apps/api/src/mail/mail.service.ts']),
  ('Web és kiszolgálás', ['apps/web/src/app.js', 'apps/web/src/world.js', 'apps/web/src/wf.js', 'apps/web/src/police.js', 'infra/caddy/Caddyfile', 'scripts/dev-proxy.js', 'docker-compose.yml', 'docker-compose.prod.yml', 'apps/api/Dockerfile', 'scripts/backup-loop.sh']),
+ ('Párhuzamosság / DB-kapcsolatkészlet (3.9)', ['apps/api/src/life/life.core.ts', 'apps/api/src/life/vitals.service.ts', 'apps/api/src/life/phone.service.ts']),
+ ('CORE 13.0 NUI (Player Experience)', ['apps/api/src/fivem/ui-ops.ts', 'apps/api/test/core130.nui.e2e.spec.ts', 'fivem/resources/[nemesis-ui]/nemesis-ui/server/main.lua', 'fivem/resources/[nemesis-ui]/nemesis-ui/client/main.lua', 'fivem/resources/[nemesis-ui]/nemesis-ui/html/js/core.js', 'fivem/resources/[nemesis-ui]/nemesis-ui/html/js/preview.js']),
  ('Biztonsági eszközök és tesztek', ['scripts/security/scan_secrets.py', 'scripts/security/xss_seed.py', 'scripts/security/xss_crawl.js', 'apps/api/test/core121.security.e2e.spec.ts', 'apps/api/test/security.e2e.spec.ts', 'apps/api/test/mail.smtp.spec.ts']),
 ]
 head = subprocess.run(['git', '-C', R, 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()

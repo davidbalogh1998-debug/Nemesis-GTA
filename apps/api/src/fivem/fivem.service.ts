@@ -26,6 +26,12 @@ import { AutoCore } from '../automotive/auto.core';
 import { Vehicle2Service } from '../automotive/vehicle2.service';
 import { EnergyService } from '../automotive/energy.service';
 import { RedisService } from '../db/redis.service';
+import { JwtService } from '@nestjs/jwt';
+import { HttpAdapterHost } from '@nestjs/core';
+import { HttpException } from '@nestjs/common';
+import { randomBytes } from 'crypto';
+import { PRE_CHAR_OPS, UI_OPS, UI_PARAM } from './ui-ops';
+import { ENGINE_VERSION } from '../hungarian/paths';
 import { FPoint, VEHICLE_MAP, WORK_VEHICLES, catalog, dist2d, point, pointsOf } from './fivem.catalog';
 
 type Pos = { x: number; y: number; z: number; h?: number };
@@ -52,7 +58,7 @@ export class FivemService {
   constructor(private k: BizCore, private bridge: BridgeService, private settings: SettingsService, private eco: EconomyService, private ledger: LedgerService,
     private assets: AssetsCore, private inv: InventoryService, private veh: VehiclesService, private vitals: VitalsService, private food: FoodService, private phone: PhoneService,
     private wf: JobEngine, private transport: TransportService, private crime: CrimeService, private custody: CustodyService, private traffic: TrafficService, private inst: InstitutionsService,
-    private auto: AutoCore, private v2: Vehicle2Service, private energy: EnergyService, private redis: RedisService) {}
+    private auto: AutoCore, private v2: Vehicle2Service, private energy: EnergyService, private redis: RedisService, private jwt: JwtService, private host: HttpAdapterHost) {}
   /** CORE 10.0: a heartbeat-ek közti, szerveroldalon mért távolság törtrésze járművenként (1 km-enként telemetriaként a Vehicle Engine 2.0-ba) */
   private kmAcc = new Map<string, number>();
   private get db(): any { return this.k.db; }
@@ -281,19 +287,106 @@ export class FivemService {
     // munkajárművel járt taxis/kamionos: elérhetőség lezárása (a műszakot a Job Engine elévülési söprése zárja)
     if (s.character_id) await this.db.updateTable('wf_availability').set({ status: 'OFFLINE', updated_at: new Date() }).where('character_id', '=', s.character_id).execute().catch(() => null);
     this.lastActivity.delete(s.id);
+    // CORE 13.0: a NUI-hoz kiadott, munkamenethez kötött API-munkamenet visszavonása
+    const nuiSid = await this.redis.client.get(`fx:nuisess:${s.id}`);
+    if (nuiSid) { await this.db.updateTable('sessions').set({ revoked_at: new Date(), revoke_reason: 'FIVEM_END' }).where('id', '=', nuiSid).execute(); await this.redis.client.del(`fx:nuisess:${s.id}`, `sess:${nuiSid}`); }
     return { ok: true };
   }
+
+  // =============================== CORE 13.0 – NUI-adapter ===============================
+  /** Rövid élettartamú hozzáférés a játékos saját jogosultságával, a FiveM-munkamenethez kötött API-munkamenettel (a munkamenet végén visszavonva). */
+  private async nuiToken(s: any) {
+    const k = `fx:nuisess:${s.id}`;
+    let sid = await this.redis.client.get(k);
+    if (!sid) {
+      const row = await this.db.insertInto('sessions').values({ user_id: s.user_id, refresh_hash: createHash('sha256').update(randomBytes(32)).digest('hex'), user_agent: `FiveM NUI (munkamenet ${s.id})`.slice(0, 300), ip: '127.0.0.1', expires_at: new Date(Date.now() + 12 * 3600_000) }).returning('id').executeTakeFirstOrThrow();
+      sid = row.id as string; await this.redis.client.set(k, sid, 'EX', 12 * 3600);
+    }
+    return this.jwt.signAsync({ sub: s.user_id, role: s.role, sid }, { expiresIn: 120 });
+  }
+  /** Az engedélylistás művelet végrehajtása a MEGLÉVŐ végponton. A kliens nem választhat karaktert, útvonalat vagy pozíciót. */
+  private async uiCall(client: any, s: any, d: { actionId: string; data?: any }) {
+    const p = d.data || {}; const opName = String(p.op || ''); const op = UI_OPS[opName];
+    if (!op) { await this.flag(s.id, 'UI_OP_UNKNOWN', { op: opName.slice(0, 60) }); throw forbidden('UI_OP_UNKNOWN', 'Ismeretlen vagy nem engedélyezett felületi művelet.'); }
+    if (!(await this.redis.hit(`fx:ui:${s.id}`, 40, 5))) throw new HttpException({ code: 'UI_RATE', message: 'Túl sok felületi kérés – lassíts.' }, 429);
+    if (!s.cid && !PRE_CHAR_OPS.has(opName)) throw conflict('NO_CHARACTER', 'Előbb válassz karaktert.');
+    let path = op.p.replace(':cid', encodeURIComponent(s.cid || ''));
+    if (path.includes(':x')) { const x = String(p.x ?? ''); if (!UI_PARAM.test(x)) throw bad('UI_BAD_PARAM', 'Érvénytelen azonosító.'); path = path.replace(':x', encodeURIComponent(x)); }
+    const q = new URLSearchParams();
+    const qin = p.query && typeof p.query === 'object' && !Array.isArray(p.query) ? p.query : {};
+    for (const [k, v] of Object.entries(qin).slice(0, 20)) {
+      if (!/^[A-Za-z0-9_]{1,40}$/.test(k) || ['characterId', 'character', 'cid'].includes(k) || !['string', 'number', 'boolean'].includes(typeof v)) continue;
+      q.set(k, String(v).slice(0, 200));
+    }
+    let body: any = undefined;
+    if (op.m !== 'GET') {
+      const b = p.body && typeof p.body === 'object' && !Array.isArray(p.body) ? { ...p.body } : {};
+      delete b.characterId; delete b.character; delete b.cid;
+      for (const k of op.strip || []) delete b[k];
+      if (op.near === 'to') await this.requireNear(s, String(b.to || ''));
+      if (JSON.stringify(b).length > 32_000) throw bad('UI_BODY_TOO_LARGE', 'Túl nagy kérés.');
+      // az idempotencia-kulcs a FiveM-művelethez kötött (ismételt kézbesítéskor ugyanaz) – a kliens értékét felülírjuk
+      if ('idempotencyKey' in b) b.idempotencyKey = `nui:${client.id}:${d.actionId}`.slice(0, 120);
+      if (op.pos === 'map112') Object.assign(b, await this.mapPosOf(s));
+      if (op.ch.includes('b')) b.characterId = s.cid;
+      body = b;
+    }
+    if (op.ch.includes('q')) q.set('characterId', s.cid);
+    const srv: any = this.host.httpAdapter.getHttpServer(); const addr = srv?.address?.();
+    if (!addr || typeof addr !== 'object') throw new HttpException({ code: 'UI_UNAVAILABLE', message: 'A felületi kiszolgáló nem fogad kérést.' }, 503);
+    const url = `http://127.0.0.1:${addr.port}/api${path}${q.toString() ? '?' + q.toString() : ''}`;
+    const r = await fetch(url, { method: op.m, headers: { authorization: `Bearer ${await this.nuiToken(s)}`, 'content-type': 'application/json', 'x-nemesis-nui': opName }, body: body === undefined ? undefined : JSON.stringify(body) });
+    const text = await r.text(); let json: any = null; try { json = text ? JSON.parse(text) : null; } catch { json = { raw: text.slice(0, 200) }; }
+    if (!r.ok) throw new HttpException(json && typeof json === 'object' ? json : { code: 'UI_ERROR', message: String(text).slice(0, 200) }, r.status);
+    return json;
+  }
+  /** Átadás csak közeli játékosnak: mindkét fél aktív FiveM-munkamenete, friss (≤30 mp) szerveroldali pozíció, távolság ≤ 5 m. */
+  private async requireNear(s: any, targetCid: string) {
+    if (!/^NB-\d{1,9}$/i.test(targetCid)) throw bad('TARGET_REQUIRED', 'Válassz egy közeli játékost.');
+    if (targetCid.toUpperCase() === String(s.cid).toUpperCase()) throw bad('TARGET_SELF', 'Saját magadnak nem adhatsz át tárgyat.');
+    const t = await this.db.selectFrom('fivem_sessions as f').innerJoin('characters as c', 'c.id', 'f.character_id').select(['f.pos', 'f.pos_at'])
+      .where('c.public_id', '=', targetCid.toUpperCase()).where('f.status', '=', 'PLAYING').executeTakeFirst();
+    const fresh = (x: any) => x && Date.now() - new Date(x).getTime() <= 30_000;
+    if (!t || !isPos(t.pos) || !isPos(s.pos) || !fresh(t.pos_at) || !fresh(s.pos_at) || dist2d(t.pos, s.pos) > 5 || Math.abs((t.pos as any).z - (s.pos as any).z) > 3) {
+      await this.flag(s.id, 'GIVE_NOT_NEAR', { target: targetCid });
+      throw forbidden('TARGET_NOT_NEAR', 'A címzett nincs a közeledben (legfeljebb 5 m).');
+    }
+  }
+  /** 112: a hívás helyét a SZERVER adja meg – az utolsó hitelesített pozícióhoz legközelebbi leképezett magyar helyszín (a kliens nem adhat meg koordinátát). */
+  private async mapPosOf(s: any) {
+    const pos = s.pos as Pos | null;
+    if (isPos(pos)) {
+      const rows = (await sql<any>`SELECT m.entity, m.entity_code, m.x AS fx, m.y AS fy, COALESCE(b.x, pl.x, pt.x) AS mx, COALESCE(b.y, pl.y, pt.y) AS my, COALESCE(b.address, pl.address, b.name_hu, pl.name_hu) AS addr
+        FROM world_platform_map m LEFT JOIN world_buildings b ON m.entity='BUILDING' AND b.code=m.entity_code LEFT JOIN world_places pl ON m.entity='PLACE' AND pl.code=m.entity_code
+        LEFT JOIN world_points pt ON m.entity='POINT' AND pt.code=m.entity_code WHERE m.platform='FIVEM'`.execute(this.db)).rows;
+      let best: any = null, bd = Infinity;
+      for (const r of rows) { const dd = Math.hypot(Number(r.fx) - pos.x, Number(r.fy) - pos.y); if (dd < bd && r.mx != null) { bd = dd; best = r; } }
+      if (best && bd <= 400) return { x: Number(best.mx), y: Number(best.my), address: `${best.addr || best.entity_code} környéke (FiveM-leképezés, kb. ${Math.round(bd)} m)` };
+    }
+    return { x: 550, y: 550, address: 'Ismeretlen helyszín (FiveM – nincs leképezett hely a közelben)' };
+  }
   /** nyilvános, titokmentes katalógus a FiveM-szervernek (blipek, pontok); a döntést mindig az API hozza */
-  info() {
+  async info() {
     const c = catalog();
-    return { points: c.points, taxiPoints: c.taxi, truckPoints: c.truck, vehicles: VEHICLE_MAP, workVehicles: WORK_VEHICLES };
+    // CORE 13.0: valós szerveradatok a betöltőképernyőnek (verzió, online játékosok, API-idő)
+    const online = Number((await sql<any>`SELECT count(*)::int n FROM fivem_sessions WHERE status='PLAYING' AND last_seen_at > now() - interval '2 minutes'`.execute(this.db)).rows[0]?.n || 0);
+    return { points: c.points, taxiPoints: c.taxi, truckPoints: c.truck, vehicles: VEHICLE_MAP, workVehicles: WORK_VEHICLES,
+      server: { engine: ENGINE_VERSION, onlinePlayers: online, apiTime: new Date().toISOString(), uiOps: Object.keys(UI_OPS).length } };
   }
 
   // =================== MŰVELETEK ===================
   /** egységes, idempotens műveletkezelő: (kliens, actionId) szerint ismétlés = ugyanaz az eredmény, nincs dupla jutalom */
   async action(client: any, d: { sessionId: string; actionId: string; action: string; pos?: Pos; data?: any }) {
     if (!/^[A-Za-z0-9:_.-]{8,100}$/.test(String(d.actionId || ''))) throw bad('BAD_ACTION_ID', 'actionId: 8–100 karakter.');
-    const { s, u } = await this.session(client, d.sessionId);
+    // CORE 13.0: karakterválasztás előtt csak a PRE_CHAR_OPS felületi műveletek kérhetők (karakterlista, létrehozás, jogosultság)
+    const preChar = d.action === 'ui.call' && PRE_CHAR_OPS.has(String(d.data?.op));
+    const { s, u } = await this.session(client, d.sessionId, !preChar);
+    if (!preChar && d.action === 'ui.call' && !s.cid) throw conflict('NO_CHARACTER', 'Előbb válassz karaktert.');
+    // CORE 13.0: a NUI olvasási kérései (GET) nem írnak műveletnaplót (gyakori frissítés) – az írási kérések a szokásos idempotens úton mennek
+    if (d.action === 'ui.call' && UI_OPS[String(d.data?.op)]?.m === 'GET') {
+      try { return { replayed: false, status: 'OK', result: ser(await this.uiCall(client, s, d)), error: null }; }
+      catch (e: any) { return { replayed: false, status: 'REJECTED', result: null, error: `${e?.response?.code || 'ERROR'}: ${e?.response?.message || e.message}`.slice(0, 500) }; }
+    }
     const prev = await this.db.selectFrom('fivem_actions').selectAll().where('client_id', '=', client.id).where('action_id', '=', d.actionId).executeTakeFirst();
     if (prev) return { replayed: true, status: prev.status, result: prev.result, error: prev.error };
     let status: 'OK' | 'REJECTED' = 'OK', result: any = null, error: string | null = null;
@@ -329,6 +422,8 @@ export class FivemService {
     switch (d.action) {
       // ---- állapot, telefon, bank ----
       case 'state': return this.stateOf(u, cid);
+      // ---- CORE 13.0: engedélylistás NUI-hívás a meglévő végpontokra (ld. ui-ops.ts) ----
+      case 'ui.call': return this.uiCall(client, s, d);
       case 'bank.summary': return { summary: await this.eco.summary(u, cid), history: await this.eco.history(u, cid, { limit: 15 }) };
       case 'bank.deposit': this.near(d.pos, ['BANK']); return this.eco.move(u, cid, 'CASH_DEPOSIT', this.amount(p.amount), key);
       case 'bank.withdraw': this.near(d.pos, ['BANK', 'ATM']); return this.eco.move(u, cid, 'CASH_WITHDRAW', this.amount(p.amount), key);

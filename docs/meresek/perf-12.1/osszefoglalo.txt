@@ -1,0 +1,28 @@
+Gép: 2 CPU, 7.8 GB RAM · PostgreSQL 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1) · Node v22.23.5 · 2026-12-07T08:02:09+01:00
+Profil: 120 mp / futás, vegyes forgalom (közösség, gazdaság, állam, LIFE, alvilág, rendőrség, munka, autó) + WebSocket; ütemező BE; LEDGER_METRICS=1; API_WORKERS=1
+NOTICE:  database "nemesis_perf121_tpl" does not exist, skipping
+NAGY DB (pillanatkép): 1585 MB · journal_entries=760239 · users=18208
+NOTICE:  database "nemesis_perf121_run" does not exist, skipping
+DB (friss) futás előtt: 32 MB · journal_entries=1 · users=1
+[friss-50vu]  WebSocket: 50/50 kapcsolat hitelesítve  Kérések: 9149 (76.2 kérés/s) – sikeres 9135, várt üzleti elutasítás 14, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 1451 p50= 9 p95= 21 p99= 39 max=145 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 7698 p50= 6 p95= 15 p99= 26 max=299 ms 
+Terminated
+[friss-100vu]  WebSocket: 100/100 kapcsolat hitelesítve  Kérések: 18570 (154.8 kérés/s) – sikeres 18533, várt üzleti elutasítás 37, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 2817 p50= 13 p95= 42 p99= 67 max=115 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 15753 p50= 7 p95= 29 p99= 52 max=143 ms 
+Terminated
+[friss-200vu]  WebSocket: 200/200 kapcsolat hitelesítve  Kérések: 35790 (298.3 kérés/s) – sikeres 35709, várt üzleti elutasítás 81, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 5372 p50= 26 p95= 184 p99= 379 max=844 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 30418 p50= 15 p95= 106 p99= 238 max=2278 ms 
+Terminated
+[friss-300vu]  WebSocket: 300/300 kapcsolat hitelesítve  Kérések: 42493 (354.1 kérés/s) – sikeres 42474, várt üzleti elutasítás 19, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 6453 p50= 300 p95= 504 p99= 598 max=889 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 36040 p50= 146 p95= 505 p99= 780 max=2547 ms 
+Terminated
+[friss-500vu]  WebSocket: 500/500 kapcsolat hitelesítve  Kérések: 40948 (341.2 kérés/s) – sikeres 40884, várt üzleti elutasítás 19, HIBA 45 (hibaarány 0.110%)  PÉNZÜGYI n= 6136 p50= 561 p95= 930 p99=15002 max=30598 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 34812 p50= 698 p95= 2023 p99=15195 max=32120 ms 
+Terminated
+DB (nagy) futás előtt: 1585 MB · journal_entries=760239 · users=18208
+[nagy-50vu]  WebSocket: 50/50 kapcsolat hitelesítve  Kérések: 9178 (76.5 kérés/s) – sikeres 9144, várt üzleti elutasítás 34, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 1474 p50= 9 p95= 23 p99= 46 max=156 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 7704 p50= 5 p95= 18 p99= 29 max=244 ms 
+Terminated
+[nagy-100vu]  WebSocket: 100/100 kapcsolat hitelesítve  Kérések: 18587 (154.9 kérés/s) – sikeres 18530, várt üzleti elutasítás 57, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 2837 p50= 10 p95= 36 p99= 78 max=278 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 15750 p50= 6 p95= 26 p99= 51 max=265 ms 
+Terminated
+[nagy-200vu]  WebSocket: 200/200 kapcsolat hitelesítve  Kérések: 34942 (291.2 kérés/s) – sikeres 34888, várt üzleti elutasítás 54, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 5232 p50= 39 p95= 327 p99= 545 max=811 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 29710 p50= 23 p95= 165 p99= 316 max=915 ms 
+Terminated
+[nagy-300vu]  WebSocket: 300/300 kapcsolat hitelesítve  Kérések: 41251 (343.8 kérés/s) – sikeres 41230, várt üzleti elutasítás 21, HIBA 0 (hibaarány 0.000%)  PÉNZÜGYI n= 6059 p50= 313 p95= 523 p99= 629 max=1634 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 35192 p50= 169 p95= 546 p99= 797 max=1956 ms 
+Terminated
+[nagy-500vu]  WebSocket: 500/500 kapcsolat hitelesítve  Kérések: 33666 (280.6 kérés/s) – sikeres 33621, várt üzleti elutasítás 15, HIBA 30 (hibaarány 0.089%)  PÉNZÜGYI n= 4923 p50= 676 p95= 1072 p99=15216 max=16198 ms (átutalás, vásárlás – főkönyvi tétel)  NEM PÉNZÜGYI n= 28743 p50= 874 p95= 2503 p99=15361 max=17857 ms 
+Terminated
+KÉSZ 2026-12-07T08:32:20+01:00

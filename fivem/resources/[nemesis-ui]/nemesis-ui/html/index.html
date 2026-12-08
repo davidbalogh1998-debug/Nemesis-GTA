@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEMESIS UI</title>
+<link rel="stylesheet" href="css/ui.css">
+</head>
+<body>
+<!-- CORE 13.0 – NEMESIS Player Experience 1.0. A felület csak megjelenít és szándékot küld; minden döntés a szerveren. -->
+<div id="hud" class="hud" aria-hidden="false"></div>
+<div id="veh" class="veh hidden"></div>
+<div id="prompt" class="prompt hidden"></div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<div id="conn" class="conn hidden" role="alert"></div>
+<div id="chars" class="screen hidden"></div>
+<div id="phone" class="phone hidden" role="dialog" aria-label="NEMESIS telefon"></div>
+<div id="inv" class="overlay hidden" role="dialog" aria-label="Tárgylista"></div>
+<div id="interact" class="overlay hidden" role="dialog" aria-label="Interakció"></div>
+<div id="panel" class="overlay hidden" role="dialog" aria-label="Szakmai panel"></div>
+<div id="hudedit" class="overlay hidden" role="dialog" aria-label="HUD testreszabása"></div>
+<div id="modal" class="overlay hidden" role="dialog"></div>
+<script src="js/core.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/phone.js"></script>
+<script src="js/inv.js"></script>
+<script src="js/interact.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/chars.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

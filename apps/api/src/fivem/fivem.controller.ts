@@ -1,3 +1,4 @@
+import { ADAPTER_OPS, uiOpsPublic } from './ui-ops';
 import { Body, Controller, Get, Headers, HttpCode, Post, Req } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { AuthUser, CurrentUser, Public, RequirePerms } from '../common/auth.decorators';
@@ -11,6 +12,8 @@ export class FivemAccountController {
   @Get('link') link(@CurrentUser() u: AuthUser) { return this.s.linkStatus(u); }
   @Post('pair-code') @HttpCode(200) code(@CurrentUser() u: AuthUser) { return this.s.pairCode(u); }
   @Post('unlink') @HttpCode(200) unlink(@CurrentUser() u: AuthUser) { return this.s.unlink(u); }
+  /** CORE 13.0: a NUI engedélylistája (a böngészős NUI-előnézetnek és a dokumentációnak) – csak bejelentkezve, titkot nem tartalmaz */
+  @Get('ui-ops') uiOps() { return { items: uiOpsPublic(), adapterOps: ADAPTER_OPS }; }
 }
 
 /** FiveM-szerver → API (HMAC-aláírt, FIVEM_DEV kliens). A játékos kliense ezt SOHA nem hívja közvetlenül. */

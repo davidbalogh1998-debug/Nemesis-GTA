@@ -27,3 +27,4 @@ Jelölés: a „Fejlesztő állítása” oszlop a fejlesztő saját vizsgálat�
 | A21 | Mentés | titkosítás, külső tárolás, visszaállítási próba | `backup-loop.sh` | titkosítatlan, helyi | |
 | A22 | Függőségek | `npm audit --omit=dev`, osv-scanner | `apps/api/package-lock.json` | 0 éles sebezhetőség (2026-12-07) | |
 | A23 | NUI (CORE 13.0) | a NUI nem módosíthat pénzt/tárgyat/tulajdont, minden művelet szerveroldali | `fivem/resources/[nemesis-ui]/`, `apps/api/src/fivem/*` | a NUI csak a meglévő végpontokat hívja | |
+| A24 | Erőforrás-kimerítés | tranzakción belül tranzakción kívüli lekérdezés (`this.db`/`this.k.db` egy `tx(async (t) => …)` visszahívásban) – párhuzamos kérésekkel a DB-kapcsolatkészlet holtpontra vihető | `grep -rn "tx(async" apps/api/src` + a visszahívások átnézése; teszt: `core121.security.e2e` „erőforrás-kimerítés” | a LIFE-ben javítva (3.9); teljes átnézés nincs | |
