@@ -1,0 +1,93 @@
+[
+ {
+  "code": "NRSZ",
+  "name": "Nemesis Rendészeti Szolgálat",
+  "short": "NRSZ",
+  "text": "RENDŐRSÉG",
+  "colors": [
+   "#0B3D91",
+   "#FFFFFF",
+   "#F2C200"
+  ],
+  "desc": "Fiktív rendőri szervezet. A valós magyar rendőrség kék-fehér színvilága csak hangulati referencia; az embléma, a betűtípus-elrendezés és a felirat saját.",
+  "emblem": "star"
+ },
+ {
+  "code": "NMSZ",
+  "name": "Nemesis Mentőszolgálat",
+  "short": "NMSZ",
+  "text": "MENTŐK",
+  "colors": [
+   "#FFFFFF",
+   "#D7263D",
+   "#FFD23F"
+  ],
+  "desc": "Fiktív mentőszolgálat. Fehér alap, piros-sárga fényvisszaverő sávok; saját életcsillag-jellegű, de eltérő embléma.",
+  "emblem": "cross"
+ },
+ {
+  "code": "NKSZ",
+  "name": "Nemesis Katasztrófavédelmi és Tűzoltó Szolgálat",
+  "short": "NKSZ",
+  "text": "TŰZOLTÓSÁG",
+  "colors": [
+   "#B3001B",
+   "#FFFFFF",
+   "#FFC72C"
+  ],
+  "desc": "Fiktív tűzoltóság, piros alap fehér-sárga csíkozással.",
+  "emblem": "flame"
+ },
+ {
+  "code": "NKV",
+  "name": "Nemesis Közlekedési Vállalat",
+  "short": "NKV",
+  "text": "NKV",
+  "colors": [
+   "#0057B8",
+   "#FFFFFF",
+   "#8CC8FF"
+  ],
+  "desc": "Fiktív közösségi közlekedési társaság – kék buszok, fehér felirat.",
+  "emblem": "wheel"
+ },
+ {
+  "code": "NKK",
+  "name": "Nemesis Közútkezelő",
+  "short": "NKK",
+  "text": "KÖZÚTKEZELŐ",
+  "colors": [
+   "#F57C00",
+   "#FFFFFF",
+   "#333333"
+  ],
+  "desc": "Fiktív közútkezelő és köztisztasági szolgálat – narancs alap.",
+  "emblem": "cone"
+ },
+ {
+  "code": "TAXI",
+  "name": "Nemesis Taxi",
+  "short": "TAXI",
+  "text": "TAXI",
+  "colors": [
+   "#FFD400",
+   "#111111",
+   "#FFFFFF"
+  ],
+  "desc": "Egységes sárga taxiarculat a városi taxisoknak.",
+  "emblem": "taxi"
+ },
+ {
+  "code": "NBV",
+  "name": "Nemesis Büntetés-végrehajtás",
+  "short": "NBV",
+  "text": "BÜNTETÉS-VÉGREHAJTÁS",
+  "colors": [
+   "#3B3F46",
+   "#FFFFFF",
+   "#9AA3AD"
+  ],
+  "desc": "Fiktív büntetés-végrehajtási szervezet (börtönőrök, fogvatartottak).",
+  "emblem": "key"
+ }
+]

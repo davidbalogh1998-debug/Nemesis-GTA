@@ -120,6 +120,23 @@ describe('CORE 12.1 – FiveM-adapter: visszajátszás elleni nonce', () => {
   });
 });
 
+describe('CORE 12.1 – erőforrás-kimerítés: párhuzamos kérések ugyanarra a karakterre', () => {
+  it('48 párhuzamos életállapot-/telefonlekérdezés nem meríti ki a DB-kapcsolatkészletet (tranzakción belüli, tranzakción kívüli kapcsolat javítva)', async () => {
+    const u = await newUser(app, { name: 'pool121' });
+    await pg.query(`UPDATE users SET role='PLAYER' WHERE username='pool121'`);
+    const t = (await http.post('/api/auth/login').set('x-nemesis-client', 'native').send({ login: 'pool121', password: u.password }).expect(200)).body.accessToken;
+    const c = (await http.post('/api/characters').set(auth(t)).send({ lastName: 'Készlet', firstName: 'Kata', birthDate: '1992-02-02', gender: 'NO', address: 'XI. kerület, Próba utca 1.' }).expect(201)).body.id;
+    const prev = config.rateLimit; config.rateLimit = false;
+    try {
+      const t0 = Date.now();
+      const rs = await Promise.all(Array.from({ length: 48 }, (_, i) => http.get(i % 2 ? `/api/life/vitals?characterId=${c}` : `/api/life/phone?characterId=${c}`).set(auth(t))));
+      expect(Date.now() - t0).toBeLessThan(8000);
+      expect(rs.filter((r) => r.status === 200).length).toBeGreaterThanOrEqual(24);   // a telefon nélküli karakter telefonlekérdezése üzleti hibát adhat – de nem akadhat el
+      expect(rs.every((r) => r.status < 500)).toBe(true);
+    } finally { config.rateLimit = prev; }
+  }, 30_000);
+});
+
 describe('CORE 12.1 – Kysely 0.28 tranzakció-viselkedés', () => {
   it('szándékosan elkapott egyedi-kulcs hiba után a tranzakció semmit nem ír, a visszahívás eredménye visszatér; dobott hiba továbbmegy', async () => {
     const { DbService } = require('../src/db/db.service'); const dbs = app.get(DbService);

@@ -5,7 +5,8 @@ backups/
 *.log
 dump.rdb
 apps/web/src/index.html
-data/
+# CORE 12.1: csak a gyökér data/ (korábban az assets-hu/data és world-hu/data is kimaradt a tárolóból és a ZIP-ekből)
+/data/
 apps/api/data/
 # CORE 12.1 – titkok soha ne kerüljenek a tárolóba (a .env.dev és a *.example sablonok szándékosan követettek)
 .env

@@ -1,0 +1,192 @@
+[
+{
+"entity": "BUILDING",
+"entity_code": "HW-EP-00001",
+"platform": "FIVEM",
+"x": 441.0,
+"y": -981.9,
+"z": 30.69,
+"heading": 90,
+"catalog_point": "RENDORSEG"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00001",
+"platform": "FIVEM",
+"x": 441.0,
+"y": -981.9,
+"z": 30.69,
+"heading": 90,
+"catalog_point": "RENDORSEG"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00002",
+"platform": "FIVEM",
+"x": 441.0,
+"y": -981.9,
+"z": 30.69,
+"heading": 90,
+"catalog_point": "RENDORSEG"
+},
+{
+"entity": "BUILDING",
+"entity_code": "HW-EP-00053",
+"platform": "FIVEM",
+"x": 149.46,
+"y": -1040.46,
+"z": 29.37,
+"heading": 340,
+"catalog_point": "BANK_LEGIO"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00054",
+"platform": "FIVEM",
+"x": 149.46,
+"y": -1040.46,
+"z": 29.37,
+"heading": 340,
+"catalog_point": "BANK_LEGIO"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00055",
+"platform": "FIVEM",
+"x": 149.46,
+"y": -1040.46,
+"z": 29.37,
+"heading": 340,
+"catalog_point": "BANK_LEGIO"
+},
+{
+"entity": "BUILDING",
+"entity_code": "HW-EP-00029",
+"platform": "FIVEM",
+"x": -70.21,
+"y": -1761.79,
+"z": 29.53,
+"heading": 0,
+"catalog_point": "KUT_GROVE"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00030",
+"platform": "FIVEM",
+"x": -70.21,
+"y": -1761.79,
+"z": 29.53,
+"heading": 0,
+"catalog_point": "KUT_GROVE"
+},
+{
+"entity": "BUILDING",
+"entity_code": "HW-EP-00024",
+"platform": "FIVEM",
+"x": 25.74,
+"y": -1347.3,
+"z": 29.49,
+"heading": 270,
+"catalog_point": "ABC_INNOCENCE"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00025",
+"platform": "FIVEM",
+"x": 25.74,
+"y": -1347.3,
+"z": 29.49,
+"heading": 270,
+"catalog_point": "ABC_INNOCENCE"
+},
+{
+"entity": "PLACE",
+"entity_code": "HW-TAX-0001",
+"platform": "FIVEM",
+"x": 903.9,
+"y": -170.9,
+"z": 74.08,
+"heading": 0,
+"catalog_point": "TAXI_TELEP"
+},
+{
+"entity": "POINT",
+"entity_code": "HW-IP-00078",
+"platform": "FIVEM",
+"x": 903.9,
+"y": -170.9,
+"z": 74.08,
+"heading": 0,
+"catalog_point": "TAXI_TELEP"
+},
+{
+"entity": "PLACE",
+"entity_code": "HW-UT-0036",
+"platform": "FIVEM",
+"x": 160.0,
+"y": -1030.0,
+"z": 29.3,
+"heading": 340,
+"catalog_point": null
+},
+{
+"entity": "PLACE",
+"entity_code": "HW-UT-0020",
+"platform": "FIVEM",
+"x": 35.0,
+"y": -1340.0,
+"z": 29.3,
+"heading": 270,
+"catalog_point": null
+},
+{
+"entity": "PLACE",
+"entity_code": "HW-TER-0006",
+"platform": "FIVEM",
+"x": 200.0,
+"y": -925.0,
+"z": 30.7,
+"heading": 144,
+"catalog_point": null
+},
+{
+"entity": "PLACE",
+"entity_code": "HW-UT-0560",
+"platform": "FIVEM",
+"x": -60.0,
+"y": -1750.0,
+"z": 29.4,
+"heading": 50,
+"catalog_point": null
+},
+{
+"entity": "AD_SURFACE",
+"entity_code": "HW-RF-0031",
+"platform": "FIVEM",
+"x": 225.0,
+"y": -905.0,
+"z": 33.5,
+"heading": 160,
+"catalog_point": null
+},
+{
+"entity": "AD_SURFACE",
+"entity_code": "HW-RF-0032",
+"platform": "FIVEM",
+"x": 170.0,
+"y": -1020.0,
+"z": 30.5,
+"heading": 340,
+"catalog_point": null
+},
+{
+"entity": "AD_SURFACE",
+"entity_code": "HW-RF-0033",
+"platform": "FIVEM",
+"x": -60.0,
+"y": -1770.0,
+"z": 31.5,
+"heading": 50,
+"catalog_point": null
+}
+]

@@ -7,9 +7,9 @@
 | Terület | Eredmény |
 |---|---|
 | Függőségek (éles) | **14 → 0** ismert sebezhetőség (8 magas, 6 közepes javítva); fejlesztői: 1 kritikus → 0, 24 közepes marad (csak fejlesztői eszközlánc) – `FUGGOSEGI_SEBEZHETOSEGEK_12.1.md` |
-| Kódszintű javítások | 9 (lásd 3. fejezet): IP-hamisítás, TOTP-visszajátszás, MFA-korlát, munkamenet-bontás idegen azonosítóval, FiveM-visszajátszás, 4 tárolt XSS, CSP, legkisebb jogosultságú DB-szerepkör, külső betűtípus-kérés |
+| Kódszintű javítások | 10 (lásd 3. fejezet): DB-kapcsolatkészlet kimerítése egy játékossal (3.9), IP-hamisítás, TOTP-visszajátszás, MFA-korlát, munkamenet-bontás idegen azonosítóval, FiveM-visszajátszás, 4 tárolt XSS, CSP, legkisebb jogosultságú DB-szerepkör, külső betűtípus-kérés |
 | Titkok | teljes git-előzmény (1558 szöveges objektum) és 4 korábban átadott ZIP átvizsgálva: **valódi titok nincs**, csak dokumentált fejlesztői/példaértékek (élesben a kód tiltja őket) |
-| Regresszió | jest 348/348, Lua-harness 48/48, statikus 141/141, böngészős elfogadás 12.0/11.0/10.0/9.0 zöld – `TESZTJELENTES_12.1_13.0.md` |
+| Regresszió | jest 349/349 (a 3.9 javítás után), Lua-harness 48/48, statikus 141/141, böngészős elfogadás 12.0/11.0/10.0/9.0 zöld – `TESZTJELENTES_12.1_13.0.md` |
 | CORE 13.0 feltétele | teljesült: nincs regresszió, nincs megoldatlan kritikus/magas éles függőségi sebezhetőség |
 
 ## 2. Ellenőrzött területek
@@ -32,6 +32,7 @@
 | 14 | Fájlfeltöltések | bájtminta-alapú típusfelismerés (nincs SVG/HTML), karantén + ClamAV, kvóta, óránkénti korlát, letöltéskor `nosniff`, `CSP: sandbox`, `attachment` | rendben; a 105 MB-os memóriabeli puffer párhuzamos feltöltéseknél RAM-terhelést okozhat | javaslat (5.) |
 | 15 | Rate limiting | művelet-szintű Redis-korlátok (belépés, regisztráció, MFA, jelszó, feltöltés, SMS, hívás…); élesben a kikapcsolás tiltott | IP-hamisítással megkerülhető volt; nincs globális kérésszintű korlát | **javítva** az IP-részt; globális korlát → Caddy `rate_limit`/WAF élesítési javaslat |
 | 16 | IC/OOC adatszivárgás | OOC-azonosítók (felhasználónév, e-mail, user-ID) lekérdezései csak admin/tulajdonosi/támogatási kontextusban; a bűnözői hírnév nem kerül játékosvégpontra (meglévő teszt) | rendben | – |
+| 16b | Erőforrás-kimerítés | párhuzamos kérések ugyanarra a karakterre (a CORE 13.0 NUI-terhelési tesztje során) | a LIFE életállapot- és telefonlekérdezés tranzakción belül tranzakción kívüli kapcsolatot kért → ~40 párhuzamos kérés az egész API-t megakasztotta | **javítva** (3.9) |
 | 17 | Pénz- és tárgyduplikáció | idempotencia-kulcsok, tranzakciós zárak, hash-láncolt főkönyv; terhelés alatt kettős kérés- és kettős bírság-próba | 0 duplikáció minden mérésben (12.0 és 12.1) | – |
 | 18 | Titkok tárolása | jelszó argon2id; tokenek, helyreállító kódok SHA-256; JWT/okmány-titok környezeti változóból, élesben a példaérték tiltott; `.env.prod` gitignore-ban | bridge-titok: lásd #8; a `.gitignore` bővítve (`.env`, `*.pem`, `*.key`, FiveM `license.cfg`/`server.cfg`, `fxclient.json`) | **javítva** a .gitignore |
 | 19 | Docker-konfigurációk | `docker-compose*.yml`, `Dockerfile`, Caddyfile átnézése: nem root felhasználó, tini, `npm prune --omit=dev`, éles rátétben DB/Redis nem publikált | nem volt CSP és HSTS; a Redisnek nincs jelszava (csak belső hálózat) | **CSP + HSTS** a Caddyfile-ban; Redis-jelszó javaslat. **Docker itt nem futtatható – nem tesztelt** |
@@ -63,6 +64,9 @@ A dinamikus vizsgálat egy ténylegesen lefutó payloadot talált (`wf_professio
 
 ### 3.8 Függőségek
 Lásd `FUGGOSEGI_SEBEZHETOSEGEK_12.1.md`. A Kysely 0.28 a megszakadt tranzakció COMMIT-jánál hibát dob (a 0.27 csendben visszagörgetett) – ez 5 tesztben valódi regressziót okozott; a `DbService.tx` a korábbi, tesztekkel lefedett viselkedést pontosan megtartja (teszt: `core121.security.e2e`).
+
+### 3.9 DB-kapcsolatkészlet kimerítése egyetlen játékossal (magas – hitelesített szolgáltatásmegtagadás)
+A CORE 13.0 NUI párhuzamos-terhelési tesztje mutatta ki (utólag, a 12.1-es audit után): a `VitalsService.view/settle` és a telefon akkumulátor-számítása a karaktersort záró tranzakción belül a `LifeCore.online()`-t hívta, amely **külön** kapcsolatot kért a készletből. Ugyanarra a karakterre érkező, a készletméretnél több párhuzamos kérésnél minden kapcsolatot a zárra váró tranzakciók foglaltak, a zár tulajdonosa pedig nem kapott kapcsolatot → holtpont a kapcsolatkészlet-időkorlátig; ez alatt az **összes** felhasználó kérése várt. Egy bejelentkezett játékos ~40 párhuzamos `GET /api/life/vitals` kéréssel kiválthatta. **Javítás:** `online(charId, t)` – tranzakción belül a tranzakció kapcsolata. Teszt: `core121.security.e2e` – 48 párhuzamos kérés < 1 s (javítás nélkül 30 s-os elakadás, a teszt hibát jelez). Más modulokban a minta teljes átnézése még nincs kész (ismert hibák B6; független audit fókuszpont).
 
 ## 4. Fejlesztői adatok és az 5 milliárdos tesztkibocsátás
 - A fejlesztői tulajdonosjelszó (`Tulajdonos2026`) éles módban nem használható (`DEFAULT_PASSWORD_BLOCKED`, meglévő teszt).

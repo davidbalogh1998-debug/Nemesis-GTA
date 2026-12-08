@@ -1,0 +1,95 @@
+NEMESIS CORE 8.0 – vegyes terheléses teszt: 500 egyidejű felhasználó, 120 mp, API: http://localhost:3000 · rendőrségi profil (LT_POLICE=1)
+  előkészítés: 64.8 mp (fiókok, karakterek, kezdőtőke, 125 telefon + SIM)
+  WebSocket: 500/500 kapcsolat hitelesítve
+
+  Kérések: 40948 (341.2 kérés/s) – sikeres 40884, várt üzleti elutasítás 19, HIBA 45 (hibaarány 0.110%)
+  Összesen        n= 40948  p50= 652  p95= 1946  p99=15189  max=32120 ms
+  PÉNZÜGYI        n=  6136  p50= 561  p95=  930  p99=15002  max=30598 ms   (átutalás, vásárlás – főkönyvi tétel)
+  NEM PÉNZÜGYI    n= 34812  p50= 698  p95= 2023  p99=15195  max=32120 ms
+  csoport kozosseg  n=  6140  p50= 233  p95= 1715  p99=14712  max=31259 ms
+  csoport gazdasag  n=  8809  p50= 621  p95= 1063  p99=14972  max=30855 ms
+  csoport allam     n=  2212  p50= 396  p95= 1250  p99=14686  max=30784 ms
+  csoport life      n= 10989  p50= 661  p95= 1856  p99=15420  max=31502 ms
+  csoport alvilag   n=  4780  p50= 891  p95= 2544  p99=29961  max=32120 ms
+  csoport rendor    n=  3233  p50=1113  p95= 2377  p99=29803  max=32026 ms
+  csoport munka     n=  1943  p50= 482  p95= 2093  p99=15432  max=31605 ms
+  csoport auto      n=  2842  p50= 314  p95=  556  p99= 3806  max=30393 ms
+    auto.catalog           n=   711  p50= 334  p95=  493  p99=14777  max=15181 ms
+    auto.contracts         n=   339  p50= 350  p95=  696  p99= 2630  max=14993 ms
+    auto.keys              n=   226  p50= 349  p95=  801  p99= 3844  max=14932 ms
+    auto.stations          n=   434  p50=  13  p95=  331  p99=  459  max=13759 ms
+    auto.used              n=   447  p50= 173  p95=  271  p99= 1007  max=14549 ms
+    auto.vehicles          n=   685  p50= 346  p95=  641  p99=14738  max=30393 ms
+    connect.bootstrap      n=  2445  p50=1359  p95= 1941  p99=30366  max=31259 ms
+    connect.feed           n=  2145  p50= 183  p95=  443  p99= 1743  max=15013 ms
+    connect.notifications  n=  1550  p50= 184  p95=  448  p99=14097  max=15368 ms
+    eco.history            n=  2561  p50= 834  p95= 1212  p99=29650  max=30855 ms
+    eco.summary            n=  3948  p50= 342  p95=  601  p99= 3256  max=15556 ms
+    eco.transfer           n=  2300  p50= 692  p95= 1011  p99=15671  max=30444 ms
+    gov.documents          n=   895  p50= 991  p95= 1433  p99=30229  max=30784 ms
+    gov.fines              n=   784  p50= 343  p95=  610  p99= 3726  max=15189 ms
+    gov.institutions       n=   533  p50= 173  p95=  250  p99=  325  max=15020 ms
+    life.buy               n=  2070  p50= 473  p95=  775  p99= 3401  max=30089 ms
+    life.consume           n=  1164  p50= 779  p95= 1084  p99= 3965  max=30438 ms
+    life.food              n=  2070  p50= 375  p95=  573  p99=15178  max=15614 ms
+    life.ix.complete       n=   903  p50=1814  p95= 2541  p99=31236  max=31502 ms
+    life.ix.start          n=   905  p50= 717  p95= 1038  p99= 1277  max=30373 ms
+    life.skills            n=   887  p50= 829  p95= 1198  p99=15719  max=30628 ms
+    life.sms               n=   627  p50=1112  p95= 1589  p99=30666  max=31168 ms
+    life.threads           n=   932  p50= 570  p95=  879  p99= 3669  max=30152 ms
+    life.vitals            n=  1431  p50= 706  p95= 1051  p99=15610  max=30770 ms
+    police.action.identify n=   368  p50=1061  p95= 1467  p99=16033  max=30846 ms
+    police.action.open     n=   388  p50=1078  p95= 1541  p99=16007  max=30255 ms
+    police.action.release  n=   368  p50=1036  p95= 1461  p99=15868  max=30794 ms
+    police.actions         n=   269  p50= 999  p95= 1449  p99=30371  max=30764 ms
+    police.board           n=   350  p50=1331  p95= 1965  p99= 4563  max=31077 ms
+    police.dashboard       n=   505  p50=1004  p95= 1706  p99=30373  max=30799 ms
+    police.fine            n=   244  p50=2295  p95= 2980  p99=31965  max=32026 ms
+    police.lists           n=   119  p50=1018  p95= 1448  p99=15944  max=30043 ms
+    police.me              n=   253  p50=1611  p95= 2104  p99= 3352  max=30669 ms
+    police.search          n=   369  p50= 996  p95= 1549  p99=30638  max=31099 ms
+    prison.me              n=   262  p50=1673  p95= 2352  p99=31035  max=31539 ms
+    uw.crimes              n=  1232  p50= 825  p95= 1253  p99=29875  max=30620 ms
+    uw.deposit             n=   632  p50= 427  p95=  816  p99=14881  max=30598 ms
+    uw.groups              n=   690  p50=2317  p95= 3141  p99=31498  max=32120 ms
+    uw.market              n=   963  p50=1171  p95= 1698  p99=30538  max=30941 ms
+    uw.reputation          n=   271  p50= 662  p95=  998  p99= 1191  max=3823 ms
+    uw.trade               n=   730  p50= 553  p95=  884  p99= 2779  max=30206 ms
+    wf.board               n=   362  p50= 497  p95=  777  p99=15374  max=30175 ms
+    wf.lines               n=   215  p50= 180  p95=  510  p99= 1297  max=14731 ms
+    wf.me                  n=   472  p50=1814  p95= 2554  p99=31194  max=31605 ms
+    wf.news                n=   295  p50= 378  p95=  773  p99=30055  max=30376 ms
+    wf.offers              n=   195  p50= 336  p95=  509  p99=14319  max=15083 ms
+    wf.ticket              n=   404  p50= 462  p95=  895  p99= 3449  max=29891 ms
+  Hibák: {
+  'police.action.release:503:DB_BUSY': 1,
+  'police.board:503:DB_BUSY': 1,
+  'police.search:503:DB_BUSY': 1,
+  'uw.crimes:503:DB_BUSY': 1,
+  'eco.transfer:503:DB_BUSY': 6,
+  'police.fine:503:DB_BUSY': 2,
+  'life.ix.start:503:DB_BUSY': 2,
+  'eco.history:503:DB_BUSY': 4,
+  'life.consume:503:DB_BUSY': 1,
+  'uw.groups:503:DB_BUSY': 3,
+  'prison.me:503:DB_BUSY': 1,
+  'life.skills:503:DB_BUSY': 2,
+  'police.action.identify:503:DB_BUSY': 1,
+  'connect.bootstrap:503:DB_BUSY': 6,
+  'life.food:503:DB_BUSY': 1,
+  'police.actions:503:DB_BUSY': 1,
+  'wf.me:503:DB_BUSY': 2,
+  'police.action.open:503:DB_BUSY': 1,
+  'uw.market:503:DB_BUSY': 1,
+  'gov.documents:503:DB_BUSY': 1,
+  'wf.board:503:DB_BUSY': 1,
+  'life.vitals:503:DB_BUSY': 1,
+  'life.ix.complete:503:DB_BUSY': 4
+}
+  SMS: 627 elküldve, 627 kézbesítve WS-en (100.0%), kézbesítés n=   627  p50=1114  p95= 1591  p99=30667  max=31168 ms
+  CPU (100% = 1 mag): API átlag 50% / csúcs 69%, PostgreSQL átlag 63% / csúcs 83%; gép összesen átlag 67% (2 mag)
+  Terhelésgenerátor (ugyanezen a gépen) CPU: 15% (1 mag = 100%)
+  Memória (PSS): API csúcs 395 MB, PostgreSQL (összes folyamat) csúcs 548 MB
+  Elveszett tranzakció: átutalás 0 / 2185, vásárlás 0 / 2527  ·  Duplikációs próba: 133 kettős kérés, ebből 133 ugyanarra az egy tételre futott (0 eltérés)
+  Rendőrség: kettős bírság-próba 14, ebből ugyanaz a bírság 14; ismétlődő bírság-kulcs az adatbázisban: 0; egy személynél több nyitott intézkedés: 0
+  Főkönyv-ellenőrzés: {"ok":true,"entriesChecked":7398,"totalBalance":"0","balanceMismatches":[],"unbalancedEntries":[],"brokenHashChain":[]}; negatív készlet: 0

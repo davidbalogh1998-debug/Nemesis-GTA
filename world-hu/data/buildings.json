@@ -1,0 +1,2778 @@
+[
+{
+"code": "HW-EP-00001",
+"name_hu": "Nemesis Rendőr-főkapitányság",
+"function": "RENDORKAPITANYSAG",
+"place_code": "HW-KER-0013",
+"postcode": "1130",
+"address": "Budapest, Teve utca 4.",
+"link_name": "Nemesis Rendőr-főkapitányság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NRK",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/police"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NRK-LOGO",
+"HW-INST-NRK-HOMLOKZAT",
+"HW-INST-NRK-TABLAK",
+"HW-IKON-RENDORKAPITANYSAG"
+],
+"x": 503.0,
+"y": 478.0
+},
+{
+"code": "HW-EP-00002",
+"name_hu": "Nemesis Bevetési Egység – központ",
+"function": "KULONLEGES_EGYSEG",
+"place_code": "HW-UT-0490",
+"postcode": "1143",
+"address": "Budapest, Telepes utca 125.",
+"link_name": null,
+"operator_type": "INTEZMENY",
+"institution_brand": "NBE",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/police/units"
+],
+"access": {
+"public": false,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 3
+}
+},
+"assets": [
+"HW-INST-NBE-LOGO",
+"HW-INST-NBE-HOMLOKZAT",
+"HW-INST-NBE-TABLAK",
+"HW-IKON-KULONLEGES_EGYSEG"
+],
+"x": 552.3,
+"y": 425.8
+},
+{
+"code": "HW-EP-00003",
+"name_hu": "Nemesis Mentőszolgálat",
+"function": "MENTOALLOMAS",
+"place_code": "HW-KER-0005",
+"postcode": "1050",
+"address": "Budapest, Markó utca 22.",
+"link_name": "Nemesis Mentőszolgálat",
+"operator_type": "INTEZMENY",
+"institution_brand": "NMA",
+"institution_code": "MENTOK",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/dispatch"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "MENTOK",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NMA-LOGO",
+"HW-INST-NMA-HOMLOKZAT",
+"HW-INST-NMA-TABLAK",
+"HW-IKON-MENTOALLOMAS"
+],
+"x": 492.0,
+"y": 498.5
+},
+{
+"code": "HW-EP-00004",
+"name_hu": "Szent Rókus Kórház",
+"function": "KORHAZ",
+"place_code": "HW-UT-0601",
+"postcode": "1080",
+"address": "Budapest, Futó utca 5.",
+"link_name": "Szent Rókus Kórház",
+"operator_type": "INTEZMENY",
+"institution_brand": "NVK",
+"institution_code": "MENTOK",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/health"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "MENTOK",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NVK-LOGO",
+"HW-INST-NVK-HOMLOKZAT",
+"HW-INST-NVK-TABLAK",
+"HW-IKON-KORHAZ"
+],
+"x": 499.0,
+"y": 522.68
+},
+{
+"code": "HW-EP-00005",
+"name_hu": "Sürgősségi Betegellátó Osztály",
+"function": "SURGOSSEGI",
+"place_code": "HW-UT-0314",
+"postcode": "1086",
+"address": "Budapest, Fiumei út 62.",
+"link_name": null,
+"operator_type": "INTEZMENY",
+"institution_brand": "SBO",
+"institution_code": "MENTOK",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/health"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "MENTOK",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-SBO-LOGO",
+"HW-INST-SBO-HOMLOKZAT",
+"HW-INST-SBO-TABLAK",
+"HW-IKON-SURGOSSEGI"
+],
+"x": 521.4,
+"y": 528.1
+},
+{
+"code": "HW-EP-00006",
+"name_hu": "Nemesis Tűzoltó-parancsnokság",
+"function": "TUZOLTOSAG",
+"place_code": "HW-KER-0008",
+"postcode": "1080",
+"address": "Budapest, Dologház utca 1.",
+"link_name": "Nemesis Tűzoltó-parancsnokság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NTP",
+"institution_code": "TUZOLTOSAG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/dispatch"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "TUZOLTOSAG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NTP-LOGO",
+"HW-INST-NTP-HOMLOKZAT",
+"HW-INST-NTP-TABLAK",
+"HW-IKON-TUZOLTOSAG"
+],
+"x": 505.0,
+"y": 521.0
+},
+{
+"code": "HW-EP-00007",
+"name_hu": "Nemesis Törvényszék",
+"function": "BIROSAG",
+"place_code": "HW-UT-0023",
+"postcode": "1010",
+"address": "Budapest, Fő utca 2.",
+"link_name": "Nemesis Törvényszék",
+"operator_type": "INTEZMENY",
+"institution_brand": "NTSZ",
+"institution_code": "BIROSAG",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/justice"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "BIROSAG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NTSZ-LOGO",
+"HW-INST-NTSZ-HOMLOKZAT",
+"HW-INST-NTSZ-TABLAK",
+"HW-IKON-BIROSAG"
+],
+"x": 487.0,
+"y": 509.0
+},
+{
+"code": "HW-EP-00008",
+"name_hu": "Nemesis Főügyészség",
+"function": "UGYESZSEG",
+"place_code": "HW-KER-0005",
+"postcode": "1050",
+"address": "Budapest, Markó utca 16.",
+"link_name": "Nemesis Főügyészség",
+"operator_type": "INTEZMENY",
+"institution_brand": "NFU",
+"institution_code": "UGYESZSEG",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/justice"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "UGYESZSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NFU-LOGO",
+"HW-INST-NFU-HOMLOKZAT",
+"HW-INST-NFU-TABLAK",
+"HW-IKON-UGYESZSEG"
+],
+"x": 493.0,
+"y": 500.0
+},
+{
+"code": "HW-EP-00009",
+"name_hu": "Nemesis Büntetés-végrehajtási Intézet",
+"function": "BV_INTEZET",
+"place_code": "HW-UT-0027",
+"postcode": "1100",
+"address": "Budapest, Kozma utca 13.",
+"link_name": "Nemesis Büntetés-végrehajtási Intézet",
+"operator_type": "INTEZMENY",
+"institution_brand": "NBVI",
+"institution_code": "BV",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/prison"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "BV",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NBVI-LOGO",
+"HW-INST-NBVI-HOMLOKZAT",
+"HW-INST-NBVI-TABLAK",
+"HW-IKON-BV_INTEZET"
+],
+"x": 575.0,
+"y": 512.0
+},
+{
+"code": "HW-EP-00010",
+"name_hu": "Nemesis Kormányablak",
+"function": "KORMANYABLAK",
+"place_code": "HW-KER-0013",
+"postcode": "1130",
+"address": "Budapest, Váci út 62.",
+"link_name": "Nemesis Kormányablak",
+"operator_type": "INTEZMENY",
+"institution_brand": "NKA",
+"institution_code": "KORMANYABLAK",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/citizen"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "KORMANYABLAK",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NKA-LOGO",
+"HW-INST-NKA-HOMLOKZAT",
+"HW-INST-NKA-TABLAK",
+"HW-IKON-KORMANYABLAK"
+],
+"x": 500.0,
+"y": 470.5
+},
+{
+"code": "HW-EP-00011",
+"name_hu": "Fővárosi Városháza",
+"function": "VAROSHAZA",
+"place_code": "HW-UT-0898",
+"postcode": "1050",
+"address": "Budapest, Móricz Zsigmond utca 76.",
+"link_name": "Fővárosi Városháza",
+"operator_type": "INTEZMENY",
+"institution_brand": "NVH",
+"institution_code": "ONKORMANYZAT",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/institutions"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "ONKORMANYZAT",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NVH-LOGO",
+"HW-INST-NVH-HOMLOKZAT",
+"HW-INST-NVH-TABLAK",
+"HW-IKON-VAROSHAZA"
+],
+"x": 495.57,
+"y": 513.8
+},
+{
+"code": "HW-EP-00012",
+"name_hu": "Fővárosi Önkormányzat (Nemesis)",
+"function": "ONKORMANYZAT",
+"place_code": "HW-KER-0005",
+"postcode": "1050",
+"address": "Budapest, Városház utca 9.",
+"link_name": "Fővárosi Önkormányzat (Nemesis)",
+"operator_type": "INTEZMENY",
+"institution_brand": "NKO",
+"institution_code": "ONKORMANYZAT",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/institutions"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "ONKORMANYZAT",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NKO-LOGO",
+"HW-INST-NKO-HOMLOKZAT",
+"HW-INST-NKO-TABLAK",
+"HW-IKON-ONKORMANYZAT"
+],
+"x": 499.0,
+"y": 512.0
+},
+{
+"code": "HW-EP-00013",
+"name_hu": "Nemesis Adó- és Pénzügyi Hivatal",
+"function": "ADOHATOSAG",
+"place_code": "HW-KER-0005",
+"postcode": "1050",
+"address": "Budapest, Széchenyi utca 2.",
+"link_name": "Nemesis Adó- és Pénzügyi Hivatal",
+"operator_type": "INTEZMENY",
+"institution_brand": "NAH",
+"institution_code": "NAV",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/owner/economy"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "NAV",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NAH-LOGO",
+"HW-INST-NAH-HOMLOKZAT",
+"HW-INST-NAH-TABLAK",
+"HW-IKON-ADOHATOSAG"
+],
+"x": 496.0,
+"y": 508.5
+},
+{
+"code": "HW-EP-00014",
+"name_hu": "Nemesis Központi Bank",
+"function": "KOZPONTI_BANK",
+"place_code": "HW-KER-0005",
+"postcode": "1050",
+"address": "Budapest, Szabadság tér 9.",
+"link_name": "Nemesis Központi Bank",
+"operator_type": "INTEZMENY",
+"institution_brand": "NKB",
+"institution_code": "KOZPONTI_BANK",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/economy"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "KOZPONTI_BANK",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NKB-LOGO",
+"HW-INST-NKB-HOMLOKZAT",
+"HW-INST-NKB-TABLAK",
+"HW-IKON-KOZPONTI_BANK"
+],
+"x": 495.5,
+"y": 503.0
+},
+{
+"code": "HW-EP-00015",
+"name_hu": "Nemesis Autósiskola",
+"function": "AUTOSISKOLA",
+"place_code": "HW-UT-0623",
+"postcode": "1119",
+"address": "Budapest, Bécsi út 52.",
+"link_name": null,
+"operator_type": "INTEZMENY",
+"institution_brand": "NAS",
+"institution_code": "KOZLEKEDES",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/transport"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "KOZLEKEDES",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NAS-LOGO",
+"HW-INST-NAS-HOMLOKZAT",
+"HW-INST-NAS-TABLAK",
+"HW-IKON-AUTOSISKOLA"
+],
+"x": 457.2,
+"y": 542.0
+},
+{
+"code": "HW-EP-00016",
+"name_hu": "Nemesis Rendőrakadémia",
+"function": "RENDORAKADEMIA",
+"place_code": "HW-UT-0246",
+"postcode": "1123",
+"address": "Budapest, Medve utca 133.",
+"link_name": null,
+"operator_type": "INTEZMENY",
+"institution_brand": "NRA",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/police/trainings"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NRA-LOGO",
+"HW-INST-NRA-HOMLOKZAT",
+"HW-INST-NRA-TABLAK",
+"HW-IKON-RENDORAKADEMIA"
+],
+"x": 385.7,
+"y": 520.0
+},
+{
+"code": "HW-EP-00017",
+"name_hu": "Nemesis Szakképző Központ",
+"function": "SZAKKEPZO",
+"place_code": "HW-SUG-0015",
+"postcode": "1099",
+"address": "Budapest, Könyves Kálmán körút 130.",
+"link_name": null,
+"operator_type": "INTEZMENY",
+"institution_brand": "NSZK",
+"institution_code": null,
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/life"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-INST-NSZK-LOGO",
+"HW-INST-NSZK-HOMLOKZAT",
+"HW-INST-NSZK-TABLAK",
+"HW-IKON-SZAKKEPZO"
+],
+"x": 489.7,
+"y": 554.3
+},
+{
+"code": "HW-EP-00018",
+"name_hu": "Nemesis Közlekedési Hatóság",
+"function": "KOZLEKEDESI_HATOSAG",
+"place_code": "HW-KER-0013",
+"postcode": "1130",
+"address": "Budapest, Lomb utca 1.",
+"link_name": "Nemesis Közlekedési Hatóság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NKH",
+"institution_code": "KOZLEKEDES",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/gov/transport"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "KOZLEKEDES",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NKH-LOGO",
+"HW-INST-NKH-HOMLOKZAT",
+"HW-INST-NKH-TABLAK",
+"HW-IKON-KOZLEKEDESI_HATOSAG"
+],
+"x": 507.0,
+"y": 470.0
+},
+{
+"code": "HW-EP-00019",
+"name_hu": "Nemesis Közútkezelő",
+"function": "KOZUTKEZELO",
+"place_code": "HW-UT-0012",
+"postcode": "1108",
+"address": "Budapest, Gyömrői út 57.",
+"link_name": null,
+"operator_type": "INTEZMENY",
+"institution_brand": "NKK",
+"institution_code": "ONKORMANYZAT",
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/work"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "ONKORMANYZAT",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NKK-LOGO",
+"HW-INST-NKK-HOMLOKZAT",
+"HW-INST-NKK-TABLAK",
+"HW-IKON-KOZUTKEZELO"
+],
+"x": 556.2,
+"y": 507.2
+},
+{
+"code": "HW-EP-00020",
+"name_hu": "V. kerületi Rendőrkapitányság",
+"function": "RENDORKAPITANYSAG",
+"place_code": "HW-UT-0153",
+"postcode": "1050",
+"address": "Budapest, Hold utca 20.",
+"link_name": "V. kerületi Rendőrkapitányság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NRK",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/police"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NRK-LOGO",
+"HW-INST-NRK-HOMLOKZAT"
+],
+"x": 499.94,
+"y": 512.89
+},
+{
+"code": "HW-EP-00021",
+"name_hu": "VIII. kerületi Rendőrkapitányság",
+"function": "RENDORKAPITANYSAG",
+"place_code": "HW-UT-0571",
+"postcode": "1080",
+"address": "Budapest, Práter utca 72.",
+"link_name": "VIII. kerületi Rendőrkapitányság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NRK",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/police"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NRK-LOGO",
+"HW-INST-NRK-HOMLOKZAT"
+],
+"x": 489.59,
+"y": 528.97
+},
+{
+"code": "HW-EP-00022",
+"name_hu": "XI. kerületi Rendőrkapitányság",
+"function": "RENDORKAPITANYSAG",
+"place_code": "HW-UT-0365",
+"postcode": "1110",
+"address": "Budapest, Minerva utca 117.",
+"link_name": "XI. kerületi Rendőrkapitányság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NRK",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/police"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NRK-LOGO",
+"HW-INST-NRK-HOMLOKZAT"
+],
+"x": 464.74,
+"y": 529.84
+},
+{
+"code": "HW-EP-00023",
+"name_hu": "X. kerületi Rendőrkapitányság",
+"function": "RENDORKAPITANYSAG",
+"place_code": "HW-UT-0438",
+"postcode": "1100",
+"address": "Budapest, Vas utca 71.",
+"link_name": "X. kerületi Rendőrkapitányság",
+"operator_type": "INTEZMENY",
+"institution_brand": "NRK",
+"institution_code": "RENDORSEG",
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"/api/gov/police"
+],
+"access": {
+"public": true,
+"staffArea": {
+"institution": "RENDORSEG",
+"minRank": 1
+}
+},
+"assets": [
+"HW-INST-NRK-LOGO",
+"HW-INST-NRK-HOMLOKZAT"
+],
+"x": 559.29,
+"y": 496.97
+},
+{
+"code": "HW-EP-00024",
+"name_hu": "Sarki Kamra",
+"function": "ELELMISZER",
+"place_code": "HW-UT-0433",
+"postcode": "1055",
+"address": "Budapest, Nap utca 1.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "SARKI_KAMRA",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-SARKI_KAMRA-LOGO",
+"HW-BRAND-SARKI_KAMRA-FELIRAT",
+"HW-IKON-ELELMISZER"
+],
+"x": 497.6,
+"y": 512.1
+},
+{
+"code": "HW-EP-00025",
+"name_hu": "Pajta ABC",
+"function": "ELELMISZER",
+"place_code": "HW-UT-0469",
+"postcode": "7118",
+"address": "Pécs, Ady Endre utca 101.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PAJTA_ABC",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PAJTA_ABC-LOGO",
+"HW-BRAND-PAJTA_ABC-FELIRAT",
+"HW-IKON-ELELMISZER"
+],
+"x": 438.5,
+"y": 689.3
+},
+{
+"code": "HW-EP-00026",
+"name_hu": "Nagykosár",
+"function": "SZUPERMARKET",
+"place_code": "HW-UT-0764",
+"postcode": "1076",
+"address": "Budapest, Garay utca 71.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "NAGYKOSAR",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-NAGYKOSAR-LOGO",
+"HW-BRAND-NAGYKOSAR-FELIRAT",
+"HW-IKON-SZUPERMARKET"
+],
+"x": 524.3,
+"y": 506.6
+},
+{
+"code": "HW-EP-00027",
+"name_hu": "Tárház Piac",
+"function": "SZUPERMARKET",
+"place_code": "HW-UT-0654",
+"postcode": "1086",
+"address": "Budapest, Bérkocsis utca 37.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "TARHAZ_PIAC",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-TARHAZ_PIAC-LOGO",
+"HW-BRAND-TARHAZ_PIAC-FELIRAT",
+"HW-IKON-SZUPERMARKET"
+],
+"x": 486.2,
+"y": 524.5
+},
+{
+"code": "HW-EP-00028",
+"name_hu": "Pipacs Trafik",
+"function": "DOHANYBOLT",
+"place_code": "HW-UT-0858",
+"postcode": "1098",
+"address": "Budapest, Dózsa György út 110.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PIPACS_TRAFIK",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PIPACS_TRAFIK-LOGO",
+"HW-BRAND-PIPACS_TRAFIK-FELIRAT",
+"HW-IKON-DOHANYBOLT"
+],
+"x": 477.7,
+"y": 551.3
+},
+{
+"code": "HW-EP-00029",
+"name_hu": "Pannon Petrol töltőállomás",
+"function": "BENZINKUT",
+"place_code": "HW-UT-0734",
+"postcode": "1130",
+"address": "Budapest, Bajcsy-Zsilinszky utca 89.",
+"link_name": "Pannon Petrol töltőállomás",
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PANNON_PETROL",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GAME_BRIDGE VEHICLE_REFUEL + GET /api/auto/stations"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PANNON_PETROL-LOGO",
+"HW-BRAND-PANNON_PETROL-FELIRAT",
+"HW-IKON-BENZINKUT"
+],
+"x": 490.39,
+"y": 477.71
+},
+{
+"code": "HW-EP-00030",
+"name_hu": "Pannon Petrol töltőállomás",
+"function": "BENZINKUT",
+"place_code": "HW-UT-0224",
+"postcode": "1110",
+"address": "Budapest, Hattyú utca 11.",
+"link_name": "Pannon Petrol töltőállomás",
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PANNON_PETROL",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GAME_BRIDGE VEHICLE_REFUEL + GET /api/auto/stations"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PANNON_PETROL-LOGO",
+"HW-BRAND-PANNON_PETROL-FELIRAT",
+"HW-IKON-BENZINKUT"
+],
+"x": 455.6,
+"y": 523.3
+},
+{
+"code": "HW-EP-00031",
+"name_hu": "Pannon Petrol töltőállomás",
+"function": "BENZINKUT",
+"place_code": "HW-UT-0364",
+"postcode": "1100",
+"address": "Budapest, Erkel utca 30.",
+"link_name": "Pannon Petrol töltőállomás",
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PANNON_PETROL",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GAME_BRIDGE VEHICLE_REFUEL + GET /api/auto/stations"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PANNON_PETROL-LOGO",
+"HW-BRAND-PANNON_PETROL-FELIRAT",
+"HW-IKON-BENZINKUT"
+],
+"x": 567.55,
+"y": 516.06
+},
+{
+"code": "HW-EP-00032",
+"name_hu": "Alföld Energia",
+"function": "BENZINKUT",
+"place_code": "HW-UT-0473",
+"postcode": "9016",
+"address": "Győr, Arany János utca 37.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "ALFOLD_ENERGIA",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GAME_BRIDGE VEHICLE_REFUEL + GET /api/auto/stations"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-ALFOLD_ENERGIA-LOGO",
+"HW-BRAND-ALFOLD_ENERGIA-FELIRAT",
+"HW-IKON-BENZINKUT"
+],
+"x": 309.9,
+"y": 394.3
+},
+{
+"code": "HW-EP-00033",
+"name_hu": "Áramkör Töltő",
+"function": "EV_TOLTO",
+"place_code": "HW-UT-0864",
+"postcode": "1036",
+"address": "Budapest, Ady Endre utca 129.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "ARAMKOR_TOLTO",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GAME_BRIDGE VEHICLE_REFUEL (EV) + GET /api/auto/stations"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-ARAMKOR_TOLTO-LOGO",
+"HW-BRAND-ARAMKOR_TOLTO-FELIRAT",
+"HW-IKON-EV_TOLTO"
+],
+"x": 473.2,
+"y": 460.4
+},
+{
+"code": "HW-EP-00034",
+"name_hu": "Kamilla Patika",
+"function": "GYOGYSZERTAR",
+"place_code": "HW-UT-0517",
+"postcode": "1144",
+"address": "Budapest, Kolumbusz utca 87.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "KAMILLA_PATIKA",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-KAMILLA_PATIKA-LOGO",
+"HW-BRAND-KAMILLA_PATIKA-FELIRAT",
+"HW-IKON-GYOGYSZERTAR"
+],
+"x": 552.2,
+"y": 430.0
+},
+{
+"code": "HW-EP-00035",
+"name_hu": "Zsálya Gyógyszertár",
+"function": "GYOGYSZERTAR",
+"place_code": "HW-UT-0218",
+"postcode": "1103",
+"address": "Budapest, Bánya utca 79.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "ZSALYA_GYOGYSZERTAR",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-ZSALYA_GYOGYSZERTAR-LOGO",
+"HW-BRAND-ZSALYA_GYOGYSZERTAR-FELIRAT",
+"HW-IKON-GYOGYSZERTAR"
+],
+"x": 566.2,
+"y": 491.7
+},
+{
+"code": "HW-EP-00036",
+"name_hu": "Szőttes Divat",
+"function": "RUHABOLT",
+"place_code": "HW-UT-0711",
+"postcode": "1218",
+"address": "Budapest, Dózsa György út 9.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "SZOTTES_DIVAT",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-SZOTTES_DIVAT-LOGO",
+"HW-BRAND-SZOTTES_DIVAT-FELIRAT",
+"HW-IKON-RUHABOLT"
+],
+"x": 545.3,
+"y": 529.3
+},
+{
+"code": "HW-EP-00037",
+"name_hu": "Bársony Divatház",
+"function": "RUHABOLT",
+"place_code": "HW-UT-0120",
+"postcode": "1021",
+"address": "Budapest, Törökvész út 41.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "BARSONY_DIVATHAZ",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-BARSONY_DIVATHAZ-LOGO",
+"HW-BRAND-BARSONY_DIVATHAZ-FELIRAT",
+"HW-IKON-RUHABOLT"
+],
+"x": 454.7,
+"y": 488.5
+},
+{
+"code": "HW-EP-00038",
+"name_hu": "Kockás Abrosz Vendéglő",
+"function": "ETTEREM",
+"place_code": "HW-UT-0150",
+"postcode": "1127",
+"address": "Budapest, Böszörményi út 89.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "KOCKAS_ABROSZ",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-KOCKAS_ABROSZ-LOGO",
+"HW-BRAND-KOCKAS_ABROSZ-FELIRAT",
+"HW-IKON-ETTEREM"
+],
+"x": 396.0,
+"y": 509.9
+},
+{
+"code": "HW-EP-00039",
+"name_hu": "Duna Terasz Étterem",
+"function": "ETTEREM",
+"place_code": "HW-UT-0263",
+"postcode": "1043",
+"address": "Budapest, Lázár utca 63.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "DUNA_TERASZ",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-DUNA_TERASZ-LOGO",
+"HW-BRAND-DUNA_TERASZ-FELIRAT",
+"HW-IKON-ETTEREM"
+],
+"x": 503.1,
+"y": 463.3
+},
+{
+"code": "HW-EP-00040",
+"name_hu": "Kifli & Kalács",
+"function": "PEKSEG",
+"place_code": "HW-UT-0098",
+"postcode": "1188",
+"address": "Budapest, Gyömrői út 139.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "KIFLI_KALACS",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-KIFLI_KALACS-LOGO",
+"HW-BRAND-KIFLI_KALACS-FELIRAT",
+"HW-IKON-PEKSEG"
+],
+"x": 505.6,
+"y": 575.0
+},
+{
+"code": "HW-EP-00041",
+"name_hu": "Morzsa Pékség",
+"function": "PEKSEG",
+"place_code": "HW-UT-0436",
+"postcode": "1198",
+"address": "Budapest, Határ út 46.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "MORZSA_PEKSEG",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-MORZSA_PEKSEG-LOGO",
+"HW-BRAND-MORZSA_PEKSEG-FELIRAT",
+"HW-IKON-PEKSEG"
+],
+"x": 503.4,
+"y": 548.9
+},
+{
+"code": "HW-EP-00042",
+"name_hu": "Presszó Hold",
+"function": "KAVEZO",
+"place_code": "HW-UT-0353",
+"postcode": "1058",
+"address": "Budapest, Kinizsi utca 119.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PRESSZO_HOLD",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PRESSZO_HOLD-LOGO",
+"HW-BRAND-PRESSZO_HOLD-FELIRAT",
+"HW-IKON-KAVEZO"
+],
+"x": 494.3,
+"y": 518.4
+},
+{
+"code": "HW-EP-00043",
+"name_hu": "Zacc Kávézó",
+"function": "KAVEZO",
+"place_code": "HW-UT-0290",
+"postcode": "1065",
+"address": "Budapest, Ó utca 3.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "ZACC_KAVEZO",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-ZACC_KAVEZO-LOGO",
+"HW-BRAND-ZACC_KAVEZO-FELIRAT",
+"HW-IKON-KAVEZO"
+],
+"x": 492.2,
+"y": 490.6
+},
+{
+"code": "HW-EP-00044",
+"name_hu": "Lángos Expressz",
+"function": "GYORSETTEREM",
+"place_code": "HW-UT-0213",
+"postcode": "1071",
+"address": "Budapest, Dohány utca 31.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "LANGOS_EXPRESSZ",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-LANGOS_EXPRESSZ-LOGO",
+"HW-BRAND-LANGOS_EXPRESSZ-FELIRAT",
+"HW-IKON-GYORSETTEREM"
+],
+"x": 520.0,
+"y": 505.6
+},
+{
+"code": "HW-EP-00045",
+"name_hu": "Gyors Gulyás",
+"function": "GYORSETTEREM",
+"place_code": "HW-UT-0919",
+"postcode": "1086",
+"address": "Budapest, Ady Endre utca 82.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "GYORS_GULYAS",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-GYORS_GULYAS-LOGO",
+"HW-BRAND-GYORS_GULYAS-FELIRAT",
+"HW-IKON-GYORSETTEREM"
+],
+"x": 488.7,
+"y": 532.3
+},
+{
+"code": "HW-EP-00046",
+"name_hu": "Pannon Autóház",
+"function": "AUTOKERESKEDES",
+"place_code": "HW-UT-0287",
+"postcode": "1093",
+"address": "Budapest, Viola utca 9.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "PANNON_AUTOHAZ",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/auto/dealer/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-PANNON_AUTOHAZ-LOGO",
+"HW-BRAND-PANNON_AUTOHAZ-FELIRAT",
+"HW-IKON-AUTOKERESKEDES"
+],
+"x": 490.6,
+"y": 541.6
+},
+{
+"code": "HW-EP-00047",
+"name_hu": "Kilométer Használtautó",
+"function": "HASZNALTAUTO",
+"place_code": "HW-UT-0151",
+"postcode": "1118",
+"address": "Budapest, Kelenhegyi út 121.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "KILOMETER_HASZNALT",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/auto/used/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-KILOMETER_HASZNALT-LOGO",
+"HW-BRAND-KILOMETER_HASZNALT-FELIRAT",
+"HW-IKON-HASZNALTAUTO"
+],
+"x": 459.7,
+"y": 540.4
+},
+{
+"code": "HW-EP-00048",
+"name_hu": "Csavarkulcs Szerviz",
+"function": "AUTOSZERVIZ",
+"place_code": "HW-UT-0460",
+"postcode": "1134",
+"address": "Budapest, Szövetség utca 28.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "CSAVARKULCS_SZERVIZ",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"WORK AUTOSZERELO feladat (/api/work)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-CSAVARKULCS_SZERVIZ-LOGO",
+"HW-BRAND-CSAVARKULCS_SZERVIZ-FELIRAT",
+"HW-IKON-AUTOSZERVIZ"
+],
+"x": 493.5,
+"y": 468.6
+},
+{
+"code": "HW-EP-00049",
+"name_hu": "Fékpofa Műhely",
+"function": "AUTOSZERVIZ",
+"place_code": "HW-UT-0108",
+"postcode": "1031",
+"address": "Budapest, Vörösvári út 102.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "FEKPOFA_MUHELY",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"WORK AUTOSZERELO feladat (/api/work)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-FEKPOFA_MUHELY-LOGO",
+"HW-BRAND-FEKPOFA_MUHELY-FELIRAT",
+"HW-IKON-AUTOSZERVIZ"
+],
+"x": 478.2,
+"y": 451.0
+},
+{
+"code": "HW-EP-00050",
+"name_hu": "Habzó Autómosó",
+"function": "AUTOMOSO",
+"place_code": "HW-UT-0490",
+"postcode": "1143",
+"address": "Budapest, Telepes utca 79.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "HABZO_AUTOMOSO",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"WORK szolgáltatás (/api/work)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-HABZO_AUTOMOSO-LOGO",
+"HW-BRAND-HABZO_AUTOMOSO-FELIRAT",
+"HW-IKON-AUTOMOSO"
+],
+"x": 552.6,
+"y": 425.3
+},
+{
+"code": "HW-EP-00051",
+"name_hu": "Tégla-Tár Építőanyag",
+"function": "EPITOANYAG",
+"place_code": "HW-UT-0931",
+"postcode": "1108",
+"address": "Budapest, Dózsa György út 101.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "TEGLATAR",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-TEGLATAR-LOGO",
+"HW-BRAND-TEGLATAR-FELIRAT",
+"HW-IKON-EPITOANYAG"
+],
+"x": 572.7,
+"y": 503.2
+},
+{
+"code": "HW-EP-00052",
+"name_hu": "Ezermester Áruház",
+"function": "BARKACS",
+"place_code": "HW-UT-0874",
+"postcode": "1215",
+"address": "Budapest, Rózsa utca 126.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "EZERMESTER",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-EZERMESTER-LOGO",
+"HW-BRAND-EZERMESTER-FELIRAT",
+"HW-IKON-BARKACS"
+],
+"x": 541.2,
+"y": 512.5
+},
+{
+"code": "HW-EP-00053",
+"name_hu": "Nemesis Nemzeti Bank – V. kerületi fiók",
+"function": "BANKFIOK",
+"place_code": "HW-UT-0433",
+"postcode": "1050",
+"address": "Budapest, Nap utca 2.",
+"link_name": "Nemesis Nemzeti Bank – V. kerületi fiók",
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "NEMESIS_NEMZETI_BANK",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"POST /api/economy/:cid/move + /api/bank"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-NEMESIS_NEMZETI_BANK-LOGO",
+"HW-BRAND-NEMESIS_NEMZETI_BANK-FELIRAT",
+"HW-IKON-BANKFIOK"
+],
+"x": 497.08,
+"y": 511.77
+},
+{
+"code": "HW-EP-00054",
+"name_hu": "Nemesis Nemzeti Bank – XIII. kerületi fiók",
+"function": "BANKFIOK",
+"place_code": "HW-UT-0672",
+"postcode": "1130",
+"address": "Budapest, Széchenyi István utca 56.",
+"link_name": "Nemesis Nemzeti Bank – XIII. kerületi fiók",
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "NEMESIS_NEMZETI_BANK",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"POST /api/economy/:cid/move + /api/bank"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-NEMESIS_NEMZETI_BANK-LOGO",
+"HW-BRAND-NEMESIS_NEMZETI_BANK-FELIRAT",
+"HW-IKON-BANKFIOK"
+],
+"x": 492.96,
+"y": 474.9
+},
+{
+"code": "HW-EP-00055",
+"name_hu": "Nemesis Nemzeti Bank – XI. kerületi fiók",
+"function": "BANKFIOK",
+"place_code": "HW-UT-0586",
+"postcode": "1110",
+"address": "Budapest, Áldás utca 106.",
+"link_name": "Nemesis Nemzeti Bank – XI. kerületi fiók",
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "NEMESIS_NEMZETI_BANK",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"POST /api/economy/:cid/move + /api/bank"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-NEMESIS_NEMZETI_BANK-LOGO",
+"HW-BRAND-NEMESIS_NEMZETI_BANK-FELIRAT",
+"HW-IKON-BANKFIOK"
+],
+"x": 452.64,
+"y": 529.78
+},
+{
+"code": "HW-EP-00056",
+"name_hu": "Garas Takarék",
+"function": "BANKFIOK",
+"place_code": "HW-UT-1185",
+"postcode": "2026",
+"address": "Vác, Rózsa utca 53.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "GARAS_TAKAREK",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"POST /api/economy/:cid/move + /api/bank"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-GARAS_TAKAREK-LOGO",
+"HW-BRAND-GARAS_TAKAREK-FELIRAT",
+"HW-IKON-BANKFIOK"
+],
+"x": 512.5,
+"y": 382.0
+},
+{
+"code": "HW-EP-00057",
+"name_hu": "Védőháló Biztosító",
+"function": "BIZTOSITO",
+"place_code": "HW-UT-0066",
+"postcode": "1046",
+"address": "Budapest, Megyeri út 12.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "VEDOHALO",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"POST /api/auto/casco, GET /api/auto/vehicles/:id/insurance-quote"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-VEDOHALO-LOGO",
+"HW-BRAND-VEDOHALO-FELIRAT",
+"HW-IKON-BIZTOSITO"
+],
+"x": 500.4,
+"y": 443.0
+},
+{
+"code": "HW-EP-00058",
+"name_hu": "Kulcslyuk Ingatlan",
+"function": "INGATLANIRODA",
+"place_code": "HW-UT-0774",
+"postcode": "1184",
+"address": "Budapest, Szent Lőrinc sétány 64.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "KULCSLYUK",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"GET /api/properties"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-KULCSLYUK-LOGO",
+"HW-BRAND-KULCSLYUK-FELIRAT",
+"HW-IKON-INGATLANIRODA"
+],
+"x": 500.9,
+"y": 576.3
+},
+{
+"code": "HW-EP-00059",
+"name_hu": "Postagalamb Futár",
+"function": "FUTARSZOLGALAT",
+"place_code": "HW-UT-0436",
+"postcode": "1198",
+"address": "Budapest, Határ út 96.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "POSTAGALAMB",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/work (FUTAR)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-POSTAGALAMB-LOGO",
+"HW-BRAND-POSTAGALAMB-FELIRAT",
+"HW-IKON-FUTARSZOLGALAT"
+],
+"x": 503.9,
+"y": 548.3
+},
+{
+"code": "HW-EP-00060",
+"name_hu": "Alföld Fuvar",
+"function": "FUVAROZO",
+"place_code": "HW-UT-0498",
+"postcode": "1052",
+"address": "Budapest, Tutaj utca 101.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "ALFOLD_FUVAR",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/work (KAMIONSOFOR)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-ALFOLD_FUVAR-LOGO",
+"HW-BRAND-ALFOLD_FUVAR-FELIRAT",
+"HW-IKON-FUVAROZO"
+],
+"x": 487.0,
+"y": 499.6
+},
+{
+"code": "HW-EP-00061",
+"name_hu": "Szekér Logisztika",
+"function": "FUVAROZO",
+"place_code": "HW-UT-0609",
+"postcode": "8016",
+"address": "Székesfehérvár, Kölcsey Ferenc utca 128.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "SZEKER_LOGISZTIKA",
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [
+"/api/work (KAMIONSOFOR)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-SZEKER_LOGISZTIKA-LOGO",
+"HW-BRAND-SZEKER_LOGISZTIKA-FELIRAT",
+"HW-IKON-FUVAROZO"
+],
+"x": 437.8,
+"y": 612.9
+},
+{
+"code": "HW-EP-00062",
+"name_hu": "Hídfő Szálló",
+"function": "SZALLODA",
+"place_code": "HW-UT-0793",
+"postcode": "1074",
+"address": "Budapest, Kertész utca 111.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "HIDFO_SZALLO",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GET /api/properties (bérlés)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-HIDFO_SZALLO-LOGO",
+"HW-BRAND-HIDFO_SZALLO-FELIRAT",
+"HW-IKON-SZALLODA"
+],
+"x": 517.3,
+"y": 497.6
+},
+{
+"code": "HW-EP-00063",
+"name_hu": "Dunakavics Hotel",
+"function": "SZALLODA",
+"place_code": "HW-UT-0423",
+"postcode": "2014",
+"address": "Siófok, Deák Ferenc utca 89.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "DUNAKAVICS_HOTEL",
+"opening_hours": {
+"*": [
+"00:00",
+"24:00"
+]
+},
+"services": [
+"GET /api/properties (bérlés)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-DUNAKAVICS_HOTEL-LOGO",
+"HW-BRAND-DUNAKAVICS_HOTEL-FELIRAT",
+"HW-IKON-SZALLODA"
+],
+"x": 357.3,
+"y": 621.2
+},
+{
+"code": "HW-EP-00064",
+"name_hu": "Romkert Klub",
+"function": "SZORAKOZOHELY",
+"place_code": "HW-UT-0250",
+"postcode": "1093",
+"address": "Budapest, Gubacsi út 61.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "ROMKERT",
+"opening_hours": {
+"*": [
+"18:00",
+"04:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-ROMKERT-LOGO",
+"HW-BRAND-ROMKERT-FELIRAT",
+"HW-IKON-SZORAKOZOHELY"
+],
+"x": 482.9,
+"y": 539.5
+},
+{
+"code": "HW-EP-00065",
+"name_hu": "Neonbárka",
+"function": "SZORAKOZOHELY",
+"place_code": "HW-UT-0423",
+"postcode": "2014",
+"address": "Siófok, Deák Ferenc utca 39.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "NEONBARKA",
+"opening_hours": {
+"*": [
+"18:00",
+"04:00"
+]
+},
+"services": [
+"POST /api/shops/:id/buy"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-NEONBARKA-LOGO",
+"HW-BRAND-NEONBARKA-FELIRAT",
+"HW-IKON-SZORAKOZOHELY"
+],
+"x": 357.6,
+"y": 620.6
+},
+{
+"code": "HW-EP-00066",
+"name_hu": "Vasakarat Edzőterem",
+"function": "EDZOTEREM",
+"place_code": "HW-UT-0312",
+"postcode": "1134",
+"address": "Budapest, Dráva utca 60.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "VASAKARAT",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"/api/life (képességek)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-VASAKARAT-LOGO",
+"HW-BRAND-VASAKARAT-FELIRAT",
+"HW-IKON-EDZOTEREM"
+],
+"x": 477.4,
+"y": 488.3
+},
+{
+"code": "HW-EP-00067",
+"name_hu": "Lendület Fitness",
+"function": "EDZOTEREM",
+"place_code": "HW-UT-0747",
+"postcode": "1037",
+"address": "Budapest, Kossuth Lajos utca 67.",
+"link_name": null,
+"operator_type": "VALLALKOZAS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": "LENDULET_FITNESS",
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [
+"/api/life (képességek)"
+],
+"access": {
+"public": true
+},
+"assets": [
+"HW-BRAND-LENDULET_FITNESS-LOGO",
+"HW-BRAND-LENDULET_FITNESS-FELIRAT",
+"HW-IKON-EDZOTEREM"
+],
+"x": 483.1,
+"y": 462.6
+},
+{
+"code": "HW-EP-00068",
+"name_hu": "Csepeli Kikötői Raktár",
+"function": "RAKTAR",
+"place_code": "HW-UT-0459",
+"postcode": "1210",
+"address": "Budapest, Dembinszky utca 6.",
+"link_name": "Csepeli Kikötői Raktár",
+"operator_type": "ALLAM",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [],
+"access": {
+"public": false,
+"staffArea": {
+"business": true
+}
+},
+"assets": [],
+"x": 553.67,
+"y": 527.94
+},
+{
+"code": "HW-EP-00069",
+"name_hu": "Kőbányai Logisztikai Raktár",
+"function": "RAKTAR",
+"place_code": "HW-UT-0177",
+"postcode": "1100",
+"address": "Budapest, Harmat utca 25.",
+"link_name": "Kőbányai Logisztikai Raktár",
+"operator_type": "ALLAM",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [],
+"access": {
+"public": false,
+"staffArea": {
+"business": true
+}
+},
+"assets": [],
+"x": 565.58,
+"y": 501.31
+},
+{
+"code": "HW-EP-00070",
+"name_hu": "Csepeli Acélmű",
+"function": "GYAR",
+"place_code": "HW-UT-0232",
+"postcode": "1210",
+"address": "Budapest, Királyerdő utca 106.",
+"link_name": "Csepeli Acélmű",
+"operator_type": "ALLAM",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": null,
+"opening_hours": {
+"mon": [
+"08:00",
+"18:00"
+],
+"tue": [
+"08:00",
+"18:00"
+],
+"wed": [
+"08:00",
+"18:00"
+],
+"thu": [
+"08:00",
+"20:00"
+],
+"fri": [
+"08:00",
+"16:00"
+]
+},
+"services": [],
+"access": {
+"public": false,
+"staffArea": {
+"business": true
+}
+},
+"assets": [],
+"x": 545.54,
+"y": 529.48
+},
+{
+"code": "HW-EP-00071",
+"name_hu": "Budaörsi Autóház",
+"function": "AUTOKERESKEDES",
+"place_code": "HW-UT-0771",
+"postcode": "1110",
+"address": "Budapest, Dózsa György út 52.",
+"link_name": "Budaörsi Autóház",
+"operator_type": "NINCS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [],
+"access": {
+"public": true,
+"staffArea": {
+"business": true
+}
+},
+"assets": [],
+"x": 462.4,
+"y": 526.28
+},
+{
+"code": "HW-EP-00072",
+"name_hu": "Kőbányai Használtautó Telep",
+"function": "HASZNALTAUTO",
+"place_code": "HW-SUG-0004",
+"postcode": "1100",
+"address": "Budapest, Róbert Károly körút 66.",
+"link_name": "Kőbányai Használtautó Telep",
+"operator_type": "NINCS",
+"institution_brand": null,
+"institution_code": null,
+"retail_brand": null,
+"opening_hours": {
+"*": [
+"06:00",
+"22:00"
+]
+},
+"services": [],
+"access": {
+"public": true,
+"staffArea": {
+"business": true
+}
+},
+"assets": [],
+"x": 560.43,
+"y": 506.15
+}
+]
