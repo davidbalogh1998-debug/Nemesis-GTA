@@ -24,6 +24,7 @@ RULES = [
 # szándékos, dokumentált fejlesztői/példaértékek (nem titkok) – minden bejegyzés indokolt
 ALLOW = [
     (re.compile(r'CSERELD_LE|change-me|dev-only|example|placeholder|<[^>]+>|\$\{|\$\(|\$[A-Z_]{3,}|process\.env|env\.|config\.|\{\$|xxxx|\.\.\.|\*\*\*'), 'példa / sablon / környezeti hivatkozás'),
+    (re.compile(r'(?:Token|token|secret|Secret)\s*:\s*[a-z]\w*\.body\.\w+'), 'futásidejű változóhivatkozás (HTTP-válasz mezője), nem literál'),
     (re.compile(r'Tulajdonos2026'), 'dokumentált fejlesztői tulajdonosjelszó – éles módban a kód tiltja (DEFAULT_PASSWORD_BLOCKED)'),
     (re.compile(r'nemesis_dev_jelszo'), 'dokumentált fejlesztői DB-jelszó – éles indításkor assertProductionConfig elutasítja'),
     (re.compile(r'Jelszo12345|Teszt1234|Teszt12345|Password123|Cegvezeto|Jelszo-|Ceg-|LoadTest12345|UjJelszo98765'), 'teszt-/terheléses fiókok jelszava (csak teszt-DB)'),
