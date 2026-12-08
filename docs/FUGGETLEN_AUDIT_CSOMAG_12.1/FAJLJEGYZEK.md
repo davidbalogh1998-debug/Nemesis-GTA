@@ -1,6 +1,6 @@
 # Fájljegyzék – biztonságkritikus fájlok (SHA-256)
 
-Készült a `c4e0d77e291a` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
+Készült a `0761262160a1` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
 
 ## Hitelesítés, munkamenet, jogosultság
 
@@ -80,7 +80,7 @@ Készült a `c4e0d77e291a` commit munkakönyvtárából. Az auditor a saját pé
 
 | Fájl | Sorok | SHA-256 |
 |---|---:|---|
-| `scripts/security/scan_secrets.py` | 91 | `1631215896673841ebf5dc9b65ad07646824bf024757f099bffb0c9e6d0b09d5` |
+| `scripts/security/scan_secrets.py` | 92 | `3c90797995d2d69f0e32ef02668463b54fe9567a0389d25a3c7e0c893d39ed7d` |
 | `scripts/security/xss_seed.py` | 29 | `137157ea1a5493d840569c464184ef6fbc5f72dbf0858c0edc582865eb15e49a` |
 | `scripts/security/xss_crawl.js` | 40 | `f1416bb30880b85f07edd0998f691361fd7a7b2bde538e0ddd333cbd8ca3db4b` |
 | `apps/api/test/core121.security.e2e.spec.ts` | 153 | `62c1ea35df7bcaac5c00401fa3d68d50556dada0f3a375eeff200d6a51cfda7b` |
