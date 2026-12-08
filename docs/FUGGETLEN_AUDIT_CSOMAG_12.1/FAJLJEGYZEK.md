@@ -1,6 +1,6 @@
 # Fájljegyzék – biztonságkritikus fájlok (SHA-256)
 
-Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
+Készült a `c4e0d77e291a` commit munkakönyvtárából. Az auditor a saját példányán ellenőrizheti: `sha256sum <fájl>`.
 
 ## Hitelesítés, munkamenet, jogosultság
 
@@ -68,6 +68,14 @@ Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját pé
 | `apps/api/Dockerfile` | 23 | `ee1d260a98b3a6c64cf533f03e3934c05cda3ac2d7a7146770cac1567b1ce269` |
 | `scripts/backup-loop.sh` | 22 | `001943fd03683e139563197e8d0283bc66a51d10ff1176d7dee7403882d6a3e1` |
 
+## Párhuzamosság / DB-kapcsolatkészlet (3.9)
+
+| Fájl | Sorok | SHA-256 |
+|---|---:|---|
+| `apps/api/src/life/life.core.ts` | 142 | `0f4fbe277398266c2db8b70ce2ad516bd839e554858d348c5ee5cfa40534a9e6` |
+| `apps/api/src/life/vitals.service.ts` | 168 | `bee4342da0ea052e84df7cb9ed050e7190dc76cfa0f16bde4eb63278d6ba2a89` |
+| `apps/api/src/life/phone.service.ts` | 438 | `2d28899e7e7ef3b17e611c91b65c6b93d3bbfd46570f6036760a05d11277ee02` |
+
 ## Biztonsági eszközök és tesztek
 
 | Fájl | Sorok | SHA-256 |
@@ -75,7 +83,7 @@ Készült a `8c9c6aacd6fd` commit munkakönyvtárából. Az auditor a saját pé
 | `scripts/security/scan_secrets.py` | 91 | `1631215896673841ebf5dc9b65ad07646824bf024757f099bffb0c9e6d0b09d5` |
 | `scripts/security/xss_seed.py` | 29 | `137157ea1a5493d840569c464184ef6fbc5f72dbf0858c0edc582865eb15e49a` |
 | `scripts/security/xss_crawl.js` | 40 | `f1416bb30880b85f07edd0998f691361fd7a7b2bde538e0ddd333cbd8ca3db4b` |
-| `apps/api/test/core121.security.e2e.spec.ts` | 136 | `e3c6e31caed1cf255714128929cc927f19aec3b0bdedd8afb7e086b075ce612d` |
+| `apps/api/test/core121.security.e2e.spec.ts` | 153 | `62c1ea35df7bcaac5c00401fa3d68d50556dada0f3a375eeff200d6a51cfda7b` |
 | `apps/api/test/security.e2e.spec.ts` | 45 | `17fe93d78742b7131d99197eda85787550d405dbb978ea619a3c57091becc11b` |
 | `apps/api/test/mail.smtp.spec.ts` | 86 | `775f49d3ece4518a6a3b9ad05d4ea2835a968463f75eb3708f684711c509cc25` |
 
